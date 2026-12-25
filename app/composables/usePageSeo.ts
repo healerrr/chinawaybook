@@ -1,0 +1,50 @@
+import { normalizeCanonicalUrl, type JsonLdNode } from '~/utils/seo'
+
+export interface PageSeoInput {
+  title: string
+  description: string
+  path: string
+  exactTitle?: boolean
+  ogType?: 'website' | 'article'
+  jsonLd?: JsonLdNode | JsonLdNode[]
+}
+
+export function usePageSeo(input: PageSeoInput): void {
+  const config = useRuntimeConfig()
+  const siteUrl = config.public.siteUrl
+  const siteName = config.public.siteName
+
+  const fullTitle = input.exactTitle ? input.title : `${input.title} | ${siteName}`
+  const canonicalUrl = normalizeCanonicalUrl(siteUrl, input.path)
+
+  useSeoMeta({
+    title: fullTitle,
+    description: input.description,
+    ogTitle: fullTitle,
+    ogDescription: input.description,
+    ogUrl: canonicalUrl,
+    ogType: input.ogType || 'website',
+    ogSiteName: siteName,
+    twitterCard: 'summary_large_image',
+    twitterTitle: fullTitle,
+    twitterDescription: input.description,
+  })
+
+  const scripts = input.jsonLd
+    ? (Array.isArray(input.jsonLd) ? input.jsonLd : [input.jsonLd]).map((schema, index) => ({
+        key: `json-ld-${index}`,
+        type: 'application/ld+json' as const,
+        innerHTML: JSON.stringify(schema),
+      }))
+    : []
+
+  useHead({
+    link: [
+      {
+        rel: 'canonical',
+        href: canonicalUrl,
+      },
+    ],
+    script: scripts,
+  })
+}

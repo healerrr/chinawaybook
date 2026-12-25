@@ -1,0 +1,28 @@
+# Nuxt / Node
+node_modules/
+.nuxt/
+.output/
+.nitro/
+.cache/
+dist/
+
+# Environment
+.env
+.env.*
+!.env.example
+
+# Logs
+*.log
+npm-debug.log*
+pnpm-debug.log*
+
+# OS & Editors
+.DS_Store
+Thumbs.db
+.vscode/*
+!.vscode/extensions.json
+.idea/
+
+# Raw 3D working backups
+assets-raw/*.blend1
+assets-raw/*.blend2

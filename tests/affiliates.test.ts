@@ -1,0 +1,82 @@
+import { afterEach, describe, expect, it, vi } from 'vitest'
+import {
+  AFFILIATE_PARTNERS,
+  AFFILIATE_PLACEMENTS,
+  buildAffiliateUrl,
+  getAffiliatePlacement,
+  trackAffiliateClick,
+  type AffiliatePlacementId,
+} from '~/data/affiliates'
+
+describe('affiliates registry and tracking', () => {
+  afterEach(() => {
+    vi.unstubAllGlobals()
+  })
+
+  it('registers Trip.com, Airalo, and Holafly with valid base URLs and SubID params', () => {
+    expect(Object.keys(AFFILIATE_PARTNERS).sort()).toEqual(['airalo', 'holafly', 'trip_com'])
+    for (const partner of Object.values(AFFILIATE_PARTNERS)) {
+      expect(() => new URL(partner.baseUrl)).not.toThrow()
+      expect(partner.subIdParam.length).toBeGreaterThan(0)
+    }
+  })
+
+  it('builds valid deep links with unique SubIDs for every placement', () => {
+    const sids = new Set<string>()
+    const placementIds = Object.keys(AFFILIATE_PLACEMENTS) as AffiliatePlacementId[]
+
+    for (const id of placementIds) {
+      const resolved = getAffiliatePlacement(id)
+      const parsed = new URL(resolved.url)
+      expect(parsed.searchParams.get(resolved.partnerInfo.subIdParam)).toBe(resolved.sid)
+      expect(sids.has(resolved.sid)).toBe(false)
+      sids.add(resolved.sid)
+    }
+  })
+
+  it('supports overriding the SubID per placement without mutating defaults', () => {
+    const url = buildAffiliateUrl('visa-step2-trip-trains', { sid: 'c3d_custom_test_sid' })
+    const parsed = new URL(url)
+    expect(parsed.origin).toBe('https://www.trip.com')
+    expect(parsed.pathname).toBe('/trains/china/')
+    expect(parsed.searchParams.get('sid')).toBe('c3d_custom_test_sid')
+    expect(parsed.searchParams.get('locale')).toBe('en-US')
+  })
+
+  it('dispatches affiliate_click to window.gtag when available', () => {
+    const gtag = vi.fn()
+    vi.stubGlobal('window', { gtag })
+
+    const payload = trackAffiliateClick('trip_com', '240-hour-visa-free-checker', 'c3d_visa_step2_trains')
+
+    expect(payload).toEqual({
+      event: 'affiliate_click',
+      partner: 'trip_com',
+      page_slug: '240-hour-visa-free-checker',
+      placement: 'c3d_visa_step2_trains',
+    })
+    expect(gtag).toHaveBeenCalledOnce()
+    expect(gtag).toHaveBeenCalledWith('event', 'affiliate_click', {
+      partner: 'trip_com',
+      page_slug: '240-hour-visa-free-checker',
+      placement: 'c3d_visa_step2_trains',
+    })
+  })
+
+  it('falls back cleanly to window.dataLayer and stays SSR-safe when window is absent', () => {
+    const dataLayer: Array<Record<string, unknown>> = []
+    vi.stubGlobal('window', { dataLayer })
+
+    trackAffiliateClick('airalo', 'home', 'c3d_home_esim_airalo')
+    expect(dataLayer).toHaveLength(1)
+    expect(dataLayer[0]).toEqual({
+      event: 'affiliate_click',
+      partner: 'airalo',
+      page_slug: 'home',
+      placement: 'c3d_home_esim_airalo',
+    })
+
+    vi.unstubAllGlobals()
+    expect(() => trackAffiliateClick('holafly', 'esim-guide', 'c3d_guide_esim_holafly')).not.toThrow()
+  })
+})

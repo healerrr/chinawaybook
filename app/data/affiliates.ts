@@ -1,0 +1,265 @@
+export type AffiliatePartnerId = 'trip_com' | 'airalo' | 'holafly'
+
+export type AffiliateCategory = 'hotels' | 'trains' | 'flights' | 'esim'
+
+export interface AffiliatePartnerConfig {
+  id: AffiliatePartnerId
+  name: string
+  tagline: string
+  baseUrl: string
+  subIdParam: string
+  defaultParams: Record<string, string>
+  disclosureNote: string
+}
+
+export interface AffiliatePlacement {
+  id: AffiliatePlacementId
+  partner: AffiliatePartnerId
+  category: AffiliateCategory
+  sid: string
+  path: string
+  query?: Record<string, string>
+  title: string
+  description: string
+  ctaLabel: string
+  badge?: string
+}
+
+export interface ResolvedAffiliatePlacement extends AffiliatePlacement {
+  partnerInfo: AffiliatePartnerConfig
+  url: string
+}
+
+export interface AffiliateClickPayload {
+  event: 'affiliate_click'
+  partner: AffiliatePartnerId
+  page_slug: string
+  placement: string
+}
+
+export type AffiliatePlacementId =
+  | 'home-esim-airalo'
+  | 'visa-step1-airalo-esim'
+  | 'visa-step2-trip-trains'
+  | 'visa-step3-trip-hotels'
+  | 'guide-esim-airalo'
+  | 'guide-esim-holafly'
+  | 'guide-trains-trip'
+  | 'stay-beijing-trip'
+  | 'stay-xian-trip'
+
+export const AFFILIATE_PARTNERS: Record<AffiliatePartnerId, AffiliatePartnerConfig> = {
+  trip_com: {
+    id: 'trip_com',
+    name: 'Trip.com',
+    tagline: 'Foreign-passport friendly China rail tickets, hotels, and domestic flights',
+    baseUrl: 'https://www.trip.com',
+    subIdParam: 'sid',
+    defaultParams: {
+      locale: 'en-US',
+      curr: 'USD',
+      Allianceid: 'REPLACE_TRIP_ALLIANCE_ID',
+    },
+    disclosureNote: 'Affiliate partner — booking via this link supports China 3D Guide at no extra cost.',
+  },
+  airalo: {
+    id: 'airalo',
+    name: 'Airalo',
+    tagline: 'Prepaid China & regional eSIM data plans with built-in international routing',
+    baseUrl: 'https://www.airalo.com',
+    subIdParam: 'sub_id',
+    defaultParams: {
+      utm_source: 'china3dguide',
+      utm_medium: 'affiliate',
+    },
+    disclosureNote: 'Affiliate partner — helps fund our 3D diorama cartography at no extra cost to you.',
+  },
+  holafly: {
+    id: 'holafly',
+    name: 'Holafly',
+    tagline: 'Unlimited-data China eSIM plans with instant QR activation before departure',
+    baseUrl: 'https://esim.holafly.com',
+    subIdParam: 'subid',
+    defaultParams: {
+      utm_source: 'china3dguide',
+      utm_medium: 'affiliate',
+    },
+    disclosureNote: 'Affiliate partner — supports independent travel guides at no added cost.',
+  },
+}
+
+export const AFFILIATE_PLACEMENTS: Record<AffiliatePlacementId, AffiliatePlacement> = {
+  'home-esim-airalo': {
+    id: 'home-esim-airalo',
+    partner: 'airalo',
+    category: 'esim',
+    sid: 'c3d_home_esim_airalo',
+    path: '/china-esim',
+    title: 'Land Connected with a Pre-Installed China eSIM',
+    description:
+      'Activate data before boarding so maps, Alipay, WeChat Pay, and translation work the moment you clear immigration.',
+    ctaLabel: 'Check Airalo China eSIMs',
+    badge: 'Pre-Departure Essential',
+  },
+  'visa-step1-airalo-esim': {
+    id: 'visa-step1-airalo-esim',
+    partner: 'airalo',
+    category: 'esim',
+    sid: 'c3d_visa_step1_esim',
+    path: '/china-esim',
+    title: 'Step 1: Set Up Mobile Data Before Landing',
+    description:
+      'Choose a flexible 7-day or 15-day China eSIM plan with international routing for uninterrupted navigation.',
+    ctaLabel: 'Compare Airalo Plans',
+    badge: 'Step 1 · Connectivity',
+  },
+  'visa-step2-trip-trains': {
+    id: 'visa-step2-trip-trains',
+    partner: 'trip_com',
+    category: 'trains',
+    sid: 'c3d_visa_step2_trains',
+    path: '/trains/china/',
+    title: 'Step 2: Reserve High-Speed Rail with a Foreign Passport',
+    description:
+      'Search English timetables, seat classes, and instant e-ticket booking for intercity bullet trains across China.',
+    ctaLabel: 'Search China Bullet Trains',
+    badge: 'Step 2 · Transport',
+  },
+  'visa-step3-trip-hotels': {
+    id: 'visa-step3-trip-hotels',
+    partner: 'trip_com',
+    category: 'hotels',
+    sid: 'c3d_visa_step3_hotels',
+    path: '/hotels/',
+    query: { city: 'beijing' },
+    title: 'Step 3: Book First-Night Arrival Hotels',
+    description:
+      'Filter verified foreign-guest-friendly hotels near major arrival airports and metro interchanges with free cancellation.',
+    ctaLabel: 'Browse Arrival Hotels',
+    badge: 'Step 3 · First Night',
+  },
+  'guide-esim-airalo': {
+    id: 'guide-esim-airalo',
+    partner: 'airalo',
+    category: 'esim',
+    sid: 'c3d_guide_esim_airalo',
+    path: '/china-esim',
+    title: 'Airalo China & Asialink eSIMs',
+    description: 'Best value for light-to-moderate data users needing reliable 5G/4G coverage across mainland cities.',
+    ctaLabel: 'View Airalo Pricing',
+    badge: 'Best Value',
+  },
+  'guide-esim-holafly': {
+    id: 'guide-esim-holafly',
+    partner: 'holafly',
+    category: 'esim',
+    sid: 'c3d_guide_esim_holafly',
+    path: '/esim-china/',
+    title: 'Holafly Unlimited China eSIM',
+    description: 'Unlimited data by exact trip length—ideal for heavy map use, video calls, and multi-city rail days.',
+    ctaLabel: 'View Holafly Unlimited',
+    badge: 'Unlimited Data',
+  },
+  'guide-trains-trip': {
+    id: 'guide-trains-trip',
+    partner: 'trip_com',
+    category: 'trains',
+    sid: 'c3d_guide_trains_trip',
+    path: '/trains/china/',
+    title: 'Book China High-Speed Trains in English',
+    description: 'Check live Fuxing & Hexie schedules, reserve 15 days ahead, and link tickets directly to your passport.',
+    ctaLabel: 'Check Train Schedules',
+    badge: 'Official Partner Flow',
+  },
+  'stay-beijing-trip': {
+    id: 'stay-beijing-trip',
+    partner: 'trip_com',
+    category: 'hotels',
+    sid: 'c3d_stay_beijing_trip',
+    path: '/hotels/beijing-hotels-list-1/',
+    title: 'Compare Verified Beijing Neighborhood Hotels',
+    description: 'Curated stays near Dongcheng, Wangfujing, and Qianmen with easy metro access to the Forbidden City.',
+    ctaLabel: 'Check Beijing Rates',
+    badge: 'Beijing Stays',
+  },
+  'stay-xian-trip': {
+    id: 'stay-xian-trip',
+    partner: 'trip_com',
+    category: 'hotels',
+    sid: 'c3d_stay_xian_trip',
+    path: '/hotels/xian-hotels-list-10/',
+    title: 'Compare Verified Xi’an Neighborhood Hotels',
+    description: 'Stay inside the South Gate City Wall or near Metro Line 2 for effortless Terracotta Army & rail transfers.',
+    ctaLabel: 'Check Xi’an Rates',
+    badge: 'Xi’an Stays',
+  },
+}
+
+export function buildAffiliateUrl(
+  placementId: AffiliatePlacementId,
+  overrides?: { sid?: string },
+): string {
+  const placement = AFFILIATE_PLACEMENTS[placementId]
+  const partner = AFFILIATE_PARTNERS[placement.partner]
+  const url = new URL(placement.path, partner.baseUrl)
+
+  for (const [key, value] of Object.entries(partner.defaultParams)) {
+    url.searchParams.set(key, value)
+  }
+
+  if (placement.query) {
+    for (const [key, value] of Object.entries(placement.query)) {
+      url.searchParams.set(key, value)
+    }
+  }
+
+  url.searchParams.set(partner.subIdParam, overrides?.sid || placement.sid)
+  return url.toString()
+}
+
+export function getAffiliatePlacement(
+  placementId: AffiliatePlacementId,
+  overrides?: { sid?: string },
+): ResolvedAffiliatePlacement {
+  const placement = AFFILIATE_PLACEMENTS[placementId]
+  const partnerInfo = AFFILIATE_PARTNERS[placement.partner]
+
+  return {
+    ...placement,
+    partnerInfo,
+    url: buildAffiliateUrl(placementId, overrides),
+  }
+}
+
+interface AnalyticsWindow extends Window {
+  gtag?: (command: 'event', eventName: string, params: Record<string, string>) => void
+  dataLayer?: Array<Record<string, unknown>>
+}
+
+export function trackAffiliateClick(
+  partner: AffiliatePartnerId,
+  pageSlug: string,
+  placement: string,
+): AffiliateClickPayload {
+  const payload: AffiliateClickPayload = {
+    event: 'affiliate_click',
+    partner,
+    page_slug: pageSlug,
+    placement,
+  }
+
+  if (typeof window !== 'undefined') {
+    const analyticsWindow = window as AnalyticsWindow
+    if (typeof analyticsWindow.gtag === 'function') {
+      analyticsWindow.gtag('event', 'affiliate_click', {
+        partner,
+        page_slug: pageSlug,
+        placement,
+      })
+    } else if (Array.isArray(analyticsWindow.dataLayer)) {
+      analyticsWindow.dataLayer.push({ ...payload })
+    }
+  }
+
+  return payload
+}

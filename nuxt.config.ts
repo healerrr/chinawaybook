@@ -1,0 +1,90 @@
+import process from 'node:process'
+import tailwindcss from '@tailwindcss/vite'
+
+const siteUrl = (process.env.NUXT_PUBLIC_SITE_URL || 'https://china3dguide.com').replace(/\/+$/, '')
+
+export default defineNuxtConfig({
+  compatibilityDate: '2025-07-15',
+  devtools: { enabled: false },
+
+  modules: ['@nuxtjs/sitemap'],
+
+  css: [
+    '@fontsource/source-sans-3/400.css',
+    '@fontsource/source-sans-3/600.css',
+    '@fontsource/source-sans-3/700.css',
+    '~/assets/css/main.css',
+  ],
+
+  vite: {
+    plugins: [tailwindcss()],
+  },
+
+  runtimeConfig: {
+    public: {
+      siteUrl,
+      siteName: 'China 3D Guide',
+      contactEmail: 'hello@china3dguide.com',
+      ga4Id: process.env.NUXT_PUBLIC_GA4_ID || '',
+    },
+  },
+
+  site: {
+    url: siteUrl,
+    name: 'China 3D Guide',
+    trailingSlash: true,
+  },
+
+  sitemap: {
+    autoLastmod: true,
+    xsl: false,
+  },
+
+  app: {
+    head: {
+      htmlAttrs: {
+        lang: 'en',
+      },
+      charset: 'utf-8',
+      viewport: 'width=device-width, initial-scale=1',
+      meta: [
+        { name: 'theme-color', content: '#F7F5F0' },
+      ],
+    },
+  },
+
+  typescript: {
+    strict: true,
+    typeCheck: false,
+  },
+
+  hooks: {
+    'build:manifest': (manifest) => {
+      for (const [key, entry] of Object.entries(manifest)) {
+        if (
+          key.includes('diorama/runtime')
+          || key.includes('three')
+          || key.includes('basis_transcoder')
+          || key.includes('meshopt_decoder')
+        ) {
+          entry.prefetch = false
+          entry.preload = false
+        }
+      }
+    },
+  },
+
+  nitro: {
+    prerender: {
+      crawlLinks: false,
+      routes: [
+        '/',
+        '/about/',
+        '/contact/',
+        '/privacy-policy/',
+        '/terms/',
+        '/affiliate-disclosure/',
+      ],
+    },
+  },
+})
