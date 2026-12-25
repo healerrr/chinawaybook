@@ -104,7 +104,7 @@ export async function mountDioramaEngine(options: DioramaMountOptions): Promise<
   }
   controls.addEventListener('start', cancelTransition)
 
-  // Load external compressed GLB (Meshopt + KTX2) if provided, else render procedural diorama
+  // Load external compressed GLB (Meshopt + KTX2/WebP) if provided, else render procedural diorama
   if (modelUrl) {
     try {
       const [{ GLTFLoader }, { KTX2Loader }, meshoptModule] = await Promise.all([
@@ -114,7 +114,12 @@ export async function mountDioramaEngine(options: DioramaMountOptions): Promise<
       ])
 
       if (disposed) {
+        disposeDioramaResources({ scene, controls, renderer })
         return createDisposedController()
+      }
+
+      if (meshoptModule.MeshoptDecoder?.ready) {
+        await meshoptModule.MeshoptDecoder.ready
       }
 
       const ktx2 = new KTX2Loader()
@@ -129,14 +134,28 @@ export async function mountDioramaEngine(options: DioramaMountOptions): Promise<
       const gltf = await gltfLoader.loadAsync(modelUrl)
       if (disposed) {
         disposeDioramaResources({ scene: gltf.scene })
+        disposeDioramaResources({ scene, controls, ktx2Loader, renderer })
+        ktx2Loader = null
         return createDisposedController()
       }
+
+      gltf.scene.traverse((obj) => {
+        if (obj instanceof THREE.Mesh) {
+          obj.castShadow = true
+          obj.receiveShadow = true
+        }
+      })
+
       scene.add(gltf.scene)
     } catch {
+      const message = 'Unable to load the 3D diorama model right now; showing static exhibition poster.'
       if (!disposed) {
-        // Fallback seamlessly to procedural diorama if model URL fails
-        scene.add(createProceduralChinaDiorama(THREE))
+        disposed = true
+        controls.removeEventListener('start', cancelTransition)
+        disposeDioramaResources({ scene, controls, ktx2Loader, renderer })
+        ktx2Loader = null
       }
+      throw new Error(message)
     }
   } else {
     scene.add(createProceduralChinaDiorama(THREE))

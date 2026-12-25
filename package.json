@@ -11,7 +11,11 @@
     "postinstall": "nuxt prepare",
     "typecheck": "nuxt typecheck",
     "test": "vitest run",
-    "test:watch": "vitest"
+    "test:watch": "vitest",
+    "assets:generate": "node scripts/generate-raw-dioramas.mjs",
+    "assets:compress": "node scripts/compress-glb-assets.mjs",
+    "assets:posters": "node scripts/render-diorama-posters.mjs",
+    "assets:pipeline": "node scripts/generate-raw-dioramas.mjs && node scripts/compress-glb-assets.mjs && node scripts/render-diorama-posters.mjs"
   },
   "packageManager": "pnpm@10.33.4",
   "pnpm": {
@@ -28,8 +32,14 @@
     "three": "^0.188.0"
   },
   "devDependencies": {
+    "@gltf-transform/cli": "^4.5.1",
+    "@gltf-transform/core": "^4.5.1",
+    "@gltf-transform/extensions": "^4.5.1",
+    "@gltf-transform/functions": "^4.5.1",
     "@types/node": "^26.6.12",
     "@types/three": "^0.188.0",
+    "meshoptimizer": "^1.3.0",
+    "sharp": "^0.35.6",
     "typescript": "^5.9.3",
     "vitest": "^5.1.2",
     "vue-tsc": "^3.4.4"

@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import type { DioramaCameraPose, DioramaHotspot } from '~/utils/diorama/types'
+import { getDioramaAsset } from '~/utils/diorama/assets'
 import { buildOrganizationSchema, buildWebPageSchema, normalizeCanonicalUrl } from '~/utils/seo'
 
 const config = useRuntimeConfig()
@@ -35,61 +35,7 @@ usePageSeo({
   ],
 })
 
-const demoCamera: DioramaCameraPose = {
-  position: [6.8, 6.2, 8.4],
-  target: [0.2, 0.45, 0.15],
-}
-
-const demoHotspots: DioramaHotspot[] = [
-  {
-    id: 'beijing-forbidden-city',
-    index: 1,
-    badge: 'Imperial Axis',
-    label: 'Forbidden City Central Axis',
-    region: 'Beijing · North China',
-    summary:
-      'Enter strictly from the South Meridian Gate and walk north across three ceremonial marble halls toward Jingshan Park’s panoramic hilltop.',
-    practicalTip:
-      'Reserve passport-linked tickets 7 days in advance at 20:00 Beijing time; the museum is closed on Mondays.',
-    position: [2.2, 1.48, -1.85],
-    camera: {
-      position: [4.8, 3.6, 1.5],
-      target: [2.2, 0.95, -1.85],
-    },
-  },
-  {
-    id: 'xian-terracotta-army',
-    index: 2,
-    badge: 'Excavation Pits',
-    label: 'Terracotta Army Vaults',
-    region: 'Xi’an · Shaanxi',
-    summary:
-      'Three subterranean vaults housing life-sized Qin Dynasty infantry, archers, and command chariots, linked to Beijing via a 4.5-hour bullet train.',
-    practicalTip:
-      'Visit Pit 1 right at 08:30 opening or after 15:00 to avoid peak tour buses; allow 45 minutes by metro and shuttle from Xi’an North.',
-    position: [-1.75, 1.45, -0.35],
-    camera: {
-      position: [-4.6, 3.5, 3.2],
-      target: [-1.75, 0.95, -0.35],
-    },
-  },
-  {
-    id: 'guilin-li-river-karst',
-    index: 3,
-    badge: 'Karst Corridor',
-    label: 'Li River Karst Peaks',
-    region: 'Guilin & Yangshuo · Guangxi',
-    summary:
-      'Towering limestone spires flank the 83 km river route from Guilin to Yangshuo, showcasing China’s iconic southern ink-painting landscape.',
-    practicalTip:
-      'Book a 4-star morning river cruise from Zhujiang Pier or take the high-speed train to Yangshuo Station (Xingping) for sunset viewpoints.',
-    position: [0.55, 1.42, 1.95],
-    camera: {
-      position: [3.2, 3.2, 5.6],
-      target: [0.55, 0.75, 1.95],
-    },
-  },
-]
+const macroDiorama = getDioramaAsset('china-macro')
 
 const exhibitionModules = [
   {
@@ -97,7 +43,7 @@ const exhibitionModules = [
     name: 'Interactive 3D China & Landmark Dioramas',
     detail:
       'Explore museum-style relief terrain and architectural models for the Forbidden City, Terracotta Army, Zhangjiajie, and the Li River with zero mobile bloat.',
-    status: 'Engine Active · GLB Assets Phase 3',
+    status: '5 Compressed 3D Models Ready',
     to: null as string | null,
   },
   {
@@ -139,13 +85,14 @@ const exhibitionModules = [
       </div>
 
       <DioramaStage
-        title="China Classic Corridor — 3D Relief Diorama Preview"
-        caption="Procedural low-poly exhibition relief · Beijing → Xi’an → Guilin high-speed rail corridor"
-        poster-src="/posters/china-macro-demo.webp"
-        poster-alt="Isometric museum diorama relief map of China showing Beijing’s Forbidden City, Xi’an’s Terracotta Army, and Guilin’s Li River karst peaks connected by a teal rail line"
+        :title="macroDiorama.title"
+        :caption="macroDiorama.caption"
+        :model-url="macroDiorama.modelPath"
+        :poster-src="macroDiorama.posterPath"
+        :poster-alt="macroDiorama.posterAlt"
         fetch-priority="high"
-        :initial-camera="demoCamera"
-        :hotspots="demoHotspots"
+        :initial-camera="macroDiorama.initialCamera"
+        :hotspots="macroDiorama.hotspots"
       />
     </section>
 

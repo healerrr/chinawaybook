@@ -26,6 +26,7 @@ export default defineNuxtConfig({
       siteName: 'China 3D Guide',
       contactEmail: 'hello@china3dguide.com',
       ga4Id: process.env.NUXT_PUBLIC_GA4_ID || '',
+      assetsBaseUrl: (process.env.NUXT_PUBLIC_ASSETS_BASE_URL || '').replace(/\/+$/, ''),
     },
   },
 

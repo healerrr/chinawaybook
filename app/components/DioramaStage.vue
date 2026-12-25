@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { computed, onBeforeUnmount, onMounted, ref } from 'vue'
+import { resolveDioramaAssetUrl } from '~/utils/diorama/assets'
 import { detectHydrationEnvironment, shouldAutoHydrateDiorama } from '~/utils/diorama/hydration'
 import type {
   DioramaCameraPose,
@@ -28,6 +29,14 @@ const props = withDefaults(
 )
 
 type StageState = 'poster' | 'loading' | 'active' | 'error'
+
+const runtimeConfig = useRuntimeConfig()
+const resolvedModelUrl = computed(() =>
+  props.modelUrl ? resolveDioramaAssetUrl(props.modelUrl, runtimeConfig.public.assetsBaseUrl) : undefined,
+)
+const resolvedBasisPath = computed(() =>
+  resolveDioramaAssetUrl(props.basisPath, runtimeConfig.public.assetsBaseUrl),
+)
 
 const stageEl = ref<HTMLElement | null>(null)
 const canvasHostEl = ref<HTMLElement | null>(null)
@@ -112,8 +121,8 @@ async function activate3D(initialFocusId?: string): Promise<void> {
     const mounted = await mountDioramaEngine({
       container: canvasHostEl.value,
       hotspots: props.hotspots,
-      modelUrl: props.modelUrl,
-      basisPath: props.basisPath,
+      modelUrl: resolvedModelUrl.value,
+      basisPath: resolvedBasisPath.value,
       initialCamera: props.initialCamera,
       onProject: (projected) => {
         const nextMap: Record<string, ProjectedHotspot> = {}
@@ -427,7 +436,10 @@ onBeforeUnmount(() => {
         </p>
       </div>
 
-      <ol class="grid gap-4 md:grid-cols-3">
+      <ol
+        class="grid gap-4"
+        :class="hotspots.length === 4 ? 'sm:grid-cols-2 lg:grid-cols-4' : 'md:grid-cols-3'"
+      >
         <li
           v-for="hotspot in hotspots"
           :key="hotspot.id"
