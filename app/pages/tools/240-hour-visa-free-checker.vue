@@ -7,11 +7,13 @@ import {
   type CountryRegion,
 } from '~/utils/visa-calculator'
 import {
+  buildBreadcrumbSchema,
   buildFaqPageSchema,
   buildWebPageSchema,
   normalizeCanonicalUrl,
   type FaqSchemaItem,
 } from '~/utils/seo'
+import type { TripStackItem } from '~/utils/trip-stack'
 
 const config = useRuntimeConfig()
 const siteUrl = config.public.siteUrl
@@ -83,8 +85,51 @@ usePageSeo({
       },
     },
     buildFaqPageSchema(faqItems),
+    buildBreadcrumbSchema(siteUrl, [
+      { name: 'Home', path: '/' },
+      { name: '240-Hour Visa-Free Transit Calculator', path },
+    ]),
   ],
 })
+
+const visaToolTripStackItem: TripStackItem = {
+  path,
+  title: '240-Hour Visa-Free Transit Calculator',
+  category: 'tool',
+  region: 'National Immigration Rules',
+  summary: 'Check 57 eligible passports, 65 open ports, and your 00:00 next-day CST departure deadline.',
+}
+
+const nextStepLinks = [
+  {
+    title: '10-Day Classic China 3D Route',
+    category: 'Flagship Itinerary',
+    description: 'See how Beijing, Xi’an, Zhangjiajie, and Guilin fit cleanly inside a 240-hour transit window with onward exit to Hong Kong.',
+    to: '/itineraries/10-day-classic-china/',
+    meta: '4 Cities · 3D Fly-Through',
+  },
+  {
+    title: 'China High-Speed Rail Guide',
+    category: 'Field Logistics',
+    description: 'Book Fuxing bullet trains 15 days ahead with a foreign passport and navigate manual or e-gate boarding lanes smoothly.',
+    to: '/guides/china-high-speed-rail/',
+    meta: 'Seat Classes & 12306 Tips',
+  },
+  {
+    title: 'China eSIM Comparison (Airalo vs Holafly)',
+    category: 'Connectivity',
+    description: 'Compare international-routed eSIMs so Google Maps, Gmail, Alipay, and translation work the second you clear immigration.',
+    to: '/guides/china-esim-comparison/',
+    meta: 'Install Before Departure',
+  },
+  {
+    title: 'Where to Stay in Beijing',
+    category: 'Neighborhood Stays',
+    description: 'Compare Wangfujing, Dongcheng hutongs, Qianmen, and Sanlitun for effortless PEK/PKX airport arrivals and Forbidden City walks.',
+    to: '/stays/beijing-where-to-stay/',
+    meta: '4 Vetted Districts',
+  },
+]
 
 const regionOrder: CountryRegion[] = ['Europe', 'Americas', 'Oceania', 'Asia']
 const countriesByRegion = getEligibleCountriesByRegion()
@@ -131,6 +176,10 @@ const clockExamples = [
         China’s 10-day (240-hour) visa-free transit scheme—and calculate your exact departure deadline counted from
         <strong>00:00 China Standard Time (UTC+8) the day after arrival</strong>.
       </p>
+
+      <div class="pt-1">
+        <TripStackButton :item="visaToolTripStackItem" />
+      </div>
     </header>
 
     <!-- Interactive Calculator + Official Disclaimer + 3-Step Affiliate Checklist (Full SSR) -->
@@ -347,5 +396,12 @@ const clockExamples = [
         </details>
       </div>
     </section>
+
+    <!-- Connected Planning Next Steps -->
+    <RelatedLinksGrid
+      eyebrow="After Checking Eligibility"
+      heading="Plan Your 10-Day Route, Rail, eSIM & First-Night Stay"
+      :links="nextStepLinks"
+    />
   </div>
 </template>

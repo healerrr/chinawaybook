@@ -1,0 +1,472 @@
+[
+  {
+    "slug": "beijing-where-to-stay",
+    "path": "/stays/beijing-where-to-stay/",
+    "city": "Beijing",
+    "region": "Beijing Municipality",
+    "breadcrumbLabel": "Where to Stay in Beijing",
+    "eyebrow": "Neighborhood Atlas · Beijing Basecamp",
+    "title": "Where to Stay in Beijing: Best Neighborhoods for First-Timers",
+    "description": "Compare Beijing's best neighborhoods—Wangfujing, Dongcheng hutongs, Qianmen, and Sanlitun—with metro times, USD rates, and foreign-guest hotel tips.",
+    "heroTitle": "Where to Stay in Beijing: Four Strategic Neighborhoods Compared",
+    "heroSummary": "Beijing spans more than 16,000 square kilometers, so choosing the right metro corridor determines whether you walk to the Forbidden City at opening hour or lose two hours daily on the Ring Roads. Compare the four highest-value districts for foreign visitors below.",
+    "tripStackSummary": "Beijing neighborhood breakdown comparing Wangfujing, Dongcheng hutongs, Qianmen, and Sanlitun by metro lines, nightly USD rates, and airport/HSR transfers.",
+    "quickVerdicts": [
+      {
+        "label": "Best Overall First Trip",
+        "district": "Wangfujing",
+        "detail": "Walkable to the Forbidden City South Gate with international chains, Line 1 & Line 8 metro access, and reliable English front desks."
+      },
+      {
+        "label": "Best Historic Atmosphere",
+        "district": "Dongcheng / Nanluoguxiang Hutongs",
+        "detail": "Restored courtyard stays near Jingshan Park, Drum Tower, and the Beixinqiao Capital Airport Express terminus."
+      },
+      {
+        "label": "Best Rail & Axis Value",
+        "district": "Qianmen / Dashilar",
+        "detail": "Fastest metro links to Beijing South and Beijing West HSR stations plus direct proximity to Tian'anmen and Temple of Heaven."
+      },
+      {
+        "label": "Best Modern Luxury & PEK Hop",
+        "district": "Sanlitun / Chaoyang",
+        "detail": "Contemporary embassy-district hotels, dining, and the shortest taxi or express train transfer to Beijing Capital Airport (PEK)."
+      }
+    ],
+    "comparisonIntro": "Nightly USD estimates reflect verified foreign-guest-licensed mid-range 3.5- to 4-star rooms booked 3 to 6 weeks ahead outside Golden Week (May 1–5 and October 1–7).",
+    "neighborhoods": [
+      {
+        "id": "wangfujing",
+        "name": "Wangfujing",
+        "chineseName": "王府井",
+        "tagline": "Polished Central Axis Convenience",
+        "bestFor": "First-time visitors wanting walkable palace access & reliable English service",
+        "metroLines": "Line 1 (Wangfujing), Line 8 (Wangfujing & Jinyu Hutong)",
+        "midRangeUsd": "$95–$165",
+        "strengths": "15–20 min walk to Forbidden City Meridian Gate; seamless international hotel standards; abundant breakfast & late-evening dining.",
+        "watchOut": "Commercial pedestrian boulevard feels polished rather than traditional; evening crowds peak outside major malls.",
+        "vibeSummary": "Set immediately east of the imperial palace moat, Wangfujing blends wide tree-lined avenues with major international hotel flags and modern department stores. It minimizes friction on arrival day because taxis can pull right up to hotel porte-cocheres and staff routinely handle foreign passports.",
+        "topWalkingAccess": [
+          "Forbidden City South Meridian Gate (15–20 min walk)",
+          "St. Joseph's Cathedral & Wangfujing Pedestrian Street (3–8 min)",
+          "Jingshan Park & National Art Museum of China (15–20 min)"
+        ],
+        "idealStayLength": "3–4 nights"
+      },
+      {
+        "id": "dongcheng-hutongs",
+        "name": "Dongcheng / Nanluoguxiang Hutongs",
+        "chineseName": "东城 / 南锣鼓巷胡同",
+        "tagline": "Courtyard Heritage & Lakeside Alleys",
+        "bestFor": "Atmospheric boutique stays, historic lanes, cafes, and photographers",
+        "metroLines": "Line 6 & Line 8 (Nanluoguxiang), Line 5 & Airport Express (Beixinqiao), Line 2 (Andingmen / Yonghegong)",
+        "midRangeUsd": "$85–$155",
+        "strengths": "Authentic grey-brick hutong courtyards; steps from Drum Tower, Houhai lakes, and Lama Temple; fast Airport Express from Beixinqiao.",
+        "watchOut": "Narrow alleys prevent door-to-door taxi drop-offs (expect a 2–5 min luggage roll); confirm elevators and foreign-guest licensing on small inns.",
+        "vibeSummary": "North of the Forbidden City's Shenwumen exit, Dongcheng's preserved alley grid swaps glass towers for low-slung tiled roofs, neighborhood dumpling shops, and quiet morning courtyards. Staying near Beixinqiao or Shichahai keeps you off the single busiest tourist lane while keeping two metro lines close.",
+        "topWalkingAccess": [
+          "Drum & Bell Towers plus Shichahai / Houhai Lakes (8–15 min)",
+          "Lama Temple (Yonghegong) & Confucius Temple (12–18 min)",
+          "Jingshan Park sunset viewpoint over the palace roofs (15–20 min)"
+        ],
+        "idealStayLength": "3–4 nights"
+      },
+      {
+        "id": "qianmen-dashilar",
+        "name": "Qianmen / Dashilar",
+        "chineseName": "前门 / 大栅栏",
+        "tagline": "Historic South Gate & HSR Efficiency",
+        "bestFor": "Rail-connected itineraries, classic Peking duck, and value-minded sightseers",
+        "metroLines": "Line 2 & Line 8 (Qianmen), Line 7 (Zhushikou)",
+        "midRangeUsd": "$80–$140",
+        "strengths": "Shortest central metro transfers to Beijing South and Beijing West HSR stations; walkable to Temple of Heaven and historic Dashilar merchant lanes.",
+        "watchOut": "Tian'anmen Square security perimeter enforces bag scans and timed entry queues—add 15 minutes when walking north toward the Forbidden City.",
+        "vibeSummary": "Anchored by the restored Zhengyangmen gatehouse just south of Tian'anmen Square, Qianmen pairs early-20th-century arcade architecture with the labyrinthine Dashilar craft alleys (Yangmeizhu Xiejie). It is the easiest historic zone for catching early bullet trains to Xi'an or Shanghai.",
+        "topWalkingAccess": [
+          "Zhengyangmen Arrow Tower & Qianmen Street (3–8 min)",
+          "Yangmeizhu Xiejie boutique bookstores & tea rooms (5–10 min)",
+          "Temple of Heaven West Gate (20–25 min walk or 2 stops on Line 8)"
+        ],
+        "idealStayLength": "2–4 nights"
+      },
+      {
+        "id": "sanlitun-chaoyang",
+        "name": "Sanlitun / Chaoyang",
+        "chineseName": "三里屯 / 朝阳",
+        "tagline": "Modern Design Hotels & Embassy District",
+        "bestFor": "Contemporary upscale stays, international dining, nightlife, and fast PEK transfers",
+        "metroLines": "Line 10 (Tuanjiehu & Liangmaqiao), Line 17 (Workers' Stadium), Line 2 / Airport Express (Dongzhimen nearby)",
+        "midRangeUsd": "$110–$195",
+        "strengths": "Spacious modern rooms, riverside walks along the Liangma River, craft cocktail & global dining scene, and rapid PEK airport access.",
+        "watchOut": "35–45 minutes from the Forbidden City by metro or rush-hour taxi; feels distinctly contemporary rather than old-imperial Beijing.",
+        "vibeSummary": "Centered around Beijing's diplomatic quarter east of the 2nd Ring Road, Sanlitun and nearby Liangmaqiao deliver sleek architecture, international coffee roasters, and spacious five-star rooms at competitive rates. Ideal for repeat visitors or a final night before an early PEK flight.",
+        "topWalkingAccess": [
+          "Taikoo Li Sanlitun open-air architecture & dining (3–10 min)",
+          "Liangma River evening canal promenade (10–15 min)",
+          "Chaoyang Park greenbelt & embassy tree-lined avenues (12–18 min)"
+        ],
+        "idealStayLength": "2–3 nights"
+      }
+    ],
+    "transferTable": {
+      "eyebrow": "Transit Timing Matrix",
+      "heading": "Beijing Airport, HSR Station & Landmark Transfer Times",
+      "intro": "Door-to-door estimates assume standard daytime traffic or off-peak metro connections. Always buffer an extra 20 minutes during weekday rush hours (07:30–09:30 and 17:30–19:30) or rainy evenings.",
+      "airportColumnLabel": "Airports (PEK / PKX)",
+      "hsrColumnLabel": "HSR Stations (West / South)",
+      "landmarkColumnLabel": "Forbidden City (Meridian Gate)",
+      "rows": [
+        {
+          "district": "Wangfujing",
+          "airportTime": "PEK: 50–65 min (Airport Express + metro/taxi) · PKX: 60–75 min (Daxing Express + Line 10/8)",
+          "hsrTime": "Beijing West: 30–40 min (Line 1→9) · Beijing South: 25–35 min (Line 8/14→4)",
+          "landmarkTime": "15–20 min walk (1.5 km) or 1 stop on Metro Line 1",
+          "transitTip": "Walk to East Huamen / Meridian Gate by 08:00 to beat tour-bus drop-offs; use Line 1 east-west to avoid Chang'an Avenue taxi bottlenecks."
+        },
+        {
+          "district": "Dongcheng / Nanluoguxiang",
+          "airportTime": "PEK: 40–55 min (direct Airport Express from Beixinqiao) · PKX: 65–80 min (Daxing Express + Line 19/8)",
+          "hsrTime": "Beijing West: 40–50 min (Line 6→9) · Beijing South: 35–45 min (Line 8→14/4)",
+          "landmarkTime": "20–25 min via Line 8 + walk to South Gate (North exit returns in 12 min)",
+          "transitTip": "Ask your courtyard hotel for the nearest main-road taxi pin (usually Di'anmen East or Gulou East St) rather than routing DiDi inside narrow alleys."
+        },
+        {
+          "district": "Qianmen / Dashilar",
+          "airportTime": "PEK: 55–70 min (Line 2 to Dongzhimen + Airport Express) · PKX: 50–65 min (Line 8/10 to Caoqiao + Daxing Express)",
+          "hsrTime": "Beijing West: 25–35 min (Line 7) · Beijing South: 18–25 min (Line 4/14 or 15 min taxi)",
+          "landmarkTime": "20–25 min walk north (allow time for Tian'anmen Square ID security)",
+          "transitTip": "Fastest historic base for the 08:00–10:00 Beijing West → Xi'an bullet train wave and direct Line 7 transfers without steep stairs."
+        },
+        {
+          "district": "Sanlitun / Chaoyang",
+          "airportTime": "PEK: 30–40 min (25 min off-peak taxi or Dongzhimen Express) · PKX: 70–85 min (Line 10 + Daxing Express)",
+          "hsrTime": "Beijing West: 45–55 min (Line 10→9 or taxi) · Beijing South: 40–50 min (Line 10→4/14)",
+          "landmarkTime": "35–45 min via Line 10/17 + Line 1 (25–40 min taxi off-peak)",
+          "transitTip": "Pair Sanlitun with an early Capital Airport (PEK) departure; for Mutianyu Great Wall day trips, starting east of the 2nd Ring saves 20 minutes."
+        }
+      ]
+    },
+    "bookingNotesIntro": "International travelers booking hotels in Mainland China follow a few specific check-in and cancellation conventions. Plan around these four rules to keep Beijing logistics effortless.",
+    "bookingNotes": [
+      {
+        "title": "Automatic Hotel Passport Registration",
+        "badge": "Legal Requirement",
+        "summary": "Under Chinese immigration rules, foreign guests must register their temporary residence within 24 hours of arrival. Every hotel listed on international platforms like Trip.com handles this automatically at check-in when scanning your passport and entry stamp.",
+        "actionTip": "Always carry your physical original passport at check-in (photos are not accepted) and confirm foreign-guest eligibility when considering tiny independent hutong guesthouses."
+      },
+      {
+        "title": "Free-Cancellation Strategy Around 15-Day Rail Windows",
+        "badge": "Smart Booking",
+        "summary": "China high-speed rail tickets only open 15 days before departure, while Beijing's best central hotels fill up 4 to 8 weeks ahead—especially in April–May and September–October.",
+        "actionTip": "Lock in a free-cancellation room in Wangfujing, Dongcheng, or Qianmen early so your 240-hour visa-free entry card has a confirmed hotel address, then adjust check-in/out dates once your exact bullet train times confirm."
+      },
+      {
+        "title": "24-Hour Front-Desk Luggage Storage",
+        "badge": "Day-Trip Enabler",
+        "summary": "Mid-range and upscale Beijing hotels routinely store full-size suitcases free of charge before 14:00 check-in and after 12:00 checkout—often with numbered claim tags.",
+        "actionTip": "Check out before breakfast on your departure day, leave bags at the lobby, visit the Forbidden City or Temple of Heaven hands-free, then retrieve bags en route to Beijing West or South HSR."
+      },
+      {
+        "title": "Deposit Holds, Room Names & Smoke-Free Requests",
+        "badge": "Check-In Hygiene",
+        "summary": "Many Chinese hotels offer both windowless interior rooms and standard windowed rooms at slightly different tiers, and some older properties still have designated smoking floors.",
+        "actionTip": "Verify 'Window' and 'Non-smoking' explicitly on the room tier before paying, and keep Alipay or a physical Visa/Mastercard ready if a refundable incidental deposit (typically 300–500 RMB) is requested."
+      }
+    ],
+    "affiliatePlacementId": "stay-beijing-trip",
+    "affiliateSectionEyebrow": "Verified Foreign-Guest Listings",
+    "affiliateSectionHeading": "Compare Refundable Beijing Hotels by District",
+    "affiliateSectionIntro": "Filter Beijing stays by Dongcheng, Wangfujing, Qianmen, or Sanlitun with transparent English cancellation policies and foreign-passport check-in support.",
+    "faqEyebrow": "Beijing Accommodation FAQ",
+    "faqHeading": "Common Questions About Staying in Beijing",
+    "faqs": [
+      {
+        "question": "Which Beijing neighborhood is best for a first-time 3-day visit?",
+        "answer": "Wangfujing is the most frictionless choice for first-time visitors because you can walk to the Forbidden City South Meridian Gate in 15 to 20 minutes, ride Metro Line 1 and Line 8 across town, and rely on English-speaking front desks. If you prefer traditional alley character and boutique courtyards, Dongcheng near Nanluoguxiang or Beixinqiao is the strongest alternative."
+      },
+      {
+        "question": "Should I stay near Beijing Capital Airport (PEK) or Daxing Airport (PKX)?",
+        "answer": "Only stay at an airport hotel if your flight lands after 23:00 or departs before 08:30 the next morning. Both PEK and PKX connect directly to central Beijing via fast airport express rail lines in 40 to 65 minutes, so basing downtown in Wangfujing, Dongcheng, or Qianmen saves far more sightseeing time across a multi-day stay."
+      },
+      {
+        "question": "Can foreigners stay in any Beijing hutong courtyard hotel?",
+        "answer": "Most established courtyard boutique hotels in Dongcheng welcome foreign passport holders and automatically complete mandatory police residence registration at check-in. However, a small number of budget hostels or residential apartment-style listings lack foreign registration systems—always book through an international-facing filter that explicitly confirms acceptance of foreign passports."
+      },
+      {
+        "question": "How far in advance should I book Beijing hotels for spring or autumn travel?",
+        "answer": "Book refundable rates 4 to 8 weeks ahead for April–May and September–October, and 8 to 12 weeks ahead if your trip overlaps Chinese Labor Day (early May) or National Day Golden Week (October 1–7). Rates near Wangfujing and Qianmen rise sharply once peak inventory tightens."
+      },
+      {
+        "question": "Is Qianmen safe and convenient for catching morning trains to Xi'an?",
+        "answer": "Yes. Qianmen is bright, heavily patrolled, and one of the easiest neighborhoods in central Beijing for rail departures. From Qianmen or Zhushikou metro stations you can reach Beijing West HSR Station (for Xi'an bullet trains) in roughly 25 to 35 minutes and Beijing South HSR Station (for Shanghai trains) in 18 to 25 minutes."
+      }
+    ],
+    "relatedEyebrow": "Continue Your Beijing Planning",
+    "relatedHeading": "Pair Your Basecamp with Spatial Guides & Transit Logistics",
+    "relatedLinks": [
+      {
+        "title": "Forbidden City 3D Diorama & South-to-North Route",
+        "category": "3D Landmark",
+        "description": "Inspect the Meridian Gate entry axis, Outer Court halls, and Jingshan exit before booking your Dongcheng or Wangfujing stay.",
+        "to": "/landmarks/forbidden-city/",
+        "meta": "Beijing · 3D Model"
+      },
+      {
+        "title": "10-Day Classic China High-Speed Rail Itinerary",
+        "category": "Itinerary",
+        "description": "See how 3 nights in Beijing link seamlessly into Xi'an, Zhangjiajie, and Guilin inside a single 240-hour visa-free window.",
+        "to": "/itineraries/10-day-classic-china/",
+        "meta": "10 Days · 4 Hubs"
+      },
+      {
+        "title": "China High-Speed Rail Guide",
+        "category": "Logistics Guide",
+        "description": "Compare seat classes, Beijing West → Xi'an North durations, 15-day passport booking, and e-gate boarding steps.",
+        "to": "/guides/china-high-speed-rail/",
+        "meta": "Rail · Booking"
+      },
+      {
+        "title": "Where to Stay in Xi'an: Best Neighborhoods",
+        "category": "Neighborhood Stay",
+        "description": "Plan your next stop inside Xi'an's Ming City Wall near South Gate, Bell Tower, or Giant Wild Goose Pagoda.",
+        "to": "/stays/xian-where-to-stay/",
+        "meta": "Xi'an · Basecamp"
+      }
+    ]
+  },
+  {
+    "slug": "xian-where-to-stay",
+    "path": "/stays/xian-where-to-stay/",
+    "city": "Xi'an",
+    "region": "Shaanxi Province",
+    "breadcrumbLabel": "Where to Stay in Xi'an",
+    "eyebrow": "Neighborhood Atlas · Xi'an Basecamp",
+    "title": "Where to Stay in Xi'an: Best Areas Near City Wall & Metro",
+    "description": "Compare Xi'an's best neighborhoods—South Gate, Bell Tower, Giant Wild Goose Pagoda, and Xi'an North HSR—with Terracotta Army transfers and hotel tips.",
+    "heroTitle": "Where to Stay in Xi'an: City Wall Gateways & Metro Line 2 Compared",
+    "heroSummary": "Xi'an's historic core sits cleanly inside its 13.7-kilometer Ming Dynasty City Wall, anchored by north-south Metro Line 2 connecting Xi'an North High-Speed Rail Station directly to Bell Tower and South Gate. Compare the four smartest zones for balancing Terracotta Army day trips, evening walks, and bullet train departures.",
+    "tripStackSummary": "Xi'an neighborhood breakdown comparing South Gate (Yongningmen), Bell Tower, Giant Wild Goose Pagoda (Qujiang), and Xi'an North HSR with metro and Terracotta Army transfers.",
+    "quickVerdicts": [
+      {
+        "label": "Best Overall First Trip",
+        "district": "South Gate / Yongningmen",
+        "detail": "Direct Metro Line 2 from Xi'an North HSR, immediate Ming City Wall access, quieter nights, and standout mid-to-upscale hotels."
+      },
+      {
+        "label": "Best Street Food & Short Stay",
+        "district": "Bell Tower / Muslim Quarter",
+        "detail": "Two-line metro hub (Lines 2 & 6) right beside Drum Tower and evening Muslim Quarter noodle and skewer lanes."
+      },
+      {
+        "label": "Best Families & Tang Nightscape",
+        "district": "Giant Wild Goose Pagoda / Qujiang",
+        "detail": "Modern broad boulevards, Shaanxi History Museum proximity, direct Metro Line 4 to Xi'an North, and illuminated evening plazas."
+      },
+      {
+        "label": "Best Early Train / Late Flight",
+        "district": "Xi'an North HSR Hub",
+        "detail": "5-minute transfer to bullet train platforms and direct 25-minute Metro Line 14 rail link to Xianyang Airport (XIY)."
+      }
+    ],
+    "comparisonIntro": "Xi'an delivers markedly higher hotel value per dollar than Beijing or Shanghai. Nightly USD figures below reflect well-reviewed 4-star foreign-guest-friendly properties booked outside peak Chinese national holidays.",
+    "neighborhoods": [
+      {
+        "id": "south-gate-yongningmen",
+        "name": "South Gate / Yongningmen",
+        "chineseName": "永宁门 / 南门",
+        "tagline": "Grandest City Wall Gateway & Line 2 Sweet Spot",
+        "bestFor": "First-time visitors seeking iconic wall views, calm evenings, and zero-transfer HSR metro access",
+        "metroLines": "Line 2 (Yongningmen)",
+        "midRangeUsd": "$65–$125",
+        "strengths": "Step straight onto the Ming City Wall for sunset biking; direct 32-minute Metro Line 2 ride to Xi'an North HSR; walkable to Stele Forest and cafes inside South Gate.",
+        "watchOut": "City Wall-view rooms book out early in spring and autumn; taxis cannot cross the pedestrian moat plaza, so note whether your hotel sits inside or outside the gate.",
+        "vibeSummary": "Yongningmen is the ceremonial southern entrance of Xi'an's Ming City Wall, framed by a wide moat park, illuminated ramparts, and relaxed craft-coffee streets like Xiangzimiao and Defuxiang just inside the masonry. You stay one metro stop south of the Bell Tower bustle while enjoying far quieter sleep.",
+        "topWalkingAccess": [
+          "South Gate (Yongningmen) City Wall rampart & bicycle rental (2–6 min)",
+          "Beilin (Stele Forest) Museum & Shuyuanmen calligraphy lane (8–12 min)",
+          "Bell Tower & Drum Tower northern promenade (15–18 min walk or 1 metro stop)"
+        ],
+        "idealStayLength": "2–3 nights"
+      },
+      {
+        "id": "bell-tower-muslim-quarter",
+        "name": "Bell Tower / Muslim Quarter",
+        "chineseName": "钟楼 / 回民街",
+        "tagline": "Food-First Heart of the Old Walled City",
+        "bestFor": "Street-food travelers, 2-night express itineraries, and central transit convenience",
+        "metroLines": "Line 2 & Line 6 (Zhonglou / Bell Tower), Line 1 & Line 2 (Beidajie nearby)",
+        "midRangeUsd": "$55–$105",
+        "strengths": "Unmatched late-evening culinary access (biangbiang noodles, roujiamo, persimmon cakes); direct Line 2 to Xi'an North HSR and quick Line 1→9 transfer toward the Terracotta Army.",
+        "watchOut": "Intense evening street crowds and traffic congestion around the Bell Tower roundabout; ask for higher floors with double-glazed windows.",
+        "vibeSummary": "Centered on the 14th-century wooden Bell Tower at the geometric crossroads of ancient Xi'an, this district buzzes from dawn until midnight. Slipping one block west off the main Beiyuanmen arcade into Sajin Bridge or Dapiyuan rewards food lovers with local favorites steps from their lobby.",
+        "topWalkingAccess": [
+          "Bell Tower & Drum Tower illuminated plaza (2–7 min)",
+          "Great Mosque of Xi'an & Muslim Quarter alleys (5–12 min)",
+          "Beidajie interchange toward Metro Line 1 & Lintong rail transfer (10–15 min)"
+        ],
+        "idealStayLength": "2 nights"
+      },
+      {
+        "id": "giant-wild-goose-pagoda-qujiang",
+        "name": "Giant Wild Goose Pagoda / Qujiang",
+        "chineseName": "大雁塔 / 曲江",
+        "tagline": "Tang Heritage Boulevard & Resort-Scale Comfort",
+        "bestFor": "Families, modern upscale hotels, Shaanxi History Museum visits, and vibrant night walks",
+        "metroLines": "Line 3 & Line 4 (Dayanta / Giant Wild Goose Pagoda), Line 4 (Datang Furongyuan)",
+        "midRangeUsd": "$75–$145",
+        "strengths": "Spacious contemporary hotels and wide pedestrian gardens; direct Metro Line 4 to Xi'an North HSR; steps from Giant Wild Goose Pagoda and Grand Tang Ever Bright City.",
+        "watchOut": "Evening Tang-dynasty light shows draw massive foot traffic between 19:30 and 22:00, making roadside taxi pickups slow along Yanta South Road.",
+        "vibeSummary": "Set four kilometers south of the Ming City Wall in the Qujiang cultural district, this zone trades tight walled-city lanes for Tang-inspired architecture, musical fountain squares, and Xi'an's premier international hotel brands. Ideal for families wanting larger rooms and stroller-friendly sidewalks.",
+        "topWalkingAccess": [
+          "Giant Wild Goose Pagoda & North Square musical fountain (3–10 min)",
+          "Grand Tang Ever Bright City (Datang Buyecheng) evening promenade (5–10 min)",
+          "Shaanxi History Museum (15–20 min walk or 1 stop on Metro Line 3)"
+        ],
+        "idealStayLength": "2–3 nights"
+      },
+      {
+        "id": "xian-north-hsr-hub",
+        "name": "Xi'an North HSR Hub",
+        "chineseName": "西安北站 / 经开区",
+        "tagline": "Transit-Optimized Bullet Train & Airport Staging",
+        "bestFor": "06:30–08:00 bullet train departures, late-night XIY arrivals, or 1-night transit stops",
+        "metroLines": "Line 2, Line 4, and Line 14 Airport Link (Xi'an Beizhan / Xi'an North Station)",
+        "midRangeUsd": "$45–$85",
+        "strengths": "5–10 minute station access for Beijing, Zhangjiajie, or Chengdu bullet trains; direct 25-minute Metro Line 14 to XIY Airport; modern business rooms at budget-friendly rates.",
+        "watchOut": "14 km north of the Ming City Wall with minimal historic character or nightlife; avoid using this hub as your base for a multi-day sightseeing stay.",
+        "vibeSummary": "Built around one of northwest China's largest high-speed rail terminals, the Xi'an North station district offers clean, modern business hotels with spacious showers and effortless departures. Use it purely as a tactical transit night when arriving after 22:30 or catching a dawn G-train.",
+        "topWalkingAccess": [
+          "Xi'an North High-Speed Rail Station departure concourse (5–10 min)",
+          "Metro Line 14 direct Airport Intercity platform (5–10 min)",
+          "Station plaza dining halls & convenience stores (3–8 min)"
+        ],
+        "idealStayLength": "1 transit night"
+      }
+    ],
+    "transferTable": {
+      "eyebrow": "Transit Timing Matrix",
+      "heading": "Xi'an Airport, HSR Station & Terracotta Army Transfer Times",
+      "intro": "Xi'an's metro lines connect Xianyang International Airport (XIY), Xi'an North HSR Station, and downtown directly—eliminating highway congestion on most trips. For the Terracotta Army in Lintong District, depart before 08:00 to reach Pit 1 ahead of peak tour coaches.",
+      "airportColumnLabel": "XIY Xianyang Airport",
+      "hsrColumnLabel": "Xi'an North HSR Station",
+      "landmarkColumnLabel": "Terracotta Army (Lintong)",
+      "rows": [
+        {
+          "district": "South Gate / Yongningmen",
+          "airportTime": "55–65 min (Line 14 to Xi'an North + Line 2) · 45–60 min taxi",
+          "hsrTime": "32–38 min direct on Metro Line 2 (zero transfers)",
+          "landmarkTime": "65–80 min (Metro Line 2→1→9 to Huaqingchi + Bus 613) · 50–65 min DiDi",
+          "transitTip": "Use Metro Line 2 to Xi'an North HSR with rolling bags—elevators operate at Yongningmen Exit A/D and platforms connect directly into the station concourse."
+        },
+        {
+          "district": "Bell Tower / Muslim Quarter",
+          "airportTime": "50–60 min (Line 14 + Line 2) · 45–60 min taxi",
+          "hsrTime": "28–34 min direct on Metro Line 2 (zero transfers)",
+          "landmarkTime": "65–75 min (Line 2→1→9 + Bus 613) · 50–65 min DiDi",
+          "transitTip": "Avoid hailing taxis on the Bell Tower traffic circle after 17:00; walk two minutes to Zhonglou or Beidajie metro stations instead."
+        },
+        {
+          "district": "Giant Wild Goose Pagoda / Qujiang",
+          "airportTime": "65–75 min (Line 14 to Xi'an North + direct Line 4) · 55–70 min taxi",
+          "hsrTime": "42–48 min direct on Metro Line 4 (zero transfers)",
+          "landmarkTime": "55–70 min direct DiDi via East Ring Expressway · 75–85 min metro + bus",
+          "transitTip": "Metro Line 4 links Dayanta straight to Xi'an North HSR without changing trains; for the Terracotta Army, a morning DiDi from Qujiang is faster than zig-zagging metros."
+        },
+        {
+          "district": "Xi'an North HSR Hub",
+          "airportTime": "25–30 min direct on Metro Line 14 · 25–35 min taxi",
+          "hsrTime": "5–10 min walk or short taxi drop-off",
+          "landmarkTime": "55–70 min direct DiDi via Ring Expressway · 85–95 min metro + bus",
+          "transitTip": "Ideal for late-night arrivals on XIY flights or sub-08:00 bullet trains toward Zhangjiajie or Beijing; head downtown by Line 2 if staying 2+ nights."
+        }
+      ]
+    },
+    "bookingNotesIntro": "Xi'an is one of the easiest Chinese cities for independent hotel stays, provided you plan around foreign passport check-in, luggage drop-off for Terracotta Army days, and museum ticket timing.",
+    "bookingNotes": [
+      {
+        "title": "Foreign-Guest Passport Registration at Check-In",
+        "badge": "Legal Requirement",
+        "summary": "All internationally bookable Xi'an hotels register your passport electronically with local authorities at check-in, fulfilling China's 24-hour residence registration requirement automatically.",
+        "actionTip": "Double-check that your booking guest name matches your passport's machine-readable line exactly, and bring your physical passport to every check-in desk and museum gate."
+      },
+      {
+        "title": "Free-Cancellation Strategy & Peak Ticket Sync",
+        "badge": "Smart Booking",
+        "summary": "Shaanxi History Museum and Terracotta Army timed slots open 5 to 7 days in advance, while Xi'an's top South Gate boutique hotels sell out weeks ahead in spring and autumn.",
+        "actionTip": "Book a refundable South Gate or Qujiang room early, then keep flexibility to adjust by one night if you combine Xi'an with a Zhangjiajie or Beijing bullet train."
+      },
+      {
+        "title": "Luggage Storage for Half-Day Terracotta Army Departures",
+        "badge": "Transit Saver",
+        "summary": "Almost all Xi'an mid-range and 4-star hotels hold suitcases for free after checkout, and Xi'an North HSR Station also offers paid smart luggage lockers inside the concourse.",
+        "actionTip": "On a tight 2-day visit, store bags at your Yongningmen hotel after checkout, visit the City Wall or Muslim Quarter, then ride Line 2 straight to Xi'an North for an evening train."
+      },
+      {
+        "title": "Quiet-Room Requests & Heating/AC Seasons",
+        "badge": "Comfort Check",
+        "summary": "Bell Tower and Grand Tang Mall stay lively past 22:00, and seasonal municipal central heating in northern China runs roughly mid-November through mid-March.",
+        "actionTip": "Request a high-floor courtyard-facing or double-glazed room near Bell Tower, and verify individual room climate control if visiting during shoulder months (late March or early November)."
+      }
+    ],
+    "affiliatePlacementId": "stay-xian-trip",
+    "affiliateSectionEyebrow": "Verified Foreign-Guest Listings",
+    "affiliateSectionHeading": "Compare Refundable Xi'an Hotels Near the City Wall & Line 2",
+    "affiliateSectionIntro": "Browse curated foreign-passport-friendly properties around South Gate, Bell Tower, Qujiang, and Xi'an North Station with free cancellation options.",
+    "faqEyebrow": "Xi'an Accommodation FAQ",
+    "faqHeading": "Common Questions About Staying in Xi'an",
+    "faqs": [
+      {
+        "question": "Is South Gate (Yongningmen) or Bell Tower better for a first visit to Xi'an?",
+        "answer": "South Gate (Yongningmen) is better for most travelers because it sits right on Metro Line 2 (direct to Xi'an North HSR), opens straight onto the best section of the Ming City Wall, and stays noticeably quieter at night. Choose Bell Tower only if maximizing late-night steps to the Muslim Quarter food stalls is your top priority."
+      },
+      {
+        "question": "Should I stay in Lintong District near the Terracotta Army?",
+        "answer": "Usually no. The Terracotta Army is an easy 50- to 75-minute morning outing from downtown Xi'an by DiDi or Metro Line 9 plus Bus 613. Staying in Lintong isolates you from the Ming City Wall, Muslim Quarter, Shaanxi History Museum, and high-speed rail connections—only consider a Lintong resort night if you specifically want a Huaqing hot-spring spa stay."
+      },
+      {
+        "question": "How easy is it to reach Xi'an North HSR Station from downtown hotels?",
+        "answer": "Extremely easy if you stay near Metro Line 2 (Yongningmen or Bell Tower) or Metro Line 4 (Giant Wild Goose Pagoda). Both lines run straight into the underground basement of Xi'an North Station in 28 to 48 minutes with zero transfers, bypassing surface traffic completely."
+      },
+      {
+        "question": "How many nights should I spend in Xi'an on a 10-day China itinerary?",
+        "answer": "Two full nights (giving you roughly two full sightseeing days) is the classic minimum: dedicate Day 1 morning to the Terracotta Army and evening to the Muslim Quarter/Bell Tower, and Day 2 to the Ming City Wall bicycle loop, Shaanxi History Museum, and Giant Wild Goose Pagoda. Add a third night for a relaxed pace or a Mount Huashan day trip."
+      },
+      {
+        "question": "Do Xi'an hotels accept foreign Visa or Mastercard cards?",
+        "answer": "International chain hotels and most 4- to 5-star properties in South Gate, Bell Tower, and Qujiang accept foreign Visa and Mastercard at reception, and prepaid bookings via Trip.com charge your home card cleanly online. For smaller boutique properties, local restaurants, and metro rides, keep Alipay or WeChat Pay linked as your daily payment method."
+      }
+    ],
+    "relatedEyebrow": "Continue Your Xi'an Planning",
+    "relatedHeading": "Connect Your Basecamp with 3D Archaeology & Rail Logistics",
+    "relatedLinks": [
+      {
+        "title": "Terracotta Army 3D Diorama & Pit 1–3 Strategy",
+        "category": "3D Landmark",
+        "description": "Explore the spatial layout of Pits 1, 2, and 3, bronze chariot hall timing, and fastest routes from central Xi'an.",
+        "to": "/landmarks/terracotta-army/",
+        "meta": "Xi'an · 3D Model"
+      },
+      {
+        "title": "China High-Speed Rail Guide",
+        "category": "Logistics Guide",
+        "description": "Plan the 4.5-hour Beijing West → Xi'an North bullet train and onward connections toward Zhangjiajie and Guilin.",
+        "to": "/guides/china-high-speed-rail/",
+        "meta": "Rail · Fares"
+      },
+      {
+        "title": "Where to Stay in Beijing: Best Neighborhoods",
+        "category": "Neighborhood Stay",
+        "description": "Compare Wangfujing, Dongcheng hutongs, Qianmen, and Sanlitun before boarding your southbound train to Xi'an.",
+        "to": "/stays/beijing-where-to-stay/",
+        "meta": "Beijing · Basecamp"
+      },
+      {
+        "title": "10-Day Classic China High-Speed Rail Itinerary",
+        "category": "Itinerary",
+        "description": "Follow the complete Beijing → Xi'an → Zhangjiajie → Guilin rail loop engineered for 240-hour visa-free travelers.",
+        "to": "/itineraries/10-day-classic-china/",
+        "meta": "10 Days · Route"
+      }
+    ]
+  }
+]

@@ -250,6 +250,12 @@ export async function mountDioramaEngine(options: DioramaMountOptions): Promise<
   options.onReady?.()
   rafId = window.requestAnimationFrame(animate)
 
+  const flyToPose = (pose: DioramaCameraPose) => {
+    if (disposed) return
+    transitionTargetPos = new THREE.Vector3(...pose.position)
+    transitionTargetLook = new THREE.Vector3(...pose.target)
+  }
+
   const focusHotspot = (hotspotId: string) => {
     if (disposed) return
     const hotspot = hotspots.find(item => item.id === hotspotId)
@@ -262,14 +268,12 @@ export async function mountDioramaEngine(options: DioramaMountOptions): Promise<
       hotspot.position[2] + 3.4,
     ]
 
-    transitionTargetPos = new THREE.Vector3(...position)
-    transitionTargetLook = new THREE.Vector3(...target)
+    flyToPose({ position, target })
   }
 
   const resetView = () => {
     if (disposed) return
-    transitionTargetPos = new THREE.Vector3(...initialPose.position)
-    transitionTargetLook = new THREE.Vector3(...initialPose.target)
+    flyToPose(initialPose)
   }
 
   const dispose = () => {
@@ -299,6 +303,7 @@ export async function mountDioramaEngine(options: DioramaMountOptions): Promise<
 
   return {
     focusHotspot,
+    flyToPose,
     resetView,
     resize: handleResize,
     dispose,
@@ -312,6 +317,7 @@ export async function mountDioramaEngine(options: DioramaMountOptions): Promise<
 function createDisposedController(): DioramaController {
   return {
     focusHotspot: () => {},
+    flyToPose: () => {},
     resetView: () => {},
     resize: () => {},
     dispose: () => {},

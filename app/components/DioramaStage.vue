@@ -3,6 +3,7 @@ import { computed, onBeforeUnmount, onMounted, ref } from 'vue'
 import { resolveDioramaAssetUrl } from '~/utils/diorama/assets'
 import { detectHydrationEnvironment, shouldAutoHydrateDiorama } from '~/utils/diorama/hydration'
 import type {
+  DioramaCameraKeyframe,
   DioramaCameraPose,
   DioramaController,
   DioramaHotspot,
@@ -20,11 +21,13 @@ const props = withDefaults(
     basisPath?: string
     initialCamera?: DioramaCameraPose
     hotspots: DioramaHotspot[]
+    cameraKeyframes?: DioramaCameraKeyframe[]
   }>(),
   {
     caption: 'Interactive architectural relief model · Drag to orbit, scroll to zoom',
     fetchPriority: 'high',
     basisPath: '/basis/',
+    cameraKeyframes: () => [],
   },
 )
 
@@ -44,6 +47,7 @@ const stageState = ref<StageState>('poster')
 const errorMessage = ref<string>('')
 const isClickOnlyDevice = ref<boolean>(false)
 const activeHotspotId = ref<string | null>(null)
+const activeKeyframeId = ref<string | null>(null)
 const projectedPins = ref<Record<string, ProjectedHotspot>>({})
 
 let controller: DioramaController | null = null
@@ -93,10 +97,14 @@ function teardownEngine(): void {
   projectedPins.value = {}
 }
 
-async function activate3D(initialFocusId?: string): Promise<void> {
+async function activate3D(initialFocusId?: string, initialPose?: DioramaCameraPose): Promise<void> {
   if (isUnmounted || stageState.value === 'loading' || stageState.value === 'active') {
-    if (initialFocusId && controller) {
-      selectHotspot(initialFocusId)
+    if (controller) {
+      if (initialPose) {
+        controller.flyToPose(initialPose)
+      } else if (initialFocusId) {
+        selectHotspot(initialFocusId)
+      }
     }
     return
   }
@@ -155,7 +163,12 @@ async function activate3D(initialFocusId?: string): Promise<void> {
       stageState.value = 'active'
     }
 
-    if (initialFocusId) {
+    if (initialPose) {
+      controller.flyToPose(initialPose)
+      if (initialFocusId) {
+        activeHotspotId.value = initialFocusId
+      }
+    } else if (initialFocusId) {
       selectHotspot(initialFocusId)
     }
   } catch (err) {
@@ -173,11 +186,13 @@ function returnToPoster(): void {
   cancelScheduledHydration()
   teardownEngine()
   activeHotspotId.value = null
+  activeKeyframeId.value = null
   stageState.value = 'poster'
 }
 
 function resetCamera(): void {
   activeHotspotId.value = null
+  activeKeyframeId.value = null
   controller?.resetView()
 }
 
@@ -185,6 +200,33 @@ function selectHotspot(hotspotId: string): void {
   activeHotspotId.value = hotspotId
   controller?.focusHotspot(hotspotId)
 }
+
+function flyToKeyframe(keyframe: DioramaCameraKeyframe): void {
+  activeKeyframeId.value = keyframe.id
+  activeHotspotId.value = keyframe.hotspotId ?? null
+
+  if (stageState.value === 'active' && controller) {
+    controller.flyToPose(keyframe.camera)
+  } else {
+    void activate3D(keyframe.hotspotId, keyframe.camera)
+  }
+}
+
+function flyToPose(pose: DioramaCameraPose, hotspotId?: string): void {
+  activeHotspotId.value = hotspotId ?? null
+  if (stageState.value === 'active' && controller) {
+    controller.flyToPose(pose)
+  } else {
+    void activate3D(hotspotId, pose)
+  }
+}
+
+defineExpose({
+  activate3D,
+  flyToPose,
+  flyToKeyframe,
+  resetCamera,
+})
 
 function handleDirectoryCardClick(hotspotId: string): void {
   if (stageState.value === 'active') {
@@ -421,6 +463,42 @@ onBeforeUnmount(() => {
               {{ activeHotspot.practicalTip }}
             </p>
           </div>
+        </div>
+      </div>
+      <!-- Optional 3D Camera Fly-Through Keyframe Bar (SSR crawlable chapter controls) -->
+      <div
+        v-if="cameraKeyframes.length > 0"
+        class="border-t border-border bg-surface px-4 py-3 sm:px-6"
+        aria-label="3D Route Camera Chapters"
+      >
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="mr-1 text-xs font-bold tracking-wider text-teal uppercase">
+            3D Fly-Through:
+          </span>
+          <button
+            v-for="frame in cameraKeyframes"
+            :key="frame.id"
+            type="button"
+            class="inline-flex items-center gap-1.5 rounded-md border px-3 py-1.5 text-xs font-semibold transition-colors"
+            :class="
+              activeKeyframeId === frame.id
+                ? 'border-cinnabar bg-cinnabar text-white'
+                : 'border-border-strong bg-canvas text-ink hover:border-teal hover:bg-teal-soft hover:text-teal'
+            "
+            :aria-pressed="activeKeyframeId === frame.id"
+            @click="flyToKeyframe(frame)"
+          >
+            <span v-if="frame.dayRange" class="opacity-85">{{ frame.dayRange }} ·</span>
+            <span>{{ frame.label }}</span>
+          </button>
+          <button
+            v-if="activeKeyframeId"
+            type="button"
+            class="ml-auto rounded-md border border-border bg-surface px-2.5 py-1.5 text-xs font-semibold text-muted transition-colors hover:text-ink"
+            @click="resetCamera"
+          >
+            Full Route View
+          </button>
         </div>
       </div>
     </div>

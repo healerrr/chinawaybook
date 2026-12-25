@@ -36,8 +36,18 @@ export interface DioramaMountOptions {
   onError?: (message: string) => void
 }
 
+export interface DioramaCameraKeyframe {
+  id: string
+  label: string
+  dayRange?: string
+  summary: string
+  hotspotId?: string
+  camera: DioramaCameraPose
+}
+
 export interface DioramaController {
   focusHotspot: (hotspotId: string) => void
+  flyToPose: (pose: DioramaCameraPose) => void
   resetView: () => void
   resize: () => void
   dispose: () => void

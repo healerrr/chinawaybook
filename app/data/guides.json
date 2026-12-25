@@ -1,0 +1,883 @@
+[
+  {
+    "slug": "china-high-speed-rail",
+    "path": "/guides/china-high-speed-rail/",
+    "region": "Mainland China & Hong Kong West Kowloon",
+    "articleSection": "Rail & Intercity Transport",
+    "datePublished": "2026-04-01",
+    "dateModified": "2026-04-15",
+    "readTimeLabel": "8 min field guide",
+    "breadcrumbLabel": "China High-Speed Rail Guide",
+    "eyebrow": "Field Logistics · Intercity Rail",
+    "title": "China High-Speed Rail Guide: Passport Booking, Seats & Fares",
+    "description": "English guide to China high-speed rail: compare Second, First, and Business seats, major route fares, 15-day foreign passport booking, and e-gate boarding.",
+    "heroTitle": "China High-Speed Rail Guide for Foreign Travelers",
+    "heroSummary": "China's 45,000+ kilometer bullet train network turns 1,100 km hops like Beijing to Xi'an into effortless 4.5-hour daytime rides with no liquid restrictions on drinking water and paperless passport boarding. Learn how seat classes, station pairs, 15-day release windows, and passport e-gates actually work.",
+    "tripStackSummary": "Complete China bullet train guide: Second/First/Business seat classes, major route durations and fares, 15-day foreign passport booking, and e-gate boarding.",
+    "metrics": [
+      {
+        "label": "Ticket Release Window",
+        "value": "15 Days Ahead",
+        "note": "Official 12306 inventory opens 15 calendar days before departure; Trip.com supports early pre-booking queues."
+      },
+      {
+        "label": "Boarding Credential",
+        "value": "Original Passport",
+        "note": "Paper tickets are no longer issued—scan your physical passport directly at optical e-gates or manual lanes."
+      },
+      {
+        "label": "Station Arrival Buffer",
+        "value": "45–60 Min Prior",
+        "note": "Gates open 15–20 min before departure and lock strictly 3–5 min before the train pulls out."
+      },
+      {
+        "label": "Top Cruising Speed",
+        "value": "300–350 km/h",
+        "note": "G-series Fuxing trains lead major trunks; D-series trains run 200–250 km/h on mountain and scenic branches."
+      }
+    ],
+    "primaryTable": {
+      "id": "seat-classes",
+      "eyebrow": "Cabin & Comfort Comparison",
+      "heading": "China High-Speed Rail Seat Classes Compared",
+      "intro": "Every G- and D-series bullet train offers clean air-conditioned cabins, boiling-water dispensers for tea or instant noodles, overhead luggage racks, and Western + squat toilets. Choose your cabin based on trip length and legroom preference:",
+      "headers": [
+        "Seat Class",
+        "Layout & Legroom",
+        "Luggage Space",
+        "Power & Comfort",
+        "Best For & Typical Price Ratio"
+      ],
+      "rows": [
+        {
+          "label": "Second Class",
+          "badge": "Er Deng Zuo · Best Value",
+          "cells": [
+            "3+2 abreast (A/B/C · D/F); generous economy pitch (~98–102 cm), reclining backs & fold-down tray tables.",
+            "Deep overhead racks fit 24–28 in suitcases; shared luggage bays at carriage ends fill quickly—board promptly.",
+            "Shared AC + USB power outlets beneath seats (between seat pairs); bright commuter-style lighting.",
+            "1.0x base fare. Ideal for 1–5 hour hops (Beijing–Xi'an, Guilin–Hong Kong); choose A/F for window or C/D for aisle."
+          ]
+        },
+        {
+          "label": "First Class",
+          "badge": "Yi Deng Zuo · Sweet Spot",
+          "cells": [
+            "2+2 abreast (A/C · D/F) with zero middle seats, wider armrests, plush headrests, and noticeably quieter cabins.",
+            "Less competition for overhead bins and end-of-car suitcase racks; easier to stow two rolling bags together.",
+            "Dedicated power socket at every seat pair, footrest bars, reading lamps, and wider tray tables for laptops.",
+            "~1.6x–1.7x base fare. Outstanding upgrade on 4–7 hour routes like Beijing–Xi'an, Beijing–Shanghai, or Xi'an–Zhangjiajie."
+          ]
+        },
+        {
+          "label": "Business Class",
+          "badge": "Shang Wu Zuo · Lie-Flat",
+          "cells": [
+            "1+1 or 1+2 private shell pods (A · F / A · C/F) reclining 180° flat, located in quiet nose-cone carriages.",
+            "Dedicated cabin storage plus attendant assistance; priority station VIP lounge access at major hubs.",
+            "Individual power/USB, slippers, eye mask, complimentary hot meal on eligible daytime G-trains, and private screen on newer Fuxing sets.",
+            "~3.0x–3.3x base fare. Comparable to domestic first-class flights with faster city-center-to-city-center transit."
+          ]
+        }
+      ],
+      "footnote": "Standard adult carry-on luggage guideline is 20 kg total weight (sum of length + width + height ≤ 130 cm for high-speed trains), though well-packed 24–26 inch rolling suitcases generally pass smoothly if you can lift them onto racks yourself."
+    },
+    "secondaryTable": {
+      "id": "major-corridors",
+      "eyebrow": "Core Tourist Corridors",
+      "heading": "Major Route Durations, Station Pairs & Typical Fares",
+      "intro": "Large Chinese cities operate multiple rail terminals separated by 30 to 60 minutes of metro travel. Verify your exact departure and arrival station name before booking hotels or station transfers:",
+      "headers": [
+        "Rail Corridor",
+        "Primary Station Pair",
+        "Fastest Duration",
+        "Typical Fare (2nd / 1st Class)",
+        "Routing & Booking Note"
+      ],
+      "rows": [
+        {
+          "label": "Beijing – Xi'an",
+          "badge": "Classic Trunk",
+          "cells": [
+            "Beijing West (北京西) → Xi'an North (西安北)",
+            "4h 11m – 5h 30m (G-series Fuxing)",
+            "515–620 RMB ($72–$86) / 825–990 RMB ($115–$138)",
+            "Over 20 daily direct departures. Prioritize nonstop or 1-stop G-trains (e.g., G55/G87) to cut over an hour off slower multi-stop runs."
+          ]
+        },
+        {
+          "label": "Xi'an – Zhangjiajie",
+          "badge": "Mountain Connector",
+          "cells": [
+            "Xi'an North (西安北) → Zhangjiajie West (张家界西)",
+            "7h 30m – 8h 45m (direct seasonal G or 1-transfer via Changsha / Chongqing)",
+            "430–560 RMB ($60–$78) / 690–900 RMB ($96–$125)",
+            "Direct departures are limited and seasonal; same-station transfers at Changsha South or Wuhan run smoothly with a 35–45 min buffer, or pair with a 1h 40m direct flight."
+          ]
+        },
+        {
+          "label": "Zhangjiajie – Guilin",
+          "badge": "Karst Corridor",
+          "cells": [
+            "Zhangjiajie West (张家界西) → Guilin North / Guilin West",
+            "4h 35m – 6h 25m (D/G direct or 1-transfer at Huaihua South / Changsha South)",
+            "270–390 RMB ($38–$54) / 435–625 RMB ($60–$87)",
+            "Guilin has three stations (Guilin, Guilin North, Guilin West); Yangshuo also has its own HSR station 45–60 min from West Street by shuttle."
+          ]
+        },
+        {
+          "label": "Beijing – Shanghai",
+          "badge": "350 km/h Flagship",
+          "cells": [
+            "Beijing South (北京南) → Shanghai Hongqiao (上海虹桥)",
+            "4h 18m – 5h 45m (Fuxing G-series)",
+            "553–662 RMB ($77–$92) / 933–1,060 RMB ($130–$148)",
+            "Dynamic floating fares mean fastest 4h 20m Fuxing departures cost slightly more than 5h 30m trains; book 10–15 days out for Friday/Sunday slots."
+          ]
+        },
+        {
+          "label": "Hong Kong West Kowloon – Guangzhou / Guilin",
+          "badge": "Cross-Border HSR",
+          "cells": [
+            "HK West Kowloon (香港西九龙) → Guangzhou South / Guilin West",
+            "47–55 min (Guangzhou) · 3h 05m – 3h 20m (direct Guilin)",
+            "215 RMB (~$30) Guangzhou · 395–430 RMB (~$56–$60) Guilin (2nd)",
+            "Co-located Hong Kong exit + Mainland China immigration happens inside West Kowloon Station—arrive 60–75 min early and confirm 240-hour visa-free eligibility before boarding."
+          ]
+        }
+      ],
+      "footnote": "Dynamic pricing applies across flagship G-series routes; USD equivalents are illustrative (~7.2 RMB/USD) and fluctuate with exchange rates and departure peak demand."
+    },
+    "walkthroughEyebrow": "Station-to-Seat Workflow",
+    "walkthroughHeading": "Step-by-Step: Passport Booking & E-Gate Boarding",
+    "walkthroughIntro": "Chinese high-speed rail stations operate like streamlined domestic airport terminals. Follow these five steps from online booking to stepping off at your destination:",
+    "walkthroughSteps": [
+      {
+        "stepNumber": "01",
+        "title": "Book with Your Exact Passport Name Within the 15-Day Window",
+        "timingTag": "15 Days Pre-Departure",
+        "description": "Use Trip.com (English UI, foreign Visa/Mastercard, optional pre-booking queue before release, small service fee) or the official Railway 12306 English app (zero service fee, requires passport photo verification). Enter your surname and given names in exact passport machine-readable order—no middle-name typos.",
+        "checkpoint": "Screenshot your booking confirmation showing the train number (e.g., G87), car number (e.g., Car 04), seat number (e.g., 08F), and Chinese station name."
+      },
+      {
+        "stepNumber": "02",
+        "title": "Verify the Exact Terminal & Arrive 45–60 Minutes Early",
+        "timingTag": "Departure Morning",
+        "description": "Check whether you depart from Beijing West vs. Beijing South, or Guilin North vs. Guilin West. Arrive 45 minutes early for domestic hops, 60 minutes on busy holiday weekends, and 60–75 minutes at Hong Kong West Kowloon for co-located customs and immigration clearance.",
+        "checkpoint": "Keep drinking water bottles accessible (security may ask for a quick sip check) and ensure power banks are clearly labeled ≤ 100Wh (27,000mAh)."
+      },
+      {
+        "stepNumber": "03",
+        "title": "Clear Entrance Passport Verification & X-Ray Security",
+        "timingTag": "Station Entry",
+        "description": "At the outer entrance hall, present your physical passport at a foreign-passport optical scanner or staffed verification lane, then send all luggage through airport-style X-ray belts. Pocket knives, scissors, compressed aerosols over 150 ml, and flammable sprays are strictly confiscated.",
+        "checkpoint": "No paper ticket pickup is needed—your e-ticket is electronically bound to your passport chip and number."
+      },
+      {
+        "stepNumber": "04",
+        "title": "Match Your Train Number to the Platform Gate (A/B Zones)",
+        "timingTag": "20 Min Pre-Departure",
+        "description": "Check the overhead LED departure boards for your train number and assigned gate (for example, Gate 12A for Cars 1–8 or Gate 12B for Cars 9–16). Gates typically open 15 to 20 minutes before departure and close strictly 3 to 5 minutes prior.",
+        "checkpoint": "Join either an optical Passport E-Gate lane (look for the blue/yellow passport icon) or the Staffed Manual Channel at the edge of the gate bank."
+      },
+      {
+        "stepNumber": "05",
+        "title": "Scan Passport at Gate, Match Platform Floor Markers & Exit Cleanly",
+        "timingTag": "Boarding & Arrival",
+        "description": "Place your open passport photo page face-down on the optical reader (or hand it to the manual-lane attendant), descend to the platform, and line up beside the colored floor number matching your coach. Keep your passport handy at the arrival city because exit turnstiles scan it once more.",
+        "checkpoint": "If a passport e-gate fails to read your laminate or older passport, step immediately to the adjacent staffed manual lane—attendants clear foreign passports in seconds."
+      }
+    ],
+    "fieldTipsEyebrow": "Pro Rail Tactics",
+    "fieldTipsHeading": "Practical Details Most First-Timers Miss",
+    "fieldTips": [
+      {
+        "title": "Seat Letter Code Cheat Sheet",
+        "detail": "In Second Class (3+2), A and F are windows, C and D are aisles, and B is the sole middle seat. In First Class (2+2), A and F are windows while C and D are aisles—there is never a middle seat."
+      },
+      {
+        "title": "Free Same-Day Changes & Refund Windows",
+        "detail": "Tickets can be changed once to another train on the same route (subject to seat availability and fare difference). Refunds requested more than 8 days ahead carry zero 12306 cancellation fee; fees step up to 5% (48h–8d), 10% (24–48h), and 20% (<24h)."
+      },
+      {
+        "title": "Onboard Dining & QR Seat Delivery",
+        "detail": "Hot bento meals (~35–65 RMB) are sold in the dining car (typically Car 5 or Car 9) or via the armrest QR code using Alipay/WeChat Pay. For better value, pick up bakery items or fruit before boarding—every car has free hot water taps."
+      },
+      {
+        "title": "Short-Stop Platform Precision",
+        "detail": "Intermediate station stops last only 2 to 4 minutes. Move your suitcases to the vestibule 5 minutes before your scheduled arrival so you step off calmly the moment doors unlock."
+      }
+    ],
+    "disclaimer": {
+      "title": "Official Railway Policy & Safety Verification Notice",
+      "authorityLabel": "China State Railway Group (12306) & Port Authorities",
+      "body": "Train numbers, departure frequencies, dynamic fares, 15-day release schedules, luggage dimension rules, and security prohibited-item lists are set by China Railway (12306.cn) and may change during quarterly national timetable updates or holiday travel peaks. Cross-border Hong Kong West Kowloon departures additionally require valid Mainland China entry or 240-hour visa-free transit eligibility. Always confirm live departure terminals and boarding cutoffs directly on your confirmed ticket prior to travel.",
+      "lastReviewed": "2026-04-15"
+    },
+    "affiliateSectionEyebrow": "Foreign-Passport Rail Booking",
+    "affiliateSectionHeading": "Check Live China Bullet Train Schedules in English",
+    "affiliateSectionIntro": "Compare G- and D-series durations, select window or First Class seats, and pre-reserve tickets before the 15-day release window opens.",
+    "affiliatePlacements": [
+      "guide-trains-trip"
+    ],
+    "faqEyebrow": "High-Speed Rail FAQ",
+    "faqHeading": "Common Questions About China Bullet Trains",
+    "faqs": [
+      {
+        "question": "Can foreigners buy China high-speed train tickets without a Chinese phone number or bank card?",
+        "answer": "Yes. Both Trip.com and the official Railway 12306 English app accept international Visa and Mastercard payments and foreign email/phone registration. Trip.com adds a small booking fee in exchange for an intuitive English interface, instant support, and pre-booking queues before the 15-day ticket release."
+      },
+      {
+        "question": "Do I need to print a paper train ticket at the station?",
+        "answer": "No. China's high-speed rail system is fully ticketless. Your reservation links directly to your physical passport number. Simply scan your original passport at the station entrance, departure gate, and arrival exit turnstile (or use the staffed manual lane next to every gate bank). Only request a blue reimbursement receipt if you need a printed expense voucher for work."
+      },
+      {
+        "question": "How far in advance do China train tickets actually go on sale?",
+        "answer": "China Railway releases official seat inventory 15 calendar days before the departure date (counting departure day as Day 15). On Trip.com you can place an automated reservation earlier, which submits your order the second official sales open at the station's release hour."
+      },
+      {
+        "question": "Where do I store large 26- or 28-inch suitcases on a bullet train?",
+        "answer": "Large luggage bays sit at the entrance ends of each carriage, and extra floor space sits behind the very last row of seats. Overhead racks accommodate standard carry-ons and slim 24-inch bags easily. Boarding when your gate first opens (15–20 minutes prior) ensures prime rack space near your seat."
+      },
+      {
+        "question": "What happens if I miss my China high-speed train?",
+        "answer": "Do not panic and do not buy a new ticket immediately before checking the change desk. Under China Railway rules, you may modify a missed ticket once to another train with available seats on the same calendar day (up to 24:00) via the app or the station's 'Reschedule / Ticket Change' counter, paying any fare difference or applicable change fee."
+      },
+      {
+        "question": "Can I use Hong Kong West Kowloon High-Speed Rail Station for China's 240-hour visa-free transit?",
+        "answer": "Yes—West Kowloon Station Port is one of China's approved 240-hour visa-free transit entry ports, provided you hold an eligible passport and a confirmed onward ticket from Mainland China to a third country or region other than Hong Kong (for example, Hong Kong → West Kowloon HSR → Guilin/Beijing → Japan or Europe). Arrive at least 60–75 minutes before departure to clear Mainland immigration inside the station."
+      }
+    ],
+    "relatedEyebrow": "Plan Your Rail Loop",
+    "relatedHeading": "Connect Your Rail Knowledge with Routes, Stays & Visa Rules",
+    "relatedLinks": [
+      {
+        "title": "10-Day Classic China High-Speed Rail Itinerary",
+        "category": "Itinerary",
+        "description": "See every rail leg connecting Beijing, Xi'an, Zhangjiajie, and Guilin with day-by-day pacing.",
+        "to": "/itineraries/10-day-classic-china/",
+        "meta": "10 Days · 4 Cities"
+      },
+      {
+        "title": "240-Hour Visa-Free Transit Calculator",
+        "category": "Interactive Tool",
+        "description": "Confirm whether your passport, West Kowloon or airport entry, and onward routing qualify for 10-day transit.",
+        "to": "/tools/240-hour-visa-free-checker/",
+        "meta": "57 Passports · 65 Ports"
+      },
+      {
+        "title": "Where to Stay in Beijing",
+        "category": "Neighborhood Stay",
+        "description": "Pick a central Beijing district with effortless metro transfers to Beijing West and Beijing South HSR terminals.",
+        "to": "/stays/beijing-where-to-stay/",
+        "meta": "Beijing · Stays"
+      },
+      {
+        "title": "Where to Stay in Xi'an",
+        "category": "Neighborhood Stay",
+        "description": "Base along Metro Line 2 or Line 4 for zero-transfer connections straight into Xi'an North HSR Station.",
+        "to": "/stays/xian-where-to-stay/",
+        "meta": "Xi'an · Stays"
+      }
+    ]
+  },
+  {
+    "slug": "china-esim-comparison",
+    "path": "/guides/china-esim-comparison/",
+    "region": "Mainland China, Hong Kong & Regional Asia",
+    "articleSection": "Connectivity & Mobile Data",
+    "datePublished": "2026-04-01",
+    "dateModified": "2026-04-15",
+    "readTimeLabel": "7 min field guide",
+    "breadcrumbLabel": "China eSIM Comparison",
+    "eyebrow": "Field Logistics · Mobile Connectivity",
+    "title": "Best China eSIM Comparison: Airalo vs Holafly vs Local SIM",
+    "description": "Compare Airalo, Holafly, and local China SIMs on international routing, open internet access, data caps, hotspots, 5G coverage, and pre-flight eSIM setup.",
+    "heroTitle": "China eSIM Comparison: Airalo vs. Holafly vs. Local Physical SIM",
+    "heroSummary": "Mobile data is the single most important pre-departure item for China—without live data you cannot scan Alipay at arrival cafes, open metro QR turnstiles, or navigate stations. Compare international-roaming eSIMs against local mainland SIM cards on open internet access, data caps, hotspot sharing, and device compatibility.",
+    "tripStackSummary": "Side-by-side comparison of Airalo, Holafly, and local China SIMs covering international routing, data limits, hotspot rules, and pre-flight device setup.",
+    "metrics": [
+      {
+        "label": "Setup Timing",
+        "value": "Before Boarding",
+        "note": "Install the eSIM QR profile over home Wi-Fi 24–48 hours before flying so data activates upon landing."
+      },
+      {
+        "label": "Open App Access",
+        "value": "Built-In Routing",
+        "note": "International travel eSIMs route via overseas roaming gateways, keeping Google, WhatsApp, and email accessible."
+      },
+      {
+        "label": "Typical 10-Day Usage",
+        "value": "5–10 GB",
+        "note": "Maps, Alipay/WeChat Pay, translation, and photo uploads consume ~0.5–1 GB/day; heavy video callers need unlimited."
+      },
+      {
+        "label": "Device Rule",
+        "value": "Carrier Unlocked",
+        "note": "Requires an eSIM-capable, network-unlocked phone (note: Mainland/HK dual-physical-SIM iPhones lack eSIM hardware)."
+      }
+    ],
+    "primaryTable": {
+      "id": "esim-comparison",
+      "eyebrow": "Provider & Architecture Matrix",
+      "heading": "Airalo vs. Holafly vs. Local Mainland Physical SIM",
+      "intro": "Travel eSIMs (Airalo, Holafly) differ fundamentally from buying a local Mainland SIM at the airport because international roaming traffic exits through non-mainland gateways (typically Hong Kong or Singapore), affecting which everyday international apps work out of the box:",
+      "headers": [
+        "Evaluation Factor",
+        "Airalo (China / Asialink eSIM)",
+        "Holafly (China Unlimited eSIM)",
+        "Local Physical SIM (China Mobile / Unicom)"
+      ],
+      "rows": [
+        {
+          "label": "International Routing & Open Access",
+          "badge": "Critical Difference",
+          "cells": [
+            "International roaming exit gateway: Google Maps, Gmail, WhatsApp, Instagram, and home banking apps work natively on cellular data without separate VPN setup.",
+            "International roaming exit gateway: overseas apps, email, and messaging work directly on cellular data without configuring extra proxy tools.",
+            "Domestic mainland routing only: international services such as Google, WhatsApp, Instagram, and many Western news/work tools are blocked unless using separate compliant work access."
+          ]
+        },
+        {
+          "label": "Data Cap & Pricing Model",
+          "badge": "Cost Structure",
+          "cells": [
+            "Fixed prepaid GB tiers (e.g., 1 GB to 20 GB over 7–30 days; top-ups inside the app). Best cost per trip for light-to-moderate users (3–10 GB).",
+            "Day-based unlimited data matched to exact trip length (e.g., 5, 10, or 15 days). Zero GB anxiety; subject to carrier Fair Usage Policy (FUP) throttling on extreme daily bursts.",
+            "High domestic data buckets (20–50+ GB) at low local RMB rates, plus optional voice minutes—but requires airport counter queues and registration."
+          ]
+        },
+        {
+          "label": "Hotspot & Tethering Support",
+          "badge": "Multi-Device",
+          "cells": [
+            "Supported across standard Airalo China & Asialink bundles (great for sharing data briefly to a laptop or travel partner's tablet).",
+            "Limited daily hotspot sharing cap on China unlimited plans (commonly 500 MB/day on select plans—verify current plan specs before buying if tethering a laptop).",
+            "Full unrestricted hotspot tethering across laptops and tablets on domestic mainland networks."
+          ]
+        },
+        {
+          "label": "5G / 4G Network Coverage",
+          "badge": "Signal Quality",
+          "cells": [
+            "Connects to major Tier-1 mainland carriers (China Mobile / China Unicom) with reliable 4G/5G in cities, rail corridors, and scenic parks.",
+            "Connects to China Mobile / China Unicom 4G/5G networks with seamless handover across Beijing, Xi'an, Zhangjiajie, and Guilin.",
+            "Native domestic priority on China Mobile, China Unicom, or China Telecom towers with lowest local ping times."
+          ]
+        },
+        {
+          "label": "Activation Timing & Registration",
+          "badge": "Arrival Friction",
+          "cells": [
+            "Purchase and install QR code at home before departure; connects automatically within 2 minutes of disabling Airplane Mode in China. No airport kiosk.",
+            "Instant QR installation pre-flight; unlimited day clock starts when the eSIM connects to a supported mainland network upon arrival.",
+            "Requires waiting at airport telecom booths or city branches after landing with physical passport real-name facial verification."
+          ]
+        },
+        {
+          "label": "Local +86 Phone Number & SMS",
+          "badge": "Voice & OTP",
+          "cells": [
+            "Data-only (no +86 phone number). Keep your home SIM active for incoming bank 2FA SMS (disable data roaming on home line).",
+            "Data-only (no +86 number). Pair with Alipay/WeChat Pay registered to your home phone number before departure.",
+            "Includes a real Mainland +86 number for local calls, restaurant queues, and Chinese app SMS verification codes."
+          ]
+        }
+      ],
+      "footnote": "Important: Hotel and cafe Wi-Fi networks in Mainland China use domestic local routing, meaning overseas apps that work over your Airalo or Holafly cellular data will stop loading the moment you join hotel Wi-Fi."
+    },
+    "secondaryTable": {
+      "id": "device-checklist",
+      "eyebrow": "Pre-Departure Readiness",
+      "heading": "Device Compatibility & Pre-Flight eSIM Setup Checklist",
+      "intro": "Complete every check below at least 24 hours before leaving home—troubleshooting a carrier-locked phone or missing QR email after landing in Beijing is far harder than verifying on home Wi-Fi:",
+      "headers": [
+        "Pre-Flight Check",
+        "How to Verify on Your Phone",
+        "When to Complete",
+        "Why It Matters in China"
+      ],
+      "rows": [
+        {
+          "label": "1. Carrier Unlock Status",
+          "badge": "Mandatory",
+          "cells": [
+            "iPhone: Settings → General → About → Carrier Lock must read 'No SIM restrictions'. Android: check Network Unlock status or confirm with your home carrier.",
+            "1–2 weeks before departure",
+            "Carrier-locked installment phones reject every third-party eSIM immediately—no refund if discovered at the airport."
+          ]
+        },
+        {
+          "label": "2. eSIM Hardware Support",
+          "badge": "Hardware Check",
+          "cells": [
+            "Supported on iPhone XS/XR and newer, Google Pixel 4+, Samsung Galaxy S20+/Z-series+. Dial *#06# and verify an EID number appears.",
+            "Before purchasing",
+            "iPhones purchased in Mainland China, Hong Kong, or Macao (most non-mini models) use dual physical SIM trays and lack eSIM hardware—verify your EID first."
+          ]
+        },
+        {
+          "label": "3. Install eSIM Profile on Home Wi-Fi",
+          "badge": "Pre-Flight Step",
+          "cells": [
+            "Scan the provider QR code (or use one-tap in-app installation) while connected to stable home Wi-Fi; label the secondary line 'China Travel'.",
+            "24–48 hours before flight",
+            "eSIM profile downloads require clean international server access—installing at home guarantees instant signal while taxiing to the gate."
+          ]
+        },
+        {
+          "label": "4. Configure Dual-SIM Roaming Toggles",
+          "badge": "Avoid Bill Shock",
+          "cells": [
+            "Set Mobile Data to 'China Travel' eSIM, turn Data Roaming ON for the eSIM only, and switch Data Roaming OFF + Allow Cellular Data Switching OFF on your home SIM.",
+            "On arrival tarmac",
+            "Prevents your home carrier from triggering $10–$15/day roaming passes while still allowing free incoming bank SMS codes if needed."
+          ]
+        },
+        {
+          "label": "5. Download Offline Navigation & Translation Packs",
+          "badge": "Smart Backup",
+          "cells": [
+            "Install Apple Maps or Amap (Gaode Maps English mode), download Mandarin offline packs in Google/Apple Translate, and save hotel Chinese addresses in Notes.",
+            "Before boarding",
+            "Google Maps has outdated street alignment inside Mainland China; Amap and Apple Maps give accurate metro exits, walking paths, and live gate pins."
+          ]
+        }
+      ]
+    },
+    "walkthroughEyebrow": "Arrival Activation Sequence",
+    "walkthroughHeading": "Four-Step Landing Sequence (Zero Connectivity Gap)",
+    "walkthroughIntro": "Follow this exact order from the evening before your flight through clearing border control so your phone connects before you even step into the baggage hall:",
+    "walkthroughSteps": [
+      {
+        "stepNumber": "01",
+        "title": "Choose Fixed GB (Airalo) vs. Unlimited Days (Holafly)",
+        "timingTag": "3–5 Days Pre-Trip",
+        "description": "Pick a 5 GB or 10 GB Airalo plan (or regional Asialink plan if pairing China with Hong Kong, Japan, or South Korea) when you want lower cost and laptop hotspot sharing. Pick Holafly Unlimited if you stream video, upload daily 4K clips, or never want to monitor remaining megabytes.",
+        "checkpoint": "Verify whether your trip includes Hong Kong or Macao—regional Asia/Greater China plans keep one seamless eSIM across the border."
+      },
+      {
+        "stepNumber": "02",
+        "title": "Install—But Do Not Activate—on Home Wi-Fi",
+        "timingTag": "24 Hours Pre-Flight",
+        "description": "Add the eSIM profile at home, give it a clear label ('China eSIM'), and leave the line toggled OFF until boarding or landing so your validity clock does not start prematurely.",
+        "checkpoint": "Save a local screenshot of your eSIM's ICCID and manual SM-DP+ activation code in your phone's photo album."
+      },
+      {
+        "stepNumber": "03",
+        "title": "Switch Data Line & Enable eSIM Roaming Upon Touchdown",
+        "timingTag": "After Landing in China",
+        "description": "Turn Airplane Mode off, enable your China eSIM line, toggle Data Roaming ON exclusively for the travel eSIM, and set it as your primary Mobile Data line. Allow 60 to 120 seconds for first-time China Mobile or China Unicom tower handshake.",
+        "checkpoint": "If no 5G/4G icon appears after 3 minutes, toggle Airplane Mode once or manually select China Unicom / China Mobile in Network Selection."
+      },
+      {
+        "stepNumber": "04",
+        "title": "Stay on Cellular Data for Foreign Apps (Skip Hotel Wi-Fi for Sensitive Logins)",
+        "timingTag": "Throughout Your Trip",
+        "description": "Keep Wi-Fi turned off when opening Gmail, WhatsApp, Google Drive, or foreign banking apps so traffic stays on your eSIM's international roaming route. Use hotel Wi-Fi only for large local downloads or non-restricted apps.",
+        "checkpoint": "Test a tiny Alipay scan (like airport water or metro entry) immediately on cellular data to confirm payments and connectivity both work."
+      }
+    ],
+    "fieldTipsEyebrow": "Connectivity Field Notes",
+    "fieldTipsHeading": "Four Mistakes That Catch China Travelers Off Guard",
+    "fieldTips": [
+      {
+        "title": "Apple Maps & Amap Beat Google Maps Inside Mainland China",
+        "detail": "Even with an international eSIM unblocking Google, Mainland China uses the GCJ-02 coordinate offset—Google Maps satellite layers and walking pins can drift by hundreds of meters. Use Apple Maps (iOS) or Amap's English interface for pinpoint metro exits and walking routes."
+      },
+      {
+        "title": "Never Delete a Non-Connecting eSIM Mid-Trip",
+        "detail": "Most travel eSIM QR codes can only be installed once. If data stalls at the airport, reboot your phone, verify Data Roaming is ON, and check APN settings—never tap 'Delete eSIM' unless carrier support explicitly issues a replacement profile."
+      },
+      {
+        "title": "Keep Your Home SIM Ready for Bank OTP Texts",
+        "detail": "Receiving standard SMS texts abroad is free on most Western carriers as long as Data Roaming stays OFF and you do not answer calls. Keeping your home line active on standby ensures 3-D Secure bank codes still arrive if Alipay or Trip.com requests confirmation."
+      },
+      {
+        "title": "Regional Greater China Plans Save Cross-Border Reconfiguration",
+        "detail": "If your 240-hour visa-free itinerary enters or exits via Hong Kong or Macao, choose a China + Hong Kong/Macao or Asialink eSIM so your data stays unbroken on the West Kowloon high-speed train."
+      }
+    ],
+    "disclaimer": {
+      "title": "Carrier Roaming, FUP & Network Policy Verification Notice",
+      "authorityLabel": "eSIM Providers & Mobile Carriers",
+      "body": "eSIM pricing, included mainland partner carriers (China Mobile, China Unicom, China Telecom), Fair Usage Policy (FUP) speed-throttling thresholds, hotspot/tethering caps, and international roaming routing behavior are determined by each eSIM provider and upstream roaming carrier and may change without prior notice. Always review the live plan specification card on Airalo, Holafly, or your mobile carrier immediately before purchasing and confirm your handset is carrier-unlocked.",
+      "lastReviewed": "2026-04-15"
+    },
+    "affiliateSectionEyebrow": "Pre-Departure eSIM Options",
+    "affiliateSectionHeading": "Compare Current Airalo & Holafly China eSIM Plans",
+    "affiliateSectionIntro": "Choose Airalo for flexible tiered data with hotspot sharing, or Holafly for trip-length unlimited data without megabyte tracking.",
+    "affiliatePlacements": [
+      "guide-esim-airalo",
+      "guide-esim-holafly"
+    ],
+    "faqEyebrow": "China eSIM FAQ",
+    "faqHeading": "Common Questions About Staying Connected in China",
+    "faqs": [
+      {
+        "question": "Do Airalo and Holafly China eSIMs allow WhatsApp, Gmail, and Instagram without a separate VPN?",
+        "answer": "Yes—when using cellular data on an international-roaming travel eSIM (such as Airalo or Holafly), traffic routes via overseas roaming gateways outside Mainland China, allowing everyday apps like WhatsApp, Gmail, Instagram, and Slack to load normally. Remember that switching onto local hotel or airport Wi-Fi bypasses your eSIM and applies local domestic filtering."
+      },
+      {
+        "question": "How much mobile data do I actually need for a 10-day trip to China?",
+        "answer": "Most travelers use between 5 GB and 10 GB over 10 days for Amap/Apple Maps navigation, Alipay and WeChat Pay QR codes, live translation, DiDi ride hailing, and messaging photos. A 10 GB Airalo bundle comfortably covers moderate use with buffer; step up to Holafly Unlimited if you make frequent video calls, upload heavy social video, or work remotely."
+      },
+      {
+        "question": "Do I need a Chinese +86 phone number to use Alipay, WeChat Pay, or DiDi?",
+        "answer": "No. You can register Alipay and WeChat on your home international phone number before flying, and hail DiDi rides directly inside the Alipay or WeChat mini-program without needing a +86 SIM. A local +86 number is only helpful if you plan to book niche local-only restaurant queues or stay in China long-term."
+      },
+      {
+        "question": "Will my eSIM work inside Zhangjiajie National Forest Park and on high-speed trains?",
+        "answer": "Yes, coverage is surprisingly strong. China Mobile and China Unicom maintain 4G/5G towers along major high-speed rail corridors, metro tunnels, and main viewing platforms inside Zhangjiajie and along the Li River—expect only brief dead zones inside deep mountain tunnels."
+      },
+      {
+        "question": "Can I share my Holafly or Airalo China eSIM via mobile hotspot to a laptop?",
+        "answer": "Airalo China and Asialink plans generally support unrestricted hotspot tethering up to your paid data balance. Holafly's China unlimited plans typically apply a daily hotspot cap (commonly around 500 MB per day on specific plans), so always verify the current tethering allowance on Holafly's plan page if you rely on laptop work."
+      },
+      {
+        "question": "What if my iPhone was purchased in Hong Kong or Mainland China and has no eSIM?",
+        "answer": "Dual-physical-SIM iPhones sold in Mainland China, Hong Kong, and Macao generally do not contain eSIM hardware (check Settings → Cellular for 'Add eSIM' or dial *#06# for an EID). If your handset lacks eSIM, order a physical Greater China roaming SIM (such as a Hong Kong roaming SIM card) before departure or carry an unlocked backup eSIM-ready phone."
+      }
+    ],
+    "relatedEyebrow": "Complete Your Pre-Flight Setup",
+    "relatedHeading": "Pair Your eSIM with Cashless Payments, Rail & Visa Tools",
+    "relatedLinks": [
+      {
+        "title": "Alipay & WeChat Pay Setup for Foreigners",
+        "category": "Logistics Guide",
+        "description": "Bind your Visa or Mastercard, pass passport ID checks, and activate metro QR codes before flying.",
+        "to": "/guides/alipay-wechat-pay-setup/",
+        "meta": "Payments · Setup"
+      },
+      {
+        "title": "240-Hour Visa-Free Transit Calculator",
+        "category": "Interactive Tool",
+        "description": "Verify your exact 10-day China departure deadline and eligible entry ports before booking flights.",
+        "to": "/tools/240-hour-visa-free-checker/",
+        "meta": "Visa Tool · 65 Ports"
+      },
+      {
+        "title": "China High-Speed Rail Guide",
+        "category": "Logistics Guide",
+        "description": "Learn 15-day passport train booking, seat class differences, and station boarding protocols.",
+        "to": "/guides/china-high-speed-rail/",
+        "meta": "Rail · Booking"
+      },
+      {
+        "title": "10-Day Classic China High-Speed Rail Itinerary",
+        "category": "Itinerary",
+        "description": "See the complete Beijing, Xi'an, Zhangjiajie, and Guilin sequence built around seamless rail connections.",
+        "to": "/itineraries/10-day-classic-china/",
+        "meta": "10 Days · 4 Hubs"
+      }
+    ]
+  },
+  {
+    "slug": "alipay-wechat-pay-setup",
+    "path": "/guides/alipay-wechat-pay-setup/",
+    "region": "Nationwide Mainland China",
+    "articleSection": "Digital Payments & Transit Cards",
+    "datePublished": "2026-04-01",
+    "dateModified": "2026-04-15",
+    "readTimeLabel": "8 min field guide",
+    "breadcrumbLabel": "Alipay & WeChat Pay Setup",
+    "eyebrow": "Field Logistics · Cashless Payments",
+    "title": "Alipay & WeChat Pay Setup for Foreigners: Cards, Limits & Fees",
+    "description": "Step-by-step guide to binding foreign Visa or Mastercard to Alipay and WeChat Pay, passport ID checks, 200 RMB fee rules, and China metro QR transit.",
+    "heroTitle": "Alipay & WeChat Pay Setup Guide for Foreign Visitors",
+    "heroSummary": "From street dumpling carts and metro turnstiles to museum audio guides and DiDi rides, daily commerce in China runs almost entirely on QR codes. Both Alipay and WeChat Pay now link directly to foreign Visa and Mastercard cards with 0% platform fees on transactions up to 200 RMB—set up both apps before boarding to travel smoothly.",
+    "tripStackSummary": "Foreigner setup walkthrough for Alipay and WeChat Pay: card binding, passport verification, 200 RMB 0% fee vs. 3% surcharge rules, and metro QR passes.",
+    "metrics": [
+      {
+        "label": "Small Purchase Fee",
+        "value": "0% (≤ 200 RMB)",
+        "note": "Single transactions of 200 RMB (~$28) or less incur zero Alipay or WeChat Pay international card fee."
+      },
+      {
+        "label": "Large Purchase Fee",
+        "value": "3% (> 200 RMB)",
+        "note": "Platform surcharge applies to single QR payments above 200 RMB; use physical card POS at hotels to avoid it."
+      },
+      {
+        "label": "Best Practice",
+        "value": "Install Both Apps",
+        "note": "Make Alipay your primary English wallet and keep WeChat Pay verified as backup for restaurant table QR menus."
+      },
+      {
+        "label": "Metro & Bus Entry",
+        "value": "In-App Transit QR",
+        "note": "Activate free virtual city transit cards inside Alipay to tap straight through Beijing, Xi'an, and Shanghai gates."
+      }
+    ],
+    "primaryTable": {
+      "id": "payment-methods",
+      "eyebrow": "Payment Ecosystem Comparison",
+      "heading": "Alipay vs. WeChat Pay vs. Foreign Cards & Cash Backup",
+      "intro": "You no longer need a Chinese bank account to pay like a local, but no single method covers 100% of edge cases. Pair Alipay and WeChat Pay with a no-FX-fee physical card and a small RMB emergency note:",
+      "headers": [
+        "Comparison Factor",
+        "Alipay (International Version)",
+        "WeChat Pay (Weixin Pay)",
+        "Foreign Physical Card & RMB Cash"
+      ],
+      "rows": [
+        {
+          "label": "Everyday Acceptance",
+          "badge": "Where It Works",
+          "cells": [
+            "Accepted virtually everywhere: cafes, convenience stores, taxis, metro turnstiles, attraction ticket windows, and street stalls.",
+            "Accepted virtually everywhere alongside Alipay—and uniquely required by many restaurant table-ordering menus and museum WeChat mini-programs.",
+            "Foreign Visa/Mastercard POS machines work at 4–5 star hotels and major malls only. Cash (RMB) is legal tender everywhere, though small vendors often lack exact change."
+          ]
+        },
+        {
+          "label": "Supported Foreign Card Networks",
+          "badge": "Card Binding",
+          "cells": [
+            "Visa, Mastercard, JCB, Discover, Diners Club, and UnionPay International (check current Amex support inside app).",
+            "Visa, Mastercard, American Express, JCB, Discover, and Diners Club linked directly inside Services → Wallet → Bank Cards.",
+            "Physical Visa and Mastercard accepted at international hotels and airport retail; use debit cards with low ATM fees at Bank of China / ICBC ATMs if drawing cash."
+          ]
+        },
+        {
+          "label": "English Interface & Translation",
+          "badge": "Usability",
+          "cells": [
+            "Best-in-class English UI with a built-in one-tap screen translator for Chinese mini-programs (DiDi, 12306 rail, food delivery).",
+            "Clean English main menus, though many third-party restaurant mini-programs remain in Chinese (use WeChat's built-in 'Translate' menu button).",
+            "No app interface needed; keep crisp 10, 20, and 50 RMB bills rather than only 100 RMB notes if paying cash."
+          ]
+        },
+        {
+          "label": "Built-In Transit & Mini-Programs",
+          "badge": "Super-App Utility",
+          "cells": [
+            "Standout 'Transport' hub: activate metro and bus QR codes across Beijing, Xi'an, Shanghai, Guilin, and 100+ cities in seconds, plus native English DiDi mini-program.",
+            "Essential for booking timed museum tickets (such as Shaanxi History Museum or local parks) and scanning table QR menus.",
+            "Selected Beijing and Shanghai metro gates now pilot contactless foreign Visa/Mastercard tap-in, but Alipay Transport QR remains far broader nationwide."
+          ]
+        },
+        {
+          "label": "Personal P2P Transfers",
+          "badge": "Key Limitation",
+          "cells": [
+            "Foreign cards pay commercial merchant QR codes seamlessly, but cannot top up mainland wallet balance or send peer-to-peer personal transfers / red packets.",
+            "Foreign cards pay commercial merchants seamlessly, but cannot fund WeChat Balance or send personal P2P transfers to non-merchant individual accounts.",
+            "RMB cash solves the rare rural street vendor or private village driver who only holds a personal non-merchant QR code."
+          ]
+        },
+        {
+          "label": "Recommended Role in Your Kit",
+          "badge": "Strategy",
+          "cells": [
+            "Primary everyday wallet for 85% of purchases, metro gates, and DiDi rides.",
+            "Mandatory secondary wallet for restaurant ordering menus, museum booking mini-programs, and instant backup if one card triggers fraud review.",
+            "Pay hotel bills > 200 RMB directly on physical Visa/Mastercard POS (0% wallet surcharge) and carry 300–500 RMB emergency cash."
+          ]
+        }
+      ]
+    },
+    "secondaryTable": {
+      "id": "limits-and-fees",
+      "eyebrow": "Transparent Cost Rules",
+      "heading": "International Card Limits & Fee Breakdown (Alipay & WeChat Pay)",
+      "intro": "Both Alipay and WeChat Pay publish standardized fee tiers for overseas cards, while your home bank independently determines whether your card charges a foreign transaction fee:",
+      "headers": [
+        "Fee / Limit Category",
+        "Alipay International Policy",
+        "WeChat Pay International Policy",
+        "Practical Traveler Optimization"
+      ],
+      "rows": [
+        {
+          "label": "Transactions ≤ 200 RMB (~$28 USD)",
+          "badge": "0% Platform Fee",
+          "cells": [
+            "0% platform surcharge (fee completely waived). Billed directly to your linked foreign card in RMB or card currency.",
+            "0% platform surcharge (fee completely waived) on eligible merchant transactions up to 200 RMB.",
+            "Covers almost all meals, coffees, metro rides, DiDi trips, and souvenir stalls. Link a 0% foreign-transaction-fee Visa or Mastercard to pay true mid-market rates."
+          ]
+        },
+        {
+          "label": "Transactions > 200 RMB (~$28+ USD)",
+          "badge": "3% Platform Fee",
+          "cells": [
+            "3% international card fee charged on the full transaction amount (displayed clearly on screen before you confirm PIN/Face ID).",
+            "3% international card fee charged on the full single transaction above 200 RMB (shown transparently before confirmation).",
+            "For hotels, high-end dinners, or retail over 200 RMB, ask to tap your physical Visa/Mastercard on a POS terminal instead—or pay online via Trip.com—to skip the 3% wallet fee."
+          ]
+        },
+        {
+          "label": "Single-Transaction Cap",
+          "badge": "Verified Passport",
+          "cells": [
+            "Up to ~6,500 RMB (approx. $900 USD) per single payment once real-name passport verification is approved.",
+            "Up to ~6,000–6,500 RMB (approx. $850–$900 USD) per single transaction after completing passport identity verification.",
+            "Complete passport verification before departure—unverified accounts face strict blocks or early declines on mid-size purchases."
+          ]
+        },
+        {
+          "label": "Annual Cumulative Spending Cap",
+          "badge": "Full ID Tier",
+          "cells": [
+            "Up to $50,000 USD equivalent (~350,000 RMB) per calendar year for passport-verified overseas users.",
+            "Up to $50,000 USD equivalent (~350,000 RMB) annually once verified (unverified accounts are restricted to much lower trial caps around $2,000).",
+            "Far exceeds typical 10- to 30-day trip budgets; verify once at home so you never hit surprise cumulative blocks mid-trip."
+          ]
+        },
+        {
+          "label": "Refunds & Fee Reversals",
+          "badge": "Cancellations",
+          "cells": [
+            "If a merchant cancels or refunds a > 200 RMB order, Alipay refunds the 3% platform fee proportionally alongside the principal.",
+            "If a merchant issues a full or partial refund on a > 200 RMB charge, WeChat Pay refunds the proportional 3% surcharge automatically.",
+            "Allow 3 to 7 business days for refunds to post back to foreign card statements; currency conversion spread depends on your card issuer."
+          ]
+        },
+        {
+          "label": "Split-Payment & Group Etiquette",
+          "badge": "Smart Tip",
+          "cells": [
+            "When dining with travel companions, ordering separate itemized checks or paying your own share naturally keeps bills ≤ 200 RMB.",
+            "Same rule: separate itemized purchases stay fee-free; avoid artificial rapid-fire splitting of a single large invoice, which can trigger risk controls.",
+            "Use physical card POS for legitimate large single bills (hotels, luggage, tailor orders) rather than splitting one large receipt into multiple tiny QR scans."
+          ]
+        }
+      ],
+      "footnote": "Always select 'Charge in RMB' if a physical hotel POS terminal asks whether to bill in USD/EUR or RMB—Dynamic Currency Conversion (DCC) typically adds an unnecessary 3–5% markup."
+    },
+    "walkthroughEyebrow": "Pre-Departure Setup Checklist",
+    "walkthroughHeading": "Five Steps to Configure Alipay, WeChat Pay & Metro QR Before Flying",
+    "walkthroughIntro": "Complete steps 1 through 4 at home while you can easily receive SMS OTP codes and approve bank security prompts:",
+    "walkthroughSteps": [
+      {
+        "stepNumber": "01",
+        "title": "Install Both Apps & Register on Your Home Phone Number",
+        "timingTag": "1 Week Pre-Departure",
+        "description": "Download the official Alipay and WeChat apps from the Apple App Store or Google Play. Register with your home country code and mobile number. If WeChat asks for friend QR verification during new-account creation, complete it early using a trusted contact or SMS verification prompt.",
+        "checkpoint": "Confirm you can log in smoothly and set a 6-digit payment PIN distinct from your phone unlock code."
+      },
+      {
+        "stepNumber": "02",
+        "title": "Complete Real-Name Passport Identity Verification",
+        "timingTag": "5–7 Days Pre-Departure",
+        "description": "In Alipay, open Account → Settings → Account and Security → Identity Information and scan your physical passport photo page plus a quick selfie check. In WeChat, open Me → Services → Wallet → Identity Info and submit your passport details the same way.",
+        "checkpoint": "Approval typically finishes in 2 to 10 minutes (occasionally up to 24 hours)—do not wait until the boarding gate."
+      },
+      {
+        "stepNumber": "03",
+        "title": "Bind Two Different Foreign Cards (Visa + Mastercard)",
+        "timingTag": "3–5 Days Pre-Departure",
+        "description": "Link a primary no-foreign-transaction-fee card (such as a travel Visa) and a second card on a different network (such as Mastercard or a travel debit card like Wise/Revolut) in BOTH apps. Complete any 3-D Secure banking app prompt during linking.",
+        "checkpoint": "Inform your card issuer of your China travel dates if your bank still uses travel notices, and keep your banking app logged in for push approvals."
+      },
+      {
+        "stepNumber": "04",
+        "title": "Activate City Metro & Bus Transport QR Codes in Alipay",
+        "timingTag": "Before Landing",
+        "description": "On Alipay's home screen, tap 'Transport' (top row), tap the city selector in the upper-left corner, choose 'Beijing' (then repeat for 'Xi'an', 'Shanghai', or 'Guilin'), and tap 'Get Card' / 'Agree' to activate the free virtual metro and bus QR pass linked to your foreign card.",
+        "checkpoint": "Test opening the Transport QR offline/online—at China metro turnstiles, simply hold the glowing QR code over the scanner window on entry and exit."
+      },
+      {
+        "stepNumber": "05",
+        "title": "Master 'Merchant Scans You' vs. 'You Scan Merchant' & Run a Test",
+        "timingTag": "Arrival Airport",
+        "description": "Supermarkets, convenience stores, and cafes usually scan your screen: tap 'Pay/Receive' (Alipay) or 'Money' (WeChat) to display your dynamic barcode. Street stalls, taxis, and table menus display a printed QR sticker: tap 'Scan', enter the RMB total, verify the amount, and confirm with Face ID or PIN.",
+        "checkpoint": "Buy a 5 RMB bottle of water at your arrival airport to confirm your primary card clears cleanly with zero bank fraud holds."
+      }
+    ],
+    "fieldTipsEyebrow": "Real-World Troubleshooting",
+    "fieldTipsHeading": "How to Prevent & Fix Declined QR Payments on the Road",
+    "fieldTips": [
+      {
+        "title": "Why First-Day Declines Happen (and the 10-Second Fix)",
+        "detail": "90% of 'Payment Failed' alerts come from your home bank's automated fraud filter flagging an overseas RMB charge—not from Alipay. Keep banking app push notifications enabled, approve the security text/prompt, or switch to your bound backup Mastercard inside the payment confirmation screen."
+      },
+      {
+        "title": "Pre-Install a China eSIM Before Relying on QR Codes",
+        "detail": "Dynamic QR payment codes and metro turnstiles refresh over live internet. Landing with a pre-installed Airalo or Holafly eSIM guarantees you never get stranded at an airport metro gate waiting for public Wi-Fi SMS login."
+      },
+      {
+        "title": "Small Vendor 'Personal QR' Workaround",
+        "detail": "Almost all registered shops use commercial merchant QRs that accept foreign cards. If a tiny village snack cart only has an individual personal QR code (prompting an 'international card not supported' message), simply hand over a 10 or 20 RMB bill from your backup cash stash."
+      },
+      {
+        "title": "DiDi Rides Without Leaving Alipay",
+        "detail": "Search 'DiDi Travel' inside Alipay's mini-program bar to book English-interface metered cabs and private cars across Beijing, Xi'an, Zhangjiajie, and Guilin—fares charge automatically to your linked Visa/Mastercard with zero haggling."
+      }
+    ],
+    "disclaimer": {
+      "title": "Official Payment Platform & Card-Issuer Policy Disclaimer",
+      "authorityLabel": "Ant International (Alipay), Tencent (WeChat Pay) & Card Issuers",
+      "body": "The 200 RMB fee-waiver threshold, 3% international card surcharge above 200 RMB, single-transaction caps, annual spending limits, supported card networks, and real-name identity verification workflows are governed by Ant International (Alipay), Tencent (WeChat Pay), and Mainland Chinese financial regulations and may change without prior notice. Your home bank independently sets foreign transaction fees, FX conversion spreads, and 3-D Secure fraud checks. Always review the live fee summary displayed on your payment screen before confirming.",
+      "lastReviewed": "2026-04-15"
+    },
+    "affiliateSectionEyebrow": "Essential Payment Prerequisite",
+    "affiliateSectionHeading": "Keep Alipay & WeChat Pay Online from Minute One",
+    "affiliateSectionIntro": "Every QR payment, metro turnstile scan, and DiDi pickup relies on instant mobile data. Pre-install a China eSIM before boarding so your wallets work the second you land.",
+    "affiliatePlacements": [
+      "guide-payments-esim"
+    ],
+    "faqEyebrow": "China Payments FAQ",
+    "faqHeading": "Common Questions About Alipay & WeChat Pay for Foreigners",
+    "faqs": [
+      {
+        "question": "Can I use Alipay and WeChat Pay in China without a Chinese bank account?",
+        "answer": "Yes. International travelers can bind foreign Visa, Mastercard, JCB, Discover, and Diners Club (plus Amex on WeChat Pay) directly inside both apps using a foreign mobile number and passport verification—no Chinese bank account or local SIM card is required for everyday merchant payments."
+      },
+      {
+        "question": "When am I charged the 3% international card fee on Alipay and WeChat Pay?",
+        "answer": "Both Alipay and WeChat Pay waive their platform surcharge completely (0% fee) on single transactions of 200 RMB or less (~$28 USD). Any single QR transaction strictly over 200 RMB incurs a 3% international card fee displayed on screen before you authorize payment. Note that your home bank may still charge its own foreign transaction fee unless you link a 0% FX card."
+      },
+      {
+        "question": "Do I still need to carry any physical RMB cash in China?",
+        "answer": "Carry a modest backup stash of 300 to 500 RMB (~$40–$70 USD) in smaller denominations (10, 20, and 50 RMB notes) withdrawn from a major Chinese bank ATM upon arrival. While 95%+ of urban transactions run cleanly on Alipay and WeChat Pay, cash covers the occasional rural snack stand with a personal-only QR code or sudden phone battery/card lock issue."
+      },
+      {
+        "question": "Why should I set up both Alipay AND WeChat Pay instead of just one?",
+        "answer": "Alipay offers the cleanest English interface, simplest Transport metro QR activation, and built-in English DiDi ride hailing. However, many restaurants use WeChat-only table QR menus and several museums release timed foreign tickets via WeChat mini-programs. Having both apps verified with two separate cards also provides instant redundancy if one bank triggers a security alert."
+      },
+      {
+        "question": "How do I pay for subways and buses in Beijing and Xi'an using Alipay?",
+        "answer": "Tap 'Transport' on Alipay's home screen, switch the city selector to Beijing or Xi'an, and activate the free virtual metro/bus card once. At every station turnstile, open your Transport QR code and hold your phone 2 to 5 cm above the illuminated optical scanner when entering and again when exiting—your exact distance-based fare deducts automatically in RMB."
+      },
+      {
+        "question": "Why did my foreign card get declined when scanning a small street vendor's QR code?",
+        "answer": "There are two common causes: either your home bank blocked an unfamiliar overseas charge (check your banking app for a fraud approval prompt), or the small vendor displayed a personal transfer QR code rather than a registered commercial merchant code (international cards only pay merchant accounts). Switch to your backup card first, and if the prompt says personal transfers are unsupported, pay that vendor in RMB cash."
+      }
+    ],
+    "relatedEyebrow": "Complete Your Logistics Stack",
+    "relatedHeading": "Pair Cashless Payments with Data, Rail & Entry Planning",
+    "relatedLinks": [
+      {
+        "title": "China eSIM Comparison: Airalo vs. Holafly vs. Local SIM",
+        "category": "Logistics Guide",
+        "description": "Make sure your phone has instant 5G/4G data on arrival so Alipay and WeChat Pay scan effortlessly everywhere.",
+        "to": "/guides/china-esim-comparison/",
+        "meta": "eSIM · Data"
+      },
+      {
+        "title": "China High-Speed Rail Guide",
+        "category": "Logistics Guide",
+        "description": "Book bullet trains in English, compare seat classes, and learn passport e-gate boarding rules.",
+        "to": "/guides/china-high-speed-rail/",
+        "meta": "Rail · Booking"
+      },
+      {
+        "title": "Forbidden City 3D Diorama & Visiting Guide",
+        "category": "3D Landmark",
+        "description": "Plan your Beijing central-axis route using metro QR codes and pre-booked passport museum entry.",
+        "to": "/landmarks/forbidden-city/",
+        "meta": "Beijing · 3D Model"
+      },
+      {
+        "title": "240-Hour Visa-Free Transit Calculator",
+        "category": "Interactive Tool",
+        "description": "Verify your exact 10-day arrival-to-departure window across 57 passports and 65 entry ports.",
+        "to": "/tools/240-hour-visa-free-checker/",
+        "meta": "Visa Tool · 240h"
+      }
+    ]
+  }
+]

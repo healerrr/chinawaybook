@@ -1,13 +1,34 @@
 <script setup lang="ts">
+import { useTripStack } from '~/composables/useTripStack'
+
 const config = useRuntimeConfig()
-const currentYear = new Date().getFullYear()
+const currentYear = 2026
+const { count: tripStackCount, toggleDrawer } = useTripStack()
 
 const headerLinks = [
-  { label: 'Overview', to: '/' },
+  { label: '10-Day Route', to: '/itineraries/10-day-classic-china/' },
   { label: 'Visa Checker', to: '/tools/240-hour-visa-free-checker/' },
-  { label: 'About', to: '/about/' },
-  { label: 'Disclosure', to: '/affiliate-disclosure/' },
-  { label: 'Contact', to: '/contact/' },
+  { label: 'Rail Guide', to: '/guides/china-high-speed-rail/' },
+  { label: 'eSIMs', to: '/guides/china-esim-comparison/' },
+  { label: 'Payments', to: '/guides/alipay-wechat-pay-setup/' },
+  { label: 'Stays', to: '/stays/beijing-where-to-stay/' },
+]
+
+const landmarkLinks = [
+  { label: '10-Day Classic China Route', to: '/itineraries/10-day-classic-china/' },
+  { label: 'Forbidden City 3D Diorama', to: '/landmarks/forbidden-city/' },
+  { label: 'Terracotta Army 3D Pits', to: '/landmarks/terracotta-army/' },
+  { label: 'Zhangjiajie Wulingyuan 3D', to: '/landmarks/zhangjiajie/' },
+  { label: 'Guilin & Li River 3D Karst', to: '/landmarks/li-river/' },
+]
+
+const logisticsLinks = [
+  { label: '240-Hour Visa-Free Calculator', to: '/tools/240-hour-visa-free-checker/' },
+  { label: 'China High-Speed Rail Guide', to: '/guides/china-high-speed-rail/' },
+  { label: 'China eSIM Comparison', to: '/guides/china-esim-comparison/' },
+  { label: 'Alipay & WeChat Pay Setup', to: '/guides/alipay-wechat-pay-setup/' },
+  { label: 'Where to Stay in Beijing', to: '/stays/beijing-where-to-stay/' },
+  { label: 'Where to Stay in Xi’an', to: '/stays/xian-where-to-stay/' },
 ]
 
 const complianceLinks = [
@@ -47,17 +68,34 @@ const complianceLinks = [
           </span>
         </NuxtLink>
 
-        <nav aria-label="Primary navigation" class="flex flex-wrap items-center gap-x-5 gap-y-2 text-sm font-semibold">
-          <NuxtLink
-            v-for="link in headerLinks"
-            :key="link.to"
-            :to="link.to"
-            class="text-muted transition-colors hover:text-ink"
-            active-class="text-cinnabar"
+        <div class="flex flex-wrap items-center gap-x-5 gap-y-2">
+          <nav aria-label="Primary navigation" class="flex flex-wrap items-center gap-x-4 gap-y-2 text-sm font-semibold">
+            <NuxtLink
+              v-for="link in headerLinks"
+              :key="link.to"
+              :to="link.to"
+              class="text-muted transition-colors hover:text-ink"
+              active-class="text-cinnabar"
+            >
+              {{ link.label }}
+            </NuxtLink>
+          </nav>
+
+          <button
+            type="button"
+            class="inline-flex items-center gap-2 rounded-md border border-border-strong bg-canvas px-3 py-1.5 text-xs font-bold text-ink transition-colors hover:border-teal hover:bg-teal-soft hover:text-teal"
+            aria-label="Open Your Trip Stack drawer"
+            @click="toggleDrawer"
           >
-            {{ link.label }}
-          </NuxtLink>
-        </nav>
+            <span>Trip Stack</span>
+            <span
+              class="inline-flex min-w-5 items-center justify-center rounded-full px-1.5 py-0.5 text-[11px] font-bold"
+              :class="tripStackCount > 0 ? 'bg-cinnabar text-white' : 'bg-surface text-teal'"
+            >
+              {{ tripStackCount }}
+            </span>
+          </button>
+        </div>
       </div>
     </header>
 
@@ -65,9 +103,11 @@ const complianceLinks = [
       <slot />
     </main>
 
+    <TripStackDrawer />
+
     <footer class="mt-16 border-t border-border bg-surface">
       <div class="mx-auto max-w-6xl px-4 py-12 sm:px-6 lg:px-8">
-        <div class="grid gap-10 md:grid-cols-3">
+        <div class="grid gap-10 sm:grid-cols-2 lg:grid-cols-4">
           <div class="space-y-3">
             <div class="flex items-center gap-2.5">
               <span
@@ -84,16 +124,42 @@ const complianceLinks = [
               An English-only spatial travel atlas presenting China’s terrain, landmark layouts, high-speed rail corridors,
               and 240-hour transit rules in a museum diorama exhibition format.
             </p>
+            <p class="text-xs leading-relaxed text-muted">
+              Always verify visa rules, port eligibility, and train timetables with official Chinese immigration and rail
+              authorities before booking.
+            </p>
           </div>
 
           <div class="space-y-3">
             <h2 class="text-xs font-bold tracking-wider text-teal uppercase">
-              Editorial Standards
+              3D Atlas &amp; Route
             </h2>
-            <p class="text-sm leading-relaxed text-muted">
-              Visa policies, port eligibility, and train timetables change periodically. Always confirm entry requirements
-              with official Chinese immigration authorities and your operating airline before travel.
-            </p>
+            <ul class="space-y-2 text-sm">
+              <li v-for="item in landmarkLinks" :key="item.to">
+                <NuxtLink
+                  :to="item.to"
+                  class="text-muted underline decoration-border underline-offset-4 transition-colors hover:text-ink hover:decoration-cinnabar"
+                >
+                  {{ item.label }}
+                </NuxtLink>
+              </li>
+            </ul>
+          </div>
+
+          <div class="space-y-3">
+            <h2 class="text-xs font-bold tracking-wider text-teal uppercase">
+              Planning Tools &amp; Stays
+            </h2>
+            <ul class="space-y-2 text-sm">
+              <li v-for="item in logisticsLinks" :key="item.to">
+                <NuxtLink
+                  :to="item.to"
+                  class="text-muted underline decoration-border underline-offset-4 transition-colors hover:text-ink hover:decoration-cinnabar"
+                >
+                  {{ item.label }}
+                </NuxtLink>
+              </li>
+            </ul>
           </div>
 
           <div class="space-y-3">

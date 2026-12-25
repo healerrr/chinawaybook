@@ -1,6 +1,10 @@
 import { describe, expect, it } from 'vitest'
 import {
+  buildArticleSchema,
+  buildBreadcrumbSchema,
   buildFaqPageSchema,
+  buildTouristAttractionSchema,
+  buildTouristTripSchema,
   buildWebPageSchema,
   normalizeCanonicalPath,
   normalizeCanonicalUrl,
@@ -49,6 +53,55 @@ describe('SEO canonical and JSON-LD helpers', () => {
     expect(Array.isArray(faq.mainEntity)).toBe(true)
     expect((faq.mainEntity as Array<{ '@type': string; name: string }>)[0]?.name).toBe(
       'When does the 240-hour clock start?',
+    )
+  })
+
+  it('builds valid TouristAttraction, TouristTrip, Article, and BreadcrumbList JSON-LD schemas', () => {
+    const attraction = buildTouristAttractionSchema({
+      siteUrl: 'https://china3dguide.com',
+      path: '/landmarks/forbidden-city',
+      name: 'Forbidden City',
+      description: 'Imperial palace museum in Beijing.',
+      imagePath: '/posters/forbidden-city.webp',
+      addressLocality: 'Beijing',
+      addressRegion: 'Beijing',
+      latitude: 39.9163,
+      longitude: 116.3972,
+    })
+    expect(attraction['@type']).toBe('TouristAttraction')
+    expect(attraction.url).toBe('https://china3dguide.com/landmarks/forbidden-city/')
+    expect(attraction.image).toBe('https://china3dguide.com/posters/forbidden-city.webp')
+
+    const trip = buildTouristTripSchema({
+      siteUrl: 'https://china3dguide.com',
+      path: '/itineraries/10-day-classic-china/',
+      name: '10-Day Classic China Route',
+      description: 'Beijing to Guilin rail itinerary.',
+      itineraryStops: [{ name: 'Beijing', description: 'Imperial axis', path: '/landmarks/forbidden-city/' }],
+    })
+    expect(trip['@type']).toBe('TouristTrip')
+    expect(trip.url).toBe('https://china3dguide.com/itineraries/10-day-classic-china/')
+
+    const article = buildArticleSchema({
+      siteUrl: 'https://china3dguide.com',
+      siteName: 'China 3D Guide',
+      path: '/guides/china-high-speed-rail/',
+      headline: 'China High-Speed Rail Guide',
+      description: 'Booking and boarding guide.',
+      datePublished: '2026-04-01',
+      dateModified: '2026-04-15',
+      section: 'Transport',
+    })
+    expect(article['@type']).toBe('Article')
+    expect(article.mainEntityOfPage).toBe('https://china3dguide.com/guides/china-high-speed-rail/')
+
+    const breadcrumb = buildBreadcrumbSchema('https://china3dguide.com', [
+      { name: 'Home', path: '/' },
+      { name: 'Forbidden City', path: '/landmarks/forbidden-city' },
+    ])
+    expect(breadcrumb['@type']).toBe('BreadcrumbList')
+    expect((breadcrumb.itemListElement as Array<{ item: string }>)[1]?.item).toBe(
+      'https://china3dguide.com/landmarks/forbidden-city/',
     )
   })
 })

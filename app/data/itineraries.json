@@ -1,0 +1,365 @@
+{
+  "version": "1.0.0",
+  "itineraries": [
+    {
+      "slug": "10-day-classic-china",
+      "dioramaId": "china-macro",
+      "path": "/itineraries/10-day-classic-china/",
+      "name": "10-Day Classic China High-Speed Rail Itinerary",
+      "shortTitle": "10-Day Classic China Route",
+      "eyebrow": "Signature Corridor · 240-Hour Visa-Free Compatible · 4 Regions",
+      "region": "Beijing → Xi'an → Zhangjiajie → Guilin",
+      "heroLead": "Designed for first-time international visitors, this 10-day north-to-south corridor links China's imperial capital, ancient Silk Road vaults, subtropical sandstone pillars, and southern karst rivers—using high-speed rail and fitting cleanly inside a single 240-hour visa-free transit window.",
+      "seo": {
+        "title": "10-Day Classic China Itinerary by High-Speed Rail",
+        "description": "Plan a 10-day China high-speed rail trip across Beijing, Xi'an, Zhangjiajie, and Guilin with a 3D route diorama, daily timetable, and budget guide."
+      },
+      "quickFacts": [
+        {
+          "label": "Total Duration",
+          "value": "10 Days / 9 Nights",
+          "note": "Fits 240-hour (10-day) transit counted from 00:00 next day"
+        },
+        {
+          "label": "Corridor Spine",
+          "value": "4 Iconic Hubs",
+          "note": "Beijing (3d) → Xi'an (2d) → Zhangjiajie (2d) → Guilin/Yangshuo (3d)"
+        },
+        {
+          "label": "Primary Transit",
+          "value": "High-Speed Rail",
+          "note": "G-series bullet trains + 1 optional Xi'an–Zhangjiajie flight"
+        },
+        {
+          "label": "Mid-Range Budget",
+          "value": "$1,450 – $2,150 pp",
+          "note": "Excluding international flights; based on twin-share 4-star stays"
+        }
+      ],
+      "cameraKeyframes": [
+        {
+          "id": "chapter-beijing",
+          "label": "Beijing",
+          "dayRange": "Days 1–3",
+          "summary": "Arrive PEK/PKX, walk the Forbidden City south-to-north axis, climb the Mutianyu Great Wall, and explore Dongcheng hutongs.",
+          "hotspotId": "beijing-forbidden-city",
+          "camera": {
+            "position": [4.9, 3.6, 1.3],
+            "target": [2.25, 0.9, -1.85]
+          }
+        },
+        {
+          "id": "chapter-xian",
+          "label": "Xi'an",
+          "dayRange": "Days 4–5",
+          "summary": "Ride the 4.5-hour bullet train to Xi'an North, inspect Terracotta Army Pits 1–3 at opening, and cycle the illuminated Ming City Wall.",
+          "hotspotId": "xian-terracotta-army",
+          "camera": {
+            "position": [-4.6, 3.5, 3.1],
+            "target": [-1.85, 0.92, -0.35]
+          }
+        },
+        {
+          "id": "chapter-zhangjiajie",
+          "label": "Zhangjiajie",
+          "dayRange": "Days 6–7",
+          "summary": "Base at Wulingyuan East Gate for a 07:30 Bailong Cliff Elevator ascent to Yuanjiajie's Avatar Pillar, Tianzi Mountain, and Golden Whip Stream.",
+          "hotspotId": "zhangjiajie-wulingyuan",
+          "camera": {
+            "position": [-3, 3.6, 4.1],
+            "target": [-0.35, 1, 0.92]
+          }
+        },
+        {
+          "id": "chapter-guilin",
+          "label": "Guilin & Yangshuo",
+          "dayRange": "Days 8–10",
+          "summary": "Sail a 4-star Li River cruise past Nine Horses Cliff and the 20-RMB Xingping bend, cycle the Yulong River, and exit via Hong Kong or Guangzhou.",
+          "hotspotId": "guilin-li-river-karst",
+          "camera": {
+            "position": [3.7, 3.2, 5.5],
+            "target": [1.05, 0.72, 2.05]
+          }
+        }
+      ],
+      "chapters": [
+        {
+          "keyframeId": "chapter-beijing",
+          "dayRange": "Days 1–3",
+          "region": "Beijing · North China",
+          "title": "Imperial Axis & Mutianyu Great Wall",
+          "nights": "3 Nights",
+          "summary": "Anchor your arrival in Dongcheng or Wangfujing to tackle the Forbidden City at 08:30, take a half-day Mutianyu Great Wall excursion, and savor Peking duck in traditional hutongs.",
+          "landmarkPath": "/landmarks/forbidden-city/",
+          "landmarkLabel": "Inspect Forbidden City in 3D →",
+          "stayPath": "/stays/beijing-where-to-stay/",
+          "stayLabel": "Where to Stay in Beijing"
+        },
+        {
+          "keyframeId": "chapter-xian",
+          "dayRange": "Days 4–5",
+          "region": "Xi'an · Shaanxi",
+          "title": "Qin Dynasty Vaults & Ancient City Wall",
+          "nights": "2 Nights",
+          "summary": "Glide southwest at 300 km/h into the cradle of the Silk Road. Visit Terracotta Army Pits 1–3 plus Lishan Garden's Bronze Chariots, then bike the 13.7 km City Wall at sunset.",
+          "landmarkPath": "/landmarks/terracotta-army/",
+          "landmarkLabel": "Inspect Terracotta Army in 3D →",
+          "stayPath": "/stays/xian-where-to-stay/",
+          "stayLabel": "Where to Stay in Xi'an"
+        },
+        {
+          "keyframeId": "chapter-zhangjiajie",
+          "dayRange": "Days 6–7",
+          "region": "Zhangjiajie · Hunan",
+          "title": "Quartz-Sandstone Monoliths & Canyon Trails",
+          "nights": "2 Nights",
+          "summary": "Trade imperial brickwork for 3,000 vertical sandstone needles. Enter Wulingyuan East Gate at 07:30 for the Bailong Elevator → Yuanjiajie → Tianzi Cableway circuit and Golden Whip Stream.",
+          "landmarkPath": "/landmarks/zhangjiajie/",
+          "landmarkLabel": "Inspect Zhangjiajie in 3D →"
+        },
+        {
+          "keyframeId": "chapter-guilin",
+          "dayRange": "Days 8–10",
+          "region": "Guilin & Yangshuo · Guangxi",
+          "title": "Li River Karst Cruise & Yulong Valley",
+          "nights": "2 Nights",
+          "summary": "Conclude in southern China's limestone basin: cruise 83 km down the Li River from Zhujiang Pier to Yangshuo, cycle silent paddy lanes, and exit cleanly via Hong Kong West Kowloon or Guangzhou.",
+          "landmarkPath": "/landmarks/li-river/",
+          "landmarkLabel": "Inspect Li River in 3D →"
+        }
+      ],
+      "dailySchedule": [
+        {
+          "day": "Day 1",
+          "base": "Beijing (Night 1)",
+          "morning": "Arrive at Beijing Capital (PEK) or Daxing (PKX); clear 240-hour transit desk or standard immigration.",
+          "afternoonEvening": "Check into Dongcheng/Wangfujing hotel; light afternoon walk at Temple of Heaven and evening Qianmen / hutong dinner.",
+          "logisticsNote": "Activate pre-installed China eSIM and verify Alipay/WeChat Pay before leaving airport."
+        },
+        {
+          "day": "Day 2",
+          "base": "Beijing (Night 2)",
+          "morning": "Enter Forbidden City via Meridian Gate at 08:30; walk Three Great Halls, Inner Court & Treasure Gallery.",
+          "afternoonEvening": "Exit North Gate to climb Jingshan Park Wanchun Pavilion; evening Peking duck near Wangfujing or Houhai.",
+          "logisticsNote": "Book Forbidden City passport tickets 7 days ahead at 20:00 CST; closed Mondays."
+        },
+        {
+          "day": "Day 3",
+          "base": "Beijing (Night 3)",
+          "morning": "Early departure (07:30) to Mutianyu Great Wall; ride cable car up to Tower 14 and walk toward Tower 6.",
+          "afternoonEvening": "Toboggan descent; return to Beijing by 15:30 for Summer Palace lakeside walk or relaxed hutong coffee.",
+          "logisticsNote": "Mutianyu is far calmer than Badaling; pre-book round-trip shuttle or private car."
+        },
+        {
+          "day": "Day 4",
+          "base": "Xi'an (Night 4)",
+          "morning": "Board 09:00–10:00 G-series bullet train from Beijing West → Xi'an North (~4.5 hrs).",
+          "afternoonEvening": "Check in near South Gate (Yongningmen); golden-hour bicycle ride atop the Ming City Wall + Muslim Quarter dinner.",
+          "logisticsNote": "Arrive at Beijing West 45–60 min early for security and passport gate checks."
+        },
+        {
+          "day": "Day 5",
+          "base": "Xi'an (Night 5)",
+          "morning": "Depart 07:30 for Terracotta Army; enter Pit 1 at 08:30 opening, followed by Pit 3, Pit 2 & Lishan Bronze Chariots.",
+          "afternoonEvening": "Return to Xi'an by 14:30; visit Giant Wild Goose Pagoda plaza or Shaanxi History Museum (if pre-booked).",
+          "logisticsNote": "Keep original passport for museum scanner and free Lishan Garden shuttle."
+        },
+        {
+          "day": "Day 6",
+          "base": "Wulingyuan / Zhangjiajie (Night 6)",
+          "morning": "Morning domestic flight (XIY → DYG, ~1h 40m) OR high-speed rail connection to Zhangjiajie West (~6.5–8 hrs).",
+          "afternoonEvening": "Transfer 40 min to Wulingyuan East Gate hotel; optional afternoon walk along Golden Whip Stream or evening rest.",
+          "logisticsNote": "Morning flight saves half a day; if riding HSR, depart Xi'an North early via Chongqing or Changsha."
+        },
+        {
+          "day": "Day 7",
+          "base": "Wulingyuan / Zhangjiajie (Night 7)",
+          "morning": "Enter East Gate at 07:30; ride Bailong Cliff Elevator UP to Yuanjiajie Avatar Pillar and Natural First Bridge.",
+          "afternoonEvening": "Eco-bus across summit ridge to Tianzi Mountain Imperial Brushes; descend Tianzi Cableway by 16:30.",
+          "logisticsNote": "Book 4-day Forest Park pass + timed East Gate slot 3–5 days prior."
+        },
+        {
+          "day": "Day 8",
+          "base": "Guilin (Night 8)",
+          "morning": "Optional morning Golden Whip Stream walk (South Gate) or Tianmen Mountain downtown stop before afternoon transit.",
+          "afternoonEvening": "High-speed rail Zhangjiajie West → Guilin North/West (~5.5–6.5 hrs via Changsha South); riverside stroll by Two Rivers & Four Lakes.",
+          "logisticsNote": "Stay centrally in Guilin so the next morning's taxi to Zhujiang Pier is straightforward."
+        },
+        {
+          "day": "Day 9",
+          "base": "Yangshuo (Night 9)",
+          "morning": "08:15 arrival at Zhujiang Pier; board 09:00 4-star Li River cruise past Nine Horses Cliff & Xingping 20-RMB bend.",
+          "afternoonEvening": "Disembark Yangshuo ~13:30; transfer to quiet Yulong River boutique stay and cycle rice-paddy lanes before sunset.",
+          "logisticsNote": "Large luggage rides directly on the 4-star boat—no separate baggage courier needed."
+        },
+        {
+          "day": "Day 10",
+          "base": "Onward Third Country / Region",
+          "morning": "Silent hand-poled bamboo raft on the Yulong River or morning Xingping shoreline viewpoint walk.",
+          "afternoonEvening": "Transfer to Yangshuo Station (Xingping) or Guilin West for direct G-train to Hong Kong West Kowloon (~3h 10m) or Guangzhou South / KWL flight.",
+          "logisticsNote": "Must clear Mainland China exit control before 23:59 CST on Day 10 if using 240-hour transit."
+        }
+      ],
+      "railCorridorLegs": [
+        {
+          "leg": "Leg 1 · Beijing → Xi'an",
+          "stations": "Beijing West (北京西) → Xi'an North (西安北)",
+          "serviceAndTime": "Direct G-series Fuxing HSR · 4h 15m – 4h 40m",
+          "estFare": "515–660 CNY ($72–$92) 2nd · 824–1,060 CNY 1st",
+          "transferTip": "Hourly departures all day; Metro Line 2 links Xi'an North directly to Bell Tower and Yongningmen in 30 minutes."
+        },
+        {
+          "leg": "Leg 2 · Xi'an → Zhangjiajie",
+          "stations": "Xi'an North → Zhangjiajie West (via Chongqing or Changsha) OR Flight XIY → DYG",
+          "serviceAndTime": "1-Transfer HSR · 6h 30m – 8h 00m (or 1h 40m nonstop flight)",
+          "estFare": "520–680 CNY ($73–$95) rail · ~$80–$140 domestic flight",
+          "transferTip": "Because mountains separate Shaanxi and western Hunan, a 1h 40m flight saves 5+ hours; if choosing rail, allow a 35–45 min same-station transfer buffer."
+        },
+        {
+          "leg": "Leg 3 · Zhangjiajie → Guilin",
+          "stations": "Zhangjiajie West (张家界西) → Guilin North / West (桂林北 / 桂林西)",
+          "serviceAndTime": "Direct D/G-train (seasonal) or 1-Transfer via Changsha South / Huaihua South · 5h 30m – 6h 30m",
+          "estFare": "340–440 CNY ($48–$62) 2nd Class",
+          "transferTip": "Book same-station transfers at Changsha South (30–40 min gap) so you stay airside inside the concourse without re-clearing security."
+        },
+        {
+          "leg": "Leg 4 · Guilin / Yangshuo → Exit Hub",
+          "stations": "Guilin West / Yangshuo (Xingping) → Hong Kong West Kowloon or Guangzhou South",
+          "serviceAndTime": "Direct G-train to HK West Kowloon (~3h 10m) or Guangzhou South (~2h 10m)",
+          "estFare": "380 CNY ($53) to HK · 130–160 CNY ($18–$22) to Guangzhou",
+          "transferTip": "Hong Kong West Kowloon counts as a valid third-region exit for 240-hour visa-free transit (complete Mainland exit + HK entry inside West Kowloon terminal)."
+        }
+      ],
+      "budgetItems": [
+        {
+          "category": "Hotels (9 Nights · 4-Star Foreign-Friendly, Per Person Twin Share)",
+          "estimate": "$540 – $855 (3,850 – 6,150 CNY)",
+          "leadTime": "30–60 days ahead (free cancellation)",
+          "note": "Based on $120–$190/room/night split between two travelers across Beijing, Xi'an, Wulingyuan East Gate, Guilin & Yangshuo."
+        },
+        {
+          "category": "Intercity High-Speed Rail + 1 Optional Xi'an–Zhangjiajie Flight",
+          "estimate": "$260 – $390 (1,850 – 2,800 CNY)",
+          "leadTime": "15 days ahead for rail; 3–6 weeks for flights",
+          "note": "China Railway releases tickets exactly 15 days before departure; English partner platforms accept earlier pre-orders."
+        },
+        {
+          "category": "Major Landmark Tickets, Mountain Lifts & 4-Star Li River Cruise",
+          "estimate": "$210 – $280 (1,500 – 2,000 CNY)",
+          "leadTime": "7 days ahead (Forbidden City) · 3–5 days (Zhangjiajie & Cruise)",
+          "note": "Covers Forbidden City + galleries, Mutianyu Wall cableway, Terracotta Army, Zhangjiajie 4-day pass + lifts, and 4-star cruise."
+        },
+        {
+          "category": "Daily Meals, Street Food, Local Metro & Didi Rides",
+          "estimate": "$380 – $540 (2,700 – 3,900 CNY)",
+          "leadTime": "Pay on the ground via Alipay / WeChat Pay",
+          "note": "Covers $38–$54/day including Peking duck, Xi'an noodle feasts, local cafes, metro fares, and station transfers."
+        },
+        {
+          "category": "Pre-Installed China eSIM (10–15 Days International Routing)",
+          "estimate": "$25 – $55 (180 – 400 CNY)",
+          "leadTime": "3–7 days before departure",
+          "note": "Install QR profile on home Wi-Fi before flying so maps, Didi, and payment apps work immediately on touchdown."
+        },
+        {
+          "category": "Estimated 10-Day Mid-Range Total (Excl. International Airfare)",
+          "estimate": "$1,415 – $2,120 pp (10,080 – 15,250 CNY)",
+          "leadTime": "Solo travelers add ~$450–$750 for private rooms",
+          "note": "Actual totals vary with spring/autumn peak hotel rates and whether you upgrade to 1st Class rail seats."
+        }
+      ],
+      "disclaimer": {
+        "title": "Official 240-Hour Transit, Rail & Ticketing Verification Notice",
+        "body": "China's 240-hour visa-free transit rules, approved cross-province stay zones (including Guangxi's 12 designated cities such as Guilin/Yangshuo), China Railway high-speed timetables, and Palace Museum / national park ticket release windows are governed exclusively by Chinese immigration, railway, and scenic authorities. Always verify current eligibility with the National Immigration Administration (NIA), your airline, and official booking portals prior to travel.",
+        "officialReference": "Verify Entry Rules: National Immigration Administration (en.nia.gov.cn) & China Railway 12306"
+      },
+      "faqs": [
+        {
+          "question": "Does this entire 10-day Beijing–Xi'an–Zhangjiajie–Guilin route qualify for 240-hour visa-free transit?",
+          "answer": "Yes, for eligible passport holders flying into an approved port like Beijing (PEK/PKX) from Country A and exiting Mainland China to a different Country/Region C (such as Hong Kong via West Kowloon Rail Port, or Japan/Singapore via Guangzhou or Guilin Airport) within 240 hours counted from 00:00 the day after arrival. Beijing, Shaanxi (Xi'an), Hunan (Zhangjiajie), and Guilin/Yangshuo (designated Guangxi city) are all permitted cross-province stay areas."
+        },
+        {
+          "question": "Should I take the train or fly between Xi'an and Zhangjiajie?",
+          "answer": "A morning nonstop flight from Xi'an (XIY) to Zhangjiajie (DYG) takes about 1 hour 40 minutes and preserves most of Day 6 for settling into Wulingyuan. Taking high-speed rail requires a transfer (commonly at Chongqing or Changsha South) and takes 6.5 to 8 hours door-to-door—doable if you prefer overland travel, but noticeably longer."
+        },
+        {
+          "question": "When do China high-speed rail tickets and Forbidden City tickets go on sale?",
+          "answer": "China Railway releases train inventory exactly 15 days before departure, while Forbidden City tickets release exactly 7 days in advance at 20:00 Beijing time (CST). Set calendar reminders for both windows—especially in April, May, September, and October."
+        },
+        {
+          "question": "Can I reverse this 10-day itinerary and start from Hong Kong / Guilin northbound to Beijing?",
+          "answer": "Yes. Entering Mainland China via Hong Kong West Kowloon Station Port, riding north to Guilin/Yangshuo → Zhangjiajie → Xi'an → Beijing, and flying onward from PEK/PKX to a third country (such as South Korea, Japan, Europe, or North America) works cleanly in reverse—just remember to avoid Mondays for the Forbidden City at the end of your trip."
+        },
+        {
+          "question": "What are the best months of the year to travel this 4-region route?",
+          "answer": "Mid-April to late May and mid-September to early November provide the most comfortable balance across all four climates: crisp walking weather in Beijing and Xi'an, high mountain visibility in Zhangjiajie, and lush green karst peaks along the Li River. Avoid China's October 1–7 National Day Golden Week and May 1–5 Labor Day holiday when trains and parks hit maximum capacity."
+        }
+      ],
+      "tripStack": {
+        "path": "/itineraries/10-day-classic-china/",
+        "title": "10-Day Classic China Itinerary",
+        "category": "itinerary",
+        "region": "Beijing · Xi'an · Zhangjiajie · Guilin",
+        "summary": "North-to-south bullet train schedule, 4 station legs, mid-range budget, and 240-hour visa-free exit routing."
+      },
+      "relatedLinks": [
+        {
+          "title": "Forbidden City 3D Guide",
+          "category": "Days 1–3 · Landmark",
+          "description": "Meridian Gate approach, 7-day 20:00 CST passport booking window, and south-to-north palace axis timing.",
+          "to": "/landmarks/forbidden-city/",
+          "meta": "Beijing · 3D Diorama"
+        },
+        {
+          "title": "Terracotta Army 3D Guide",
+          "category": "Days 4–5 · Landmark",
+          "description": "Cutaway layout of Excavation Pits 1–3, Lishan Bronze Chariots shuttle, and Xi'an Lintong transit steps.",
+          "to": "/landmarks/terracotta-army/",
+          "meta": "Xi'an · 3D Diorama"
+        },
+        {
+          "title": "Zhangjiajie 3D Guide",
+          "category": "Days 6–7 · Landmark",
+          "description": "Wulingyuan East Gate strategy, Bailong Cliff Elevator vs Tianzi Cableway loop, and Golden Whip Stream.",
+          "to": "/landmarks/zhangjiajie/",
+          "meta": "Hunan · 3D Diorama"
+        },
+        {
+          "title": "Li River 3D Guide",
+          "category": "Days 8–10 · Landmark",
+          "description": "4-star Zhujiang Pier cruise vs Xingping rail shortcut, 20-RMB bend sunset, and quiet Yulong River stays.",
+          "to": "/landmarks/li-river/",
+          "meta": "Guilin & Yangshuo · 3D"
+        },
+        {
+          "title": "240-Hour Visa-Free Transit Calculator",
+          "category": "Entry Compliance Tool",
+          "description": "Confirm your passport, Beijing arrival port, and Hong Kong / third-country departure deadline down to the minute.",
+          "to": "/tools/240-hour-visa-free-checker/",
+          "meta": "57 Countries · 65 Ports"
+        },
+        {
+          "title": "China High-Speed Rail Guide",
+          "category": "Transport Guide",
+          "description": "Master 15-day ticket releases, foreign-passport e-ticket gates, seat classes, and station luggage security.",
+          "to": "/guides/china-high-speed-rail/",
+          "meta": "All 4 Corridor Legs"
+        },
+        {
+          "title": "Where to Stay in Beijing",
+          "category": "Days 1–3 · Stays",
+          "description": "Compare Dongcheng, Wangfujing, Qianmen, and Sanlitun neighborhoods by airport express and palace walking distance.",
+          "to": "/stays/beijing-where-to-stay/",
+          "meta": "3-Night Basecamp"
+        },
+        {
+          "title": "Where to Stay in Xi'an",
+          "category": "Days 4–5 · Stays",
+          "description": "Find vetted stays near South Gate (Yongningmen) and Metro Line 2 for fast Xi'an North rail and Terracotta transfers.",
+          "to": "/stays/xian-where-to-stay/",
+          "meta": "2-Night Basecamp"
+        }
+      ]
+    }
+  ]
+}

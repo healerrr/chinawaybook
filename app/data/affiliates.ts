@@ -42,9 +42,17 @@ export type AffiliatePlacementId =
   | 'visa-step1-airalo-esim'
   | 'visa-step2-trip-trains'
   | 'visa-step3-trip-hotels'
+  | 'itinerary-trains-trip'
+  | 'itinerary-hotels-trip'
+  | 'landmark-forbidden-city-hotels'
+  | 'landmark-terracotta-trains'
+  | 'landmark-terracotta-hotels'
+  | 'landmark-zhangjiajie-hotels'
+  | 'landmark-liriver-hotels'
   | 'guide-esim-airalo'
   | 'guide-esim-holafly'
   | 'guide-trains-trip'
+  | 'guide-payments-esim'
   | 'stay-beijing-trip'
   | 'stay-xian-trip'
 
@@ -138,6 +146,94 @@ export const AFFILIATE_PLACEMENTS: Record<AffiliatePlacementId, AffiliatePlaceme
     ctaLabel: 'Browse Arrival Hotels',
     badge: 'Step 3 · First Night',
   },
+  'itinerary-trains-trip': {
+    id: 'itinerary-trains-trip',
+    partner: 'trip_com',
+    category: 'trains',
+    sid: 'c3d_itinerary_10d_trains',
+    path: '/trains/china/',
+    title: 'Reserve All 4 High-Speed Rail Legs in English',
+    description:
+      'Book Beijing → Xi’an, Xi’an → Zhangjiajie, and Guilin corridor bullet trains up to 15 days ahead using your foreign passport.',
+    ctaLabel: 'Search 10-Day Rail Tickets',
+    badge: '10-Day Route · Rail',
+  },
+  'itinerary-hotels-trip': {
+    id: 'itinerary-hotels-trip',
+    partner: 'trip_com',
+    category: 'hotels',
+    sid: 'c3d_itinerary_10d_hotels',
+    path: '/hotels/',
+    query: { city: 'beijing' },
+    title: 'Compare Foreign-Friendly Hotels Along the Classic Route',
+    description:
+      'Lock in refundable rooms across Beijing, Xi’an, Wulingyuan East Gate, and Yangshuo with transparent English policies.',
+    ctaLabel: 'Browse Route Hotels',
+    badge: '10-Day Route · Stays',
+  },
+  'landmark-forbidden-city-hotels': {
+    id: 'landmark-forbidden-city-hotels',
+    partner: 'trip_com',
+    category: 'hotels',
+    sid: 'c3d_landmark_forbidden_city_hotels',
+    path: '/hotels/beijing-hotels-list-1/',
+    title: 'Stay Within Walking Distance of the Forbidden City',
+    description:
+      'Choose Dongcheng, Wangfujing, or Qianmen hotels so you reach the South Meridian Gate early without cross-city rush hour.',
+    ctaLabel: 'View Palace Area Hotels',
+    badge: 'Beijing · Central Axis',
+  },
+  'landmark-terracotta-trains': {
+    id: 'landmark-terracotta-trains',
+    partner: 'trip_com',
+    category: 'trains',
+    sid: 'c3d_landmark_terracotta_trains',
+    path: '/trains/china/',
+    query: { departure: 'beijing', arrival: 'xian' },
+    title: 'Book the 4.5-Hour Beijing to Xi’an Bullet Train',
+    description:
+      'Ride direct G-series Fuxing trains from Beijing West to Xi’an North with passport-linked electronic boarding.',
+    ctaLabel: 'Check Beijing–Xi’an Trains',
+    badge: 'Direct Bullet Train',
+  },
+  'landmark-terracotta-hotels': {
+    id: 'landmark-terracotta-hotels',
+    partner: 'trip_com',
+    category: 'hotels',
+    sid: 'c3d_landmark_terracotta_hotels',
+    path: '/hotels/xian-hotels-list-10/',
+    title: 'Stay Near Xi’an South Gate or Metro Line 2',
+    description:
+      'Base yourself near Yongningmen or Bell Tower for easy transfers to Xi’an North HSR Station and Lintong District shuttles.',
+    ctaLabel: 'Compare Xi’an Hotels',
+    badge: 'Xi’an · Basecamp',
+  },
+  'landmark-zhangjiajie-hotels': {
+    id: 'landmark-zhangjiajie-hotels',
+    partner: 'trip_com',
+    category: 'hotels',
+    sid: 'c3d_landmark_zhangjiajie_hotels',
+    path: '/hotels/',
+    query: { city: 'zhangjiajie' },
+    title: 'Book Wulingyuan East Gate Hotels for 07:30 Park Entry',
+    description:
+      'Staying within 10 minutes of the Wulingyuan Mark Gate lets you beat tour buses to the Bailong Elevator and Avatar Pillar.',
+    ctaLabel: 'Browse Wulingyuan Stays',
+    badge: 'East Gate Advantage',
+  },
+  'landmark-liriver-hotels': {
+    id: 'landmark-liriver-hotels',
+    partner: 'trip_com',
+    category: 'hotels',
+    sid: 'c3d_landmark_liriver_hotels',
+    path: '/hotels/',
+    query: { city: 'yangshuo' },
+    title: 'Compare Guilin Pier & Yangshuo Yulong River Hotels',
+    description:
+      'Pair one night in Guilin before the morning Zhujiang Pier cruise with serene karst-view boutique hotels in Yangshuo.',
+    ctaLabel: 'View Guilin & Yangshuo Stays',
+    badge: 'Karst Valley Stays',
+  },
   'guide-esim-airalo': {
     id: 'guide-esim-airalo',
     partner: 'airalo',
@@ -170,6 +266,18 @@ export const AFFILIATE_PLACEMENTS: Record<AffiliatePlacementId, AffiliatePlaceme
     description: 'Check live Fuxing & Hexie schedules, reserve 15 days ahead, and link tickets directly to your passport.',
     ctaLabel: 'Check Train Schedules',
     badge: 'Official Partner Flow',
+  },
+  'guide-payments-esim': {
+    id: 'guide-payments-esim',
+    partner: 'airalo',
+    category: 'esim',
+    sid: 'c3d_guide_payments_esim',
+    path: '/china-esim',
+    title: 'Keep Alipay & WeChat Pay Working with Pre-Installed Data',
+    description:
+      'QR code payments require a reliable mobile connection at cafes, metro turnstiles, and taxis—land connected from minute one.',
+    ctaLabel: 'Get a China eSIM First',
+    badge: 'Payment Prerequisite',
   },
   'stay-beijing-trip': {
     id: 'stay-beijing-trip',

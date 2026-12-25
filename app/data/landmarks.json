@@ -1,0 +1,956 @@
+{
+  "version": "1.0.0",
+  "landmarks": [
+    {
+      "slug": "forbidden-city",
+      "dioramaId": "forbidden-city",
+      "path": "/landmarks/forbidden-city/",
+      "name": "Forbidden City (The Palace Museum)",
+      "shortTitle": "Forbidden City 3D Guide",
+      "eyebrow": "Beijing · UNESCO World Heritage · Imperial Central Axis",
+      "region": "Beijing · North China",
+      "heroLead": "Built between 1406 and 1420 as the ceremonial heart of the Ming and Qing dynasties, the Forbidden City spans 72 hectares along a strict south-to-north axis. Inspect the spatial layout in 3D before booking your passport-linked entry slot.",
+      "seo": {
+        "title": "Forbidden City 3D Guide: Tickets, Gates & Central Axis Route",
+        "description": "Explore Beijing's Forbidden City in 3D with Meridian Gate entry tips, 7-day passport ticket booking windows, courtyard route timing, and Jingshan views."
+      },
+      "schema": {
+        "addressLocality": "Beijing",
+        "addressRegion": "Beijing",
+        "latitude": 39.9163,
+        "longitude": 116.3972,
+        "openingHours": "Tu-Su 08:30-17:00",
+        "touristType": [
+          "International cultural travelers",
+          "First-time Beijing visitors",
+          "Architecture enthusiasts"
+        ]
+      },
+      "quickFacts": [
+        {
+          "label": "Recommended Time",
+          "value": "3.5–4.5 Hours",
+          "note": "Includes Treasure Gallery + Jingshan Hill panorama"
+        },
+        {
+          "label": "Standard Entry Fee",
+          "value": "60 CNY Peak / 40 CNY Off-Peak",
+          "note": "Apr–Oct peak (~$8.50); Nov–Mar off-peak (~$5.60); Treasure Gallery +10 CNY"
+        },
+        {
+          "label": "Booking Window",
+          "value": "7 Days Ahead · 20:00 CST",
+          "note": "Real-name passport reservation required; no walk-up ticket windows"
+        },
+        {
+          "label": "Weekly Closure",
+          "value": "Closed Mondays",
+          "note": "Except designated Chinese statutory public holidays"
+        }
+      ],
+      "tables": [
+        {
+          "id": "ticketing-gates",
+          "eyebrow": "Entry Logistics",
+          "heading": "Forbidden City Ticketing, Seasonal Hours & Gate Rules",
+          "intro": "Visitor flow inside the Palace Museum is strictly one-way from south to north. Confirm seasonal cutoffs and gate roles before planning your morning transfer.",
+          "headers": [
+            "Element",
+            "Hours / Release Window",
+            "Official Price / Status",
+            "Foreign Visitor Field Note"
+          ],
+          "rows": [
+            [
+              "Peak Season Entry (Apr 1 – Oct 31)",
+              "08:30 – 17:00 (Last entry 16:00)",
+              "60 CNY (~$8.50)",
+              "Morning (08:30–12:00) and afternoon (11:00–16:00) time slots are enforced at Meridian Gate."
+            ],
+            [
+              "Off-Peak Entry (Nov 1 – Mar 31)",
+              "08:30 – 16:30 (Last entry 15:30)",
+              "40 CNY (~$5.60)",
+              "Crisp winter skies give clear sightlines across the marble plazas; dress for wind across open courtyards."
+            ],
+            [
+              "Treasure Gallery & Clock Gallery",
+              "Same seasonal museum hours",
+              "10 CNY (~$1.40) each",
+              "Add both when booking your main ticket; the Treasure Gallery contains the Nine-Dragon Wall and is far less crowded."
+            ],
+            [
+              "Meridian Gate (Wumen · South)",
+              "Entry Only",
+              "Passport scan required",
+              "Approach via Donghuamen along the eastern moat wall to avoid queuing through Tiananmen Square security if you hold no Tiananmen reservation."
+            ],
+            [
+              "Gate of Divine Prowess (Shenwumen · North)",
+              "Exit Only",
+              "Direct access to Jingshan Park",
+              "Cross the underground pedestrian passage right outside Shenwumen to climb Jingshan Hill for the golden-roof panorama."
+            ],
+            [
+              "East Glorious Gate (Donghuamen · East)",
+              "Exit Only",
+              "Fastest walk to Wangfujing",
+              "Useful alternative exit if you finish in the Treasure Gallery and want a quick walk back toward Wangfujing Metro (Line 1/8)."
+            ]
+          ],
+          "footnote": "All admissions are tied electronically to your physical passport number. Bring the original passport used during registration."
+        },
+        {
+          "id": "axis-route",
+          "eyebrow": "Spatial Pacing",
+          "heading": "South-to-North Central Axis Route & Crowd Timing",
+          "intro": "Follow this five-stage architectural progression modeled in the 3D diorama above to see both the monumental state plazas and quieter imperial residential courts.",
+          "headers": [
+            "Route Stage",
+            "Key Structures",
+            "Allow",
+            "Crowd Pattern & Photo Strategy"
+          ],
+          "rows": [
+            [
+              "1. South Approach & Inner River",
+              "Meridian Gate (Wumen), Five Golden Water Bridges, Gate of Supreme Harmony",
+              "35–45 min",
+              "Enter at 08:30 sharp; step to the far eastern or western marble bridge for clean reflections of the vermilion walls."
+            ],
+            [
+              "2. Outer Court Ceremonial Axis",
+              "Halls of Supreme, Central & Preserving Harmony on the 3-tier marble terrace",
+              "50–60 min",
+              "Peak tour groups crowd the central stairway between 10:00 and 13:30; photograph from the flanking eastern/western balustrades."
+            ],
+            [
+              "3. Inner Court Residential Quarter",
+              "Palace of Heavenly Purity, Hall of Union, Palace of Earthly Tranquility",
+              "45 min",
+              "Scale tightens from imperial state theater to intimate courtyards; branch briefly into one Western Six Palaces lane for quieter Ming woodwork."
+            ],
+            [
+              "4. Eastern Treasure Wing",
+              "Nine-Dragon Screen, Palace of Tranquil Longevity, Opera Pavilion, Jade & Gold Exhibits",
+              "50–60 min",
+              "Requires the 10 CNY add-on; spacious courtyards with shaded cypress trees make this the calmest hour of your visit."
+            ],
+            [
+              "5. Imperial Garden & Jingshan Exit",
+              "Imperial Garden, Gate of Divine Prowess exit, Jingshan Park Wanchun Pavilion (2 CNY)",
+              "45–60 min",
+              "Climb Jingshan Hill's central stone stairs (10 minutes) for the iconic north-to-south axis view over every glazed yellow roof."
+            ]
+          ]
+        }
+      ],
+      "logisticsTips": {
+        "eyebrow": "Field Logistics",
+        "heading": "Four Practical Details Foreign Visitors Commonly Miss",
+        "intro": "Most friction at the Forbidden City happens before reaching the ticket scanner rather than inside the walls.",
+        "items": [
+          {
+            "badge": "Booking",
+            "title": "Use the Official English Ticket Portal at 20:00 Beijing Time",
+            "detail": "Tickets drop exactly 7 days in advance at 20:00 CST via the Palace Museum's official English web portal (bookingticket.dpm.org.cn) and official WeChat mini-program. Have your passport number and international credit card ready 5 minutes early.",
+            "note": "Foreign passports do not need a Chinese phone number on the English web portal."
+          },
+          {
+            "badge": "Security Approach",
+            "title": "Walk Along the Donghuamen Moat If Skipping Tiananmen Square",
+            "detail": "Tiananmen Square requires its own free separate reservation and adds 20–40 minutes of security queuing. If you only booked the Forbidden City, exit Metro Line 8 at Jinyu Hutong or Line 1 at Tiananmen East, walk north to Donghuamen, and follow the scenic moat footpath west to Meridian Gate.",
+            "note": "Saves 30+ minutes during peak spring and autumn mornings."
+          },
+          {
+            "badge": "Luggage",
+            "title": "Forward-Transfer Baggage Storage Exists Between South and North Gates",
+            "detail": "The Palace Museum provides free/low-cost luggage checking at Meridian Gate with automatic transfer to the North Exit (Shenwumen), so you never need to backtrack 2 km to retrieve a daypack.",
+            "note": "Still avoid rolling suitcases—store big luggage at your hotel."
+          },
+          {
+            "badge": "Pacing",
+            "title": "Bring Water, Comfortable Shoes & Offline Translations",
+            "detail": "Expect 7–9 km of flat stone walking across the complex and Jingshan Park. Small cafes operate near the Icehouse (Bingjiao) restaurant west of the central axis and inside the eastern wing.",
+            "note": "No drones, tripods, or oversized camera gimbals are permitted through security."
+          }
+        ]
+      },
+      "affiliateSection": {
+        "eyebrow": "Where to Base Yourself",
+        "heading": "Stay Within Walking Distance of the South Axis",
+        "intro": "Staying in Dongcheng, Wangfujing, or Qianmen puts you 15–25 minutes from Meridian Gate so you can enter on the first morning slot."
+      },
+      "affiliatePlacements": [
+        "landmark-forbidden-city-hotels"
+      ],
+      "disclaimer": {
+        "title": "Official Ticketing & Hours Verification Notice",
+        "body": "Palace Museum opening hours, daily capacity caps, Monday holiday exceptions, and foreign-passport booking workflows are administered exclusively by the Palace Museum and may change without prior notice. Always verify live release schedules and security rules on the official website before locking non-refundable Beijing travel plans.",
+        "officialReference": "Official Portal: The Palace Museum English Ticketing (dpm.org.cn)"
+      },
+      "faqs": [
+        {
+          "question": "Can foreign tourists buy Forbidden City tickets at the gate on the day of visit?",
+          "answer": "No. The Palace Museum eliminated walk-up ticket booths and enforces strict daily visitor caps. Foreign visitors should reserve online 7 days ahead at 20:00 Beijing time via the official English portal (bookingticket.dpm.org.cn) using their exact passport details."
+        },
+        {
+          "question": "Do I need a separate Tiananmen Square reservation to enter the Forbidden City?",
+          "answer": "Not if you already hold a confirmed Forbidden City ticket. A Forbidden City booking allows you to approach Meridian Gate via the Donghuamen outer moat walkway—or enter through Tiananmen checkpoints on the same day—without booking a standalone Tiananmen Square slot. Check current checkpoint signage on arrival."
+        },
+        {
+          "question": "Which gate do you enter and exit the Forbidden City from?",
+          "answer": "All visitors must enter through the South Meridian Gate (Wumen). After walking north through the Outer and Inner Courts, you must exit either through the North Gate of Divine Prowess (Shenwumen, directly across from Jingshan Park) or the East Glorious Gate (Donghuamen)."
+        },
+        {
+          "question": "Is the Forbidden City open on Mondays?",
+          "answer": "No. The Forbidden City is closed every Monday for routine conservation and maintenance, except when a Monday falls within a Chinese national statutory holiday."
+        },
+        {
+          "question": "How long should I budget for the Forbidden City and Jingshan Park combined?",
+          "answer": "Plan 3.5 to 4.5 hours for a well-paced visit covering the Three Great Halls, the Inner Court, the Treasure Gallery, and a sunset or midday climb up Jingshan Park's Wanchun Pavilion directly across from the north exit."
+        }
+      ],
+      "tripStack": {
+        "path": "/landmarks/forbidden-city/",
+        "title": "Forbidden City 3D Guide",
+        "category": "landmark",
+        "region": "Beijing",
+        "summary": "South-to-north Meridian Gate route, 7-day 20:00 CST passport ticket release, and Jingshan Park panorama."
+      },
+      "relatedLinks": [
+        {
+          "title": "Where to Stay in Beijing",
+          "category": "Neighborhood Stay",
+          "description": "Compare Dongcheng, Wangfujing, Qianmen, and Sanlitun neighborhoods by metro link and morning access to Meridian Gate.",
+          "to": "/stays/beijing-where-to-stay/",
+          "meta": "Best Base for Palace Axis"
+        },
+        {
+          "title": "10-Day Classic China Itinerary",
+          "category": "3D Route Plan",
+          "description": "See how 3 days in Beijing connect seamlessly by bullet train to Xi'an, Zhangjiajie, and Guilin's Li River.",
+          "to": "/itineraries/10-day-classic-china/",
+          "meta": "Days 1–3 · Beijing"
+        },
+        {
+          "title": "China High-Speed Rail Guide",
+          "category": "Transport Guide",
+          "description": "Step-by-step passport boarding instructions for riding the 4.5-hour Beijing West to Xi'an North bullet train.",
+          "to": "/guides/china-high-speed-rail/",
+          "meta": "Beijing West → Xi'an North"
+        },
+        {
+          "title": "Terracotta Army 3D Guide",
+          "category": "Next 3D Landmark",
+          "description": "Continue south along the corridor to inspect Xi'an's three subterranean excavation vaults and Kneeling Archer gallery.",
+          "to": "/landmarks/terracotta-army/",
+          "meta": "Xi'an · Shaanxi"
+        }
+      ]
+    },
+    {
+      "slug": "terracotta-army",
+      "dioramaId": "terracotta-army",
+      "path": "/landmarks/terracotta-army/",
+      "name": "Terracotta Army (Emperor Qinshihuang's Mausoleum Site Museum)",
+      "shortTitle": "Terracotta Army 3D Guide",
+      "eyebrow": "Xi'an · Shaanxi · UNESCO World Heritage · Qin Dynasty Vaults",
+      "region": "Xi'an · Shaanxi",
+      "heroLead": "Unearthed by local farmers in 1974 roughly 40 km east of central Xi'an, the Terracotta Army guards the eastern flank of China's first emperor across three subterranean vaults. Explore the cutaway spatial layout of Pits 1, 2, and 3 in 3D before mapping your Lintong transfer.",
+      "seo": {
+        "title": "Terracotta Army 3D Guide: Pits 1–3 Layout, Tickets & Xi'an Transit",
+        "description": "Inspect Xi'an's Terracotta Army excavation pits in 3D with Pit 1–3 routing, Beijing bullet train transfers, Lintong shuttle steps, and crowd timing tips."
+      },
+      "schema": {
+        "addressLocality": "Xi'an",
+        "addressRegion": "Shaanxi",
+        "latitude": 34.3841,
+        "longitude": 109.2785,
+        "openingHours": "Mo-Su 08:30-17:00",
+        "touristType": [
+          "International history travelers",
+          "Archaeology enthusiasts",
+          "High-speed rail travelers"
+        ]
+      },
+      "quickFacts": [
+        {
+          "label": "Recommended Time",
+          "value": "3.5–4.5 Hours",
+          "note": "Includes Pits 1–3 plus Lishan Garden Bronze Chariot Museum"
+        },
+        {
+          "label": "Combined Ticket",
+          "value": "120 CNY (~$17)",
+          "note": "Single passport ticket covers Pits 1–3 + free shuttle to Lishan Garden"
+        },
+        {
+          "label": "Transfer from Xi'an",
+          "value": "55–75 Minutes",
+          "note": "Metro Line 9 to Huaqingchi + Bus 613/602, or 55-min Didi ride"
+        },
+        {
+          "label": "Peak Bottleneck",
+          "value": "10:30 – 14:30",
+          "note": "Enter at 08:30 opening or after 15:00 for clear rails in Pit 1"
+        }
+      ],
+      "tables": [
+        {
+          "id": "pits-comparison",
+          "eyebrow": "Vault Architecture",
+          "heading": "Terracotta Army Excavation Pits 1–3 & Lishan Garden Breakdown",
+          "intro": "The museum covers two separate zones joined by a free official shuttle bus. Knowing what sits inside each vault prevents rushing past the finest close-up sculptures in Pit 2 and the Bronze Chariots.",
+          "headers": [
+            "Excavation Zone",
+            "Shape & Military Role",
+            "Recommended Order & Time",
+            "Key Highlight & Viewing Tip"
+          ],
+          "rows": [
+            [
+              "Pit 1 (Main Infantry Hangar)",
+              "230 m × 62 m rectangle; ~6,000 infantry, vanguard archers & wooden chariot lanes",
+              "1st at 08:30 (or last after 15:00) · 60 min",
+              "Shoot the eastern vanguard from the front balcony immediately, then walk the much quieter north and west restoration trenches."
+            ],
+            [
+              "Pit 3 (Command Headquarters)",
+              "Compact U-shaped trench; 68 officers, guards & ceremonial four-horse chariot",
+              "2nd · 15–20 min",
+              "Smallest pit and never burned like Pits 1–2; clarifies how the entire subterranean battle formation was directed."
+            ],
+            [
+              "Pit 2 (Mixed Corps & Close-Up Cases)",
+              "L-shaped vault; kneeling archers, cavalry, war chariots & mixed infantry",
+              "3rd · 40–50 min",
+              "Contains the museum's best eye-level glass cases—inspect the intact Kneeling Archer's shoe tread, armor plates, and hair knot."
+            ],
+            [
+              "Lishan Garden & Bronze Chariots Museum",
+              "1.5 km west of the pits; Qin Shi Huang's unexcavated burial mound + half-scale bronze chariots",
+              "4th (Free museum shuttle) · 60–75 min",
+              "Included in your 120 CNY ticket; the two intricate painted bronze chariots are among the most refined metalwork artifacts in China."
+            ]
+          ],
+          "footnote": "Electric park carts inside the Terracotta entrance walk cost 5 CNY (optional; the shaded walk is ~12 minutes). Lishan Garden's optional internal cart costs 15 CNY."
+        },
+        {
+          "id": "xian-transit",
+          "eyebrow": "Getting There",
+          "heading": "Xi'an City & Beijing Rail Transfers to the Terracotta Army",
+          "intro": "The Terracotta Army lies in Lintong District northeast of central Xi'an—do not rely on unlicensed drivers outside train stations offering 'shortcuts'.",
+          "headers": [
+            "Route / Connection",
+            "Typical Duration",
+            "Estimated Cost",
+            "Practical Step-by-Step Logistics"
+          ],
+          "rows": [
+            [
+              "Beijing West → Xi'an North (G-Series HSR)",
+              "4h 15m – 4h 40m",
+              "515–660 CNY ($72–$92) 2nd Class",
+              "Hourly Fuxing bullet trains; scan your physical passport directly at automated or manual ID lanes."
+            ],
+            [
+              "Central Xi'an → Terracotta Army (Metro + Bus)",
+              "75–90 min door-to-door",
+              "8–12 CNY (~$1.50) total",
+              "Ride Metro Line 1/6 to Fangzhicheng, transfer to Line 9 to Huaqingchi (Exit C), then board Bus 613 or 602 (15 min) directly to the museum."
+            ],
+            [
+              "Central Xi'an (South Gate) → Museum (Didi / Taxi)",
+              "50–65 min",
+              "95–135 CNY (~$13–$19) one-way",
+              "Best for 2+ travelers aiming for the 08:30 opening; set destination to 'Emperor Qinshihuang's Mausoleum Site Museum Ticket Check' (秦始皇帝陵博物院)."
+            ],
+            [
+              "Xi'an North HSR Station → Museum (Direct Didi)",
+              "45–55 min",
+              "110–140 CNY (~$15–$20)",
+              "Practical if arriving on a morning bullet train; official paid luggage lockers operate near the museum visitor center."
+            ]
+          ]
+        }
+      ],
+      "logisticsTips": {
+        "eyebrow": "Field Logistics",
+        "heading": "How to Beat Tour Buses & Avoid Common Lintong Traps",
+        "intro": "A little sequencing turns an elbow-to-elbow midday crush into a spacious archaeological visit.",
+        "items": [
+          {
+            "badge": "Timing",
+            "title": "Hit Pit 1 at 08:30 Opening or Reverse the Circuit After 15:00",
+            "detail": "Large coach groups arrive between 10:00 and 14:00. Leaving central Xi'an at 07:30 lets you stand front-row along Pit 1's eastern gallery before the first tour wave finishes security.",
+            "note": "In summer peak (July–August), pre-book timed entry 5–7 days ahead."
+          },
+          {
+            "badge": "Included Value",
+            "title": "Do Not Skip the Free Shuttle to Lishan Garden & Bronze Chariots",
+            "detail": "Roughly half of visitors exit straight into the souvenir arcade after Pit 2 without realizing their 120 CNY ticket includes the free official shuttle to Qin Shi Huang's burial mound park and the Bronze Chariots Museum.",
+            "note": "Catch the shuttle near the museum exit plaza before heading back to Xi'an."
+          },
+          {
+            "badge": "Guides",
+            "title": "Use Official Museum Guides or English Audio Sets",
+            "detail": "Official licensed guides wear museum ID badges inside the ticketing plaza (around 150–200 CNY per group for English), or rent an official English audio guide (~40 CNY). Decline touts offering 'private jade factory stops' in the parking lot.",
+            "note": "Audio guides cover Pit 1–3 trench stratigraphy clearly at your own pace."
+          },
+          {
+            "badge": "Evening Pairing",
+            "title": "Pair Morning Warriors with Evening Xi'an City Wall Cycling",
+            "detail": "Finish Lintong by 14:30, return to central Xi'an for biangbiang noodles near Yongningmen, and cycle the 13.7 km Ming Dynasty City Wall at golden hour as the lanterns light up.",
+            "note": "South Gate (Yongningmen) stays open longest for evening wall walks."
+          }
+        ]
+      },
+      "affiliateSection": {
+        "eyebrow": "Rail & Basecamp",
+        "heading": "Book Your Beijing–Xi'an Bullet Train & City Wall Stay",
+        "intro": "Lock in high-speed rail seats 15 days ahead and base near Xi'an South Gate or Metro Line 2 for effortless transfers."
+      },
+      "affiliatePlacements": [
+        "landmark-terracotta-trains",
+        "landmark-terracotta-hotels"
+      ],
+      "disclaimer": {
+        "title": "Official Museum & Rail Schedule Verification Notice",
+        "body": "Terracotta Army seasonal admission cutoffs, daily ticket quotas, Lishan Garden shuttle schedules, and China Railway G-train timetables are subject to official updates during public holidays and maintenance periods. Confirm live hours on the Emperor Qinshihuang's Mausoleum Site Museum portal and official rail timetables prior to departure.",
+        "officialReference": "Official Portal: Emperor Qinshihuang's Mausoleum Site Museum (bmy.com.cn)"
+      },
+      "faqs": [
+        {
+          "question": "How far in advance should foreign visitors book Terracotta Army tickets?",
+          "answer": "During normal spring and autumn weeks, booking 2 to 5 days ahead is usually sufficient, while Chinese national holidays (May Day, October Golden Week, and July–August summer) often sell out 5 to 7 days ahead. Tickets are tied to your passport via the official museum WeChat mini-program or authorized English booking partners."
+        },
+        {
+          "question": "What is the best order to visit Pit 1, Pit 2, and Pit 3?",
+          "answer": "If you arrive right at 08:30 opening, walk straight to Pit 1 first to photograph the main infantry vanguard before coach groups crowd the rail, then continue to Pit 3 (command HQ), Pit 2 (Kneeling Archer glass displays), and finally take the free shuttle to Lishan Garden's Bronze Chariots Museum. If arriving around 11:00, visit Lishan Garden and Pits 3 and 2 first, then enter Pit 1 after 14:30."
+        },
+        {
+          "question": "Can I visit the Terracotta Army as a day trip from Beijing by bullet train?",
+          "answer": "Although a single-day round trip is technically possible via 4.5-hour bullet trains, it leaves very little margin and skips Xi'an's illuminated City Wall, Muslim Quarter, and Shaanxi History Museum. Staying 2 nights in Xi'an is strongly recommended."
+        },
+        {
+          "question": "Is the Bronze Chariots Museum included in the standard 120 CNY ticket?",
+          "answer": "Yes. The standard 120 CNY combined ticket covers Pits 1, 2, and 3, the complimentary transfer shuttle to Emperor Qinshihuang's Mausoleum Park (Lishan Garden), and entry to the Bronze Chariots Museum."
+        },
+        {
+          "question": "How do I get back to central Xi'an without using touts?",
+          "answer": "Ignore unofficial drivers near the souvenir street. Either walk to the official Bus 613/602 stop to connect to Metro Line 9 at Huaqingchi Station, or book a licensed Didi directly inside Alipay from the designated pickup parking area."
+        }
+      ],
+      "tripStack": {
+        "path": "/landmarks/terracotta-army/",
+        "title": "Terracotta Army 3D Guide",
+        "category": "landmark",
+        "region": "Xi'an · Shaanxi",
+        "summary": "Cutaway layout of Pits 1–3, Lishan Bronze Chariots shuttle, and Beijing–Xi'an bullet train logistics."
+      },
+      "relatedLinks": [
+        {
+          "title": "Where to Stay in Xi'an",
+          "category": "Neighborhood Stay",
+          "description": "Compare Yongningmen South Gate, Bell Tower, and Qujiang hotels by Metro Line 2 access and evening street-food walks.",
+          "to": "/stays/xian-where-to-stay/",
+          "meta": "Best Base for Xi'an"
+        },
+        {
+          "title": "10-Day Classic China Itinerary",
+          "category": "3D Route Plan",
+          "description": "Fit Xi'an cleanly into Days 4–5 between Beijing's imperial landmarks and Zhangjiajie's sandstone cliffs.",
+          "to": "/itineraries/10-day-classic-china/",
+          "meta": "Days 4–5 · Xi'an"
+        },
+        {
+          "title": "China High-Speed Rail Guide",
+          "category": "Transport Guide",
+          "description": "Master Xi'an North HSR station navigation, 15-day booking windows, and luggage rules for foreign travelers.",
+          "to": "/guides/china-high-speed-rail/",
+          "meta": "Station & E-Ticket Guide"
+        },
+        {
+          "title": "Zhangjiajie 3D Guide",
+          "category": "Next 3D Landmark",
+          "description": "Continue south into Hunan Province to explore Wulingyuan's quartz-sandstone pillars and the Bailong Cliff Elevator.",
+          "to": "/landmarks/zhangjiajie/",
+          "meta": "Zhangjiajie · Hunan"
+        }
+      ]
+    },
+    {
+      "slug": "zhangjiajie",
+      "dioramaId": "zhangjiajie",
+      "path": "/landmarks/zhangjiajie/",
+      "name": "Zhangjiajie National Forest Park (Wulingyuan)",
+      "shortTitle": "Zhangjiajie 3D Guide",
+      "eyebrow": "Zhangjiajie · Hunan · UNESCO Global Geopark · Quartz-Sandstone Pillars",
+      "region": "Zhangjiajie · Hunan",
+      "heroLead": "Over 3,000 vertical Devonian quartz-sandstone spires rise sheer from subtropical canyons inside Wulingyuan Scenic Area. Because the park spans two dramatic elevation tiers—the upper cliff plateaus and the shaded valley floor—inspecting the 3D relief makes gate selection and lift routing immediately clear.",
+      "seo": {
+        "title": "Zhangjiajie National Forest Park 3D Guide: Gates, Lifts & Trails",
+        "description": "Navigate Zhangjiajie Wulingyuan's sandstone pillars in 3D with East Gate entry timing, Bailong Elevator vs cableway loops, ticket zones, and trail tips."
+      },
+      "schema": {
+        "addressLocality": "Zhangjiajie",
+        "addressRegion": "Hunan",
+        "latitude": 29.3497,
+        "longitude": 110.4792,
+        "openingHours": "Mo-Su 07:00-17:00",
+        "touristType": [
+          "International nature travelers",
+          "Scenic hikers",
+          "Landscape photographers"
+        ]
+      },
+      "quickFacts": [
+        {
+          "label": "Recommended Time",
+          "value": "2 Full Days",
+          "note": "Day 1 upper rim (Yuanjiajie + Tianzi); Day 2 valley floor + Huangshizhai"
+        },
+        {
+          "label": "4-Day Park Pass",
+          "value": "227 CNY (~$32)",
+          "note": "Includes 4 consecutive days of entry + all internal eco-shuttle buses"
+        },
+        {
+          "label": "Best Base Gate",
+          "value": "East Gate (Wulingyuan)",
+          "note": "Fastest access to Bailong Elevator, Tianzi Cableway & Ten-Mile Gallery"
+        },
+        {
+          "label": "Vertical Lifts",
+          "value": "65–76 CNY / Ride",
+          "note": "Bailong Elevator (65 CNY) & Tianzi Cableway (72 CNY) sold separately or via multi-ride pass"
+        }
+      ],
+      "tables": [
+        {
+          "id": "gates-lifts",
+          "eyebrow": "Gates & Vertical Transit",
+          "heading": "Zhangjiajie Park Gates, Tickets & Lift Fare Comparison",
+          "intro": "First-time visitors frequently confuse Zhangjiajie city center (Tianmen Mountain) with Wulingyuan Town (National Forest Park, 40 minutes north). Choose the right gate and vertical lift pairing to save hours of queuing.",
+          "headers": [
+            "Gate or Lift",
+            "Role in Park Network",
+            "Typical Official Fare",
+            "Queue & Entry Strategy"
+          ],
+          "rows": [
+            [
+              "4-Day Forest Park Pass (Peak Mar–Nov)",
+              "Unlimited entry across all 5 gates + internal park eco-buses",
+              "227 CNY (~$32) · Off-peak ~147 CNY",
+              "Register your passport + selected entry gate and hourly slot; facial recognition speeds re-entry on Days 2–4."
+            ],
+            [
+              "East Gate (Wulingyuan Mark Gate)",
+              "Primary hub for Yuanjiajie, Bailong Elevator & Tianzi Cableway",
+              "Included in 4-day pass",
+              "Stay within walking distance in Wulingyuan Town; queue by 07:15–07:30 to beat coach groups."
+            ],
+            [
+              "South Gate (Forest Park Gate)",
+              "Direct access to Golden Whip Stream valley & Huangshizhai Cableway",
+              "Included in 4-day pass",
+              "Quieter morning entry on Day 2 (25 min taxi from Wulingyuan Town); ideal for the flat canyon walk."
+            ],
+            [
+              "Bailong Cliff Elevator (326 m)",
+              "90-second glass vertical ascent from valley floor to Yuanjiajie rim",
+              "65 CNY (~$9) one-way",
+              "Ride UP before 08:30; afternoon descent queues can exceed 60–90 minutes in peak season."
+            ],
+            [
+              "Tianzi Mountain Cableway",
+              "Scenic 7-minute ridge gondola linking Tianzi plateau to East Gate eco-buses",
+              "72 CNY (~$10) one-way",
+              "Pair Bailong UP + Tianzi Cableway DOWN to complete an efficient clockwise upper-rim loop without backtracking."
+            ],
+            [
+              "Multi-Ride Lift Combo ('San Suo Yi Ti')",
+              "Unlimited 4-day rides on Bailong, Tianzi, Yangjiajie & Huangshizhai lifts",
+              "~238 CNY (~$33) add-on",
+              "Worth buying if you plan 4+ lift rides across 2–3 days or want flexibility to chase clearing fog."
+            ]
+          ],
+          "footnote": "Tianmen Mountain (Heaven's Gate & glass skywalk) is a separate scenic area in downtown Zhangjiajie near Zhangjiajie West HSR Station and requires its own ~278 CNY ticket."
+        },
+        {
+          "id": "two-day-loops",
+          "eyebrow": "Spatial Circuits",
+          "heading": "2-Day Anti-Crowd Route: Upper Sandstone Rim vs Canyon Floor",
+          "intro": "Splitting Zhangjiajie into an Upper Rim Day and a Canyon Floor Day maximizes elevation contrast while avoiding the worst afternoon lift bottlenecks.",
+          "headers": [
+            "Segment",
+            "Route Flow & Highlights",
+            "Duration & Effort",
+            "Best Timing & Visibility Tip"
+          ],
+          "rows": [
+            [
+              "Day 1 Morning · Yuanjiajie Rim",
+              "East Gate → Eco-bus → Bailong Elevator UP → Avatar Hallelujah Column → First Bridge Under Heaven",
+              "3–3.5 hrs · Easy flat cliff boardwalk (2 km)",
+              "Enter 07:30 sharp; early morning mist lifting around the quartz needles creates dramatic side-lit depth."
+            ],
+            [
+              "Day 1 Afternoon · Tianzi Plateau",
+              "Yuanjiajie shuttle (45 min) → Yangjiajie optional overlook → Tianzi Imperial Brushes → Tianzi Cableway DOWN",
+              "3.5–4 hrs · Easy/moderate stepped overlooks",
+              "Descend via Tianzi Cableway by 16:00–16:30; eco-buses run continuously back to East Gate."
+            ],
+            [
+              "Day 2 Morning · Golden Whip Stream",
+              "South Gate → 5.7 km shaded riverside walk under sheer monoliths → Shuiraosimen shuttle stop",
+              "2.5–3 hrs · Flat paved trail",
+              "Keep all food zipped inside backpacks—wild macaques watch for open plastic bags and water bottles."
+            ],
+            [
+              "Day 2 Afternoon · Huangshizhai or Ten-Mile Gallery",
+              "Option A: Huangshizhai Cableway 360° summit loop · Option B: Ten-Mile Gallery valley footpath (east side)",
+              "2.5–3 hrs · Moderate (Huangshizhai) / Easy (Gallery)",
+              "Skip the tourist mini-train in Ten-Mile Gallery—the flat 2.5 km walkway beside it is far calmer and better for photos."
+            ]
+          ]
+        }
+      ],
+      "logisticsTips": {
+        "eyebrow": "Field Logistics",
+        "heading": "Essential Wulingyuan Planning Notes for Foreign Visitors",
+        "intro": "Mountain weather, multi-gate geography, and rail transfers make smart preparation pay off doubly in Hunan.",
+        "items": [
+          {
+            "badge": "Basecamp",
+            "title": "Sleep in Wulingyuan Town (East Gate), Not Downtown Zhangjiajie",
+            "detail": "Downtown Zhangjiajie (Yongding District) sits right next to Tianmen Mountain and Zhangjiajie West HSR Station, but it is a 40-minute drive from the National Forest Park. Stay 2 nights near Wulingyuan East Gate for 07:30 Forest Park access, and only stop downtown if adding Tianmen Mountain before your onward train.",
+            "note": "Didi from Zhangjiajie West HSR Station to Wulingyuan East Gate takes ~40 min (~70–95 CNY)."
+          },
+          {
+            "badge": "Weather",
+            "title": "Expect Rapid Mountain Fog and Carry a Packable Rain Shell",
+            "detail": "Wulingyuan's subtropical microclimate shifts quickly: zero-visibility cloud decks can clear into sunlit floating peaks within 20 minutes. Keep a lightweight waterproof shell and grippy sneakers year-round.",
+            "note": "Never cancel a park day on a cloudy forecast—post-rain cloud seas are Zhangjiajie's signature sight."
+          },
+          {
+            "badge": "240-Hour Transit",
+            "title": "All of Hunan Province Is Covered Under 240-Hour Visa-Free Transit",
+            "detail": "Eligible 240-hour visa-free transit travelers may travel overland by high-speed rail or domestic flight across Hunan Province—including Zhangjiajie—and continue directly south to Guilin's designated Guangxi zone.",
+            "note": "Confirm your overall entry/exit port combination in our 240-Hour Visa-Free Calculator."
+          },
+          {
+            "badge": "Navigation",
+            "title": "Screenshot Bilingual Eco-Bus Stop Names Before Boarding",
+            "detail": "Park eco-buses are free and well-organized, but platform signs prioritize Chinese characters. Save names for Yuanjiajie (袁家界), Tianzi Mountain (天子山), Bailong Elevator (百龙天梯), and East Gate (武陵源标志门).",
+            "note": "Show the Chinese stop name to bus dispatchers—they swiftly point you to the exact queue lane."
+          }
+        ]
+      },
+      "affiliateSection": {
+        "eyebrow": "East Gate Stays",
+        "heading": "Stay Steps From the Wulingyuan East Gate",
+        "intro": "Booking a hotel within a 10-minute walk of Wulingyuan Mark Gate eliminates morning transfers and puts you on the first Bailong Elevator ascent."
+      },
+      "affiliatePlacements": [
+        "landmark-zhangjiajie-hotels"
+      ],
+      "disclaimer": {
+        "title": "Official Park Ticketing, Lift & Weather Notice",
+        "body": "Zhangjiajie National Forest Park ticket tiers, multi-ride lift bundles, timed-entry gate quotas, and cableway weather closures are managed by the Wulingyuan Scenic Area Administration. High winds, lightning, or winter ice may temporarily suspend upper-rim cableways or the Bailong Elevator—always verify same-day operating status locally.",
+        "officialReference": "Official Reference: Wulingyuan Scenic Area / Zhangjiajie National Forest Park Administration"
+      },
+      "faqs": [
+        {
+          "question": "Which Zhangjiajie park gate should I stay near?",
+          "answer": "Stay near the East Gate (Wulingyuan Mark Gate) in Wulingyuan Town. It offers the shortest eco-bus rides to both the Bailong Cliff Elevator and Tianzi Mountain Cableway, plus the widest selection of foreign-friendly hotels and restaurants."
+        },
+        {
+          "question": "Is the Bailong Cliff Elevator included in the 227 CNY Zhangjiajie National Forest Park ticket?",
+          "answer": "No. The 227 CNY 4-day park pass includes admission and all internal eco-shuttle buses, but vertical lifts—including the Bailong Cliff Elevator (65 CNY one-way) and Tianzi Mountain Cableway (72 CNY one-way)—are paid separately or via the 4-day multi-ride lift combo."
+        },
+        {
+          "question": "How do I get from Zhangjiajie West High-Speed Rail Station to Wulingyuan East Gate?",
+          "answer": "Take a licensed taxi or Didi straight from Zhangjiajie West Station to your Wulingyuan East Gate hotel (roughly 35–45 minutes, 70–95 CNY). Frequent intercity shuttle buses (~13–15 CNY) also connect the station transit hub to Wulingyuan Bus Station."
+        },
+        {
+          "question": "Are Tianmen Mountain and Zhangjiajie National Forest Park the same park?",
+          "answer": "No. They are two separate parks roughly 40 minutes apart. Zhangjiajie National Forest Park (Wulingyuan) contains the Avatar sandstone pillars, Bailong Elevator, and Golden Whip Stream. Tianmen Mountain rises directly behind downtown Zhangjiajie and features the 999-step Heaven's Gate arch and mountain cableway."
+        },
+        {
+          "question": "How many days do you need for Zhangjiajie National Forest Park?",
+          "answer": "Two full days inside the National Forest Park is the sweet spot for most 10-day China itineraries: Day 1 covers the upper sandstone plateaus (Yuanjiajie + Tianzi Mountain), and Day 2 explores the canyon floor along Golden Whip Stream plus Huangshizhai or Ten-Mile Gallery. Add a third half-day if visiting Tianmen Mountain."
+        }
+      ],
+      "tripStack": {
+        "path": "/landmarks/zhangjiajie/",
+        "title": "Zhangjiajie 3D Guide",
+        "category": "landmark",
+        "region": "Zhangjiajie · Hunan",
+        "summary": "Wulingyuan East Gate timing, Bailong Elevator up / Tianzi Cableway down loop, and 4-day pass logistics."
+      },
+      "relatedLinks": [
+        {
+          "title": "10-Day Classic China Itinerary",
+          "category": "3D Route Plan",
+          "description": "See how Days 6–7 in Zhangjiajie bridge central China's historical capitals with the southern Li River karst valley.",
+          "to": "/itineraries/10-day-classic-china/",
+          "meta": "Days 6–7 · Hunan"
+        },
+        {
+          "title": "China High-Speed Rail Guide",
+          "category": "Transport Guide",
+          "description": "Plan transfers through Changsha South or Huaihua South linking Zhangjiajie West with Guilin and Xi'an.",
+          "to": "/guides/china-high-speed-rail/",
+          "meta": "Zhangjiajie West HSR"
+        },
+        {
+          "title": "Li River 3D Guide",
+          "category": "Next 3D Landmark",
+          "description": "Head south to Guangxi for the 83 km Guilin-to-Yangshuo cruise, Xingping 20-RMB bend, and Yulong cycling lanes.",
+          "to": "/landmarks/li-river/",
+          "meta": "Guilin & Yangshuo"
+        },
+        {
+          "title": "Where to Stay in Xi'an",
+          "category": "Corridor Basecamp",
+          "description": "Planning north-to-south? Review the best Xi'an neighborhoods before taking the southbound connection to Zhangjiajie.",
+          "to": "/stays/xian-where-to-stay/",
+          "meta": "Previous Corridor Stop"
+        }
+      ]
+    },
+    {
+      "slug": "li-river",
+      "dioramaId": "li-river",
+      "path": "/landmarks/li-river/",
+      "name": "Li River Karst Corridor (Guilin to Yangshuo)",
+      "shortTitle": "Li River 3D Guide",
+      "eyebrow": "Guilin & Yangshuo · Guangxi · 83 km Limestone Karst Waterway",
+      "region": "Guilin & Yangshuo · Guangxi",
+      "heroLead": "Winding 83 kilometers southward from Guilin through conical tower-karst peaks to Yangshuo, the Li River defines China's classical ink-wash landscape. Inspect the S-bend valley relief in 3D to choose cleanly between the 4-star morning river cruise, the Xingping rail shortcut, and Yulong valley cycling.",
+      "seo": {
+        "title": "Li River 3D Guide: Guilin to Yangshuo Cruise, Xingping & Karst Views",
+        "description": "Explore the 83 km Li River karst valley in 3D with 4-star Zhujiang Pier cruise tips, Xingping 20-RMB viewpoints, rail vs boat options, and Yangshuo stays."
+      },
+      "schema": {
+        "addressLocality": "Guilin",
+        "addressRegion": "Guangxi",
+        "latitude": 24.9225,
+        "longitude": 110.5269,
+        "openingHours": "Mo-Su 08:30-17:00",
+        "touristType": [
+          "International scenic travelers",
+          "River cruise travelers",
+          "Slow countryside cyclists"
+        ]
+      },
+      "quickFacts": [
+        {
+          "label": "Recommended Time",
+          "value": "2–3 Days",
+          "note": "1 night Guilin (cruise start) + 1–2 nights Yangshuo / Yulong Valley"
+        },
+        {
+          "label": "4-Star Cruise Fare",
+          "value": "360–450 CNY (~$50–$63)",
+          "note": "Zhujiang Pier → Yangshuo (~4 hrs); upper-deck cabin worth the upgrade"
+        },
+        {
+          "label": "Peak Scenic Stretch",
+          "value": "Yangdi → Xingping",
+          "note": "Nine Horses Fresco Hill + 20-RMB Yellow Cloth Shoal river bend"
+        },
+        {
+          "label": "Rail Station Quirk",
+          "value": "Yangshuo Station = Xingping",
+          "note": "Located 15 min from Xingping Ancient Town, ~50 min north of Yangshuo town"
+        }
+      ],
+      "tables": [
+        {
+          "id": "transport-options",
+          "eyebrow": "River vs Rail",
+          "heading": "Guilin to Yangshuo Li River Cruise, Raft & Rail Comparison",
+          "intro": "Every option sees the Li River differently. For first-time visitors with luggage, the 4-star downstream cruise doubles as both scenic highlight and city-to-city transfer.",
+          "headers": [
+            "Option",
+            "Route & Duration",
+            "Estimated Fare",
+            "Scenery & Practical Verdict"
+          ],
+          "rows": [
+            [
+              "4-Star Official Li River Cruise",
+              "Zhujiang Pier (Guilin) → Longtoushan Pier (Yangshuo) · ~4 hrs (09:00–13:30)",
+              "360–450 CNY ($50–$63) incl. buffet lunch",
+              "Best all-round choice: quieter cabins, spacious open top viewing deck, easy luggage storage onboard, and full 83 km peak corridor."
+            ],
+            [
+              "3-Star Official Li River Cruise",
+              "Mopanshan Pier (Guilin) → Longtoushan Pier (Yangshuo) · ~4 hrs",
+              "215–260 CNY ($30–$36) incl. box meal",
+              "Same river route at lower cost, but denser seating and more crowded upper decks during tour-group season."
+            ],
+            [
+              "High-Speed Rail to Yangshuo Station (Xingping)",
+              "Guilin West / North → Yangshuo Station · 25 min (+ 15 min shuttle to Xingping)",
+              "22–30 CNY ($3–$4) + shuttle",
+              "Fastest budget alternative: skip the 4-hour boat and go straight to Xingping's 20-RMB shoreline viewpoint and bamboo raft pier."
+            ],
+            [
+              "Yangdi → Xingping Motorized Bamboo Raft",
+              "Yangdi Pier → Nine Horses / Xingping · 60–90 min (4 seats per raft)",
+              "~118–216 CNY ($16–$30) per person",
+              "Water-level perspective along the densest cliff bend, though engines are loud and luggage must be transferred separately by van."
+            ]
+          ],
+          "footnote": "Carry your physical passport for pier boarding and high-speed rail gates. Allow 45 minutes by taxi from central Guilin to Zhujiang Pier before 09:00 boarding."
+        },
+        {
+          "id": "karst-viewpoints",
+          "eyebrow": "Corridor Landmarks",
+          "heading": "Key Li River Karst Viewpoints & Yangshuo Valley Pacing",
+          "intro": "Pair the big-river cruise with quiet back-lane exploration in Xingping and the neighboring Yulong River basin.",
+          "headers": [
+            "Landmark / Zone",
+            "Access & Location",
+            "Best Light Window",
+            "Field Logistics Tip"
+          ],
+          "rows": [
+            [
+              "Zhujiang Pier Embarkation",
+              "40–45 min south of central Guilin by taxi/Didi",
+              "08:15 arrival for 09:00–09:30 sailing",
+              "Stow large suitcases on the lower deck luggage rack; claim an upper-deck standing spot once the boat clears Daxu."
+            ],
+            [
+              "Nine Horses Fresco Hill",
+              "Mid-corridor outer cliff face between Yangdi and Xingping",
+              "11:15 – 12:30 (onboard morning cruise)",
+              "Stay on the open top deck for the entire 45-minute Yangdi-to-Xingping bend—peak density hits its climax here."
+            ],
+            [
+              "Xingping 20-RMB River Bend & Laozhai Hill",
+              "15-min walk along riverside trail from Xingping Ancient Town",
+              "16:30 – Sunset (or dawn mist)",
+              "Laozhai Hill is a steep 25-minute stair scramble with sweeping aerial views; wear grippy footwear and bring a headlamp if staying past sunset."
+            ],
+            [
+              "Yulong River & Ten-Mile Gallery",
+              "15–20 min west of Yangshuo town; flat paved rural cycle lanes",
+              "07:30 – 10:30 morning calm",
+              "Unlike the motorized Li River rafts, Yulong River punting rafts are hand-poled silently by boatmen over low stone weirs."
+            ]
+          ]
+        }
+      ],
+      "logisticsTips": {
+        "eyebrow": "Field Logistics",
+        "heading": "Four Local Nuances That Make Guilin & Yangshuo Effortless",
+        "intro": "Understanding station geography and hotel neighborhoods saves hours of backtracking across Guangxi's karst countryside.",
+        "items": [
+          {
+            "badge": "Station Trap",
+            "title": "Remember That 'Yangshuo Station' Is Actually in Xingping",
+            "detail": "Yangshuo High-Speed Rail Station sits just 7 km from Xingping Ancient Town but roughly 32 km (45–55 minutes) north of Yangshuo town center. Factor in this 50-minute bus or Didi transfer when booking your onward train to Hong Kong West Kowloon or Guangzhou South.",
+            "note": "Direct tourist shuttle buses run from Yangshuo town bus terminal to Yangshuo HSR Station every 30 minutes (~20 CNY)."
+          },
+          {
+            "badge": "Where to Sleep",
+            "title": "Sleep Along the Yulong River Valley Instead of West Street",
+            "detail": "Yangshuo's historic West Street becomes loud with neon bars after dusk. Boutique guesthouses tucked along the Yulong River or Ten-Mile Gallery give you silent rice-paddy balconies with karst towers right outside your window, just a 12-minute taxi from town.",
+            "note": "Most Yulong guesthouses rent reliable bicycles (20–30 CNY/day) or e-scooters (40–60 CNY/day)."
+          },
+          {
+            "badge": "Weather & Water",
+            "title": "Heavy Summer Rains Can Pause Cruises Briefly",
+            "detail": "Between May and June, heavy Guangxi downpours occasionally raise river levels enough for maritime authorities to shorten cruise routes or pause bamboo rafts for 24 hours. Keep a refundable Yangshuo stay and check pier notices the evening prior.",
+            "note": "April–May and September–November offer the best balance of lush green peaks and calm river levels."
+          },
+          {
+            "badge": "240-Hour Exit",
+            "title": "Guilin & Yangshuo Connect Smoothly to Hong Kong for 240-Hour Transit Exit",
+            "detail": "Guilin (including Yangshuo County) is one of Guangxi's 12 approved 240-hour visa-free transit cities. Direct G-trains link Guilin West to Hong Kong West Kowloon in ~3h 10m (or via Guangzhou South), giving travelers a clean third-region exit.",
+            "note": "Confirm your cross-province route and exact exit deadline in our 240-Hour Visa-Free Calculator."
+          }
+        ]
+      },
+      "affiliateSection": {
+        "eyebrow": "Karst Valley Stays",
+        "heading": "Pair a Guilin Cruise-Prep Night with a Yangshuo River Retreat",
+        "intro": "Spend one night in central Guilin for an easy 08:15 Zhujiang Pier departure, then unwind for 1–2 nights overlooking the Yulong River karst peaks."
+      },
+      "affiliatePlacements": [
+        "landmark-liriver-hotels"
+      ],
+      "disclaimer": {
+        "title": "Official Waterway, Cruise & Transit Verification Notice",
+        "body": "Li River sightseeing boat schedules, 3-star and 4-star pier assignments, bamboo raft water-level restrictions, and cross-border rail services to Hong Kong West Kowloon are regulated by Guilin Maritime Safety authorities and China Railway. Confirm live departures and seasonal river notices 24 hours prior to boarding.",
+        "officialReference": "Official Reference: Guilin Li River Scenic Area & China Railway 12306"
+      },
+      "faqs": [
+        {
+          "question": "Is the 4-star Li River cruise worth the extra cost over the 3-star boat?",
+          "answer": "Yes for most independent travelers. Both 3-star and 4-star cruises sail the same scenic Guilin-to-Yangshuo corridor, but 4-star vessels departing Zhujiang Pier carry fewer passengers, offer cleaner upper-deck viewing space, include a hot buffet lunch instead of a boxed meal, and provide smoother luggage handling."
+        },
+        {
+          "question": "Can I take large luggage onboard the Guilin to Yangshuo Li River cruise?",
+          "answer": "Yes. Both 3-star and 4-star official cruise ships have dedicated luggage racks on the lower deck so you can treat the morning sailing as a scenic one-way transfer from your Guilin hotel straight to Yangshuo."
+        },
+        {
+          "question": "Where is the exact 20-RMB banknote viewpoint on the Li River?",
+          "answer": "The 20-yuan banknote scene (Yellow Cloth Shoal) lies just outside Xingping Ancient Town, about 15 minutes on foot upriver from Xingping pier. You see it both from the deck of the Guilin–Yangshuo cruise around midday and from the dedicated paved shoreline promenade in Xingping at sunset."
+        },
+        {
+          "question": "What is the difference between bamboo rafting on the Li River and the Yulong River?",
+          "answer": "Li River rafts between Yangdi and Xingping are fiberglass vessels powered by noisy outboard motors across a wide river channel. Yulong River rafts in Yangshuo are genuine bamboo rafts poled silently by hand past rice paddies and low stone weirs—making Yulong far more peaceful."
+        },
+        {
+          "question": "Does Yangshuo qualify under China's 240-hour visa-free transit policy?",
+          "answer": "Yes. Yangshuo County is administered under Guilin Municipality, one of the 12 designated cities in Guangxi permitted for 240-hour visa-free transit stays. Travelers can exit China via Guilin Liangjiang Airport (KWL), Guangzhou (CAN), or high-speed rail to Hong Kong West Kowloon to a third country or region."
+        }
+      ],
+      "tripStack": {
+        "path": "/landmarks/li-river/",
+        "title": "Li River 3D Guide",
+        "category": "landmark",
+        "region": "Guilin & Yangshuo · Guangxi",
+        "summary": "4-star Zhujiang Pier cruise vs Xingping rail, 20-RMB bend sunset, and silent Yulong River valley stays."
+      },
+      "relatedLinks": [
+        {
+          "title": "10-Day Classic China Itinerary",
+          "category": "3D Route Plan",
+          "description": "See how Days 8–10 in Guilin and Yangshuo conclude the north-to-south bullet train route from Beijing.",
+          "to": "/itineraries/10-day-classic-china/",
+          "meta": "Days 8–10 · Guangxi"
+        },
+        {
+          "title": "China High-Speed Rail Guide",
+          "category": "Transport Guide",
+          "description": "Navigate Guilin West, Yangshuo Station (Xingping), and direct G-trains onward to Hong Kong West Kowloon.",
+          "to": "/guides/china-high-speed-rail/",
+          "meta": "Guilin → HK / Guangzhou"
+        },
+        {
+          "title": "Zhangjiajie 3D Guide",
+          "category": "Sibling 3D Landmark",
+          "description": "Pair southern limestone karst towers with Hunan's vertical quartz-sandstone monoliths just one rail leg north.",
+          "to": "/landmarks/zhangjiajie/",
+          "meta": "Zhangjiajie · Hunan"
+        },
+        {
+          "title": "240-Hour Visa-Free Transit Calculator",
+          "category": "Entry Compliance Tool",
+          "description": "Verify your Guilin designated-city boundary and calculate your exact exit deadline via Hong Kong or Guangzhou.",
+          "to": "/tools/240-hour-visa-free-checker/",
+          "meta": "57 Countries · 24 Provinces"
+        }
+      ]
+    }
+  ]
+}
