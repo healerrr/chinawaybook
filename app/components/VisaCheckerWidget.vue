@@ -1,0 +1,552 @@
+<script setup lang="ts">
+import { computed, reactive } from 'vue'
+import {
+  VISA_RULES,
+  calculateVisaTransitEligibility,
+  getEligibleCountriesByRegion,
+  getPortsGroupedByProvince,
+  type CountryRegion,
+} from '~/utils/visa-calculator'
+
+const form = reactive({
+  passportCode: 'US',
+  originRegionCode: 'US',
+  entryPortId: 'pek',
+  onwardRegionCode: 'JP',
+  arrivalDate: '2026-05-15',
+  arrivalTime: '14:30',
+  hasConfirmedOnwardTicket: true,
+  hasValidPassport: true,
+})
+
+const regionOrder: CountryRegion[] = ['Americas', 'Europe', 'Oceania', 'Asia']
+const eligibleByRegion = getEligibleCountriesByRegion()
+const portGroups = getPortsGroupedByProvince()
+
+const transitRegionGroups = computed(() => {
+  const groups = new Map<string, typeof VISA_RULES.transitRegions>()
+  for (const region of VISA_RULES.transitRegions) {
+    const bucket = groups.get(region.group)
+    if (bucket) {
+      bucket.push(region)
+    } else {
+      groups.set(region.group, [region])
+    }
+  }
+  return Array.from(groups.entries()).map(([label, items]) => ({ label, items }))
+})
+
+const result = computed(() =>
+  calculateVisaTransitEligibility({
+    passportCode: form.passportCode,
+    entryPortId: form.entryPortId,
+    originRegionCode: form.originRegionCode,
+    onwardRegionCode: form.onwardRegionCode,
+    arrivalDate: form.arrivalDate,
+    arrivalTime: form.arrivalTime,
+    hasConfirmedOnwardTicket: form.hasConfirmedOnwardTicket,
+    hasValidPassport: form.hasValidPassport,
+  }),
+)
+
+interface ScenarioPreset {
+  id: string
+  label: string
+  note: string
+  apply: () => void
+}
+
+const presets: ScenarioPreset[] = [
+  {
+    id: 'us-pek-jp',
+    label: 'US → Beijing → Japan',
+    note: 'Classic 10-day eligible transit',
+    apply: () => {
+      form.passportCode = 'US'
+      form.originRegionCode = 'US'
+      form.entryPortId = 'pek'
+      form.onwardRegionCode = 'JP'
+      form.arrivalDate = '2026-05-15'
+      form.arrivalTime = '14:30'
+      form.hasConfirmedOnwardTicket = true
+      form.hasValidPassport = true
+    },
+  },
+  {
+    id: 'uk-pvg-hk',
+    label: 'UK → Shanghai → Hong Kong',
+    note: 'Valid third-region exit',
+    apply: () => {
+      form.passportCode = 'GB'
+      form.originRegionCode = 'GB'
+      form.entryPortId = 'pvg'
+      form.onwardRegionCode = 'HK'
+      form.arrivalDate = '2026-10-12'
+      form.arrivalTime = '06:20'
+      form.hasConfirmedOnwardTicket = true
+      form.hasValidPassport = true
+    },
+  },
+  {
+    id: 'au-wkl-sg',
+    label: 'HK → West Kowloon Rail → Singapore',
+    note: 'GBA high-speed rail port',
+    apply: () => {
+      form.passportCode = 'AU'
+      form.originRegionCode = 'HK'
+      form.entryPortId = 'wkln-rail'
+      form.onwardRegionCode = 'SG'
+      form.arrivalDate = '2026-12-28'
+      form.arrivalTime = '19:40'
+      form.hasConfirmedOnwardTicket = true
+      form.hasValidPassport = true
+    },
+  },
+  {
+    id: 'round-trip-fail',
+    label: 'US → Beijing → US (Invalid)',
+    note: 'See round-trip rejection',
+    apply: () => {
+      form.passportCode = 'US'
+      form.originRegionCode = 'US'
+      form.entryPortId = 'pek'
+      form.onwardRegionCode = 'US'
+      form.arrivalDate = '2026-05-15'
+      form.arrivalTime = '14:30'
+      form.hasConfirmedOnwardTicket = true
+      form.hasValidPassport = true
+    },
+  },
+]
+
+function swapEndpoints(): void {
+  const previousOrigin = form.originRegionCode
+  form.originRegionCode = form.onwardRegionCode
+  form.onwardRegionCode = previousOrigin
+}
+</script>
+
+<template>
+  <div class="space-y-8">
+    <section
+      aria-labelledby="calculator-heading"
+      class="exhibition-card overflow-hidden"
+    >
+      <div class="border-b border-border bg-surface-subtle/60 px-5 py-4 sm:px-6">
+        <div class="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+          <div>
+            <p class="text-xs font-bold tracking-widest text-teal uppercase">
+              Interactive Transit Eligibility &amp; Deadline Engine
+            </p>
+            <h2 id="calculator-heading" class="text-xl font-bold text-ink">
+              Check Your 240-Hour Transit Window
+            </h2>
+          </div>
+
+          <div class="flex flex-wrap gap-2" role="group" aria-label="Example transit scenarios">
+            <button
+              v-for="preset in presets"
+              :key="preset.id"
+              type="button"
+              class="rounded-md border border-border bg-surface px-2.5 py-1.5 text-xs font-semibold text-ink transition-colors hover:border-teal hover:text-teal"
+              :title="preset.note"
+              @click="preset.apply()"
+            >
+              {{ preset.label }}
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid gap-8 p-5 sm:p-6 lg:grid-cols-12">
+        <!-- Input Form -->
+        <form class="space-y-5 lg:col-span-6" @submit.prevent>
+          <div class="space-y-1.5">
+            <label for="visa-passport" class="block text-sm font-semibold text-ink">
+              1. Passport Nationality
+            </label>
+            <select
+              id="visa-passport"
+              v-model="form.passportCode"
+              class="w-full rounded-md border border-border-strong bg-surface px-3 py-2.5 text-sm text-ink focus:border-teal focus:ring-2 focus:ring-teal/20 focus:outline-none"
+            >
+              <optgroup
+                v-for="region in regionOrder"
+                :key="region"
+                :label="`Eligible · ${region} (${eligibleByRegion[region].length})`"
+              >
+                <option
+                  v-for="country in eligibleByRegion[region]"
+                  :key="country.code"
+                  :value="country.code"
+                >
+                  {{ country.name }}{{ country.note ? ` (${country.note})` : '' }}
+                </option>
+              </optgroup>
+              <optgroup label="Not on the 57-Country 240-Hour List">
+                <option
+                  v-for="option in VISA_RULES.nonEligiblePassportOptions"
+                  :key="option.code"
+                  :value="option.code"
+                >
+                  {{ option.name }} (Not Eligible for 240h TWOV)
+                </option>
+              </optgroup>
+            </select>
+          </div>
+
+          <div class="space-y-1.5">
+            <label for="visa-port" class="block text-sm font-semibold text-ink">
+              2. Approved Mainland China Port of Entry (65 Ports)
+            </label>
+            <select
+              id="visa-port"
+              v-model="form.entryPortId"
+              class="w-full rounded-md border border-border-strong bg-surface px-3 py-2.5 text-sm text-ink focus:border-teal focus:ring-2 focus:ring-teal/20 focus:outline-none"
+            >
+              <optgroup
+                v-for="group in portGroups"
+                :key="group.province.id"
+                :label="`${group.province.name} (${group.ports.length})`"
+              >
+                <option
+                  v-for="port in group.ports"
+                  :key="port.id"
+                  :value="port.id"
+                >
+                  {{ port.name }} [{{ port.code }} · {{ port.transportMode.toUpperCase() }}]
+                </option>
+              </optgroup>
+            </select>
+          </div>
+
+          <div class="grid gap-4 sm:grid-cols-2">
+            <div class="space-y-1.5">
+              <label for="visa-origin" class="block text-sm font-semibold text-ink">
+                3. Arriving Directly From (Region A)
+              </label>
+              <select
+                id="visa-origin"
+                v-model="form.originRegionCode"
+                class="w-full rounded-md border border-border-strong bg-surface px-3 py-2.5 text-sm text-ink focus:border-teal focus:ring-2 focus:ring-teal/20 focus:outline-none"
+              >
+                <optgroup
+                  v-for="group in transitRegionGroups"
+                  :key="`origin-${group.label}`"
+                  :label="group.label"
+                >
+                  <option
+                    v-for="region in group.items"
+                    :key="`origin-${region.code}`"
+                    :value="region.code"
+                  >
+                    {{ region.name }}
+                  </option>
+                </optgroup>
+              </select>
+            </div>
+
+            <div class="space-y-1.5">
+              <div class="flex items-center justify-between gap-2">
+                <label for="visa-onward" class="block text-sm font-semibold text-ink">
+                  4. Onward Third Region (Region B)
+                </label>
+                <button
+                  type="button"
+                  class="text-xs font-semibold text-teal underline decoration-border-strong underline-offset-2 hover:text-teal-hover"
+                  @click="swapEndpoints"
+                >
+                  Swap A ↔ B
+                </button>
+              </div>
+              <select
+                id="visa-onward"
+                v-model="form.onwardRegionCode"
+                class="w-full rounded-md border border-border-strong bg-surface px-3 py-2.5 text-sm text-ink focus:border-teal focus:ring-2 focus:ring-teal/20 focus:outline-none"
+              >
+                <optgroup
+                  v-for="group in transitRegionGroups"
+                  :key="`onward-${group.label}`"
+                  :label="group.label"
+                >
+                  <option
+                    v-for="region in group.items"
+                    :key="`onward-${region.code}`"
+                    :value="region.code"
+                  >
+                    {{ region.name }}
+                  </option>
+                </optgroup>
+              </select>
+            </div>
+          </div>
+
+          <div class="grid gap-4 sm:grid-cols-2">
+            <div class="space-y-1.5">
+              <label for="visa-arrival-date" class="block text-sm font-semibold text-ink">
+                5. Local Arrival Date (China CST)
+              </label>
+              <input
+                id="visa-arrival-date"
+                v-model="form.arrivalDate"
+                type="date"
+                min="2025-01-01"
+                max="2035-12-31"
+                class="w-full rounded-md border border-border-strong bg-surface px-3 py-2.5 text-sm text-ink focus:border-teal focus:ring-2 focus:ring-teal/20 focus:outline-none"
+              >
+            </div>
+
+            <div class="space-y-1.5">
+              <label for="visa-arrival-time" class="block text-sm font-semibold text-ink">
+                6. Local Arrival Time (UTC+8)
+              </label>
+              <input
+                id="visa-arrival-time"
+                v-model="form.arrivalTime"
+                type="time"
+                class="w-full rounded-md border border-border-strong bg-surface px-3 py-2.5 text-sm text-ink focus:border-teal focus:ring-2 focus:ring-teal/20 focus:outline-none"
+              >
+            </div>
+          </div>
+
+          <fieldset class="space-y-2.5 rounded-md border border-border bg-canvas/70 p-4">
+            <legend class="px-1 text-xs font-bold tracking-wider text-muted uppercase">
+              Mandatory Border Inspection Conditions
+            </legend>
+            <label class="flex items-start gap-2.5 text-sm text-ink">
+              <input
+                v-model="form.hasConfirmedOnwardTicket"
+                type="checkbox"
+                class="mt-0.5 h-4 w-4 rounded border-border-strong accent-teal"
+              >
+              <span>
+                I hold (or will book before boarding) a confirmed air, rail, or ferry ticket with a fixed date &amp; seat to
+                <strong>{{ result.routeSummary.onwardName }}</strong>.
+              </span>
+            </label>
+            <label class="flex items-start gap-2.5 text-sm text-ink">
+              <input
+                v-model="form.hasValidPassport"
+                type="checkbox"
+                class="mt-0.5 h-4 w-4 rounded border-border-strong accent-teal"
+              >
+              <span>
+                My passport has at least <strong>3 months</strong> remaining validity (6+ months recommended for airline check-in).
+              </span>
+            </label>
+          </fieldset>
+        </form>
+
+        <!-- Result Panel -->
+        <div
+          class="flex flex-col justify-between gap-5 rounded-lg border p-5 sm:p-6 lg:col-span-6"
+          :class="
+            result.eligible
+              ? 'border-teal/40 bg-teal-soft/45'
+              : 'border-cinnabar/40 bg-cinnabar-soft/60'
+          "
+          aria-live="polite"
+        >
+          <div class="space-y-5">
+            <!-- Status Header -->
+            <div class="flex flex-wrap items-center justify-between gap-2 border-b border-border pb-4">
+              <span
+                class="inline-flex items-center gap-2 rounded-full px-3 py-1 text-xs font-bold tracking-wider uppercase"
+                :class="
+                  result.eligible
+                    ? 'bg-teal text-white'
+                    : 'bg-cinnabar text-white'
+                "
+              >
+                <span class="inline-block h-2 w-2 rounded-full bg-white" aria-hidden="true" />
+                {{ result.eligible ? 'Eligible · 240-Hour Transit' : 'Does Not Qualify' }}
+              </span>
+              <span class="text-xs font-semibold text-muted">
+                Passport: {{ result.routeSummary.passportName }}
+              </span>
+            </div>
+
+            <!-- Route Corridor Strip -->
+            <div class="rounded-md border border-border bg-surface p-3.5">
+              <p class="text-[11px] font-bold tracking-wider text-muted uppercase">
+                Transit Corridor (A → Mainland China → B)
+              </p>
+              <div class="mt-2 flex flex-wrap items-center gap-2 text-sm font-bold text-ink">
+                <span class="rounded bg-canvas px-2.5 py-1">{{ result.routeSummary.originName }}</span>
+                <span class="text-teal" aria-hidden="true">→</span>
+                <span class="rounded bg-teal-soft px-2.5 py-1 text-teal">
+                  {{ result.routeSummary.entryPortCode }} · {{ result.routeSummary.entryProvinceName }}
+                </span>
+                <span class="text-teal" aria-hidden="true">→</span>
+                <span
+                  class="rounded px-2.5 py-1"
+                  :class="
+                    result.routeSummary.originCode === result.routeSummary.onwardCode
+                      ? 'bg-cinnabar-soft text-cinnabar'
+                      : 'bg-canvas text-ink'
+                  "
+                >
+                  {{ result.routeSummary.onwardName }}
+                </span>
+              </div>
+            </div>
+
+            <!-- Exact Deadline Calculation -->
+            <div
+              v-if="result.timeline"
+              class="rounded-md border border-border bg-surface p-4 shadow-xs"
+            >
+              <p class="text-xs font-bold tracking-wider uppercase" :class="result.eligible ? 'text-teal' : 'text-muted'">
+                {{ result.eligible ? 'Official Latest Departure Deadline (CST · UTC+8)' : 'Reference 240-Hour Window (If Route & Passport Qualified)' }}
+              </p>
+              <p class="mt-1 text-2xl font-bold tracking-tight text-ink sm:text-3xl">
+                {{ result.timeline.deadlineLastMinuteDisplay }}
+              </p>
+              <p class="mt-1 text-xs text-muted">
+                You must clear Mainland China exit immigration <strong>before {{ result.timeline.deadlineExactCutoffDisplay }}</strong>.
+              </p>
+
+              <dl class="mt-4 grid gap-3 border-t border-border pt-3 text-xs sm:grid-cols-2">
+                <div>
+                  <dt class="font-semibold text-muted uppercase">
+                    Arrival Timestamp
+                  </dt>
+                  <dd class="mt-0.5 font-semibold text-ink">
+                    {{ result.timeline.arrivalDisplay }}
+                  </dd>
+                </div>
+                <div>
+                  <dt class="font-semibold text-muted uppercase">
+                    240h Clock Starts (Next Day 00:00)
+                  </dt>
+                  <dd class="mt-0.5 font-semibold text-ink">
+                    {{ result.timeline.clockStartDisplay }}
+                  </dd>
+                </div>
+                <div>
+                  <dt class="font-semibold text-muted uppercase">
+                    Arrival-Day Bonus Time
+                  </dt>
+                  <dd class="mt-0.5 font-semibold text-teal">
+                    +{{ result.timeline.arrivalDayBonusFormatted }} (Not deducted from 240h)
+                  </dd>
+                </div>
+                <div>
+                  <dt class="font-semibold text-muted uppercase">
+                    Total Possible Stay
+                  </dt>
+                  <dd class="mt-0.5 font-semibold text-ink">
+                    {{ result.timeline.totalMaxStayFormatted }} (Arrival day + 10 full days)
+                  </dd>
+                </div>
+              </dl>
+            </div>
+
+            <!-- Failure Reasons -->
+            <div v-if="result.reasons.length > 0" class="space-y-2.5">
+              <p class="text-xs font-bold tracking-wider text-cinnabar uppercase">
+                Issues Blocking 240-Hour Eligibility ({{ result.reasons.length }})
+              </p>
+              <ul class="space-y-2">
+                <li
+                  v-for="reason in result.reasons"
+                  :key="reason.code"
+                  class="rounded-md border border-cinnabar/30 bg-surface p-3 text-sm"
+                >
+                  <p class="font-bold text-cinnabar">
+                    {{ reason.title }}
+                  </p>
+                  <p class="mt-1 text-xs leading-relaxed text-muted">
+                    {{ reason.detail }}
+                  </p>
+                </li>
+              </ul>
+            </div>
+
+            <!-- Stay Area & Policy Warnings -->
+            <div class="space-y-2">
+              <div class="rounded-md border border-border bg-surface/90 p-3 text-xs leading-relaxed text-muted">
+                <strong class="text-ink">Permitted Travel Zone:</strong>
+                Cross-provincial travel is permitted across all {{ result.allowedProvincesCount }} approved provincial-level regions.
+                Entry region scope ({{ result.routeSummary.entryProvinceName }}):
+                <span class="font-semibold text-ink">{{ result.routeSummary.entryProvinceAllowedAreas }}</span>.
+              </div>
+
+              <div
+                v-for="(warning, idx) in result.warnings"
+                :key="idx"
+                class="rounded-md border border-teal/30 bg-surface/90 p-3 text-xs leading-relaxed text-ink"
+              >
+                <span class="font-bold text-teal">Note:</span> {{ warning }}
+              </div>
+            </div>
+          </div>
+
+          <p class="border-t border-border pt-3 text-xs text-muted">
+            Dataset verified {{ VISA_RULES.policy.lastVerifiedDate }} · {{ VISA_RULES.policy.summaryCounts.eligibleCountries }} countries ·
+            {{ VISA_RULES.policy.summaryCounts.approvedPorts }} ports · {{ VISA_RULES.policy.summaryCounts.permittedProvinces }} provinces.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Official Verification Disclaimer (Mandatory Compliance Invariant) -->
+    <aside
+      aria-label="Official immigration verification disclaimer"
+      class="rounded-lg border border-border-strong border-l-4 border-l-cinnabar bg-surface p-5 shadow-xs"
+    >
+      <p class="text-xs font-bold tracking-widest text-cinnabar uppercase">
+        Official Verification Disclaimer
+      </p>
+      <p class="mt-2 text-sm leading-relaxed text-ink">
+        This calculator is an independent planning aid based on published National Immigration Administration (NIA) 240-hour
+        visa-free transit policies and does <strong>not</strong> constitute legal or immigration advice. Final boarding
+        clearance and entry approval remain strictly at the discretion of your operating airline (Timatic check) and Chinese
+        border inspection officers. Always confirm your exact route, passport eligibility, and port status directly with
+        <a
+          :href="VISA_RULES.policy.authorityUrl"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="font-semibold text-teal underline underline-offset-2 hover:text-teal-hover"
+        >
+          China’s National Immigration Administration (NIA)
+        </a>
+        or your nearest Chinese embassy/consulate before booking non-refundable travel.
+      </p>
+    </aside>
+
+    <!-- 3-Step Pre-Departure Affiliate Checklist -->
+    <section aria-labelledby="transit-checklist-heading" class="space-y-4">
+      <div class="space-y-1">
+        <p class="text-xs font-bold tracking-widest text-teal uppercase">
+          3-Step 240-Hour Transit Readiness Checklist
+        </p>
+        <h2 id="transit-checklist-heading" class="text-2xl font-bold text-ink">
+          Lock In Connectivity, Intercity Rail &amp; Your Arrival Night
+        </h2>
+        <p class="max-w-3xl text-sm leading-relaxed text-muted">
+          Once your transit window is confirmed, prepare these three essentials before boarding so immigration proof of lodging,
+          cross-province high-speed rail tickets, and Alipay/WeChat Pay data work smoothly from minute one.
+        </p>
+      </div>
+
+      <div class="grid gap-5 lg:grid-cols-3">
+        <AffiliateCard
+          placement-id="visa-step1-airalo-esim"
+          page-slug="240-hour-visa-free-checker"
+          :compact="true"
+        />
+        <AffiliateCard
+          placement-id="visa-step2-trip-trains"
+          page-slug="240-hour-visa-free-checker"
+          :compact="true"
+        />
+        <AffiliateCard
+          placement-id="visa-step3-trip-hotels"
+          page-slug="240-hour-visa-free-checker"
+          :compact="true"
+        />
+      </div>
+    </section>
+  </div>
+</template>

@@ -79,6 +79,7 @@ export default defineNuxtConfig({
       crawlLinks: false,
       routes: [
         '/',
+        '/tools/240-hour-visa-free-checker/',
         '/about/',
         '/contact/',
         '/privacy-policy/',

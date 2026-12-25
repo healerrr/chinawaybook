@@ -98,13 +98,15 @@ const exhibitionModules = [
     detail:
       'Explore museum-style relief terrain and architectural models for the Forbidden City, Terracotta Army, Zhangjiajie, and the Li River with zero mobile bloat.',
     status: 'Engine Active · GLB Assets Phase 3',
+    to: null as string | null,
   },
   {
     code: '02 · Entry Compliance',
     name: '240-Hour Visa-Free Transit Calculator',
     detail:
       'Check 57 eligible nationalities, 65 open ports of entry, and exact departure deadlines counted from 00:00 the day after arrival.',
-    status: 'Scheduled Phase 2',
+    status: 'Launch 240-Hour Calculator →',
+    to: '/tools/240-hour-visa-free-checker/',
   },
   {
     code: '03 · Field Logistics',
@@ -112,6 +114,7 @@ const exhibitionModules = [
     detail:
       'Compare high-speed bullet train transfers, vetted Beijing and Xi’an hotel neighborhoods, and foreign-card setup for Alipay and WeChat Pay.',
     status: 'Scheduled Phase 4',
+    to: null as string | null,
   },
 ]
 </script>
@@ -169,9 +172,18 @@ const exhibitionModules = [
               {{ item.detail }}
             </p>
           </div>
-          <p class="mt-5 border-t border-border pt-3 text-xs font-semibold text-teal">
-            {{ item.status }}
-          </p>
+          <div class="mt-5 border-t border-border pt-3 text-xs font-semibold">
+            <NuxtLink
+              v-if="item.to"
+              :to="item.to"
+              class="text-cinnabar underline decoration-border-strong underline-offset-4 transition-colors hover:text-cinnabar-hover"
+            >
+              {{ item.status }}
+            </NuxtLink>
+            <span v-else class="text-teal">
+              {{ item.status }}
+            </span>
+          </div>
         </article>
       </div>
     </section>

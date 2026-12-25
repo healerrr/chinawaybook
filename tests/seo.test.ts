@@ -1,5 +1,10 @@
 import { describe, expect, it } from 'vitest'
-import { buildWebPageSchema, normalizeCanonicalPath, normalizeCanonicalUrl } from '~/utils/seo'
+import {
+  buildFaqPageSchema,
+  buildWebPageSchema,
+  normalizeCanonicalPath,
+  normalizeCanonicalUrl,
+} from '~/utils/seo'
 
 describe('SEO canonical and JSON-LD helpers', () => {
   it('enforces consistent trailing slashes on paths and URLs', () => {
@@ -29,5 +34,21 @@ describe('SEO canonical and JSON-LD helpers', () => {
     expect(schema['@type']).toBe('AboutPage')
     expect(schema.url).toBe('https://china3dguide.com/about/')
     expect(schema.inLanguage).toBe('en')
+  })
+
+  it('builds valid FAQPage JSON-LD from question/answer items', () => {
+    const faq = buildFaqPageSchema([
+      {
+        question: 'When does the 240-hour clock start?',
+        answer: 'At 00:00 CST on the day following arrival.',
+      },
+    ])
+
+    expect(faq['@context']).toBe('https://schema.org')
+    expect(faq['@type']).toBe('FAQPage')
+    expect(Array.isArray(faq.mainEntity)).toBe(true)
+    expect((faq.mainEntity as Array<{ '@type': string; name: string }>)[0]?.name).toBe(
+      'When does the 240-hour clock start?',
+    )
   })
 })

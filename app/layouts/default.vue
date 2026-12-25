@@ -4,6 +4,7 @@ const currentYear = new Date().getFullYear()
 
 const headerLinks = [
   { label: 'Overview', to: '/' },
+  { label: 'Visa Checker', to: '/tools/240-hour-visa-free-checker/' },
   { label: 'About', to: '/about/' },
   { label: 'Disclosure', to: '/affiliate-disclosure/' },
   { label: 'Contact', to: '/contact/' },
@@ -28,7 +29,7 @@ const complianceLinks = [
     </a>
 
     <header class="border-b border-border bg-surface/95">
-      <div class="mx-auto flex max-w-6xl items-center justify-between gap-6 px-4 py-4 sm:px-6 lg:px-8">
+      <div class="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 px-4 py-4 sm:px-6 lg:px-8">
         <NuxtLink to="/" class="group flex items-center gap-3">
           <span
             class="flex h-9 w-9 items-center justify-center rounded-md bg-cinnabar text-xs font-bold tracking-wider text-white uppercase shadow-xs transition-colors group-hover:bg-cinnabar-hover"
@@ -46,7 +47,7 @@ const complianceLinks = [
           </span>
         </NuxtLink>
 
-        <nav aria-label="Primary navigation" class="flex items-center gap-5 text-sm font-semibold">
+        <nav aria-label="Primary navigation" class="flex flex-wrap items-center gap-x-5 gap-y-2 text-sm font-semibold">
           <NuxtLink
             v-for="link in headerLinks"
             :key="link.to"
