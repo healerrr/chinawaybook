@@ -1,4 +1,8 @@
-import { normalizeCanonicalUrl, type JsonLdNode } from '~/utils/seo'
+import { normalizeCanonicalUrl, resolveAbsoluteAssetUrl, type JsonLdNode } from '~/utils/seo'
+
+const DEFAULT_OG_IMAGE_PATH = '/posters/china-macro.webp'
+const DEFAULT_OG_IMAGE_ALT =
+  'China 3D Guide architectural relief diorama showing Beijing, Xi’an, Zhangjiajie, and Guilin corridors.'
 
 export interface PageSeoInput {
   title: string
@@ -6,6 +10,8 @@ export interface PageSeoInput {
   path: string
   exactTitle?: boolean
   ogType?: 'website' | 'article'
+  ogImage?: string
+  ogImageAlt?: string
   jsonLd?: JsonLdNode | JsonLdNode[]
 }
 
@@ -16,6 +22,8 @@ export function usePageSeo(input: PageSeoInput): void {
 
   const fullTitle = input.exactTitle ? input.title : `${input.title} | ${siteName}`
   const canonicalUrl = normalizeCanonicalUrl(siteUrl, input.path)
+  const ogImageUrl = resolveAbsoluteAssetUrl(siteUrl, input.ogImage || DEFAULT_OG_IMAGE_PATH)
+  const ogImageAlt = input.ogImageAlt || DEFAULT_OG_IMAGE_ALT
 
   useSeoMeta({
     title: fullTitle,
@@ -25,9 +33,15 @@ export function usePageSeo(input: PageSeoInput): void {
     ogUrl: canonicalUrl,
     ogType: input.ogType || 'website',
     ogSiteName: siteName,
+    ogImage: ogImageUrl,
+    ogImageAlt,
+    ogImageWidth: 1280,
+    ogImageHeight: 720,
     twitterCard: 'summary_large_image',
     twitterTitle: fullTitle,
     twitterDescription: input.description,
+    twitterImage: ogImageUrl,
+    twitterImageAlt: ogImageAlt,
   })
 
   const scripts = input.jsonLd

@@ -1,40 +1,76 @@
 {
-  "version": "1.0.0",
+  "version": "2.0.0",
+  "engine": "maplibre-gl",
   "budgets": {
-    "maxModelBytes": 2621440,
     "maxPosterBytes": 153600
   },
   "dioramas": [
     {
       "id": "china-macro",
-      "title": "China Classic Corridor — 3D Relief Diorama",
-      "caption": "Interactive architectural relief · Beijing → Xi'an → Zhangjiajie → Guilin high-speed rail corridor",
+      "title": "China Classic Corridor — Interactive 3D Terrain Atlas",
+      "caption": "Interactive 3D relief map · Beijing → Xi'an → Zhangjiajie → Guilin high-speed rail corridor",
       "targetRoute": "/",
-      "modelPath": "/models/china-macro.glb",
       "posterPath": "/posters/china-macro.webp",
-      "posterAlt": "Museum 3D topographic relief diorama of China showing Beijing's Forbidden City, Xi'an's Terracotta Army, Zhangjiajie sandstone pillars, and Guilin's Li River connected by a teal high-speed rail corridor",
-      "rawSizeBytes": 1139256,
-      "compressedSizeBytes": 97456,
-      "posterSizeBytes": 15532,
-      "triangleCount": 4969,
-      "compression": {
-        "geometry": "meshopt",
-        "textures": "webp",
-        "maxTextureSize": 1024
-      },
+      "posterAlt": "Interactive 3D topographic museum map of China showing Beijing's Forbidden City, Xi'an's Terracotta Army, Zhangjiajie sandstone mountains, and Guilin's Li River connected by a teal high-speed rail corridor",
+      "posterSizeBytes": 76036,
+      "terrainExaggeration": 1.8,
+      "show3DBuildings": false,
+      "minZoom": 3,
+      "maxZoom": 14,
       "budgetPass": true,
       "initialCamera": {
-        "position": [
-          6.8,
-          6.2,
-          8.6
+        "center": [
+          108.5,
+          32.8
         ],
-        "target": [
-          0.15,
-          0.45,
-          0.15
-        ]
+        "zoom": 4.05,
+        "pitch": 44,
+        "bearing": -6
       },
+      "overlays": [
+        {
+          "id": "hsr-classic-corridor",
+          "label": "High-Speed Rail Corridor",
+          "variant": "rail",
+          "curved": true,
+          "curveOffset": 0.14,
+          "coordinates": [
+            [
+              116.3908,
+              39.9159
+            ],
+            [
+              109.2732,
+              34.385
+            ],
+            [
+              110.4612,
+              29.3512
+            ],
+            [
+              110.5223,
+              24.9192
+            ]
+          ]
+        },
+        {
+          "id": "hong-kong-240h-exit",
+          "label": "240-Hour Onward Exit to Hong Kong",
+          "variant": "exit",
+          "curved": true,
+          "curveOffset": -0.14,
+          "coordinates": [
+            [
+              110.5223,
+              24.9192
+            ],
+            [
+              114.1694,
+              22.3193
+            ]
+          ]
+        }
+      ],
       "hotspots": [
         {
           "id": "beijing-forbidden-city",
@@ -44,22 +80,18 @@
           "region": "Beijing · North China",
           "summary": "Enter strictly from the South Meridian Gate and walk north across three ceremonial marble halls toward Jingshan Park's panoramic hilltop.",
           "practicalTip": "Reserve passport-linked tickets 7 days in advance at 20:00 Beijing time; the museum is closed on Mondays.",
-          "position": [
-            2.25,
-            1.48,
-            -1.85
+          "coordinates": [
+            116.3908,
+            39.9159
           ],
           "camera": {
-            "position": [
-              4.9,
-              3.6,
-              1.3
+            "center": [
+              116.3908,
+              39.9159
             ],
-            "target": [
-              2.25,
-              0.9,
-              -1.85
-            ]
+            "zoom": 9.8,
+            "pitch": 50,
+            "bearing": 10
           }
         },
         {
@@ -70,22 +102,18 @@
           "region": "Xi'an · Shaanxi",
           "summary": "Three subterranean vaults housing life-sized Qin Dynasty infantry, archers, and command chariots, linked to Beijing via a 4.5-hour bullet train.",
           "practicalTip": "Visit Pit 1 right at 08:30 opening or after 15:00 to avoid peak tour buses; allow 45 minutes by metro and shuttle from Xi'an North.",
-          "position": [
-            -1.85,
-            1.48,
-            -0.35
+          "coordinates": [
+            109.2732,
+            34.385
           ],
           "camera": {
-            "position": [
-              -4.6,
-              3.5,
-              3.1
+            "center": [
+              109.12,
+              34.35
             ],
-            "target": [
-              -1.85,
-              0.92,
-              -0.35
-            ]
+            "zoom": 9.2,
+            "pitch": 52,
+            "bearing": -14
           }
         },
         {
@@ -96,22 +124,18 @@
           "region": "Zhangjiajie · Hunan",
           "summary": "More than 3,000 vertical quartz-sandstone monoliths tower above subtropical ravines, linked via scenic eco-buses, cableways, and the Bailong Cliff Elevator.",
           "practicalTip": "Stay near the East Gate (Wulingyuan Town) to enter before 07:30 and reach the Avatar Hallelujah Mountain overlook ahead of group tours.",
-          "position": [
-            -0.35,
-            1.66,
-            0.92
+          "coordinates": [
+            110.4612,
+            29.3512
           ],
           "camera": {
-            "position": [
-              -3,
-              3.6,
-              4.1
+            "center": [
+              110.46,
+              29.36
             ],
-            "target": [
-              -0.35,
-              1,
-              0.92
-            ]
+            "zoom": 10.8,
+            "pitch": 58,
+            "bearing": -22
           }
         },
         {
@@ -122,56 +146,92 @@
           "region": "Guilin & Yangshuo · Guangxi",
           "summary": "Towering limestone spires flank the 83 km river route from Guilin to Yangshuo, showcasing China's iconic southern ink-painting landscape.",
           "practicalTip": "Book a 4-star morning river cruise from Zhujiang Pier or take the high-speed train to Yangshuo Station (Xingping) for sunset viewpoints.",
-          "position": [
-            1.05,
-            1.38,
-            2.05
+          "coordinates": [
+            110.5223,
+            24.9192
           ],
           "camera": {
-            "position": [
-              3.7,
-              3.2,
-              5.5
+            "center": [
+              110.49,
+              24.92
             ],
-            "target": [
-              1.05,
-              0.72,
-              2.05
-            ]
+            "zoom": 9.8,
+            "pitch": 55,
+            "bearing": -16
           }
         }
       ]
     },
     {
       "id": "forbidden-city",
-      "title": "Forbidden City Central Axis — 3D Architectural Diorama",
+      "title": "Forbidden City Central Axis — 3D Architectural Map",
       "caption": "South-to-north ceremonial progression · Meridian Gate → Three Great Halls → Jingshan Hilltop",
       "targetRoute": "/landmarks/forbidden-city/",
-      "modelPath": "/models/forbidden-city.glb",
       "posterPath": "/posters/forbidden-city.webp",
-      "posterAlt": "Museum architectural 3D diorama of Beijing's Forbidden City central axis showing the teal moat, cinnabar Meridian Gate, three tiered marble halls, and Jingshan Park pavilion",
-      "rawSizeBytes": 449176,
-      "compressedSizeBytes": 58428,
-      "posterSizeBytes": 49902,
-      "triangleCount": 2652,
-      "compression": {
-        "geometry": "meshopt",
-        "textures": "webp",
-        "maxTextureSize": 1024
-      },
+      "posterAlt": "Interactive 3D architectural map of Beijing's Forbidden City central axis showing the palace moat, Meridian Gate, three ceremonial halls, and Jingshan Park overlook",
+      "posterSizeBytes": 116442,
+      "terrainExaggeration": 1,
+      "show3DBuildings": true,
+      "minZoom": 13,
+      "maxZoom": 18,
       "budgetPass": true,
       "initialCamera": {
-        "position": [
-          6.5,
-          5.7,
-          7.6
+        "center": [
+          116.3912,
+          39.9175
         ],
-        "target": [
-          0,
-          0.45,
-          -0.15
-        ]
+        "zoom": 15.2,
+        "pitch": 56,
+        "bearing": 16
       },
+      "overlays": [
+        {
+          "id": "forbidden-city-axis",
+          "label": "Imperial South-to-North Walking Axis",
+          "variant": "axis",
+          "coordinates": [
+            [
+              116.391,
+              39.9121
+            ],
+            [
+              116.3908,
+              39.9159
+            ],
+            [
+              116.3907,
+              39.9188
+            ],
+            [
+              116.3906,
+              39.9209
+            ],
+            [
+              116.3905,
+              39.9235
+            ]
+          ]
+        },
+        {
+          "id": "donghuamen-moat-approach",
+          "label": "Donghuamen Moat Bypass Approach",
+          "variant": "trail",
+          "coordinates": [
+            [
+              116.3952,
+              39.9137
+            ],
+            [
+              116.3948,
+              39.9116
+            ],
+            [
+              116.391,
+              39.9121
+            ]
+          ]
+        }
+      ],
       "hotspots": [
         {
           "id": "meridian-gate",
@@ -181,22 +241,18 @@
           "region": "South Axis · Entry Only",
           "summary": "The U-shaped Meridian Gate (Wumen) is the sole visitor entrance to the Palace Museum, opening directly onto five curved marble bridges over the Inner Golden Water River.",
           "practicalTip": "Approach via Donghuamen along the outer moat rather than queuing through Tiananmen Square security if you did not book a Tiananmen reservation.",
-          "position": [
-            0,
-            1.02,
-            2.42
+          "coordinates": [
+            116.391,
+            39.9121
           ],
           "camera": {
-            "position": [
-              3.4,
-              3,
-              5.8
+            "center": [
+              116.391,
+              39.9125
             ],
-            "target": [
-              0,
-              0.55,
-              2.1
-            ]
+            "zoom": 16.5,
+            "pitch": 58,
+            "bearing": 14
           }
         },
         {
@@ -207,22 +263,18 @@
           "region": "Central Marble Terrace",
           "summary": "Perched on a three-tiered white marble Sumi-dan terrace, the Halls of Supreme, Central, and Preserving Harmony formed the imperial throne stage of the Ming and Qing dynasties.",
           "practicalTip": "Step onto the eastern and western marble wings for unobstructed architectural frames without fighting the crowds at the central doorway.",
-          "position": [
-            0,
-            1.48,
-            0.16
+          "coordinates": [
+            116.3908,
+            39.9159
           ],
           "camera": {
-            "position": [
-              4.2,
-              3.1,
-              3.2
+            "center": [
+              116.3908,
+              39.916
             ],
-            "target": [
-              0,
-              0.72,
-              -0.15
-            ]
+            "zoom": 16.6,
+            "pitch": 60,
+            "bearing": 24
           }
         },
         {
@@ -233,22 +285,18 @@
           "region": "Northern Residential Quarter",
           "summary": "Beyond the Gate of Heavenly Purity, the scale shifts from monumental state plazas to intimate residential courtyards, cypress groves, and the eastern Treasure Gallery.",
           "practicalTip": "Add the 10 RMB Treasure Gallery ticket when booking — it houses the Nine-Dragon Wall and is noticeably quieter than the central axis.",
-          "position": [
-            0,
-            1.12,
-            -1.62
+          "coordinates": [
+            116.3941,
+            39.9189
           ],
           "camera": {
-            "position": [
-              3.8,
-              3.1,
-              -0.2
+            "center": [
+              116.3932,
+              39.9189
             ],
-            "target": [
-              0,
-              0.55,
-              -1.62
-            ]
+            "zoom": 16.5,
+            "pitch": 58,
+            "bearing": 22
           }
         },
         {
@@ -259,56 +307,69 @@
           "region": "North of Gate of Divine Prowess",
           "summary": "Built from soil excavated for the palace moat, Jingshan's five peaks sit directly across the northern street from the exit gate, offering the classic golden-roof axis panorama.",
           "practicalTip": "Exit via the North Gate (Shenwumen), cross the underpass, and climb 10 minutes to Wanchun Pavilion roughly 60 minutes before sunset.",
-          "position": [
-            0,
-            1.56,
-            -3.32
+          "coordinates": [
+            116.3905,
+            39.9235
           ],
           "camera": {
-            "position": [
-              3.5,
-              3.2,
-              -5.8
+            "center": [
+              116.3906,
+              39.9218
             ],
-            "target": [
-              0,
-              0.85,
-              -2.5
-            ]
+            "zoom": 15.9,
+            "pitch": 62,
+            "bearing": 176
           }
         }
       ]
     },
     {
       "id": "terracotta-army",
-      "title": "Terracotta Army Excavation Pits — 3D Cutaway Diorama",
-      "caption": "Architectural cutaway of Qin Shi Huang's mausoleum museum · Pit 1, Pit 2 & Pit 3 layout",
+      "title": "Terracotta Army Excavation Pits — 3D Site Map",
+      "caption": "Real-scale layout of Qin Shi Huang's mausoleum museum · Pit 1, Pit 2 & Pit 3 vaults",
       "targetRoute": "/landmarks/terracotta-army/",
-      "modelPath": "/models/terracotta-army.glb",
       "posterPath": "/posters/terracotta-army.webp",
-      "posterAlt": "Museum cutaway 3D architectural diorama of Xi'an's Terracotta Army showing Pit 1's main infantry corridors, L-shaped Pit 2, and U-shaped Pit 3 command pit",
-      "rawSizeBytes": 755944,
-      "compressedSizeBytes": 96428,
-      "posterSizeBytes": 36488,
-      "triangleCount": 5592,
-      "compression": {
-        "geometry": "meshopt",
-        "textures": "webp",
-        "maxTextureSize": 1024
-      },
+      "posterAlt": "Interactive 3D architectural map of Xi'an's Terracotta Army Museum showing Pit 1's main infantry hangar, Pit 2, Pit 3 command vault, and anti-crowd walking order",
+      "posterSizeBytes": 38920,
+      "terrainExaggeration": 1.2,
+      "show3DBuildings": true,
+      "minZoom": 13.5,
+      "maxZoom": 18.2,
       "budgetPass": true,
       "initialCamera": {
-        "position": [
-          6.3,
-          6.4,
-          7.8
+        "center": [
+          109.2733,
+          34.3854
         ],
-        "target": [
-          -0.15,
-          0.32,
-          0
-        ]
+        "zoom": 16.4,
+        "pitch": 54,
+        "bearing": -16
       },
+      "overlays": [
+        {
+          "id": "terracotta-visit-loop",
+          "label": "Recommended Anti-Crowd Pit Order (1 → 3 → 2)",
+          "variant": "axis",
+          "coordinates": [
+            [
+              109.2741,
+              34.3849
+            ],
+            [
+              109.2722,
+              34.3851
+            ],
+            [
+              109.2723,
+              34.3856
+            ],
+            [
+              109.274,
+              34.3859
+            ]
+          ]
+        }
+      ],
       "hotspots": [
         {
           "id": "pit-1-vanguard",
@@ -318,22 +379,18 @@
           "region": "Main Exhibition Hangar",
           "summary": "Three rows of unarmored crossbow and infantry vanguard face east inside the 230-meter-long Pit 1 hangar, forming the iconic first view most visitors photograph.",
           "practicalTip": "Walk straight to the eastern viewing rail at 08:30 opening before looping to Pits 3 and 2; tour groups bottleneck here between 10:30 and 14:30.",
-          "position": [
-            1.75,
-            1.06,
-            1.52
+          "coordinates": [
+            109.2741,
+            34.3849
           ],
           "camera": {
-            "position": [
-              4.9,
-              3.3,
-              4.1
+            "center": [
+              109.2737,
+              34.385
             ],
-            "target": [
-              1.4,
-              0.35,
-              1.52
-            ]
+            "zoom": 17.2,
+            "pitch": 56,
+            "bearing": -24
           }
         },
         {
@@ -344,22 +401,18 @@
           "region": "Pit 1 Rear Section",
           "summary": "Nine parallel rammed-earth partition walls divide over 6,000 warriors and wooden chariot positions; the western half exposes active archaeological reassembly trenches.",
           "practicalTip": "Continue along the quieter north and west walkways of Pit 1 to see unexcavated soil strata and ceramic fragment numbering close up.",
-          "position": [
-            -1.75,
-            1.15,
-            1.52
+          "coordinates": [
+            109.2722,
+            34.3851
           ],
           "camera": {
-            "position": [
-              -4.6,
-              3.6,
-              4.4
+            "center": [
+              109.2725,
+              34.385
             ],
-            "target": [
-              -1.5,
-              0.4,
-              1.52
-            ]
+            "zoom": 17.2,
+            "pitch": 56,
+            "bearing": 16
           }
         },
         {
@@ -370,22 +423,18 @@
           "region": "Northeast Vault",
           "summary": "The L-shaped Pit 2 contains four specialized combat units plus glass-cased individual statues, including the intact Kneeling Archer showing fine boot tread and hair-knot detail.",
           "practicalTip": "Save 25 minutes for the illuminated display cases along Pit 2's perimeter — they offer the closest eye-level look at sculpted facial features.",
-          "position": [
-            1.85,
-            1.02,
-            -1.45
+          "coordinates": [
+            109.274,
+            34.3859
           ],
           "camera": {
-            "position": [
-              4.9,
-              3.4,
-              -3.9
+            "center": [
+              109.274,
+              34.3859
             ],
-            "target": [
-              1.75,
-              0.35,
-              -1.45
-            ]
+            "zoom": 17.2,
+            "pitch": 55,
+            "bearing": -28
           }
         },
         {
@@ -396,56 +445,96 @@
           "region": "Northwest Vault",
           "summary": "Compact and U-shaped, Pit 3 represents the army's ceremonial command post with 68 high-ranking guards facing inward around a four-horse war chariot.",
           "practicalTip": "Visit Pit 3 second right after Pit 1; it takes 15 minutes and gives context for how the full subterranean battle formation was commanded.",
-          "position": [
-            -2.85,
-            0.98,
-            -1.45
+          "coordinates": [
+            109.2723,
+            34.3856
           ],
           "camera": {
-            "position": [
-              -5.2,
-              3.2,
-              -3.7
+            "center": [
+              109.2723,
+              34.3856
             ],
-            "target": [
-              -2.75,
-              0.35,
-              -1.45
-            ]
+            "zoom": 17.3,
+            "pitch": 54,
+            "bearing": 12
           }
         }
       ]
     },
     {
       "id": "zhangjiajie",
-      "title": "Zhangjiajie Wulingyuan — 3D Sandstone Pillar Diorama",
-      "caption": "Stratified quartz-sandstone monolith relief · Yuanjiajie, Bailong Elevator & Tianzi Plateau",
+      "title": "Zhangjiajie Wulingyuan — 3D Mountain Relief Map",
+      "caption": "Real 3D quartz-sandstone relief · Yuanjiajie, Bailong Elevator, Tianzi Plateau & Golden Whip Stream",
       "targetRoute": "/landmarks/zhangjiajie/",
-      "modelPath": "/models/zhangjiajie.glb",
       "posterPath": "/posters/zhangjiajie.webp",
-      "posterAlt": "Museum 3D geological diorama of Zhangjiajie Wulingyuan showing stratified quartz-sandstone pillars, Avatar Hallelujah Mountain, Bailong Cliff Elevator, and Golden Whip Stream",
-      "rawSizeBytes": 1063356,
-      "compressedSizeBytes": 91472,
-      "posterSizeBytes": 31402,
-      "triangleCount": 4882,
-      "compression": {
-        "geometry": "meshopt",
-        "textures": "webp",
-        "maxTextureSize": 1024
-      },
+      "posterAlt": "Interactive 3D terrain map of Zhangjiajie Wulingyuan showing Yuanjiajie Avatar Pillar, Bailong Cliff Elevator, Tianzi Mountain plateau, and Golden Whip Stream",
+      "posterSizeBytes": 92554,
+      "terrainExaggeration": 1.9,
+      "show3DBuildings": false,
+      "minZoom": 10.5,
+      "maxZoom": 16.5,
       "budgetPass": true,
       "initialCamera": {
-        "position": [
-          6.8,
-          5.6,
-          8.2
+        "center": [
+          110.468,
+          29.362
         ],
-        "target": [
-          0,
-          0.85,
-          -0.15
-        ]
+        "zoom": 12.1,
+        "pitch": 62,
+        "bearing": -22
       },
+      "overlays": [
+        {
+          "id": "wulingyuan-transit-loop",
+          "label": "East Gate → Bailong → Yuanjiajie → Tianzi Shuttle Loop",
+          "variant": "trail",
+          "coordinates": [
+            [
+              110.5304,
+              29.3543
+            ],
+            [
+              110.492,
+              29.352
+            ],
+            [
+              110.4612,
+              29.3512
+            ],
+            [
+              110.4372,
+              29.3452
+            ],
+            [
+              110.456,
+              29.373
+            ],
+            [
+              110.4948,
+              29.3941
+            ]
+          ]
+        },
+        {
+          "id": "golden-whip-canyon",
+          "label": "Golden Whip Stream Canyon Walk",
+          "variant": "waterway",
+          "coordinates": [
+            [
+              110.436,
+              29.325
+            ],
+            [
+              110.453,
+              29.332
+            ],
+            [
+              110.474,
+              29.341
+            ]
+          ]
+        }
+      ],
       "hotspots": [
         {
           "id": "avatar-hallelujah-column",
@@ -455,22 +544,18 @@
           "region": "Upper Rim Loop · 1,074 m",
           "summary": "A 150-meter sheer quartz-sandstone needle crowned with clinging pines along the Yuanjiajie clifftop promenade, beside the Natural First Bridge Under Heaven arch.",
           "practicalTip": "Walk the flat 2 km Yuanjiajie cliff trail counterclockwise for clear morning side-light before fog lifts from the canyon floor.",
-          "position": [
-            -1.55,
-            2.72,
-            -0.35
+          "coordinates": [
+            110.4372,
+            29.3452
           ],
           "camera": {
-            "position": [
-              -4.4,
-              3.7,
-              2.9
+            "center": [
+              110.438,
+              29.346
             ],
-            "target": [
-              -1.3,
-              1.5,
-              -0.35
-            ]
+            "zoom": 13.8,
+            "pitch": 66,
+            "bearing": -34
           }
         },
         {
@@ -481,22 +566,18 @@
           "region": "Eastern Escarpment",
           "summary": "A 326-meter double-deck glass cliff elevator lifting visitors from the valley floor straight onto the Yuanjiajie plateau in roughly 90 seconds.",
           "practicalTip": "Enter via East Gate (Wulingyuan) by 07:30 to ride up with minimal wait, then descend by Tianzi Mountain Cableway to avoid afternoon down-queues.",
-          "position": [
-            1.85,
-            2.25,
-            0.55
+          "coordinates": [
+            110.4612,
+            29.3512
           ],
           "camera": {
-            "position": [
-              4.9,
-              3.2,
-              3.3
+            "center": [
+              110.4612,
+              29.3512
             ],
-            "target": [
-              1.7,
-              1.25,
-              0.55
-            ]
+            "zoom": 14,
+            "pitch": 65,
+            "bearing": -50
           }
         },
         {
@@ -507,22 +588,18 @@
           "region": "Northern Plateau",
           "summary": "A high northern tableland connected to Yuanjiajie by free park eco-shuttle, opening sweeping downward views over clusters of needle-like sandstone spires.",
           "practicalTip": "Allow 45 minutes for the scenic ridge shuttle between Yuanjiajie and Tianzi Mountain; carry a light windbreaker even in summer.",
-          "position": [
-            -1.55,
-            2.48,
-            -2.05
+          "coordinates": [
+            110.4948,
+            29.3941
           ],
           "camera": {
-            "position": [
-              1.6,
-              4.1,
-              -5.2
+            "center": [
+              110.494,
+              29.392
             ],
-            "target": [
-              -1.2,
-              1.45,
-              -1.95
-            ]
+            "zoom": 13.6,
+            "pitch": 64,
+            "bearing": 145
           }
         },
         {
@@ -533,56 +610,81 @@
           "region": "Lower Valley · 5.7 km",
           "summary": "A shaded, flat riverside footpath winding directly beneath vertical canyon walls, offering the reverse low-angle perspective looking straight up at the monoliths.",
           "practicalTip": "Keep snacks sealed inside zippered backpacks — wild macaques patrol the middle stretch of the stream trail.",
-          "position": [
-            0.25,
-            0.92,
-            1.88
+          "coordinates": [
+            110.453,
+            29.332
           ],
           "camera": {
-            "position": [
-              3.2,
-              2.5,
-              5.2
+            "center": [
+              110.453,
+              29.333
             ],
-            "target": [
-              0.25,
-              0.45,
-              1.8
-            ]
+            "zoom": 13.7,
+            "pitch": 64,
+            "bearing": -18
           }
         }
       ]
     },
     {
       "id": "li-river",
-      "title": "Guilin–Yangshuo Li River — 3D Karst Corridor Diorama",
-      "caption": "83 km S-bend limestone karst waterway · Zhujiang Pier → Nine Horses Cliff → Xingping → Yangshuo",
+      "title": "Guilin–Yangshuo Li River — 3D Karst Corridor Map",
+      "caption": "83 km limestone karst waterway · Zhujiang Pier → Nine Horses Cliff → Xingping → Yangshuo",
       "targetRoute": "/landmarks/li-river/",
-      "modelPath": "/models/li-river.glb",
       "posterPath": "/posters/li-river.webp",
-      "posterAlt": "Museum 3D topographic diorama of the Li River karst corridor from Guilin to Yangshuo showing conical limestone peaks, Nine Horses Fresco Hill, and the Xingping 20-RMB river bend",
-      "rawSizeBytes": 1097904,
-      "compressedSizeBytes": 85960,
-      "posterSizeBytes": 26380,
-      "triangleCount": 4538,
-      "compression": {
-        "geometry": "meshopt",
-        "textures": "webp",
-        "maxTextureSize": 1024
-      },
+      "posterAlt": "Interactive 3D karst terrain map of the Li River corridor from Guilin to Yangshuo showing Zhujiang Pier, Nine Horses Fresco Hill, and the Xingping 20-RMB bend",
+      "posterSizeBytes": 117804,
+      "terrainExaggeration": 1.75,
+      "show3DBuildings": false,
+      "minZoom": 9.2,
+      "maxZoom": 16,
       "budgetPass": true,
       "initialCamera": {
-        "position": [
-          6.4,
-          5.7,
-          8.2
+        "center": [
+          110.478,
+          24.952
         ],
-        "target": [
-          0,
-          0.55,
-          0
-        ]
+        "zoom": 10.5,
+        "pitch": 58,
+        "bearing": -16
       },
+      "overlays": [
+        {
+          "id": "li-river-cruise-channel",
+          "label": "4-Star Li River Cruise Channel (Zhujiang → Yangshuo)",
+          "variant": "waterway",
+          "coordinates": [
+            [
+              110.4292,
+              25.1295
+            ],
+            [
+              110.436,
+              25.064
+            ],
+            [
+              110.4488,
+              24.9944
+            ],
+            [
+              110.4907,
+              24.9384
+            ],
+            [
+              110.5223,
+              24.9192
+            ],
+            [
+              110.495,
+              24.855
+            ],
+            [
+              110.492,
+              24.7815
+            ]
+          ]
+        }
+      ],
       "hotspots": [
         {
           "id": "zhujiang-pier-launch",
@@ -592,22 +694,18 @@
           "region": "North Corridor · 09:00 Departure",
           "summary": "Official departure quay for 4-star upper-deck Li River sightseeing boats sailing 4 hours downstream through the most dramatic limestone karst valley.",
           "practicalTip": "Book upper-deck seats on a 4-star boat (not 3-star) at least 3 days ahead; bring your physical passport for pier boarding checks.",
-          "position": [
-            -3.85,
-            0.96,
-            -1.95
+          "coordinates": [
+            110.4292,
+            25.1295
           ],
           "camera": {
-            "position": [
-              -6.1,
-              3.3,
-              1.1
+            "center": [
+              110.432,
+              25.12
             ],
-            "target": [
-              -3.6,
-              0.4,
-              -1.85
-            ]
+            "zoom": 12.6,
+            "pitch": 58,
+            "bearing": -20
           }
         },
         {
@@ -618,22 +716,18 @@
           "region": "Mid-River Canyon Bend",
           "summary": "A sheer 100-meter layered limestone cliff where mineral streaks form subtle silhouettes resembling galloping horses along the outer bend of the river.",
           "practicalTip": "Move to the open top deck right after passing Yangdi village — this 45-minute stretch to Xingping delivers the densest peak scenery.",
-          "position": [
-            -1.2,
-            1.98,
-            -1.55
+          "coordinates": [
+            110.4907,
+            24.9384
           ],
           "camera": {
-            "position": [
-              1.8,
-              3.6,
-              -4.5
+            "center": [
+              110.4907,
+              24.9384
             ],
-            "target": [
-              -1.15,
-              0.95,
-              -1.55
-            ]
+            "zoom": 13.1,
+            "pitch": 62,
+            "bearing": -28
           }
         },
         {
@@ -644,22 +738,18 @@
           "region": "Xingping Ancient Town",
           "summary": "Where the Li River sweeps cleanly around a cluster of five conical sugarloaf peaks immortalized on the reverse of China's 20-yuan banknote.",
           "practicalTip": "If skipping the full cruise, ride the high-speed train to Yangshuo Station (actually in Xingping) and walk 15 minutes to the riverside lookout for golden hour.",
-          "position": [
-            1.15,
-            1.72,
-            0.25
+          "coordinates": [
+            110.5223,
+            24.9192
           ],
           "camera": {
-            "position": [
-              4.1,
-              3.2,
-              3.4
+            "center": [
+              110.52,
+              24.919
             ],
-            "target": [
-              1.15,
-              0.85,
-              0.1
-            ]
+            "zoom": 13.2,
+            "pitch": 62,
+            "bearing": -14
           }
         },
         {
@@ -670,22 +760,18 @@
           "region": "South Basin · Yulong River",
           "summary": "Cruises disembark at Yangshuo's riverside quay, gateway to quiet flat cycling lanes through rice paddies and beneath the natural limestone arch of Moon Hill.",
           "practicalTip": "Stay along the quieter Yulong River valley (Ten-Mile Gallery) rather than noisy West Street, and rent an e-scooter or bicycle the next morning.",
-          "position": [
-            3.35,
-            1.24,
-            2.05
+          "coordinates": [
+            110.492,
+            24.7815
           ],
           "camera": {
-            "position": [
-              5.9,
-              3.1,
-              5.2
+            "center": [
+              110.492,
+              24.7815
             ],
-            "target": [
-              3.15,
-              0.55,
-              2.05
-            ]
+            "zoom": 12.6,
+            "pitch": 58,
+            "bearing": -18
           }
         }
       ]

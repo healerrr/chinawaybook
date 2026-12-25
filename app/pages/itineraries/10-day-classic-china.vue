@@ -1,8 +1,8 @@
 <script setup lang="ts">
 import { ref } from 'vue'
 import { getItineraryBySlug } from '~/utils/content/itineraries'
-import { getDioramaAsset } from '~/utils/diorama/assets'
-import type { DioramaCameraKeyframe } from '~/utils/diorama/types'
+import { getDioramaAsset, toMapSceneConfig } from '~/utils/diorama/assets'
+import type { MapCameraKeyframe } from '~/utils/map/types'
 import {
   buildBreadcrumbSchema,
   buildFaqPageSchema,
@@ -16,11 +16,14 @@ const siteName = config.public.siteName
 
 const itinerary = getItineraryBySlug('10-day-classic-china')
 const macroDiorama = getDioramaAsset(itinerary.dioramaId)
+const macroScene = toMapSceneConfig(macroDiorama)
 
 usePageSeo({
   title: itinerary.seo.title,
   description: itinerary.seo.description,
   path: itinerary.path,
+  ogImage: macroDiorama.posterPath,
+  ogImageAlt: macroDiorama.posterAlt,
   jsonLd: [
     buildTouristTripSchema({
       siteUrl,
@@ -54,7 +57,7 @@ usePageSeo({
 })
 
 interface DioramaStageExposed {
-  flyToKeyframe: (keyframe: DioramaCameraKeyframe) => void
+  flyToKeyframe: (keyframe: MapCameraKeyframe) => void
 }
 
 const dioramaSectionEl = ref<HTMLElement | null>(null)
@@ -145,12 +148,10 @@ function focusChapterOnDiorama(keyframeId: string): void {
         ref="dioramaStageRef"
         :title="macroDiorama.title"
         :caption="macroDiorama.caption"
-        :model-url="macroDiorama.modelPath"
         :poster-src="macroDiorama.posterPath"
         :poster-alt="macroDiorama.posterAlt"
         fetch-priority="high"
-        :initial-camera="macroDiorama.initialCamera"
-        :hotspots="macroDiorama.hotspots"
+        :scene="macroScene"
         :camera-keyframes="itinerary.cameraKeyframes"
       />
     </div>

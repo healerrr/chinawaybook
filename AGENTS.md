@@ -2,7 +2,7 @@
 
 ## Tech Stack & Commands
 - Framework: Nuxt 4 (`app/` directory), TypeScript strict, Tailwind CSS v4, pnpm.
-- 3D Engine: Three.js (strictly dynamic import, never bundled in initial entry chunk).
+- 3D Map Engine: MapLibre GL (`maplibre-gl` with OpenFreeMap vector/3D buildings + AWS Terrarium 3D DEM terrain; strictly dynamic import, never bundled in initial entry chunk).
 - Testing: Vitest (`pnpm test`), Typecheck: `pnpm typecheck`, Build & Prerender: `pnpm generate`.
 
 ## Visual & Typography System
@@ -15,7 +15,7 @@
 2. Initial HTML source must contain full H1, itinerary/guide tables, hotspot text, FAQ (`<details>`), and JSON-LD (`TouristTrip`, `TouristAttraction`, `FAQPage`, or page-specific schema). Never render text-only content inside `<ClientOnly>`.
 3. All pages must define unique `<title>`, `<meta name="description">`, and canonical URL (consistent trailing slash) via `usePageSeo`.
 4. Every 3D viewport uses a Facade poster image (`aspect-[16/9]`, `fetchpriority="high"`). Desktop hydrates on idle/intersection; mobile hydrates ONLY on user click ("Explore in 3D").
-5. Every Three.js scene MUST dispose geometries, materials, textures, controls, and renderer in `onBeforeUnmount`.
+5. Every MapLibre GL 3D instance MUST remove markers, disconnect observers, and call `map.remove()` in `onBeforeUnmount`.
 
 ## Monetization & Compliance Invariants
 - Never hardcode affiliate URLs in Vue templates. Import from `app/data/affiliates.ts`.

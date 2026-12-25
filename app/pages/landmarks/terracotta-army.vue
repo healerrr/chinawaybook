@@ -19,6 +19,8 @@ usePageSeo({
   title: landmark.seo.title,
   description: landmark.seo.description,
   path: landmark.path,
+  ogImage: diorama.posterPath,
+  ogImageAlt: diorama.posterAlt,
   jsonLd: [
     buildTouristAttractionSchema({
       siteUrl,

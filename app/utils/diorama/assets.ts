@@ -1,5 +1,5 @@
 import rawManifest from '~/data/diorama-assets.json'
-import type { DioramaCameraPose, DioramaHotspot } from './types'
+import type { MapCameraPose, MapHotspot, MapOverlayRoute, MapSceneConfig } from '~/utils/map/types'
 
 export type DioramaAssetId =
   | 'china-macro'
@@ -8,34 +8,28 @@ export type DioramaAssetId =
   | 'zhangjiajie'
   | 'li-river'
 
-export interface DioramaCompressionMeta {
-  geometry: string
-  textures: string
-  maxTextureSize: number
-}
-
 export interface DioramaAssetEntry {
   id: DioramaAssetId
   title: string
   caption: string
   targetRoute: string
-  modelPath: string
   posterPath: string
   posterAlt: string
-  rawSizeBytes: number
-  compressedSizeBytes: number
   posterSizeBytes: number
-  triangleCount: number
-  compression: DioramaCompressionMeta
+  terrainExaggeration: number
+  show3DBuildings: boolean
+  minZoom: number
+  maxZoom: number
   budgetPass: boolean
-  initialCamera: DioramaCameraPose
-  hotspots: DioramaHotspot[]
+  initialCamera: MapCameraPose
+  overlays: MapOverlayRoute[]
+  hotspots: MapHotspot[]
 }
 
 export interface DioramaAssetManifest {
   version: string
+  engine: 'maplibre-gl'
   budgets: {
-    maxModelBytes: number
     maxPosterBytes: number
   }
   dioramas: DioramaAssetEntry[]
@@ -67,4 +61,17 @@ export function getDioramaAsset(id: DioramaAssetId): DioramaAssetEntry {
     throw new Error(`Unknown diorama asset id: "${id}"`)
   }
   return entry
+}
+
+export function toMapSceneConfig(entry: DioramaAssetEntry): MapSceneConfig {
+  return {
+    id: entry.id,
+    initialCamera: entry.initialCamera,
+    terrainExaggeration: entry.terrainExaggeration,
+    show3DBuildings: entry.show3DBuildings,
+    minZoom: entry.minZoom,
+    maxZoom: entry.maxZoom,
+    overlays: entry.overlays,
+    hotspots: entry.hotspots,
+  }
 }

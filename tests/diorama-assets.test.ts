@@ -6,6 +6,7 @@ import {
   getAllDioramaAssets,
   getDioramaAsset,
   resolveDioramaAssetUrl,
+  toMapSceneConfig,
   type DioramaAssetId,
 } from '~/utils/diorama/assets'
 
@@ -30,37 +31,24 @@ function readMagicHeader(filePath: string, length: number): Buffer {
   }
 }
 
-describe('Phase 3 diorama asset manifest and mobile budgets', () => {
-  it('registers all 5 core museum diorama assets', () => {
+describe('MapLibre 3D scene manifest and poster budgets', () => {
+  it('registers all 5 core museum 3D map scenes with valid camera & terrain parameters', () => {
     const assets = getAllDioramaAssets()
     expect(assets).toHaveLength(5)
     expect(assets.map(a => a.id)).toEqual(REQUIRED_IDS)
 
     for (const id of REQUIRED_IDS) {
       const item = getDioramaAsset(id)
+      const scene = toMapSceneConfig(item)
       expect(item.id).toBe(id)
       expect(item.budgetPass).toBe(true)
-      expect(item.triangleCount).toBeGreaterThan(500)
-      expect(item.compression.geometry).toBe('meshopt')
-      expect(['ktx2', 'webp']).toContain(item.compression.textures)
-      expect(item.compression.maxTextureSize).toBeLessThanOrEqual(1024)
-    }
-  })
-
-  it('keeps every compressed .glb model valid and strictly under 2.5 MB', () => {
-    for (const asset of getAllDioramaAssets()) {
-      const fullPath = path.join(PUBLIC_DIR, asset.modelPath.replace(/^\/+/, ''))
-      expect(fs.existsSync(fullPath), `${asset.modelPath} should exist`).toBe(true)
-
-      const stat = fs.statSync(fullPath)
-      expect(stat.size).toBeGreaterThan(1024)
-      expect(stat.size).toBeLessThanOrEqual(DIORAMA_BUDGETS.maxModelBytes)
-      expect(stat.size).toBe(asset.compressedSizeBytes)
-
-      // Validate glTF 2.0 binary header ("glTF" + uint32 version 2)
-      const header = readMagicHeader(fullPath, 8)
-      expect(header.subarray(0, 4).toString('ascii')).toBe('glTF')
-      expect(header.readUInt32LE(4)).toBe(2)
+      expect(scene.terrainExaggeration).toBeGreaterThanOrEqual(0.5)
+      expect(scene.terrainExaggeration).toBeLessThanOrEqual(2.5)
+      expect(scene.initialCamera.zoom).toBeGreaterThanOrEqual(3)
+      expect(scene.initialCamera.zoom).toBeLessThanOrEqual(18)
+      expect(scene.initialCamera.pitch).toBeGreaterThanOrEqual(0)
+      expect(scene.initialCamera.pitch).toBeLessThanOrEqual(70)
+      expect(scene.overlays?.length).toBeGreaterThanOrEqual(1)
     }
   })
 
@@ -72,7 +60,6 @@ describe('Phase 3 diorama asset manifest and mobile budgets', () => {
       const stat = fs.statSync(fullPath)
       expect(stat.size).toBeGreaterThan(1024)
       expect(stat.size).toBeLessThanOrEqual(DIORAMA_BUDGETS.maxPosterBytes)
-      expect(stat.size).toBe(asset.posterSizeBytes)
 
       // Validate RIFF....WEBP header
       const header = readMagicHeader(fullPath, 12)
@@ -81,16 +68,23 @@ describe('Phase 3 diorama asset manifest and mobile budgets', () => {
     }
   })
 
-  it('defines well-bounded world hotspot coordinates and complete English copy', () => {
+  it('defines accurate WGS-84 China coordinates and complete English copy on all hotspots', () => {
     for (const asset of getAllDioramaAssets()) {
-      expect(asset.hotspots.length).toBeGreaterThanOrEqual(3)
+      expect(asset.hotspots.length).toBeGreaterThanOrEqual(4)
       expect(asset.posterAlt.length).toBeGreaterThan(40)
 
+      const [cLng, cLat] = asset.initialCamera.center
+      expect(cLng).toBeGreaterThanOrEqual(73)
+      expect(cLng).toBeLessThanOrEqual(136)
+      expect(cLat).toBeGreaterThanOrEqual(18)
+      expect(cLat).toBeLessThanOrEqual(54)
+
       for (const hotspot of asset.hotspots) {
-        const [x, y, z] = hotspot.position
-        expect(Number.isFinite(x) && Math.abs(x) <= 6.2).toBe(true)
-        expect(Number.isFinite(y) && y >= -0.5 && y <= 4.0).toBe(true)
-        expect(Number.isFinite(z) && Math.abs(z) <= 4.4).toBe(true)
+        const [lng, lat] = hotspot.coordinates
+        expect(lng).toBeGreaterThanOrEqual(73)
+        expect(lng).toBeLessThanOrEqual(136)
+        expect(lat).toBeGreaterThanOrEqual(18)
+        expect(lat).toBeLessThanOrEqual(54)
         expect(hotspot.label.trim().length).toBeGreaterThan(3)
         expect(hotspot.summary.trim().length).toBeGreaterThan(30)
         expect(hotspot.practicalTip.trim().length).toBeGreaterThan(20)
@@ -98,17 +92,14 @@ describe('Phase 3 diorama asset manifest and mobile budgets', () => {
     }
   })
 
-  it('resolves local public paths and Cloudflare R2 CDN URLs cleanly', () => {
-    expect(resolveDioramaAssetUrl('/models/china-macro.glb')).toBe('/models/china-macro.glb')
-    expect(resolveDioramaAssetUrl('models/china-macro.glb')).toBe('/models/china-macro.glb')
-    expect(resolveDioramaAssetUrl('/models/china-macro.glb', 'https://assets.china3dguide.com/')).toBe(
-      'https://assets.china3dguide.com/models/china-macro.glb',
+  it('resolves local public paths and external CDN URLs cleanly', () => {
+    expect(resolveDioramaAssetUrl('/posters/china-macro.webp')).toBe('/posters/china-macro.webp')
+    expect(resolveDioramaAssetUrl('posters/china-macro.webp')).toBe('/posters/china-macro.webp')
+    expect(resolveDioramaAssetUrl('/posters/china-macro.webp', 'https://assets.china3dguide.com/')).toBe(
+      'https://assets.china3dguide.com/posters/china-macro.webp',
     )
-    expect(resolveDioramaAssetUrl('/basis/', 'https://assets.china3dguide.com')).toBe(
-      'https://assets.china3dguide.com/basis/',
-    )
-    expect(resolveDioramaAssetUrl('https://cdn.example.com/custom.glb', 'https://assets.china3dguide.com')).toBe(
-      'https://cdn.example.com/custom.glb',
+    expect(resolveDioramaAssetUrl('https://cdn.example.com/custom.webp', 'https://assets.china3dguide.com')).toBe(
+      'https://cdn.example.com/custom.webp',
     )
   })
 })

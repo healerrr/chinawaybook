@@ -1,9 +1,13 @@
-import { describe, expect, it, vi } from 'vitest'
-import { disposeDioramaResources, type Object3DLike } from '~/utils/diorama/dispose'
+import { describe, expect, it } from 'vitest'
 import { shouldAutoHydrateDiorama } from '~/utils/diorama/hydration'
-import { computePopoverPlacement, projectNdcToStage } from '~/utils/diorama/projection'
+import {
+  AWS_TERRARIUM_TILES,
+  MUSEUM_MAP_PALETTE,
+  buildRouteCoordinates,
+  transformToMuseumStyle,
+} from '~/utils/map/museum-style'
 
-describe('Diorama hydration policy', () => {
+describe('3D Map hydration policy', () => {
   it('auto-hydrates on desktop viewports with fine pointer and normal data/motion settings', () => {
     expect(
       shouldAutoHydrateDiorama({
@@ -63,118 +67,98 @@ describe('Diorama hydration policy', () => {
   })
 })
 
-describe('Diorama hotspot projection and clamping', () => {
-  it('projects centered NDC coordinates accurately to stage pixels', () => {
-    const point = projectNdcToStage(0, 0, 0.5, 1000, 562.5)
-    expect(point).toEqual({
-      x: 500,
-      y: 281.3,
-      visible: true,
-      clamped: false,
+describe('Museum Atlas MapLibre style transformer', () => {
+  const sampleLibertyStyle = {
+    version: 8,
+    sources: {
+      openmaptiles: { type: 'vector', url: 'https://tiles.openfreemap.org/planet' },
+    },
+    layers: [
+      { id: 'background', type: 'background', paint: { 'background-color': '#ffffff' } },
+      { id: 'park', type: 'fill', paint: { 'fill-color': '#00ff00' } },
+      { id: 'water', type: 'fill', paint: { 'fill-color': '#0000ff' } },
+      { id: 'building-3d', type: 'fill-extrusion', minzoom: 14, paint: { 'fill-extrusion-color': '#ccc' } },
+      { id: 'poi_r20', type: 'symbol', layout: { 'text-field': ['get', 'name'] }, paint: {} },
+      { id: 'boundary_disputed', type: 'line', paint: {} },
+      {
+        id: 'label_city_capital',
+        type: 'symbol',
+        layout: { 'text-field': ['concat', ['get', 'name:latin'], '\n', ['get', 'name:nonlatin']] },
+        paint: { 'text-color': '#000' },
+      },
+    ],
+  }
+
+  it('applies museum exhibition palette, AWS Terrarium 3D DEM terrain + hillshade, English labels, and atmospheric sky', () => {
+    const style = transformToMuseumStyle(sampleLibertyStyle, {
+      terrainExaggeration: 1.8,
+      show3DBuildings: true,
     })
+
+    expect(style.sources['museum-terrain-dem']?.tiles).toEqual(AWS_TERRARIUM_TILES)
+    expect(style.sources['museum-hillshade-dem']?.encoding).toBe('terrarium')
+    expect(style.terrain).toEqual({ source: 'museum-terrain-dem', exaggeration: 1.8 })
+    expect(style.sky?.['sky-color']).toBe(MUSEUM_MAP_PALETTE.canvas)
+
+    const layerIds = style.layers.map(l => l.id)
+    expect(layerIds).toContain('museum-hillshade')
+    expect(layerIds.indexOf('museum-hillshade')).toBeLessThan(layerIds.indexOf('water'))
+    expect(layerIds).not.toContain('poi_r20')
+    expect(layerIds).not.toContain('boundary_disputed')
+    expect(layerIds).toContain('building-3d')
+
+    const bg = style.layers.find(l => l.id === 'background')
+    const water = style.layers.find(l => l.id === 'water')
+    const capital = style.layers.find(l => l.id === 'label_city_capital')
+    expect(bg?.paint?.['background-color']).toBe(MUSEUM_MAP_PALETTE.land)
+    expect(water?.paint?.['fill-color']).toBe(MUSEUM_MAP_PALETTE.water)
+    expect(capital?.layout?.['text-field']).toEqual([
+      'coalesce',
+      ['get', 'name:en'],
+      ['get', 'name_en'],
+      ['get', 'name:latin'],
+      ['get', 'name'],
+    ])
   })
 
-  it('hides points behind the camera or outside clipping range', () => {
-    expect(projectNdcToStage(0, 0, 1.05, 800, 450).visible).toBe(false)
-    expect(projectNdcToStage(0, 0, -1.1, 800, 450).visible).toBe(false)
-    expect(projectNdcToStage(2.2, 0, 0.3, 800, 450).visible).toBe(false)
-  })
-
-  it('clamps near-edge coordinates safely inside a 375px mobile stage', () => {
-    const mobileWidth = 375
-    const mobileHeight = 211
-    const edgePoint = projectNdcToStage(0.99, -0.99, 0.2, mobileWidth, mobileHeight, 26)
-
-    expect(edgePoint.visible).toBe(true)
-    expect(edgePoint.clamped).toBe(true)
-    expect(edgePoint.x).toBeLessThanOrEqual(mobileWidth - 26)
-    expect(edgePoint.y).toBeLessThanOrEqual(mobileHeight - 26)
-
-    const placement = computePopoverPlacement(edgePoint.x, edgePoint.y, mobileWidth, mobileHeight)
-    expect(placement).toEqual({ horizontal: 'left', vertical: 'top' })
+  it('omits 3D building extrusion layer when show3DBuildings is false', () => {
+    const style = transformToMuseumStyle(sampleLibertyStyle, {
+      terrainExaggeration: 1.6,
+      show3DBuildings: false,
+    })
+    expect(style.layers.some(l => l.id === 'building-3d')).toBe(false)
   })
 })
 
-describe('Diorama GPU resource disposal', () => {
-  it('disposes every unique geometry, single/array material, texture, controls, KTX2 loader, and renderer', () => {
-    const sharedGeo = { dispose: vi.fn() }
-    const meshGeo = { dispose: vi.fn() }
-
-    const sharedTexture = { dispose: vi.fn() }
-    const normalTexture = { dispose: vi.fn() }
-    const envTexture = { dispose: vi.fn() }
-
-    const singleMat = {
-      dispose: vi.fn(),
-      map: sharedTexture,
-      normalMap: normalTexture,
-    }
-    const multiMatA = {
-      dispose: vi.fn(),
-      map: sharedTexture,
-    }
-    const multiMatB = {
-      dispose: vi.fn(),
-    }
-
-    const children: Object3DLike[] = [
-      { geometry: sharedGeo, material: singleMat, traverse: () => {} },
-      { geometry: sharedGeo, material: [multiMatA, multiMatB], traverse: () => {} },
-      { geometry: meshGeo, material: singleMat, traverse: () => {} },
-    ]
-
-    const sceneClear = vi.fn()
-    const scene = {
-      environment: envTexture,
-      clear: sceneClear,
-      traverse: (cb: (obj: Object3DLike) => void) => {
-        for (const child of children) {
-          cb(child)
-        }
-      },
-    }
-
-    const controls = { dispose: vi.fn() }
-    const ktx2Loader = { dispose: vi.fn() }
-    const remove = vi.fn()
-    const domElement = { remove }
-    const renderLists = { dispose: vi.fn() }
-    const renderer = {
-      dispose: vi.fn(),
-      renderLists,
-      domElement,
-    }
-
-    const summary = disposeDioramaResources({
-      scene,
-      controls,
-      ktx2Loader,
-      renderer,
+describe('Editorial GeoJSON route geometry', () => {
+  it('samples smooth curved rail corridors while preserving exact uncurved trail coordinates', () => {
+    const curved = buildRouteCoordinates({
+      id: 'hsr',
+      label: 'Rail',
+      variant: 'rail',
+      curved: true,
+      curveOffset: 0.14,
+      coordinates: [
+        [116.397, 39.9163],
+        [109.2785, 34.3847],
+      ],
     })
+    expect(curved.length).toBeGreaterThan(20)
+    expect(curved[0]).toEqual([116.397, 39.9163])
+    expect(curved[curved.length - 1]).toEqual([109.2785, 34.3847])
 
-    expect(summary).toEqual({
-      geometries: 2,
-      materials: 3,
-      textures: 3,
-      controlsDisposed: true,
-      ktx2LoaderDisposed: true,
-      rendererDisposed: true,
-      canvasRemoved: true,
+    const straight = buildRouteCoordinates({
+      id: 'axis',
+      label: 'Axis',
+      variant: 'axis',
+      coordinates: [
+        [116.397, 39.9126],
+        [116.397, 39.9255],
+      ],
     })
-
-    expect(sharedGeo.dispose).toHaveBeenCalledOnce()
-    expect(meshGeo.dispose).toHaveBeenCalledOnce()
-    expect(singleMat.dispose).toHaveBeenCalledOnce()
-    expect(multiMatA.dispose).toHaveBeenCalledOnce()
-    expect(multiMatB.dispose).toHaveBeenCalledOnce()
-    expect(sharedTexture.dispose).toHaveBeenCalledOnce()
-    expect(normalTexture.dispose).toHaveBeenCalledOnce()
-    expect(envTexture.dispose).toHaveBeenCalledOnce()
-    expect(sceneClear).toHaveBeenCalledOnce()
-    expect(controls.dispose).toHaveBeenCalledOnce()
-    expect(ktx2Loader.dispose).toHaveBeenCalledOnce()
-    expect(renderLists.dispose).toHaveBeenCalledOnce()
-    expect(renderer.dispose).toHaveBeenCalledOnce()
-    expect(remove).toHaveBeenCalledOnce()
+    expect(straight).toEqual([
+      [116.397, 39.9126],
+      [116.397, 39.9255],
+    ])
   })
 })

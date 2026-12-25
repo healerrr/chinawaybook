@@ -8,6 +8,7 @@ import {
   buildWebPageSchema,
   normalizeCanonicalPath,
   normalizeCanonicalUrl,
+  resolveAbsoluteAssetUrl,
 } from '~/utils/seo'
 
 describe('SEO canonical and JSON-LD helpers', () => {
@@ -22,6 +23,16 @@ describe('SEO canonical and JSON-LD helpers', () => {
 
     expect(normalizeCanonicalUrl('https://china3dguide.com/', '/')).toBe('https://china3dguide.com/')
     expect(normalizeCanonicalUrl('https://china3dguide.com/', '/about')).toBe('https://china3dguide.com/about/')
+
+    expect(resolveAbsoluteAssetUrl('https://china3dguide.com/', '/posters/forbidden-city.webp')).toBe(
+      'https://china3dguide.com/posters/forbidden-city.webp',
+    )
+    expect(resolveAbsoluteAssetUrl('https://china3dguide.com', 'posters/china-macro.webp')).toBe(
+      'https://china3dguide.com/posters/china-macro.webp',
+    )
+    expect(resolveAbsoluteAssetUrl('https://china3dguide.com', 'https://assets.china3dguide.com/p.webp')).toBe(
+      'https://assets.china3dguide.com/p.webp',
+    )
   })
 
   it('builds valid WebPage JSON-LD with canonical URL and English language', () => {

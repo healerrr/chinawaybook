@@ -3,7 +3,7 @@ import { getAllGuides } from '~/utils/content/guides'
 import { getItineraryBySlug } from '~/utils/content/itineraries'
 import { getAllLandmarks } from '~/utils/content/landmarks'
 import { getAllStays } from '~/utils/content/stays'
-import { getDioramaAsset } from '~/utils/diorama/assets'
+import { getDioramaAsset, toMapSceneConfig } from '~/utils/diorama/assets'
 import {
   buildFaqPageSchema,
   buildOrganizationSchema,
@@ -27,9 +27,9 @@ const faqItems: FaqSchemaItem[] = [
       'Yes. Linking these four stops north-to-south by high-speed rail and one short connector leg fits cleanly inside a 10-day itinerary—and aligns with China’s 240-hour visa-free transit window when you enter from one country and depart onward to a third country or region such as Hong Kong.',
   },
   {
-    question: 'Do the 3D landmark dioramas slow down mobile browsers or consume heavy data?',
+    question: 'Do the 3D landmark maps slow down mobile browsers or consume heavy data?',
     answer:
-      'No. Every 3D stage renders a lightweight 16:9 static exhibition poster first (under 50 KB WebP) so initial pages load immediately. On mobile devices, the Three.js viewer and compressed sub-100 KB GLB model download only when you explicitly tap Explore in 3D.',
+      'No. Every 3D stage renders a lightweight 16:9 static exhibition poster first (under 150 KB WebP) so initial pages load immediately. On mobile devices, the interactive MapLibre 3D terrain engine and tiles download only when you explicitly tap Explore in 3D.',
   },
   {
     question: 'What are the top three things to set up before flying to China?',
@@ -70,6 +70,7 @@ usePageSeo({
 })
 
 const macroDiorama = getDioramaAsset('china-macro')
+const macroScene = toMapSceneConfig(macroDiorama)
 const classicItinerary = getItineraryBySlug('10-day-classic-china')
 const landmarks = getAllLandmarks().map((landmark) => ({
   ...landmark,
@@ -158,12 +159,10 @@ const corridorSummaryRows = [
       <DioramaStage
         :title="macroDiorama.title"
         :caption="macroDiorama.caption"
-        :model-url="macroDiorama.modelPath"
         :poster-src="macroDiorama.posterPath"
         :poster-alt="macroDiorama.posterAlt"
         fetch-priority="high"
-        :initial-camera="macroDiorama.initialCamera"
-        :hotspots="macroDiorama.hotspots"
+        :scene="macroScene"
         :camera-keyframes="classicItinerary.cameraKeyframes"
       />
     </section>
@@ -241,7 +240,7 @@ const corridorSummaryRows = [
           </h2>
         </div>
         <p class="text-sm text-muted">
-          Each page pairs a sub-100 KB compressed 3D model with gate strategies, ticketing tables, and FAQs.
+          Each page pairs an interactive 3D terrain and architectural map with gate strategies, ticketing tables, and FAQs.
         </p>
       </div>
 

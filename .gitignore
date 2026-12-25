@@ -26,3 +26,6 @@ Thumbs.db
 # Raw 3D working backups
 assets-raw/*.blend1
 assets-raw/*.blend2
+
+# Downloaded Terrarium elevation tiles (baked result lives in assets-raw/data/)
+assets-raw/terrain-cache/

@@ -1,0 +1,489 @@
+import fs from 'node:fs'
+import path from 'node:path'
+import process from 'node:process'
+
+const rootDir = process.cwd()
+const outDir = path.resolve(rootDir, '.output', 'public')
+const siteUrl = (process.env.NUXT_PUBLIC_SITE_URL || 'https://china3dguide.com').replace(/\/+$/, '')
+
+const CORE_ROUTES_WITH_3D = new Set([
+  '/',
+  '/itineraries/10-day-classic-china/',
+  '/landmarks/forbidden-city/',
+  '/landmarks/terracotta-army/',
+  '/landmarks/zhangjiajie/',
+  '/landmarks/li-river/',
+])
+
+const CORE_ROUTES_WITH_FAQ = new Set([
+  '/',
+  '/tools/240-hour-visa-free-checker/',
+  '/itineraries/10-day-classic-china/',
+  '/landmarks/forbidden-city/',
+  '/landmarks/terracotta-army/',
+  '/landmarks/zhangjiajie/',
+  '/landmarks/li-river/',
+  '/stays/beijing-where-to-stay/',
+  '/stays/xian-where-to-stay/',
+  '/guides/china-high-speed-rail/',
+  '/guides/china-esim-comparison/',
+  '/guides/alipay-wechat-pay-setup/',
+])
+
+const CORE_ROUTES_WITH_TABLE = new Set([
+  '/',
+  '/tools/240-hour-visa-free-checker/',
+  '/itineraries/10-day-classic-china/',
+  '/landmarks/forbidden-city/',
+  '/landmarks/terracotta-army/',
+  '/landmarks/zhangjiajie/',
+  '/landmarks/li-river/',
+  '/stays/beijing-where-to-stay/',
+  '/stays/xian-where-to-stay/',
+  '/guides/china-high-speed-rail/',
+  '/guides/china-esim-comparison/',
+  '/guides/alipay-wechat-pay-setup/',
+])
+
+const ROUTES_REQUIRING_DISCLAIMER = new Set([
+  '/tools/240-hour-visa-free-checker/',
+  '/itineraries/10-day-classic-china/',
+  '/landmarks/forbidden-city/',
+  '/landmarks/terracotta-army/',
+  '/landmarks/zhangjiajie/',
+  '/landmarks/li-river/',
+  '/guides/china-high-speed-rail/',
+  '/guides/china-esim-comparison/',
+  '/guides/alipay-wechat-pay-setup/',
+])
+
+const EXPECTED_JSONLD_TYPES = {
+  '/': ['Organization', 'WebPage', 'WebSite', 'FAQPage'],
+  '/tools/240-hour-visa-free-checker/': ['WebPage', 'FAQPage', 'BreadcrumbList'],
+  '/itineraries/10-day-classic-china/': ['TouristTrip', 'WebPage', 'FAQPage', 'BreadcrumbList'],
+  '/landmarks/forbidden-city/': ['TouristAttraction', 'WebPage', 'FAQPage', 'BreadcrumbList'],
+  '/landmarks/terracotta-army/': ['TouristAttraction', 'WebPage', 'FAQPage', 'BreadcrumbList'],
+  '/landmarks/zhangjiajie/': ['TouristAttraction', 'WebPage', 'FAQPage', 'BreadcrumbList'],
+  '/landmarks/li-river/': ['TouristAttraction', 'WebPage', 'FAQPage', 'BreadcrumbList'],
+  '/stays/beijing-where-to-stay/': ['WebPage', 'FAQPage', 'BreadcrumbList'],
+  '/stays/xian-where-to-stay/': ['WebPage', 'FAQPage', 'BreadcrumbList'],
+  '/guides/china-high-speed-rail/': ['Article', 'FAQPage', 'BreadcrumbList'],
+  '/guides/china-esim-comparison/': ['Article', 'FAQPage', 'BreadcrumbList'],
+  '/guides/alipay-wechat-pay-setup/': ['Article', 'FAQPage', 'BreadcrumbList'],
+  '/about/': ['AboutPage', 'Organization'],
+  '/contact/': ['ContactPage'],
+  '/privacy-policy/': ['WebPage'],
+  '/terms/': ['WebPage'],
+  '/affiliate-disclosure/': ['WebPage'],
+}
+
+const MAP_ENGINE_FORBIDDEN_RE = /maplibre-gl|map\/runtime|three|diorama\/runtime|basis_transcoder|meshopt_decoder/i
+const AFFILIATE_HOST_RE = /^https:\/\/([^/]*\.)?(trip\.com|airalo\.com|holafly\.com)\b/i
+
+const errors = []
+const warnings = []
+
+function fail(message) {
+  errors.push(message)
+}
+
+function warn(message) {
+  warnings.push(message)
+}
+
+function decodeHtmlEntities(str) {
+  return str
+    .replace(/&#x([0-9a-f]+);/gi, (_, hex) => String.fromCodePoint(Number.parseInt(hex, 16)))
+    .replace(/&#(\d+);/g, (_, dec) => String.fromCodePoint(Number.parseInt(dec, 10)))
+    .replace(/&amp;/g, '&')
+    .replace(/&quot;/g, '"')
+    .replace(/&#39;/g, '\'')
+    .replace(/&lt;/g, '<')
+    .replace(/&gt;/g, '>')
+}
+
+function extractPrerenderRoutes() {
+  const configPath = path.resolve(rootDir, 'nuxt.config.ts')
+  const source = fs.readFileSync(configPath, 'utf8')
+  const match = source.match(/routes:\s*\[([\s\S]*?)\]/)
+  if (!match) {
+    throw new Error('Could not parse nitro.prerender.routes from nuxt.config.ts')
+  }
+  const routes = []
+  const itemRe = /'([^']+)'/g
+  let itemMatch
+  while ((itemMatch = itemRe.exec(match[1])) !== null) {
+    routes.push(itemMatch[1])
+  }
+  return routes
+}
+
+function parseAttributes(tag) {
+  const attrs = {}
+  const attrRe = /([a-zA-Z0-9:-]+)(?:\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s>]+)))?/g
+  let match
+  while ((match = attrRe.exec(tag)) !== null) {
+    const key = match[1].toLowerCase()
+    const val = match[2] ?? match[3] ?? match[4] ?? ''
+    attrs[key] = decodeHtmlEntities(val)
+  }
+  return attrs
+}
+
+function routeToHtmlPath(route) {
+  if (route === '/') {
+    return path.join(outDir, 'index.html')
+  }
+  return path.join(outDir, route.replace(/^\/+/, ''), 'index.html')
+}
+
+if (!fs.existsSync(outDir)) {
+  console.error(`Error: ${outDir} does not exist. Run "pnpm generate" first.`)
+  process.exit(1)
+}
+
+const routes = extractPrerenderRoutes()
+const routeSet = new Set(routes)
+
+// 1. Check required static infrastructure files
+for (const file of ['robots.txt', 'sitemap.xml', 'favicon.svg', 'favicon.ico', '_headers']) {
+  const abs = path.join(outDir, file)
+  if (!fs.existsSync(abs) || fs.statSync(abs).size === 0) {
+    fail(`Missing or empty static infrastructure file in .output/public/: ${file}`)
+  }
+}
+
+// 2. Check robots.txt
+const robotsPath = path.join(outDir, 'robots.txt')
+if (fs.existsSync(robotsPath)) {
+  const robotsTxt = fs.readFileSync(robotsPath, 'utf8')
+  if (!/Allow:\s*\//i.test(robotsTxt)) {
+    fail('robots.txt does not contain "Allow: /"')
+  }
+  if (!new RegExp(`Sitemap:\\s*${siteUrl.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}/sitemap\\.xml`, 'i').test(robotsTxt)) {
+    fail(`robots.txt does not reference ${siteUrl}/sitemap.xml`)
+  }
+}
+
+// 3. Check sitemap.xml parity
+const sitemapPath = path.join(outDir, 'sitemap.xml')
+if (fs.existsSync(sitemapPath)) {
+  const sitemapXml = fs.readFileSync(sitemapPath, 'utf8')
+  const locs = [...sitemapXml.matchAll(/<loc>([^<]+)<\/loc>/g)].map(m => m[1])
+  const expectedLocs = routes.map(r => (r === '/' ? `${siteUrl}/` : `${siteUrl}${r}`))
+  for (const expected of expectedLocs) {
+    if (!locs.includes(expected)) {
+      fail(`sitemap.xml missing canonical URL: ${expected}`)
+    }
+  }
+  for (const actual of locs) {
+    if (!expectedLocs.includes(actual)) {
+      warn(`sitemap.xml contains unexpected URL not in prerender.routes: ${actual}`)
+    }
+  }
+}
+
+// 4. Check poster image LCP budgets (< 150 KB each)
+const postersDir = path.join(outDir, 'posters')
+const posterBudgetBytes = 150 * 1024
+
+const posterStats = []
+if (fs.existsSync(postersDir)) {
+  for (const name of fs.readdirSync(postersDir).filter(f => /\.(webp|avif)$/i.test(f))) {
+    const bytes = fs.statSync(path.join(postersDir, name)).size
+    posterStats.push({ name, kb: +(bytes / 1024).toFixed(1) })
+    if (bytes > posterBudgetBytes) {
+      fail(`Poster asset exceeds 150 KB LCP budget: posters/${name} (${(bytes / 1024).toFixed(1)} KB)`)
+    }
+  }
+}
+if (posterStats.length < 5) {
+  fail(`Expected at least 5 poster images in .output/public/posters/, found ${posterStats.length}`)
+}
+
+// 5. Audit all 17 prerendered HTML routes
+const seenTitles = new Map()
+const seenDescriptions = new Map()
+const entryJsSet = new Set()
+const routeRows = []
+let affiliateLinksVerified = 0
+let internalLinksVerified = 0
+
+for (const route of routes) {
+  if (route !== '/' && !route.endsWith('/')) {
+    fail(`Prerender route missing trailing slash: ${route}`)
+  }
+
+  const htmlFile = routeToHtmlPath(route)
+  if (!fs.existsSync(htmlFile)) {
+    fail(`Missing prerendered HTML for route ${route}: ${htmlFile}`)
+    continue
+  }
+
+  const html = fs.readFileSync(htmlFile, 'utf8')
+  const expectedCanonical = route === '/' ? `${siteUrl}/` : `${siteUrl}${route}`
+
+  // html lang="en"
+  if (!/<html\b[^>]*\blang=["']en["']/i.test(html)) {
+    fail(`[${route}] Missing <html lang="en">`)
+  }
+
+  // Title
+  const titleMatch = html.match(/<title[^>]*>([\s\S]*?)<\/title>/i)
+  const title = titleMatch ? decodeHtmlEntities(titleMatch[1].trim()) : ''
+  if (!title) {
+    fail(`[${route}] Missing <title>`)
+  } else {
+    if (seenTitles.has(title)) {
+      fail(`[${route}] Duplicate <title> also used on ${seenTitles.get(title)}: "${title}"`)
+    }
+    seenTitles.set(title, route)
+    if (title.length > 78) {
+      warn(`[${route}] Long <title> (${title.length} chars): "${title}"`)
+    }
+  }
+
+  // Meta tags
+  const metaTags = [...html.matchAll(/<meta\b[^>]*>/gi)].map(m => parseAttributes(m[0]))
+  const findMeta = (attr, value) => metaTags.find(m => (m[attr] || '').toLowerCase() === value.toLowerCase())
+
+  const desc = findMeta('name', 'description')?.content?.trim() || ''
+  if (!desc) {
+    fail(`[${route}] Missing <meta name="description">`)
+  } else {
+    if (seenDescriptions.has(desc)) {
+      fail(`[${route}] Duplicate meta description also used on ${seenDescriptions.get(desc)}`)
+    }
+    seenDescriptions.set(desc, route)
+    if (desc.length < 120 || desc.length > 160) {
+      fail(`[${route}] Meta description length ${desc.length} outside 120-160 char rule: "${desc}"`)
+    }
+  }
+
+  const robotsMeta = findMeta('name', 'robots')?.content || ''
+  if (/noindex/i.test(robotsMeta)) {
+    fail(`[${route}] Unexpected noindex meta tag: ${robotsMeta}`)
+  }
+
+  // Open Graph & Twitter
+  const ogTitle = findMeta('property', 'og:title')?.content || ''
+  const ogDesc = findMeta('property', 'og:description')?.content || ''
+  const ogUrl = findMeta('property', 'og:url')?.content || ''
+  const ogImage = findMeta('property', 'og:image')?.content || ''
+  const ogImageAlt = findMeta('property', 'og:image:alt')?.content || ''
+  const twitterCard = findMeta('name', 'twitter:card')?.content || ''
+  const twitterImage = findMeta('name', 'twitter:image')?.content || ''
+
+  if (!ogTitle || !ogDesc || ogUrl !== expectedCanonical) {
+    fail(`[${route}] Incomplete or mismatched Open Graph tags (og:url="${ogUrl}", expected "${expectedCanonical}")`)
+  }
+  if (!ogImage || !ogImage.startsWith(`${siteUrl}/`) || !ogImageAlt) {
+    fail(`[${route}] Missing or invalid og:image / og:image:alt ("${ogImage}")`)
+  } else {
+    const localOgPath = path.join(outDir, ogImage.slice(siteUrl.length + 1))
+    if (!fs.existsSync(localOgPath)) {
+      fail(`[${route}] og:image target file missing in .output/public/: ${ogImage}`)
+    }
+  }
+  if (twitterCard !== 'summary_large_image' || !twitterImage || twitterImage !== ogImage) {
+    fail(`[${route}] Missing or mismatched Twitter Card tags (card="${twitterCard}", image="${twitterImage}")`)
+  }
+
+  // Link tags: canonical, favicon, preload/prefetch
+  const linkTags = [...html.matchAll(/<link\b[^>]*>/gi)].map(m => parseAttributes(m[0]))
+  const canonical = linkTags.find(l => l.rel === 'canonical')?.href || ''
+  if (canonical !== expectedCanonical) {
+    fail(`[${route}] Canonical mismatch: got "${canonical}", expected "${expectedCanonical}"`)
+  }
+
+  const hasSvgFavicon = linkTags.some(l => l.rel === 'icon' && l.href === '/favicon.svg')
+  const hasIcoFavicon = linkTags.some(l => l.rel === 'icon' && l.href === '/favicon.ico')
+  if (!hasSvgFavicon || !hasIcoFavicon) {
+    fail(`[${route}] Missing SVG or ICO favicon <link rel="icon">`)
+  }
+
+  for (const link of linkTags) {
+    if ((link.rel === 'modulepreload' || link.rel === 'preload' || link.rel === 'prefetch') && link.href) {
+      if (MAP_ENGINE_FORBIDDEN_RE.test(link.href)) {
+        fail(`[${route}] Initial HTML preloads/prefetches 3D map chunk: ${link.href}`)
+      }
+      if (link.href.startsWith('/_nuxt/') && link.href.endsWith('.js')) {
+        entryJsSet.add(link.href)
+      }
+    }
+  }
+
+  // Script tags: entry JS & JSON-LD
+  const scriptTags = [...html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi)]
+  const jsonLdTypes = []
+
+  for (const [, rawAttrs, body] of scriptTags) {
+    const attrs = parseAttributes(rawAttrs)
+    if (attrs.src) {
+      if (MAP_ENGINE_FORBIDDEN_RE.test(attrs.src)) {
+        fail(`[${route}] Initial HTML loads 3D map script eagerly: ${attrs.src}`)
+      }
+      if (attrs.src.startsWith('/_nuxt/') && attrs.src.endsWith('.js')) {
+        entryJsSet.add(attrs.src)
+      }
+    }
+    if (attrs.type === 'application/ld+json') {
+      try {
+        const parsed = JSON.parse(body)
+        if (parsed['@context'] !== 'https://schema.org') {
+          fail(`[${route}] Invalid JSON-LD @context: ${parsed['@context']}`)
+        }
+        if (parsed['@type']) {
+          jsonLdTypes.push(parsed['@type'])
+        }
+      } catch (err) {
+        fail(`[${route}] Invalid JSON-LD JSON syntax: ${err.message}`)
+      }
+    }
+  }
+
+  const expectedTypes = EXPECTED_JSONLD_TYPES[route] || ['WebPage']
+  for (const expectedType of expectedTypes) {
+    if (!jsonLdTypes.includes(expectedType)) {
+      fail(`[${route}] Missing expected JSON-LD @type "${expectedType}" (found: ${jsonLdTypes.join(', ')})`)
+    }
+  }
+
+  // Heading, landmark, image, FAQ, table, 3D facade & disclaimer checks
+  const h1Matches = [...html.matchAll(/<h1\b[^>]*>[\s\S]*?<\/h1>/gi)]
+  if (h1Matches.length !== 1) {
+    fail(`[${route}] Expected exactly 1 <h1>, found ${h1Matches.length}`)
+  }
+
+  if (!/<main\b[^>]*id=["']main-content["']/i.test(html)) {
+    fail(`[${route}] Missing <main id="main-content"> accessibility landmark`)
+  }
+
+  const imgTags = [...html.matchAll(/<img\b[^>]*>/gi)].map(m => parseAttributes(m[0]))
+  for (const img of imgTags) {
+    if (!img.alt || !img.alt.trim()) {
+      fail(`[${route}] Image missing non-empty alt attribute: ${img.src}`)
+    }
+    if (!img.width || !img.height) {
+      fail(`[${route}] Image missing explicit width/height attributes (CLS risk): ${img.src}`)
+    }
+    if (img.src && img.src.startsWith('/')) {
+      const localImg = path.join(outDir, img.src.replace(/^\/+/, ''))
+      if (!fs.existsSync(localImg)) {
+        fail(`[${route}] Image src does not exist in .output/public/: ${img.src}`)
+      }
+    }
+  }
+
+  const detailsCount = (html.match(/<details\b/gi) || []).length
+  if (CORE_ROUTES_WITH_FAQ.has(route) && detailsCount < 4) {
+    fail(`[${route}] Expected >= 4 native <details> FAQ items in SSR HTML, found ${detailsCount}`)
+  }
+
+  const tableCount = (html.match(/<table\b/gi) || []).length
+  if (CORE_ROUTES_WITH_TABLE.has(route) && tableCount < 1) {
+    fail(`[${route}] Expected native <table> in SSR HTML, found 0`)
+  }
+
+  if (CORE_ROUTES_WITH_3D.has(route)) {
+    if (!/fetchpriority=["']high["']/i.test(html)) {
+      fail(`[${route}] 3D page missing fetchpriority="high" on hero poster image`)
+    }
+    if (!html.includes('Explore in 3D')) {
+      fail(`[${route}] 3D page missing SSR "Explore in 3D" facade button`)
+    }
+    if (!html.includes('Diorama Key')) {
+      fail(`[${route}] 3D page missing SSR hotspot directory ("Diorama Key")`)
+    }
+  }
+
+  if (ROUTES_REQUIRING_DISCLAIMER.has(route)) {
+    if (!/official/i.test(html) || !/verify/i.test(html)) {
+      fail(`[${route}] Missing visible official verification disclaimer in SSR HTML`)
+    }
+  }
+
+  // Anchor checks: internal link integrity & affiliate compliance
+  const anchorTags = [...html.matchAll(/<a\b[^>]*>/gi)].map(m => parseAttributes(m[0]))
+  for (const a of anchorTags) {
+    const href = a.href || ''
+    if (!href || href.startsWith('#') || href.startsWith('mailto:')) {
+      continue
+    }
+    if (href.startsWith('/')) {
+      const cleanPath = href.split(/[?#]/)[0]
+      if (!cleanPath.includes('.')) {
+        if (cleanPath !== '/' && !cleanPath.endsWith('/')) {
+          fail(`[${route}] Internal link missing trailing slash: "${href}"`)
+        } else if (!routeSet.has(cleanPath)) {
+          fail(`[${route}] Broken internal link target: "${href}"`)
+        }
+        internalLinksVerified += 1
+      }
+    } else if (AFFILIATE_HOST_RE.test(href)) {
+      const relTokens = new Set((a.rel || '').toLowerCase().split(/\s+/).filter(Boolean))
+      if (a.target !== '_blank' || !relTokens.has('sponsored') || !relTokens.has('noopener') || !relTokens.has('noreferrer')) {
+        fail(`[${route}] Non-compliant affiliate link (${href}): target="${a.target}", rel="${a.rel}"`)
+      }
+      affiliateLinksVerified += 1
+    }
+  }
+
+  routeRows.push({
+    route,
+    titleLen: title.length,
+    descLen: desc.length,
+    schemas: jsonLdTypes.length,
+    tables: tableCount,
+    faqs: detailsCount,
+    ogImg: ogImage.replace(siteUrl, ''),
+  })
+}
+
+// 6. Inspect initial entry JS chunks for zero MapLibre / Three.js leaks
+let entryJsBytes = 0
+let mapEngineLeaks = 0
+for (const jsRel of entryJsSet) {
+  const abs = path.join(outDir, jsRel.replace(/^\/+/, ''))
+  if (!fs.existsSync(abs)) {
+    fail(`Referenced entry JS file missing: ${jsRel}`)
+    continue
+  }
+  const content = fs.readFileSync(abs, 'utf8')
+  entryJsBytes += Buffer.byteLength(content, 'utf8')
+  if (/maplibregl|MapLibreGL|AttributionControl|NavigationControl|WebGLRenderer|OrbitControls/.test(content)) {
+    mapEngineLeaks += 1
+    fail(`3D map runtime leaked into initial entry JS chunk: ${jsRel}`)
+  }
+}
+
+// 7. Print clean report
+console.log('\n=== China 3D Guide — Global Overseas SEO & CWV Asset Audit ===\n')
+console.table(routeRows)
+
+console.log('--- Poster Images (< 150 KB budget) ---')
+console.table(posterStats)
+
+console.log(
+  `Summary: ${routes.length} routes audited | ${internalLinksVerified} internal links verified | ${affiliateLinksVerified} affiliate links verified`,
+)
+console.log(
+  `Initial JS chunks inspected: ${entryJsSet.size} (${(entryJsBytes / 1024).toFixed(1)} KB uncompressed total) | 3D engine leaks: ${mapEngineLeaks}`,
+)
+
+if (warnings.length > 0) {
+  console.log(`\nWarnings (${warnings.length}):`)
+  for (const w of warnings) {
+    console.log(`  [WARN] ${w}`)
+  }
+}
+
+if (errors.length > 0) {
+  console.error(`\nFAILED with ${errors.length} error(s):`)
+  for (const e of errors) {
+    console.error(`  [FAIL] ${e}`)
+  }
+  process.exit(1)
+}
+
+console.log('\nPASS: All 17 routes, sitemap, robots.txt, JSON-LD, affiliate compliance, and 3D CWV budgets verified with 0 errors.\n')

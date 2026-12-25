@@ -8,14 +8,12 @@
     "build": "nuxt build",
     "generate": "nuxt generate",
     "preview": "nuxt preview",
-    "postinstall": "nuxt prepare",
+    "postinstall": "node scripts/sync-maplibre-worker.mjs && nuxt prepare",
     "typecheck": "nuxt typecheck",
     "test": "vitest run",
     "test:watch": "vitest",
-    "assets:generate": "node scripts/generate-raw-dioramas.mjs",
-    "assets:compress": "node scripts/compress-glb-assets.mjs",
-    "assets:posters": "node scripts/render-diorama-posters.mjs",
-    "assets:pipeline": "node scripts/generate-raw-dioramas.mjs && node scripts/compress-glb-assets.mjs && node scripts/render-diorama-posters.mjs"
+    "preview:static": "node scripts/preview-static.mjs",
+    "audit:seo": "node scripts/audit-site-seo.mjs"
   },
   "packageManager": "pnpm@10.33.4",
   "pnpm": {
@@ -27,18 +25,12 @@
     "@fontsource/source-sans-3": "^5.3.2",
     "@nuxtjs/sitemap": "^9.4.1",
     "@tailwindcss/vite": "^4.3.5",
+    "maplibre-gl": "^6.23.1",
     "nuxt": "^4.7.1",
-    "tailwindcss": "^4.3.5",
-    "three": "^0.188.0"
+    "tailwindcss": "^4.3.5"
   },
   "devDependencies": {
-    "@gltf-transform/cli": "^4.5.1",
-    "@gltf-transform/core": "^4.5.1",
-    "@gltf-transform/extensions": "^4.5.1",
-    "@gltf-transform/functions": "^4.5.1",
     "@types/node": "^26.6.12",
-    "@types/three": "^0.188.0",
-    "meshoptimizer": "^1.3.0",
     "sharp": "^0.35.6",
     "typescript": "^5.9.3",
     "vitest": "^5.1.2",

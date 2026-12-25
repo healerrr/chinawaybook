@@ -1,11 +1,13 @@
 <script setup lang="ts">
 import type { LandmarkEntry } from '~/utils/content/landmarks'
-import type { DioramaAssetEntry } from '~/utils/diorama/assets'
+import { toMapSceneConfig, type DioramaAssetEntry } from '~/utils/diorama/assets'
 
-defineProps<{
+const props = defineProps<{
   landmark: LandmarkEntry
   diorama: DioramaAssetEntry
 }>()
+
+const mapScene = toMapSceneConfig(props.diorama)
 </script>
 
 <template>
@@ -67,16 +69,14 @@ defineProps<{
       </dl>
     </header>
 
-    <!-- Interactive 3D Landmark Diorama + SSR Hotspot Directory -->
+    <!-- Interactive 3D Landmark Map + SSR Hotspot Directory -->
     <DioramaStage
       :title="diorama.title"
       :caption="diorama.caption"
-      :model-url="diorama.modelPath"
       :poster-src="diorama.posterPath"
       :poster-alt="diorama.posterAlt"
       fetch-priority="high"
-      :initial-camera="diorama.initialCamera"
-      :hotspots="diorama.hotspots"
+      :scene="mapScene"
     />
 
     <!-- Native HTML Comparison & Timing Tables (Full SSR) -->

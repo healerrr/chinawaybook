@@ -20,6 +20,15 @@ export function normalizeCanonicalUrl(siteUrl: string, path: string): string {
   return normalizedPath === '/' ? `${base}/` : `${base}${normalizedPath}`
 }
 
+export function resolveAbsoluteAssetUrl(siteUrl: string, assetPath: string): string {
+  if (/^https?:\/\//i.test(assetPath)) {
+    return assetPath
+  }
+  const base = siteUrl.replace(/\/+$/, '')
+  const normalizedAsset = assetPath.startsWith('/') ? assetPath : `/${assetPath}`
+  return `${base}${normalizedAsset}`
+}
+
 export function buildOrganizationSchema(siteUrl: string, siteName: string, contactEmail: string): JsonLdNode {
   const rootUrl = normalizeCanonicalUrl(siteUrl, '/')
   return {

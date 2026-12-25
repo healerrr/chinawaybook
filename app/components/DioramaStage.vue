@@ -1,14 +1,13 @@
 <script setup lang="ts">
 import { computed, onBeforeUnmount, onMounted, ref } from 'vue'
-import { resolveDioramaAssetUrl } from '~/utils/diorama/assets'
 import { detectHydrationEnvironment, shouldAutoHydrateDiorama } from '~/utils/diorama/hydration'
 import type {
-  DioramaCameraKeyframe,
-  DioramaCameraPose,
-  DioramaController,
-  DioramaHotspot,
-  ProjectedHotspot,
-} from '~/utils/diorama/types'
+  MapCameraKeyframe,
+  MapCameraPose,
+  MapController,
+  MapHotspot,
+  MapSceneConfig,
+} from '~/utils/map/types'
 
 const props = withDefaults(
   defineProps<{
@@ -17,48 +16,38 @@ const props = withDefaults(
     posterSrc: string
     posterAlt: string
     fetchPriority?: 'high' | 'auto'
-    modelUrl?: string
-    basisPath?: string
-    initialCamera?: DioramaCameraPose
-    hotspots: DioramaHotspot[]
-    cameraKeyframes?: DioramaCameraKeyframe[]
+    scene: MapSceneConfig
+    cameraKeyframes?: MapCameraKeyframe[]
   }>(),
   {
-    caption: 'Interactive architectural relief model · Drag to orbit, scroll to zoom',
+    caption: 'Interactive 3D topographic map · Drag to pan, right-drag to tilt, scroll to zoom',
     fetchPriority: 'high',
-    basisPath: '/basis/',
     cameraKeyframes: () => [],
   },
 )
 
 type StageState = 'poster' | 'loading' | 'active' | 'error'
 
-const runtimeConfig = useRuntimeConfig()
-const resolvedModelUrl = computed(() =>
-  props.modelUrl ? resolveDioramaAssetUrl(props.modelUrl, runtimeConfig.public.assetsBaseUrl) : undefined,
-)
-const resolvedBasisPath = computed(() =>
-  resolveDioramaAssetUrl(props.basisPath, runtimeConfig.public.assetsBaseUrl),
-)
-
 const stageEl = ref<HTMLElement | null>(null)
 const canvasHostEl = ref<HTMLElement | null>(null)
 const stageState = ref<StageState>('poster')
 const errorMessage = ref<string>('')
 const isClickOnlyDevice = ref<boolean>(false)
+const is3DTilted = ref<boolean>(props.scene.initialCamera.pitch > 10)
 const activeHotspotId = ref<string | null>(null)
 const activeKeyframeId = ref<string | null>(null)
-const projectedPins = ref<Record<string, ProjectedHotspot>>({})
 
-let controller: DioramaController | null = null
+let controller: MapController | null = null
 let intersectionObserver: IntersectionObserver | null = null
 let idleHandle: number | null = null
 let idleFallbackTimer: ReturnType<typeof setTimeout> | null = null
 let isUnmounted = false
 
-const activeHotspot = computed<DioramaHotspot | null>(() => {
+const hotspots = computed<MapHotspot[]>(() => props.scene.hotspots)
+
+const activeHotspot = computed<MapHotspot | null>(() => {
   if (!activeHotspotId.value) return null
-  return props.hotspots.find(item => item.id === activeHotspotId.value) ?? null
+  return hotspots.value.find(item => item.id === activeHotspotId.value) ?? null
 })
 
 const statusLabel = computed(() => {
@@ -66,7 +55,7 @@ const statusLabel = computed(() => {
     case 'active':
       return 'Interactive 3D'
     case 'loading':
-      return 'Loading 3D…'
+      return 'Loading 3D Map…'
     case 'error':
       return 'Static Poster'
     default:
@@ -94,14 +83,17 @@ function teardownEngine(): void {
     controller.dispose()
     controller = null
   }
-  projectedPins.value = {}
 }
 
-async function activate3D(initialFocusId?: string, initialPose?: DioramaCameraPose): Promise<void> {
+async function activate3D(initialFocusId?: string, initialPose?: MapCameraPose): Promise<void> {
   if (isUnmounted || stageState.value === 'loading' || stageState.value === 'active') {
     if (controller) {
       if (initialPose) {
         controller.flyToPose(initialPose)
+        if (initialFocusId) {
+          activeHotspotId.value = initialFocusId
+          controller.setActiveHotspot(initialFocusId)
+        }
       } else if (initialFocusId) {
         selectHotspot(initialFocusId)
       }
@@ -119,29 +111,35 @@ async function activate3D(initialFocusId?: string, initialPose?: DioramaCameraPo
   errorMessage.value = ''
 
   try {
-    // Strictly dynamic import so Three.js is never bundled in the initial entry chunk
-    const { mountDioramaEngine } = await import('~/utils/diorama/runtime')
+    // Strictly dynamic import so MapLibre GL & its CSS are never bundled in the initial entry chunk
+    const { mountMapEngine } = await import('~/utils/map/runtime')
 
     if (isUnmounted || !canvasHostEl.value) {
       return
     }
 
-    const mounted = await mountDioramaEngine({
+    const mounted = await mountMapEngine({
       container: canvasHostEl.value,
-      hotspots: props.hotspots,
-      modelUrl: resolvedModelUrl.value,
-      basisPath: resolvedBasisPath.value,
-      initialCamera: props.initialCamera,
-      onProject: (projected) => {
-        const nextMap: Record<string, ProjectedHotspot> = {}
-        for (const item of projected) {
-          nextMap[item.id] = item
+      scene: props.scene,
+      initialActiveHotspotId: initialFocusId ?? activeHotspotId.value,
+      onSelectHotspot: (hotspotId) => {
+        if (!isUnmounted) {
+          selectHotspot(hotspotId)
         }
-        projectedPins.value = nextMap
       },
       onReady: () => {
         if (!isUnmounted) {
           stageState.value = 'active'
+          is3DTilted.value = props.scene.initialCamera.pitch > 10
+          if (initialPose) {
+            controller?.flyToPose(initialPose)
+            if (initialFocusId) {
+              activeHotspotId.value = initialFocusId
+              controller?.setActiveHotspot(initialFocusId)
+            }
+          } else if (initialFocusId) {
+            selectHotspot(initialFocusId)
+          }
         }
       },
       onError: (msg) => {
@@ -159,23 +157,11 @@ async function activate3D(initialFocusId?: string, initialPose?: DioramaCameraPo
     }
 
     controller = mounted
-    if (stageState.value === 'loading') {
-      stageState.value = 'active'
-    }
-
-    if (initialPose) {
-      controller.flyToPose(initialPose)
-      if (initialFocusId) {
-        activeHotspotId.value = initialFocusId
-      }
-    } else if (initialFocusId) {
-      selectHotspot(initialFocusId)
-    }
   } catch (err) {
     if (!isUnmounted) {
       errorMessage.value = err instanceof Error
         ? err.message
-        : 'Unable to start 3D view on this device; showing static exhibition poster.'
+        : 'Unable to start 3D map on this device; showing static exhibition poster.'
       stageState.value = 'error'
       teardownEngine()
     }
@@ -193,7 +179,18 @@ function returnToPoster(): void {
 function resetCamera(): void {
   activeHotspotId.value = null
   activeKeyframeId.value = null
+  is3DTilted.value = props.scene.initialCamera.pitch > 10
   controller?.resetView()
+}
+
+function toggleTilt(): void {
+  if (!controller) return
+  is3DTilted.value = controller.toggleTilt()
+}
+
+function closePlacard(): void {
+  activeHotspotId.value = null
+  controller?.setActiveHotspot(null)
 }
 
 function selectHotspot(hotspotId: string): void {
@@ -201,20 +198,22 @@ function selectHotspot(hotspotId: string): void {
   controller?.focusHotspot(hotspotId)
 }
 
-function flyToKeyframe(keyframe: DioramaCameraKeyframe): void {
+function flyToKeyframe(keyframe: MapCameraKeyframe): void {
   activeKeyframeId.value = keyframe.id
   activeHotspotId.value = keyframe.hotspotId ?? null
 
   if (stageState.value === 'active' && controller) {
+    controller.setActiveHotspot(keyframe.hotspotId ?? null)
     controller.flyToPose(keyframe.camera)
   } else {
     void activate3D(keyframe.hotspotId, keyframe.camera)
   }
 }
 
-function flyToPose(pose: DioramaCameraPose, hotspotId?: string): void {
+function flyToPose(pose: MapCameraPose, hotspotId?: string): void {
   activeHotspotId.value = hotspotId ?? null
   if (stageState.value === 'active' && controller) {
+    controller.setActiveHotspot(hotspotId ?? null)
     controller.flyToPose(pose)
   } else {
     void activate3D(hotspotId, pose)
@@ -233,13 +232,14 @@ function handleDirectoryCardClick(hotspotId: string): void {
     selectHotspot(hotspotId)
     stageEl.value?.scrollIntoView({ behavior: 'smooth', block: 'nearest' })
   } else {
-    activeHotspotId.value = hotspotId
+    void activate3D(hotspotId)
+    stageEl.value?.scrollIntoView({ behavior: 'smooth', block: 'nearest' })
   }
 }
 
 function handleKeydown(event: KeyboardEvent): void {
   if (event.key === 'Escape' && activeHotspotId.value) {
-    activeHotspotId.value = null
+    closePlacard()
   }
 }
 
@@ -313,7 +313,7 @@ onBeforeUnmount(() => {
           </p>
         </div>
 
-        <div class="flex items-center gap-2">
+        <div class="flex flex-wrap items-center gap-2">
           <span
             class="inline-flex items-center gap-1.5 rounded-full border border-border bg-canvas px-2.5 py-1 text-xs font-semibold text-ink"
           >
@@ -326,6 +326,14 @@ onBeforeUnmount(() => {
           </span>
 
           <template v-if="stageState === 'active'">
+            <button
+              type="button"
+              class="rounded-md border border-border-strong bg-surface px-2.5 py-1 text-xs font-semibold text-ink transition-colors hover:bg-surface-subtle"
+              :aria-pressed="is3DTilted"
+              @click="toggleTilt"
+            >
+              {{ is3DTilted ? '2D Flat' : '3D Tilt' }}
+            </button>
             <button
               type="button"
               class="rounded-md border border-border-strong bg-surface px-2.5 py-1 text-xs font-semibold text-ink transition-colors hover:bg-surface-subtle"
@@ -344,127 +352,97 @@ onBeforeUnmount(() => {
         </div>
       </div>
 
-      <!-- 16:9 Facade & Interactive 3D Viewport -->
-      <div
-        ref="stageEl"
-        class="relative aspect-[16/9] w-full overflow-hidden bg-surface-subtle select-none"
-      >
-        <!-- LCP Facade Poster (always rendered in initial SSR HTML) -->
-        <img
-          :src="posterSrc"
-          :alt="posterAlt"
-          :fetchpriority="fetchPriority"
-          width="1280"
-          height="720"
-          decoding="async"
-          class="h-full w-full object-cover transition-opacity duration-500"
-          :class="stageState === 'active' ? 'pointer-events-none opacity-0' : 'opacity-100'"
-        >
-
-        <!-- Lazy WebGL Canvas Mount Target -->
+      <!-- 16:9 Facade & Interactive 3D Map Viewport + Responsive Museum Hotspot Placard -->
+      <div class="relative">
         <div
-          ref="canvasHostEl"
-          class="absolute inset-0 transition-opacity duration-500"
-          :class="stageState === 'active' ? 'opacity-100' : 'pointer-events-none opacity-0'"
-        />
-
-        <!-- Facade Action Overlay (Explore in 3D) -->
-        <div
-          v-if="stageState !== 'active'"
-          class="pointer-events-none absolute inset-x-0 bottom-0 flex flex-wrap items-end justify-between gap-3 bg-gradient-to-t from-ink/55 via-ink/20 to-transparent p-4 sm:p-6"
+          ref="stageEl"
+          class="relative aspect-[16/9] w-full overflow-hidden bg-surface-subtle select-none"
         >
-          <div class="pointer-events-auto flex flex-wrap items-center gap-3">
-            <button
-              type="button"
-              :disabled="stageState === 'loading'"
-              class="inline-flex items-center gap-2 rounded-md bg-cinnabar px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-cinnabar-hover disabled:cursor-wait disabled:opacity-80"
-              @click="activate3D()"
-            >
-              <span aria-hidden="true">{{ stageState === 'loading' ? '◌' : '◈' }}</span>
-              <span>{{ stageState === 'loading' ? 'Loading 3D Diorama…' : 'Explore in 3D' }}</span>
-            </button>
-
-            <p v-if="isClickOnlyDevice && stageState === 'poster'" class="rounded bg-surface/90 px-2.5 py-1 text-xs font-semibold text-ink">
-              Tap to load interactive 3D
-            </p>
-          </div>
-
-          <p
-            v-if="stageState === 'error' && errorMessage"
-            role="status"
-            class="pointer-events-auto max-w-md rounded-md border border-border bg-surface/95 px-3 py-1.5 text-xs font-medium text-ink shadow-xs"
+          <!-- LCP Facade Poster (always rendered in initial SSR HTML) -->
+          <img
+            :src="posterSrc"
+            :alt="posterAlt"
+            :fetchpriority="fetchPriority"
+            width="1280"
+            height="720"
+            decoding="async"
+            class="h-full w-full object-cover transition-opacity duration-500"
+            :class="stageState === 'active' ? 'pointer-events-none opacity-0' : 'opacity-100'"
           >
-            {{ errorMessage }}
-          </p>
-        </div>
 
-        <!-- Projected DOM Hotspots Layer (Active 3D Only) -->
-        <div
-          v-if="stageState === 'active'"
-          class="pointer-events-none absolute inset-0 overflow-hidden"
-          aria-label="3D Landmark Hotspots"
-        >
-          <template v-for="hotspot in hotspots" :key="hotspot.id">
-            <button
-              v-if="projectedPins[hotspot.id]?.visible"
-              type="button"
-              class="pointer-events-auto absolute top-0 left-0 flex items-center gap-1.5 rounded-full border-2 border-white px-2 py-1 text-xs font-bold shadow-md transition-colors"
-              :class="
-                activeHotspotId === hotspot.id
-                  ? 'z-20 bg-teal text-white'
-                  : 'z-10 bg-cinnabar text-white hover:bg-cinnabar-hover'
-              "
-              :style="{
-                transform: `translate3d(${projectedPins[hotspot.id]!.x}px, ${projectedPins[hotspot.id]!.y}px, 0) translate(-50%, -50%)`,
-              }"
-              :aria-pressed="activeHotspotId === hotspot.id"
-              :aria-label="`Inspect hotspot ${hotspot.index}: ${hotspot.label}`"
-              @click="selectHotspot(hotspot.id)"
-            >
-              <span class="flex h-4 w-4 items-center justify-center rounded-full bg-white/20 text-[11px]">
-                {{ hotspot.index }}
-              </span>
-              <span class="hidden pr-1 whitespace-nowrap sm:inline">
-                {{ hotspot.label }}
-              </span>
-            </button>
-          </template>
-
-          <!-- Clamped Museum Hotspot Placard (never overflows mobile screens) -->
+          <!-- Lazy MapLibre GL WebGL Canvas Mount Target -->
           <div
-            v-if="activeHotspot"
-            role="region"
-            :aria-label="`${activeHotspot.label} details`"
-            class="pointer-events-auto absolute inset-x-3 bottom-3 z-30 max-w-sm rounded-lg border border-border bg-surface/95 p-4 shadow-lg backdrop-blur-xs sm:right-auto sm:bottom-4 sm:left-4"
+            ref="canvasHostEl"
+            class="absolute inset-0 transition-opacity duration-500"
+            :class="stageState === 'active' ? 'opacity-100' : 'pointer-events-none opacity-0'"
+          />
+
+          <!-- Facade Action Overlay (Explore in 3D) -->
+          <div
+            v-if="stageState !== 'active'"
+            class="pointer-events-none absolute inset-x-0 bottom-0 flex flex-wrap items-end justify-between gap-3 bg-gradient-to-t from-ink/55 via-ink/20 to-transparent p-4 sm:p-6"
           >
-            <div class="flex items-start justify-between gap-3">
-              <div>
-                <p class="text-[11px] font-bold tracking-wider text-teal uppercase">
-                  {{ activeHotspot.badge }} · {{ activeHotspot.region }}
-                </p>
-                <h3 class="mt-0.5 text-sm font-bold text-ink sm:text-base">
-                  {{ activeHotspot.label }}
-                </h3>
-              </div>
+            <div class="pointer-events-auto flex flex-wrap items-center gap-3">
               <button
                 type="button"
-                aria-label="Close hotspot details"
-                class="rounded px-2 py-0.5 text-xs font-bold text-muted transition-colors hover:bg-surface-subtle hover:text-ink"
-                @click="activeHotspotId = null"
+                :disabled="stageState === 'loading'"
+                class="inline-flex items-center gap-2 rounded-md bg-cinnabar px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-cinnabar-hover disabled:cursor-wait disabled:opacity-80"
+                @click="activate3D()"
               >
-                ✕
+                <span aria-hidden="true">{{ stageState === 'loading' ? '◌' : '◈' }}</span>
+                <span>{{ stageState === 'loading' ? 'Loading 3D Map…' : 'Explore in 3D' }}</span>
               </button>
+
+              <p v-if="isClickOnlyDevice && stageState === 'poster'" class="rounded bg-surface/90 px-2.5 py-1 text-xs font-semibold text-ink">
+                Tap to load interactive 3D map
+              </p>
             </div>
-            <p class="mt-2 text-xs leading-relaxed text-ink sm:text-sm">
-              {{ activeHotspot.summary }}
-            </p>
-            <p class="mt-2 border-t border-border pt-2 text-xs text-muted">
-              <strong class="font-semibold text-cinnabar">Field Tip:</strong>
-              {{ activeHotspot.practicalTip }}
+
+            <p
+              v-if="stageState === 'error' && errorMessage"
+              role="status"
+              class="pointer-events-auto max-w-md rounded-md border border-border bg-surface/95 px-3 py-1.5 text-xs font-medium text-ink shadow-xs"
+            >
+              {{ errorMessage }}
             </p>
           </div>
         </div>
+
+        <!-- Museum Hotspot Placard: docked cleanly below 16:9 map on mobile (< sm); floats bottom-left on sm+ -->
+        <div
+          v-if="stageState === 'active' && activeHotspot"
+          role="region"
+          :aria-label="`${activeHotspot.label} details`"
+          class="border-t border-border bg-surface p-4 sm:pointer-events-auto sm:absolute sm:bottom-4 sm:left-4 sm:z-30 sm:max-w-sm sm:rounded-lg sm:border sm:border-border sm:bg-surface/95 sm:shadow-lg sm:backdrop-blur-xs"
+        >
+          <div class="flex items-start justify-between gap-3">
+            <div>
+              <p class="text-[11px] font-bold tracking-wider text-teal uppercase">
+                {{ activeHotspot.badge }} · {{ activeHotspot.region }}
+              </p>
+              <h3 class="mt-0.5 text-sm font-bold text-ink sm:text-base">
+                {{ activeHotspot.label }}
+              </h3>
+            </div>
+            <button
+              type="button"
+              aria-label="Close hotspot details"
+              class="rounded px-2 py-0.5 text-xs font-bold text-muted transition-colors hover:bg-surface-subtle hover:text-ink"
+              @click="closePlacard"
+            >
+              ✕
+            </button>
+          </div>
+          <p class="mt-2 text-xs leading-relaxed text-ink sm:text-sm">
+            {{ activeHotspot.summary }}
+          </p>
+          <p class="mt-2 border-t border-border pt-2 text-xs text-muted">
+            <strong class="font-semibold text-cinnabar">Field Tip:</strong>
+            {{ activeHotspot.practicalTip }}
+          </p>
+        </div>
       </div>
+
       <!-- Optional 3D Camera Fly-Through Keyframe Bar (SSR crawlable chapter controls) -->
       <div
         v-if="cameraKeyframes.length > 0"
@@ -510,7 +488,7 @@ onBeforeUnmount(() => {
           Diorama Key &amp; Landmark Notes
         </h3>
         <p class="text-xs text-muted">
-          Select any marker to inspect details
+          Select any marker to fly the 3D map
         </p>
       </div>
 
@@ -552,9 +530,9 @@ onBeforeUnmount(() => {
             <button
               type="button"
               class="text-xs font-semibold text-teal underline decoration-border-strong underline-offset-4 transition-colors hover:text-ink"
-              @click="stageState === 'active' ? handleDirectoryCardClick(hotspot.id) : activate3D(hotspot.id)"
+              @click="handleDirectoryCardClick(hotspot.id)"
             >
-              {{ stageState === 'active' ? 'Focus in 3D →' : 'Open in 3D →' }}
+              {{ stageState === 'active' ? 'Fly to Location →' : 'Open in 3D Map →' }}
             </button>
           </div>
         </li>

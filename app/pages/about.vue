@@ -94,6 +94,14 @@ usePageSeo({
               </td>
               <td class="text-muted">Reviewed semi-annually</td>
             </tr>
+            <tr>
+              <td class="font-semibold text-ink">3D Relief Map &amp; Vector Data</td>
+              <td class="text-muted">
+                Rendered with MapLibre GL using OpenFreeMap vector tiles (© OpenStreetMap contributors) and 3D elevation
+                from Terrain Tiles on AWS (SRTM, GMTED2010 &amp; ETOPO1)
+              </td>
+              <td class="text-muted">Continuous open-data basemap</td>
+            </tr>
           </tbody>
         </table>
       </div>

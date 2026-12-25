@@ -48,6 +48,10 @@ export default defineNuxtConfig({
       },
       charset: 'utf-8',
       viewport: 'width=device-width, initial-scale=1',
+      link: [
+        { rel: 'icon', type: 'image/svg+xml', href: '/favicon.svg' },
+        { rel: 'icon', href: '/favicon.ico', sizes: '32x32' },
+      ],
       meta: [
         { name: 'theme-color', content: '#F7F5F0' },
       ],
@@ -63,10 +67,10 @@ export default defineNuxtConfig({
     'build:manifest': (manifest) => {
       for (const [key, entry] of Object.entries(manifest)) {
         if (
-          key.includes('diorama/runtime')
+          key.includes('map/runtime')
+          || key.includes('maplibre-gl')
+          || key.includes('diorama/runtime')
           || key.includes('three')
-          || key.includes('basis_transcoder')
-          || key.includes('meshopt_decoder')
         ) {
           entry.prefetch = false
           entry.preload = false

@@ -1,6 +1,6 @@
 import rawItineraries from '~/data/itineraries.json'
 import type { DioramaAssetId } from '~/utils/diorama/assets'
-import type { DioramaCameraKeyframe } from '~/utils/diorama/types'
+import type { MapCameraKeyframe } from '~/utils/map/types'
 import type { FaqSchemaItem } from '~/utils/seo'
 import type { TripStackItem } from '~/utils/trip-stack'
 
@@ -70,7 +70,7 @@ export interface ItineraryEntry {
     description: string
   }
   quickFacts: ItineraryQuickFact[]
-  cameraKeyframes: DioramaCameraKeyframe[]
+  cameraKeyframes: MapCameraKeyframe[]
   chapters: ItineraryChapter[]
   dailySchedule: ItineraryDayRow[]
   railCorridorLegs: ItineraryRailLeg[]
