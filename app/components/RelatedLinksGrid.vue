@@ -18,7 +18,7 @@ const props = withDefaults(
   }>(),
   {
     heading: 'Continue Planning Your Route',
-    eyebrow: 'Connected Exhibition Guides',
+    eyebrow: 'RELATED FIELD GUIDES',
   },
 )
 
@@ -40,12 +40,12 @@ function resolveGuidePath(to: string): string {
 </script>
 
 <template>
-  <section v-if="links.length > 0" :aria-labelledby="headingId" class="space-y-6">
-    <div class="space-y-1">
-      <p class="text-xs font-bold tracking-widest text-teal uppercase">
+  <section v-if="links.length > 0" :aria-labelledby="headingId" class="space-y-6 border-t border-[var(--border-hairline)] pt-12">
+    <div class="space-y-1.5">
+      <p class="editorial-eyebrow text-[var(--accent-pine)]">
         {{ eyebrow }}
       </p>
-      <h2 :id="headingId" class="text-2xl font-bold text-ink">
+      <h2 :id="headingId" class="font-serif text-2xl font-normal text-[var(--ink-primary)] sm:text-3xl">
         {{ heading }}
       </h2>
     </div>
@@ -54,35 +54,33 @@ function resolveGuidePath(to: string): string {
       <article
         v-for="link in links"
         :key="resolveGuidePath(link.to)"
-        class="exhibition-card flex h-full flex-col justify-between p-5 transition-colors hover:border-border-strong"
+        class="exhibition-card flex h-full flex-col justify-between p-5 transition-colors hover:border-[var(--border-strong)]"
       >
         <div class="space-y-3">
           <div class="flex flex-wrap items-center justify-between gap-2">
-            <span
-              class="inline-flex items-center rounded bg-teal-soft px-2.5 py-0.5 text-xs font-semibold tracking-wide text-teal uppercase"
-            >
+            <span class="editorial-eyebrow text-[var(--accent-pine)]">
               {{ link.category }}
             </span>
-            <span v-if="link.meta" class="text-xs font-medium text-muted">
+            <span v-if="link.meta" class="font-mono text-[11px] text-[var(--ink-secondary)]">
               {{ link.meta }}
             </span>
           </div>
 
-          <h3 class="text-base font-bold leading-snug text-ink">
+          <h3 class="font-serif text-lg font-normal leading-snug text-[var(--ink-primary)]">
             {{ link.title }}
           </h3>
 
-          <p class="text-sm leading-relaxed text-muted">
+          <p class="text-sm leading-relaxed text-[var(--ink-secondary)]">
             {{ link.description }}
           </p>
         </div>
 
-        <div class="mt-5 border-t border-border pt-3">
+        <div class="mt-5 border-t border-[var(--border-hairline)] pt-3">
           <NuxtLink
             :to="resolveGuidePath(link.to)"
-            class="inline-flex items-center gap-1 text-sm font-semibold text-cinnabar transition-colors hover:text-cinnabar-hover"
+            class="editorial-link inline-flex items-center gap-1 text-sm font-semibold text-[var(--accent-seal)]"
           >
-            <span>Explore guide</span>
+            <span>Read guide</span>
             <span aria-hidden="true">→</span>
           </NuxtLink>
         </div>

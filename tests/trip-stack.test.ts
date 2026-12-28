@@ -15,7 +15,7 @@ import {
 
 const forbiddenCity: TripStackItem = {
   path: '/landmarks/forbidden-city/',
-  title: 'Forbidden City 3D Diorama',
+  title: 'Forbidden City Guide',
   category: 'landmark',
   region: 'Beijing',
   summary: 'Axial palace complex map and Meridian Gate entry flow.',
@@ -56,7 +56,7 @@ describe('Trip Stack utilities', () => {
     it('enforces trailing-slash canonical paths and trims fields', () => {
       const normalized = normalizeTripStackItem({
         path: 'landmarks/forbidden-city?ref=home#stage',
-        title: '  Forbidden City 3D Diorama  ',
+        title: '  Forbidden City Guide  ',
         category: 'landmark',
         region: '  Beijing  ',
         summary: '  Axial palace complex map.  ',
@@ -64,7 +64,7 @@ describe('Trip Stack utilities', () => {
 
       expect(normalized).toEqual({
         path: '/landmarks/forbidden-city/',
-        title: 'Forbidden City 3D Diorama',
+        title: 'Forbidden City Guide',
         category: 'landmark',
         region: 'Beijing',
         summary: 'Axial palace complex map.',
@@ -74,7 +74,7 @@ describe('Trip Stack utilities', () => {
     it('preserves root path and omits undefined or empty region', () => {
       const rootItem = normalizeTripStackItem({
         path: '/',
-        title: 'China 3D Guide',
+        title: 'ChinaWaybook',
         category: 'guide',
         summary: 'Spatial overview.',
       })
@@ -175,7 +175,7 @@ describe('Trip Stack utilities', () => {
     it('orders groups canonically with expected labels and omits empty categories', () => {
       const terracotta: TripStackItem = {
         path: '/landmarks/terracotta-army/',
-        title: 'Terracotta Army 3D Diorama',
+        title: 'Terracotta Army Guide',
         category: 'landmark',
         region: 'Xi’an',
         summary: 'Pits 1–3 viewing layout.',
@@ -216,7 +216,7 @@ describe('Trip Stack utilities', () => {
         {
           ...forbiddenCity,
           path: '/landmarks/forbidden-city',
-          title: '  Forbidden City 3D Diorama ',
+          title: '  Forbidden City Guide ',
         },
         visaTool,
       ]
@@ -246,7 +246,7 @@ describe('Trip Stack utilities', () => {
         42,
         {
           path: '/landmarks/forbidden-city',
-          title: 'Forbidden City 3D Diorama',
+          title: 'Forbidden City Guide',
           category: 'landmark',
           region: 'Beijing',
           summary: 'First valid entry.',
@@ -287,7 +287,7 @@ describe('Trip Stack utilities', () => {
       expect(parseTripStack(payload)).toEqual([
         {
           path: '/landmarks/forbidden-city/',
-          title: 'Forbidden City 3D Diorama',
+          title: 'Forbidden City Guide',
           category: 'landmark',
           region: 'Beijing',
           summary: 'First valid entry.',

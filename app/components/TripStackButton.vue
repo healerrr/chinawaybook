@@ -27,18 +27,18 @@ function handleToggle(): void {
     <button
       type="button"
       :aria-pressed="saved"
-      class="inline-flex items-center gap-1.5 rounded-md border font-semibold transition-colors"
+      class="inline-flex cursor-pointer items-center gap-2 border font-mono text-[11px] font-medium tracking-[0.12em] uppercase transition-colors"
       :class="[
-        compact ? 'px-3 py-1.5 text-xs' : 'px-3.5 py-2 text-sm',
+        compact ? 'px-3 py-1.5' : 'px-3.5 py-2',
         saved
-          ? 'border-teal bg-teal-soft text-teal hover:border-teal-hover hover:text-teal-hover'
-          : 'border-border-strong bg-surface text-ink hover:border-teal hover:text-teal',
+          ? 'border-[var(--accent-pine)] bg-[var(--accent-pine-soft)] text-[var(--accent-pine)] hover:border-[var(--accent-pine-hover)]'
+          : 'border-[var(--border-hairline)] bg-[var(--bg-surface)] text-[var(--ink-primary)] hover:border-[var(--accent-seal)] hover:text-[var(--accent-seal)]',
       ]"
       @click="handleToggle"
     >
       <template v-if="saved">
-        <span aria-hidden="true">✓</span>
-        <span>Saved in Trip Stack</span>
+        <span aria-hidden="true">—</span>
+        <span>Saved in Stack</span>
       </template>
       <template v-else>
         <span aria-hidden="true">+</span>
@@ -49,8 +49,8 @@ function handleToggle(): void {
     <button
       v-if="saved"
       type="button"
-      class="inline-flex items-center rounded-md border border-border bg-surface font-semibold text-muted transition-colors hover:border-cinnabar hover:text-cinnabar"
-      :class="compact ? 'px-2.5 py-1.5 text-xs' : 'px-3 py-2 text-sm'"
+      class="inline-flex cursor-pointer items-center border border-[var(--border-hairline)] bg-[var(--bg-surface)] font-mono text-[11px] font-medium tracking-[0.12em] text-[var(--ink-secondary)] uppercase transition-colors hover:border-[var(--accent-seal)] hover:text-[var(--accent-seal)]"
+      :class="compact ? 'px-2.5 py-1.5' : 'px-3 py-2'"
       @click="openDrawer"
     >
       Open Stack

@@ -2,7 +2,7 @@ import { normalizeCanonicalUrl, resolveAbsoluteAssetUrl, type JsonLdNode } from 
 
 const DEFAULT_OG_IMAGE_PATH = '/posters/china-macro.webp'
 const DEFAULT_OG_IMAGE_ALT =
-  'China 3D Guide architectural relief diorama showing Beijing, Xi’an, Zhangjiajie, and Guilin corridors.'
+  'ChinaWaybook editorial topographic plate tracing the Beijing, Xi’an, Zhangjiajie, and Guilin rail corridor.'
 
 export interface PageSeoInput {
   title: string

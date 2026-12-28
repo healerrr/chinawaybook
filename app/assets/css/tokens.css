@@ -1,29 +1,31 @@
 :root {
-  /* Museum Diorama Light Palette */
-  --color-canvas: #F7F5F0;
-  --color-surface: #FFFFFF;
-  --color-surface-subtle: #EFECE4;
-  --color-border: #DDD7CB;
-  --color-border-strong: #C5BEB0;
+  /* Archival Museum Editorial Paper & Ink Palette */
+  --bg-canvas: #F6F3EC;
+  --bg-surface: #FDFCF9;
+  --bg-muted: #ECE7DC;
 
-  /* Ink & Typography Colors */
-  --color-ink: #1C2329;
-  --color-muted: #5A6570;
+  --ink-primary: #181A1B;
+  --ink-secondary: #575B5A;
 
-  /* Accents: Imperial Cinnabar & Cartographic Teal */
-  --color-cinnabar: #B83B2A;
-  --color-cinnabar-hover: #962E20;
-  --color-cinnabar-soft: #F9ECEA;
-  --color-teal: #2D5B6B;
-  --color-teal-hover: #214552;
-  --color-teal-soft: #E8F0F2;
+  --border-hairline: #DDD7CA;
+  --border-strong: #C5BEB0;
 
-  /* Typography */
+  /* Restrained Accents: Seal Cinnabar (<= 5% viewport) & Deep Pine */
+  --accent-seal: #9E2F26;
+  --accent-seal-hover: #7D231C;
+  --accent-seal-soft: #F3E6E3;
+  --accent-seal-selection: rgba(158, 47, 38, 0.16);
+
+  --accent-pine: #264540;
+  --accent-pine-hover: #1C3531;
+  --accent-pine-soft: #E6ECEA;
+
+  /* Editorial Typography Stacks */
+  --font-serif: 'Newsreader', Georgia, 'Times New Roman', Times, serif;
   --font-sans: 'Source Sans 3', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 
-  /* Radii & Elevation */
-  --radius-sm: 0.375rem;
-  --radius-md: 0.625rem;
-  --radius-lg: 0.875rem;
-  --shadow-plinth: 0 1px 2px rgba(28, 35, 41, 0.05), 0 8px 24px -12px rgba(28, 35, 41, 0.09);
+  /* Sharp Editorial Geometry */
+  --radius-none: 0px;
+  --radius-photo: 2px;
 }

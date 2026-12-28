@@ -38,7 +38,7 @@ export function buildOrganizationSchema(siteUrl: string, siteName: string, conta
     url: rootUrl,
     email: contactEmail,
     description:
-      'Independent English-language 3D diorama travel guide for exploring China’s landmarks, high-speed rail corridors, and visa-free transit rules.',
+      'Independent English-language travel and culture publication covering China’s geography, architecture, high-speed rail corridors, and visa-free transit rules.',
   }
 }
 

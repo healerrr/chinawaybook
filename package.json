@@ -1,5 +1,5 @@
 {
-  "name": "china-3d-guide",
+  "name": "chinawaybook",
   "version": "0.1.0",
   "private": true,
   "type": "module",
@@ -8,7 +8,7 @@
     "build": "nuxt build",
     "generate": "nuxt generate",
     "preview": "nuxt preview",
-    "postinstall": "node scripts/sync-maplibre-worker.mjs && nuxt prepare",
+    "postinstall": "nuxt prepare",
     "typecheck": "nuxt typecheck",
     "test": "vitest run",
     "test:watch": "vitest",
@@ -22,10 +22,8 @@
     ]
   },
   "dependencies": {
-    "@fontsource/source-sans-3": "^5.3.2",
     "@nuxtjs/sitemap": "^9.4.1",
     "@tailwindcss/vite": "^4.3.5",
-    "maplibre-gl": "^6.23.1",
     "nuxt": "^4.7.1",
     "tailwindcss": "^4.3.5"
   },

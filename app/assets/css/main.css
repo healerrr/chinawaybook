@@ -2,94 +2,221 @@
 @import "./tokens.css";
 
 @theme {
-  --color-canvas: var(--color-canvas);
-  --color-surface: var(--color-surface);
-  --color-surface-subtle: var(--color-surface-subtle);
-  --color-border: var(--color-border);
-  --color-border-strong: var(--color-border-strong);
-  --color-ink: var(--color-ink);
-  --color-muted: var(--color-muted);
-  --color-cinnabar: var(--color-cinnabar);
-  --color-cinnabar-hover: var(--color-cinnabar-hover);
-  --color-cinnabar-soft: var(--color-cinnabar-soft);
-  --color-teal: var(--color-teal);
-  --color-teal-hover: var(--color-teal-hover);
-  --color-teal-soft: var(--color-teal-soft);
+  /* Canonical Archival Museum Editorial Tokens */
+  --color-bg-canvas: var(--bg-canvas);
+  --color-bg-surface: var(--bg-surface);
+  --color-bg-muted: var(--bg-muted);
+  --color-ink-primary: var(--ink-primary);
+  --color-ink-secondary: var(--ink-secondary);
+  --color-hairline: var(--border-hairline);
+  --color-seal: var(--accent-seal);
+  --color-seal-hover: var(--accent-seal-hover);
+  --color-seal-soft: var(--accent-seal-soft);
+  --color-pine: var(--accent-pine);
+  --color-pine-hover: var(--accent-pine-hover);
+  --color-pine-soft: var(--accent-pine-soft);
+
+  /* Compatibility Aliases for Preserved Content Pages */
+  --color-canvas: var(--bg-canvas);
+  --color-surface: var(--bg-surface);
+  --color-surface-subtle: var(--bg-muted);
+  --color-border: var(--border-hairline);
+  --color-border-strong: var(--border-strong);
+  --color-ink: var(--ink-primary);
+  --color-muted: var(--ink-secondary);
+  --color-cinnabar: var(--accent-seal);
+  --color-cinnabar-hover: var(--accent-seal-hover);
+  --color-cinnabar-soft: var(--accent-seal-soft);
+  --color-teal: var(--accent-pine);
+  --color-teal-hover: var(--accent-pine-hover);
+  --color-teal-soft: var(--accent-pine-soft);
+
+  /* Fonts */
+  --font-serif: var(--font-serif);
   --font-sans: var(--font-sans);
+  --font-mono: var(--font-mono);
 }
 
 @layer base {
   html {
-    background-color: var(--color-canvas);
-    color: var(--color-ink);
+    background-color: var(--bg-canvas);
+    color: var(--ink-primary);
     font-family: var(--font-sans);
     font-weight: 400;
-    line-height: 1.65;
+    line-height: 1.75;
     -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
     text-rendering: optimizeLegibility;
   }
 
   body {
-    background-color: var(--color-canvas);
-    color: var(--color-ink);
+    background-color: var(--bg-canvas);
+    color: var(--ink-primary);
+    font-size: 1.0625rem;
+    line-height: 1.75;
     min-height: 100vh;
+  }
+
+  ::selection {
+    background-color: var(--accent-seal-selection);
+    color: var(--ink-primary);
+  }
+
+  ::-moz-selection {
+    background-color: var(--accent-seal-selection);
+    color: var(--ink-primary);
   }
 
   h1,
   h2,
   h3,
   h4 {
-    color: var(--color-ink);
-    font-weight: 700;
-    letter-spacing: -0.015em;
-    line-height: 1.25;
+    font-family: var(--font-serif);
+    color: var(--ink-primary);
+    font-weight: 400;
+    font-optical-sizing: auto;
+    letter-spacing: -0.02em;
+    line-height: 1.18;
+  }
+
+  h1 {
+    letter-spacing: -0.025em;
+    line-height: 1.12;
+  }
+
+  h3,
+  h4 {
+    letter-spacing: -0.012em;
+    line-height: 1.28;
   }
 
   a:focus-visible,
   button:focus-visible,
-  summary:focus-visible {
-    outline: 2px solid var(--color-teal);
-    outline-offset: 2px;
+  summary:focus-visible,
+  input:focus-visible,
+  select:focus-visible {
+    outline: 1px solid var(--accent-seal);
+    outline-offset: 3px;
   }
 
   table {
     border-collapse: collapse;
+    font-variant-numeric: tabular-nums;
     width: 100%;
   }
 
   th,
   td {
-    border-bottom: 1px solid var(--color-border);
-    padding: 0.75rem 1rem;
+    border-bottom: 1px solid var(--border-hairline);
+    padding: 0.875rem 1rem;
     text-align: left;
     vertical-align: top;
   }
 
   th {
-    background-color: var(--color-surface-subtle);
-    color: var(--color-ink);
+    background-color: var(--bg-muted);
+    color: var(--ink-primary);
     font-weight: 600;
+  }
+
+  code {
+    font-family: var(--font-mono);
+    font-size: 0.875em;
   }
 }
 
-.exhibition-card {
-  background-color: var(--color-surface);
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-lg);
-  box-shadow: var(--shadow-plinth);
+@layer components {
+  .editorial-eyebrow {
+    font-family: var(--font-mono);
+    font-size: 0.6875rem;
+    font-weight: 500;
+    letter-spacing: 0.14em;
+    line-height: 1.4;
+    text-transform: uppercase;
+    color: var(--ink-secondary);
+  }
+
+  .editorial-mono {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+
+  .editorial-serif {
+    font-family: var(--font-serif);
+    font-weight: 400;
+    font-optical-sizing: auto;
+  }
+
+  .editorial-prose {
+    max-width: 720px;
+    font-size: 1.0625rem;
+    line-height: 1.75;
+    color: var(--ink-primary);
+  }
+
+  @media (min-width: 768px) {
+    .editorial-prose {
+      font-size: 1.125rem;
+      line-height: 1.75;
+    }
+  }
+
+  .editorial-rule {
+    border-top: 1px solid var(--border-hairline);
+  }
+
+  .editorial-link {
+    text-decoration: underline;
+    text-decoration-color: var(--border-hairline);
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.28em;
+    transition: color 200ms ease, text-decoration-color 200ms ease;
+  }
+
+  .editorial-link:hover {
+    color: var(--accent-seal);
+    text-decoration-color: var(--accent-seal);
+  }
+
+  .editorial-figure-caption {
+    border-top: 1px solid var(--border-hairline);
+    padding-top: 0.75rem;
+    font-size: 0.8125rem;
+    line-height: 1.55;
+    color: var(--ink-secondary);
+  }
+
+  .editorial-plate-frame {
+    overflow: hidden;
+    border: 1px solid var(--border-hairline);
+    border-radius: var(--radius-photo);
+    background-color: var(--bg-muted);
+  }
+
+  .editorial-plate-img {
+    transition: transform 700ms ease-out;
+  }
+
+  .editorial-plate-frame:hover .editorial-plate-img {
+    transform: scale(1.03);
+  }
+
+  .exhibition-card {
+    background-color: var(--bg-surface);
+    border: 1px solid var(--border-hairline);
+    border-radius: var(--radius-none);
+    box-shadow: none;
+  }
 }
 
-/* Harmonize MapLibre GL controls with Museum Exhibition light palette */
-.maplibregl-ctrl-group {
-  background-color: rgba(255, 255, 255, 0.94) !important;
-  border: 1px solid var(--color-border) !important;
-  box-shadow: var(--shadow-plinth) !important;
-  border-radius: 0.5rem !important;
-  overflow: hidden;
-}
+@media (prefers-reduced-motion: reduce) {
+  .editorial-plate-img {
+    transition: none;
+  }
 
-.maplibregl-ctrl-attrib.maplibregl-compact {
-  background-color: rgba(247, 245, 240, 0.88) !important;
-  color: var(--color-muted) !important;
-  font-size: 11px !important;
+  .editorial-plate-frame:hover .editorial-plate-img {
+    transform: none;
+  }
 }

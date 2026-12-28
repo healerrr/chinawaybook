@@ -33,7 +33,7 @@ onBeforeUnmount(() => {
 <template>
   <div v-if="isOpen">
     <div
-      class="fixed inset-0 z-40 bg-ink/35 backdrop-blur-[1px]"
+      class="fixed inset-0 z-40 bg-[var(--ink-primary)]/35"
       aria-hidden="true"
       @click="closeDrawer"
     />
@@ -42,54 +42,54 @@ onBeforeUnmount(() => {
       role="dialog"
       aria-modal="true"
       aria-labelledby="trip-stack-title"
-      class="fixed inset-y-0 right-0 z-50 flex w-full max-w-md flex-col border-l border-border bg-canvas shadow-xl"
+      class="fixed inset-y-0 right-0 z-50 flex w-full max-w-md flex-col border-l border-[var(--border-hairline)] bg-[var(--bg-canvas)]"
     >
-      <header class="flex items-start justify-between gap-3 border-b border-border bg-surface px-5 py-4">
+      <header class="flex items-start justify-between gap-3 border-b border-[var(--border-hairline)] bg-[var(--bg-surface)] px-5 py-4">
         <div class="space-y-1">
-          <p class="text-xs font-bold tracking-widest text-teal uppercase">
-            Saved Exhibition Dossier
+          <p class="editorial-eyebrow text-[var(--accent-pine)]">
+            SAVED READING DOSSIER
           </p>
-          <div class="flex flex-wrap items-center gap-2.5">
-            <h2 id="trip-stack-title" class="text-lg font-bold text-ink">
+          <div class="flex flex-wrap items-baseline gap-2.5">
+            <h2 id="trip-stack-title" class="font-serif text-xl font-normal text-[var(--ink-primary)]">
               Your Trip Stack
             </h2>
-            <span class="inline-flex items-center rounded-full bg-teal-soft px-2.5 py-0.5 text-xs font-semibold text-teal">
-              {{ count }} {{ count === 1 ? 'item' : 'items' }}
+            <span class="editorial-eyebrow text-[var(--ink-secondary)]">
+              {{ count }} {{ count === 1 ? 'ITEM' : 'ITEMS' }}
             </span>
           </div>
         </div>
 
         <button
           type="button"
-          class="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-md border border-border bg-canvas text-sm font-semibold text-muted transition-colors hover:border-border-strong hover:text-ink"
+          class="inline-flex h-8 w-8 shrink-0 cursor-pointer items-center justify-center border border-[var(--border-hairline)] bg-[var(--bg-canvas)] font-mono text-xs text-[var(--ink-secondary)] transition-colors hover:border-[var(--ink-primary)] hover:text-[var(--ink-primary)]"
           aria-label="Close Your Trip Stack"
           title="Close"
           @click="closeDrawer"
         >
-          <span aria-hidden="true">✕</span>
+          <span aria-hidden="true">×</span>
         </button>
       </header>
 
       <div class="flex-1 overflow-y-auto px-5 py-5">
         <div v-if="count === 0" class="exhibition-card space-y-5 p-6">
           <div class="space-y-2">
-            <p class="text-xs font-bold tracking-wider text-teal uppercase">
-              No Saved Pages Yet
+            <p class="editorial-eyebrow text-[var(--accent-pine)]">
+              NO SAVED PAGES YET
             </p>
-            <h3 class="text-base font-bold text-ink">
-              Build your personal China planning shortlist
+            <h3 class="font-serif text-lg font-normal text-[var(--ink-primary)]">
+              Build your personal China reading shortlist
             </h3>
-            <p class="text-sm leading-relaxed text-muted">
-              Pin routes, 3D landmarks, neighborhood stays, visa tools, and field logistics guides using the
-              <span class="font-semibold text-ink">+ Save to Trip Stack</span> button on any page. Your stack stays
-              saved locally in this browser for quick reference.
+            <p class="text-sm leading-relaxed text-[var(--ink-secondary)]">
+              Pin itineraries, landmark dossiers, neighborhood stays, visa tools, and field logistics guides using the
+              <span class="font-semibold text-[var(--ink-primary)]">+ Save to Trip Stack</span> button on any page.
+              Your shortlist stays stored locally in this browser.
             </p>
           </div>
 
           <div class="flex flex-col gap-2.5 pt-1">
             <NuxtLink
               to="/tools/240-hour-visa-free-checker/"
-              class="inline-flex items-center justify-between rounded-md bg-cinnabar px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-cinnabar-hover"
+              class="inline-flex items-center justify-between border border-[var(--accent-seal)] bg-[var(--accent-seal)] px-4 py-2.5 text-sm font-semibold text-[var(--bg-surface)] transition-colors hover:bg-[var(--accent-seal-hover)]"
               @click="closeDrawer"
             >
               <span>Check 240-Hour Visa Eligibility</span>
@@ -98,7 +98,7 @@ onBeforeUnmount(() => {
 
             <NuxtLink
               to="/itineraries/10-day-classic-china/"
-              class="inline-flex items-center justify-between rounded-md border border-border-strong bg-surface px-4 py-2.5 text-sm font-semibold text-ink transition-colors hover:border-teal hover:text-teal"
+              class="inline-flex items-center justify-between border border-[var(--border-hairline)] bg-[var(--bg-surface)] px-4 py-2.5 text-sm font-semibold text-[var(--ink-primary)] transition-colors hover:border-[var(--accent-pine)] hover:text-[var(--accent-pine)]"
               @click="closeDrawer"
             >
               <span>Explore 10-Day Classic Route</span>
@@ -113,11 +113,11 @@ onBeforeUnmount(() => {
             :key="group.category"
             class="space-y-3"
           >
-            <div class="flex items-center justify-between border-b border-border pb-1.5">
-              <h3 class="text-xs font-bold tracking-widest text-teal uppercase">
+            <div class="flex items-center justify-between border-b border-[var(--border-hairline)] pb-1.5">
+              <h3 class="editorial-eyebrow font-mono text-[var(--accent-pine)]">
                 {{ group.label }}
               </h3>
-              <span class="text-xs font-semibold text-muted">
+              <span class="editorial-eyebrow text-[var(--ink-secondary)]">
                 {{ group.items.length }}
               </span>
             </div>
@@ -133,13 +133,13 @@ onBeforeUnmount(() => {
                     <div class="space-y-1">
                       <p
                         v-if="item.region"
-                        class="text-[11px] font-semibold tracking-wide text-teal uppercase"
+                        class="editorial-eyebrow text-[var(--accent-pine)]"
                       >
                         {{ item.region }}
                       </p>
                       <NuxtLink
                         :to="item.path"
-                        class="block text-sm font-bold leading-snug text-ink transition-colors hover:text-cinnabar"
+                        class="block font-serif text-base font-normal leading-snug text-[var(--ink-primary)] transition-colors hover:text-[var(--accent-seal)]"
                         @click="closeDrawer"
                       >
                         {{ item.title }}
@@ -148,7 +148,7 @@ onBeforeUnmount(() => {
 
                     <button
                       type="button"
-                      class="shrink-0 rounded px-2 py-1 text-xs font-semibold text-muted transition-colors hover:bg-cinnabar-soft hover:text-cinnabar"
+                      class="shrink-0 cursor-pointer px-1.5 py-0.5 font-mono text-[11px] tracking-[0.08em] text-[var(--ink-secondary)] uppercase transition-colors hover:text-[var(--accent-seal)]"
                       :aria-label="`Remove ${item.title} from Trip Stack`"
                       @click="removeItem(item.path)"
                     >
@@ -156,7 +156,7 @@ onBeforeUnmount(() => {
                     </button>
                   </div>
 
-                  <p class="text-xs leading-relaxed text-muted">
+                  <p class="text-xs leading-relaxed text-[var(--ink-secondary)]">
                     {{ item.summary }}
                   </p>
                 </div>
@@ -166,19 +166,19 @@ onBeforeUnmount(() => {
         </div>
       </div>
 
-      <footer class="border-t border-border bg-surface px-5 py-4">
+      <footer class="border-t border-[var(--border-hairline)] bg-[var(--bg-surface)] px-5 py-4">
         <div class="flex flex-wrap items-center justify-between gap-3">
           <div class="flex flex-wrap items-center gap-x-4 gap-y-1.5 text-xs font-semibold">
             <NuxtLink
               to="/tools/240-hour-visa-free-checker/"
-              class="text-teal underline decoration-border-strong underline-offset-4 transition-colors hover:text-teal-hover"
+              class="editorial-link text-[var(--accent-pine)]"
               @click="closeDrawer"
             >
               Visa Checker
             </NuxtLink>
             <NuxtLink
               to="/itineraries/10-day-classic-china/"
-              class="text-teal underline decoration-border-strong underline-offset-4 transition-colors hover:text-teal-hover"
+              class="editorial-link text-[var(--accent-pine)]"
               @click="closeDrawer"
             >
               10-Day Classic Route
@@ -188,7 +188,7 @@ onBeforeUnmount(() => {
           <button
             v-if="count > 0"
             type="button"
-            class="text-xs font-semibold text-cinnabar underline decoration-border-strong underline-offset-4 transition-colors hover:text-cinnabar-hover"
+            class="editorial-link cursor-pointer text-xs font-semibold text-[var(--accent-seal)]"
             @click="clearAll"
           >
             Clear all

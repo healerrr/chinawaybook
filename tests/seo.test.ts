@@ -21,33 +21,33 @@ describe('SEO canonical and JSON-LD helpers', () => {
       '/tools/240-hour-visa-free-checker/',
     )
 
-    expect(normalizeCanonicalUrl('https://china3dguide.com/', '/')).toBe('https://china3dguide.com/')
-    expect(normalizeCanonicalUrl('https://china3dguide.com/', '/about')).toBe('https://china3dguide.com/about/')
+    expect(normalizeCanonicalUrl('https://chinawaybook.com/', '/')).toBe('https://chinawaybook.com/')
+    expect(normalizeCanonicalUrl('https://chinawaybook.com/', '/about')).toBe('https://chinawaybook.com/about/')
 
-    expect(resolveAbsoluteAssetUrl('https://china3dguide.com/', '/posters/forbidden-city.webp')).toBe(
-      'https://china3dguide.com/posters/forbidden-city.webp',
+    expect(resolveAbsoluteAssetUrl('https://chinawaybook.com/', '/posters/forbidden-city.webp')).toBe(
+      'https://chinawaybook.com/posters/forbidden-city.webp',
     )
-    expect(resolveAbsoluteAssetUrl('https://china3dguide.com', 'posters/china-macro.webp')).toBe(
-      'https://china3dguide.com/posters/china-macro.webp',
+    expect(resolveAbsoluteAssetUrl('https://chinawaybook.com', 'posters/china-macro.webp')).toBe(
+      'https://chinawaybook.com/posters/china-macro.webp',
     )
-    expect(resolveAbsoluteAssetUrl('https://china3dguide.com', 'https://assets.china3dguide.com/p.webp')).toBe(
-      'https://assets.china3dguide.com/p.webp',
+    expect(resolveAbsoluteAssetUrl('https://chinawaybook.com', 'https://assets.chinawaybook.com/p.webp')).toBe(
+      'https://assets.chinawaybook.com/p.webp',
     )
   })
 
   it('builds valid WebPage JSON-LD with canonical URL and English language', () => {
     const schema = buildWebPageSchema({
       type: 'AboutPage',
-      siteUrl: 'https://china3dguide.com',
-      siteName: 'China 3D Guide',
+      siteUrl: 'https://chinawaybook.com',
+      siteName: 'ChinaWaybook',
       path: '/about',
-      title: 'About China 3D Guide',
+      title: 'About ChinaWaybook',
       description: 'Editorial methodology.',
     })
 
     expect(schema['@context']).toBe('https://schema.org')
     expect(schema['@type']).toBe('AboutPage')
-    expect(schema.url).toBe('https://china3dguide.com/about/')
+    expect(schema.url).toBe('https://chinawaybook.com/about/')
     expect(schema.inLanguage).toBe('en')
   })
 
@@ -69,7 +69,7 @@ describe('SEO canonical and JSON-LD helpers', () => {
 
   it('builds valid TouristAttraction, TouristTrip, Article, and BreadcrumbList JSON-LD schemas', () => {
     const attraction = buildTouristAttractionSchema({
-      siteUrl: 'https://china3dguide.com',
+      siteUrl: 'https://chinawaybook.com',
       path: '/landmarks/forbidden-city',
       name: 'Forbidden City',
       description: 'Imperial palace museum in Beijing.',
@@ -80,22 +80,22 @@ describe('SEO canonical and JSON-LD helpers', () => {
       longitude: 116.3972,
     })
     expect(attraction['@type']).toBe('TouristAttraction')
-    expect(attraction.url).toBe('https://china3dguide.com/landmarks/forbidden-city/')
-    expect(attraction.image).toBe('https://china3dguide.com/posters/forbidden-city.webp')
+    expect(attraction.url).toBe('https://chinawaybook.com/landmarks/forbidden-city/')
+    expect(attraction.image).toBe('https://chinawaybook.com/posters/forbidden-city.webp')
 
     const trip = buildTouristTripSchema({
-      siteUrl: 'https://china3dguide.com',
+      siteUrl: 'https://chinawaybook.com',
       path: '/itineraries/10-day-classic-china/',
       name: '10-Day Classic China Route',
       description: 'Beijing to Guilin rail itinerary.',
       itineraryStops: [{ name: 'Beijing', description: 'Imperial axis', path: '/landmarks/forbidden-city/' }],
     })
     expect(trip['@type']).toBe('TouristTrip')
-    expect(trip.url).toBe('https://china3dguide.com/itineraries/10-day-classic-china/')
+    expect(trip.url).toBe('https://chinawaybook.com/itineraries/10-day-classic-china/')
 
     const article = buildArticleSchema({
-      siteUrl: 'https://china3dguide.com',
-      siteName: 'China 3D Guide',
+      siteUrl: 'https://chinawaybook.com',
+      siteName: 'ChinaWaybook',
       path: '/guides/china-high-speed-rail/',
       headline: 'China High-Speed Rail Guide',
       description: 'Booking and boarding guide.',
@@ -104,15 +104,15 @@ describe('SEO canonical and JSON-LD helpers', () => {
       section: 'Transport',
     })
     expect(article['@type']).toBe('Article')
-    expect(article.mainEntityOfPage).toBe('https://china3dguide.com/guides/china-high-speed-rail/')
+    expect(article.mainEntityOfPage).toBe('https://chinawaybook.com/guides/china-high-speed-rail/')
 
-    const breadcrumb = buildBreadcrumbSchema('https://china3dguide.com', [
+    const breadcrumb = buildBreadcrumbSchema('https://chinawaybook.com', [
       { name: 'Home', path: '/' },
       { name: 'Forbidden City', path: '/landmarks/forbidden-city' },
     ])
     expect(breadcrumb['@type']).toBe('BreadcrumbList')
     expect((breadcrumb.itemListElement as Array<{ item: string }>)[1]?.item).toBe(
-      'https://china3dguide.com/landmarks/forbidden-city/',
+      'https://chinawaybook.com/landmarks/forbidden-city/',
     )
   })
 })

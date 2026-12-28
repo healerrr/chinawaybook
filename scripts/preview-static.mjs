@@ -24,10 +24,6 @@ const MIME_TYPES = {
   '.jpeg': 'image/jpeg',
   '.woff': 'font/woff',
   '.woff2': 'font/woff2',
-  '.glb': 'model/gltf-binary',
-  '.gltf': 'model/gltf+json',
-  '.ktx2': 'image/ktx2',
-  '.wasm': 'application/wasm',
 }
 
 if (!fs.existsSync(rootDir)) {

@@ -1,23 +1,38 @@
-# Project: China 3D Travel Guide (English-Only Overseas SEO Site)
+# Project: ChinaWaybook — Editorial China Travel & Culture Publication
 
-## Tech Stack & Commands
-- Framework: Nuxt 4 (`app/` directory), TypeScript strict, Tailwind CSS v4, pnpm.
-- 3D Map Engine: MapLibre GL (`maplibre-gl` with OpenFreeMap vector/3D buildings + AWS Terrarium 3D DEM terrain; strictly dynamic import, never bundled in initial entry chunk).
-- Testing: Vitest (`pnpm test`), Typecheck: `pnpm typecheck`, Build & Prerender: `pnpm generate`.
+## Core Direction (Strict Pivot)
+- Positioning: High-end English-language digital magazine & practical field guide to China travel, geography, architecture, and living culture.
+- Monetization Architecture: Pure display-ad optimized editorial layout (AdSense -> Journey by Mediavine -> Raptive). High dwell time, scannable short paragraphs, 720px prose + 300px sticky sidebar on desktop.
+- Tech Stack: Nuxt 4 (`app/`), TypeScript strict, Tailwind CSS, pnpm, static prerendering (`nitro.prerender`).
+- Interactive Philosophy: **NO Three.js, NO WebGL, NO heavy 3D `.glb` models.** All interactive features must be ultra-lightweight, museum-grade SVG / Canvas 2D / Web Audio exhibits inspired by *The New York Times* interactive features.
 
-## Visual & Typography System
-- Aesthetic: Museum diorama exhibition (light theme, NO dark neon).
-- Palette: Canvas `#F7F5F0`, Surface `#FFFFFF`, Ink `#1C2329`, Muted `#5A6570`, Accent Cinnabar `#B83B2A`, Teal Line `#2D5B6B`.
-- Typography: `Source Sans 3` with system sans-serif fallback; body weight 400, emphasis 600/700.
+## Visual Benchmark & Design System ("Archival Museum Editorial")
+Reference aesthetics: *Kinfolk*, *Cereal Magazine*, *Monocle*, *V&A Museum Exhibition Catalogs*.
+
+### Color Tokens (`app/assets/css/tokens.css`)
+- `--bg-canvas`: `#F6F3EC` (warm archival cotton paper — global page background)
+- `--bg-surface`: `#FDFCF9` (subtle elevated paper for interactive exhibits & tables)
+- `--bg-muted`: `#ECE7DC` (secondary editorial band / callout background)
+- `--ink-primary`: `#181A1B` (deep pine-soot charcoal — never pure `#000000`)
+- `--ink-secondary`: `#575B5A` (warm stone grey for captions, deck copy, metadata)
+- `--border-hairline`: `#DDD7CA` (crisp 1px structural dividers)
+- `--accent-seal`: `#9E2F26` (restrained Chinese seal cinnabar — MAX 5% viewport usage, reserved for active states, primary indicators, and editorial index accents)
+- `--accent-pine`: `#264540` (deep celadon/pine for subtle semantic highlights)
+
+### Typography System
+- Display & Editorial Headings: `Newsreader` (serif, optical size, regular 400 & italic 400/500 — NEVER heavy bold 800 on serifs; let size and negative tracking create authority).
+- Body, Navigation & Data Tables: `Source Sans 3` (fallback: system sans-serif; body 17px–18px, line-height 1.75, tabular-nums enabled on tables).
+- Metadata, Coordinates & Index Labels: `IBM Plex Mono` (`11px–12px`, uppercase, `tracking-[0.14em]`, e.g., `CHAPTER 01 · BEIJING 39.9°N`).
+
+### Anti-AI-Slop Red Lines (STRICTLY FORBIDDEN)
+1. **NO drop shadows** (`shadow-md`, `shadow-lg`, `shadow-xl`) on content cards or containers. Define hierarchy using `1px solid var(--border-hairline)` hairlines, whitespace, and tonal paper contrast.
+2. **NO SaaS border-radius** (`rounded-xl`, `rounded-2xl`, `rounded-3xl`). Use sharp corners (`rounded-none`) or crisp `rounded-[2px]` for photos/cards. `rounded-full` is allowed ONLY for tiny status dots or tactile scrubber thumbs.
+3. **NO gradients, NO glassmorphism (`backdrop-blur`), NO dark-mode neon.**
+4. **NO emojis anywhere** in headings, navigation, buttons, callouts, or tags. Use typographic markers (`01`, `·`, `—`, `→`) or ultra-thin `1.25px` stroke custom SVG icons.
+5. **NO cheesy AI travel copy** (ban words like "tapestry", "delve", "breathtaking", "hidden gem", "unforgettable journey", "vibrant blend"). Write crisp, grounded, insider English prose.
+6. **NO bouncy hover animations** (`hover:-translate-y-2`). Allowed motion: subtle `scale-[1.03]` image zoom inside `overflow-hidden` over `700ms ease-out`, crisp 1px underline reveals, and calm opacity transitions.
 
 ## SEO & Core Web Vitals Invariants
-1. Every page in `app/pages/` must be statically prerendered via `nitro.prerender.routes` in `nuxt.config.ts`.
-2. Initial HTML source must contain full H1, itinerary/guide tables, hotspot text, FAQ (`<details>`), and JSON-LD (`TouristTrip`, `TouristAttraction`, `FAQPage`, or page-specific schema). Never render text-only content inside `<ClientOnly>`.
-3. All pages must define unique `<title>`, `<meta name="description">`, and canonical URL (consistent trailing slash) via `usePageSeo`.
-4. Every 3D viewport uses a Facade poster image (`aspect-[16/9]`, `fetchpriority="high"`). Desktop hydrates on idle/intersection; mobile hydrates ONLY on user click ("Explore in 3D").
-5. Every MapLibre GL 3D instance MUST remove markers, disconnect observers, and call `map.remove()` in `onBeforeUnmount`.
-
-## Monetization & Compliance Invariants
-- Never hardcode affiliate URLs in Vue templates. Import from `app/data/affiliates.ts`.
-- Every affiliate link MUST include `rel="sponsored noopener noreferrer"` and `target="_blank"`, and trigger `trackAffiliateClick(partner, pageSlug, placement)`.
-- Visa calculator and transport guides MUST render a visible official verification disclaimer.
+1. Every page must be statically prerendered via `nitro.prerender.routes`.
+2. Full prose, tables, FAQ (`<details>`), and JSON-LD (`Article`, `FAQPage`) must render in raw SSR/SSG HTML (never wrap editorial text in `<ClientOnly>`).
+3. Every interactive exhibit page must include 400+ words of static editorial context below the interactive stage.

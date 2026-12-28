@@ -16,7 +16,7 @@ export interface TripStackGroup {
   items: TripStackItem[]
 }
 
-export const TRIP_STACK_STORAGE_KEY = 'china3dguide:trip-stack:v1'
+export const TRIP_STACK_STORAGE_KEY = 'chinawaybook:trip-stack:v1'
 
 export const TRIP_STACK_CATEGORY_ORDER: readonly TripStackCategory[] = [
   'tool',
@@ -29,7 +29,7 @@ export const TRIP_STACK_CATEGORY_ORDER: readonly TripStackCategory[] = [
 export const TRIP_STACK_CATEGORY_LABELS: Record<TripStackCategory, string> = {
   tool: 'Entry & Visa Tools',
   itinerary: 'Routes & Itineraries',
-  landmark: '3D Landmarks',
+  landmark: 'Landmarks & Sites',
   stay: 'Neighborhood Stays',
   guide: 'Field Logistics Guides',
 }

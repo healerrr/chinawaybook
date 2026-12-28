@@ -102,11 +102,11 @@ const visaToolTripStackItem: TripStackItem = {
 
 const nextStepLinks = [
   {
-    title: '10-Day Classic China 3D Route',
+    title: '10-Day Classic China Route',
     category: 'Flagship Itinerary',
     description: 'See how Beijing, Xi’an, Zhangjiajie, and Guilin fit cleanly inside a 240-hour transit window with onward exit to Hong Kong.',
     to: '/itineraries/10-day-classic-china/',
-    meta: '4 Cities · 3D Fly-Through',
+    meta: '4 Cities · High-Speed Rail',
   },
   {
     title: 'China High-Speed Rail Guide',

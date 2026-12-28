@@ -148,7 +148,7 @@ function swapEndpoints(): void {
               v-for="preset in presets"
               :key="preset.id"
               type="button"
-              class="rounded-md border border-border bg-surface px-2.5 py-1.5 text-xs font-semibold text-ink transition-colors hover:border-teal hover:text-teal"
+              class="border border-[var(--border-hairline)] bg-[var(--bg-surface)] px-2.5 py-1.5 text-xs font-semibold text-[var(--ink-primary)] transition-colors hover:border-[var(--accent-pine)] hover:text-[var(--accent-pine)]"
               :title="preset.note"
               @click="preset.apply()"
             >
@@ -168,7 +168,7 @@ function swapEndpoints(): void {
             <select
               id="visa-passport"
               v-model="form.passportCode"
-              class="w-full rounded-md border border-border-strong bg-surface px-3 py-2.5 text-sm text-ink focus:border-teal focus:ring-2 focus:ring-teal/20 focus:outline-none"
+              class="w-full border border-[var(--border-strong)] bg-[var(--bg-surface)] px-3 py-2.5 text-sm text-[var(--ink-primary)] focus:border-[var(--accent-pine)] focus:outline-none"
             >
               <optgroup
                 v-for="region in regionOrder"
@@ -202,7 +202,7 @@ function swapEndpoints(): void {
             <select
               id="visa-port"
               v-model="form.entryPortId"
-              class="w-full rounded-md border border-border-strong bg-surface px-3 py-2.5 text-sm text-ink focus:border-teal focus:ring-2 focus:ring-teal/20 focus:outline-none"
+              class="w-full border border-[var(--border-strong)] bg-[var(--bg-surface)] px-3 py-2.5 text-sm text-[var(--ink-primary)] focus:border-[var(--accent-pine)] focus:outline-none"
             >
               <optgroup
                 v-for="group in portGroups"
@@ -228,7 +228,7 @@ function swapEndpoints(): void {
               <select
                 id="visa-origin"
                 v-model="form.originRegionCode"
-                class="w-full rounded-md border border-border-strong bg-surface px-3 py-2.5 text-sm text-ink focus:border-teal focus:ring-2 focus:ring-teal/20 focus:outline-none"
+                class="w-full border border-[var(--border-strong)] bg-[var(--bg-surface)] px-3 py-2.5 text-sm text-[var(--ink-primary)] focus:border-[var(--accent-pine)] focus:outline-none"
               >
                 <optgroup
                   v-for="group in transitRegionGroups"
@@ -262,7 +262,7 @@ function swapEndpoints(): void {
               <select
                 id="visa-onward"
                 v-model="form.onwardRegionCode"
-                class="w-full rounded-md border border-border-strong bg-surface px-3 py-2.5 text-sm text-ink focus:border-teal focus:ring-2 focus:ring-teal/20 focus:outline-none"
+                class="w-full border border-[var(--border-strong)] bg-[var(--bg-surface)] px-3 py-2.5 text-sm text-[var(--ink-primary)] focus:border-[var(--accent-pine)] focus:outline-none"
               >
                 <optgroup
                   v-for="group in transitRegionGroups"
@@ -292,7 +292,7 @@ function swapEndpoints(): void {
                 type="date"
                 min="2025-01-01"
                 max="2035-12-31"
-                class="w-full rounded-md border border-border-strong bg-surface px-3 py-2.5 text-sm text-ink focus:border-teal focus:ring-2 focus:ring-teal/20 focus:outline-none"
+                class="w-full border border-[var(--border-strong)] bg-[var(--bg-surface)] px-3 py-2.5 text-sm text-[var(--ink-primary)] focus:border-[var(--accent-pine)] focus:outline-none"
               >
             </div>
 
@@ -304,12 +304,12 @@ function swapEndpoints(): void {
                 id="visa-arrival-time"
                 v-model="form.arrivalTime"
                 type="time"
-                class="w-full rounded-md border border-border-strong bg-surface px-3 py-2.5 text-sm text-ink focus:border-teal focus:ring-2 focus:ring-teal/20 focus:outline-none"
+                class="w-full border border-[var(--border-strong)] bg-[var(--bg-surface)] px-3 py-2.5 text-sm text-[var(--ink-primary)] focus:border-[var(--accent-pine)] focus:outline-none"
               >
             </div>
           </div>
 
-          <fieldset class="space-y-2.5 rounded-md border border-border bg-canvas/70 p-4">
+          <fieldset class="space-y-2.5 border border-[var(--border-hairline)] bg-[var(--bg-canvas)] p-4">
             <legend class="px-1 text-xs font-bold tracking-wider text-muted uppercase">
               Mandatory Border Inspection Conditions
             </legend>
@@ -339,11 +339,11 @@ function swapEndpoints(): void {
 
         <!-- Result Panel -->
         <div
-          class="flex flex-col justify-between gap-5 rounded-lg border p-5 sm:p-6 lg:col-span-6"
+          class="flex flex-col justify-between gap-5 border p-5 sm:p-6 lg:col-span-6"
           :class="
             result.eligible
-              ? 'border-teal/40 bg-teal-soft/45'
-              : 'border-cinnabar/40 bg-cinnabar-soft/60'
+              ? 'border-[var(--accent-pine)]/40 bg-[var(--accent-pine-soft)]/50'
+              : 'border-[var(--accent-seal)]/40 bg-[var(--accent-seal-soft)]/60'
           "
           aria-live="polite"
         >
@@ -351,11 +351,11 @@ function swapEndpoints(): void {
             <!-- Status Header -->
             <div class="flex flex-wrap items-center justify-between gap-2 border-b border-border pb-4">
               <span
-                class="inline-flex items-center gap-2 rounded-full px-3 py-1 text-xs font-bold tracking-wider uppercase"
+                class="inline-flex items-center gap-2 px-3 py-1 font-mono text-[11px] font-medium tracking-[0.12em] uppercase"
                 :class="
                   result.eligible
-                    ? 'bg-teal text-white'
-                    : 'bg-cinnabar text-white'
+                    ? 'bg-[var(--accent-pine)] text-[var(--bg-surface)]'
+                    : 'bg-[var(--accent-seal)] text-[var(--bg-surface)]'
                 "
               >
                 <span class="inline-block h-2 w-2 rounded-full bg-white" aria-hidden="true" />
@@ -367,7 +367,7 @@ function swapEndpoints(): void {
             </div>
 
             <!-- Route Corridor Strip -->
-            <div class="rounded-md border border-border bg-surface p-3.5">
+            <div class="border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-3.5">
               <p class="text-[11px] font-bold tracking-wider text-muted uppercase">
                 Transit Corridor (A → Mainland China → B)
               </p>
@@ -394,7 +394,7 @@ function swapEndpoints(): void {
             <!-- Exact Deadline Calculation -->
             <div
               v-if="result.timeline"
-              class="rounded-md border border-border bg-surface p-4 shadow-xs"
+              class="border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-4"
             >
               <p class="text-xs font-bold tracking-wider uppercase" :class="result.eligible ? 'text-teal' : 'text-muted'">
                 {{ result.eligible ? 'Official Latest Departure Deadline (CST · UTC+8)' : 'Reference 240-Hour Window (If Route & Passport Qualified)' }}
@@ -451,7 +451,7 @@ function swapEndpoints(): void {
                 <li
                   v-for="reason in result.reasons"
                   :key="reason.code"
-                  class="rounded-md border border-cinnabar/30 bg-surface p-3 text-sm"
+                  class="border border-[var(--accent-seal)]/35 bg-[var(--bg-surface)] p-3 text-sm"
                 >
                   <p class="font-bold text-cinnabar">
                     {{ reason.title }}
@@ -465,7 +465,7 @@ function swapEndpoints(): void {
 
             <!-- Stay Area & Policy Warnings -->
             <div class="space-y-2">
-              <div class="rounded-md border border-border bg-surface/90 p-3 text-xs leading-relaxed text-muted">
+              <div class="border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-3 text-xs leading-relaxed text-[var(--ink-secondary)]">
                 <strong class="text-ink">Permitted Travel Zone:</strong>
                 Cross-provincial travel is permitted across all {{ result.allowedProvincesCount }} approved provincial-level regions.
                 Entry region scope ({{ result.routeSummary.entryProvinceName }}):
@@ -475,7 +475,7 @@ function swapEndpoints(): void {
               <div
                 v-for="(warning, idx) in result.warnings"
                 :key="idx"
-                class="rounded-md border border-teal/30 bg-surface/90 p-3 text-xs leading-relaxed text-ink"
+                class="border border-[var(--accent-pine)]/35 bg-[var(--bg-surface)] p-3 text-xs leading-relaxed text-[var(--ink-primary)]"
               >
                 <span class="font-bold text-teal">Note:</span> {{ warning }}
               </div>
@@ -493,7 +493,7 @@ function swapEndpoints(): void {
     <!-- Official Verification Disclaimer (Mandatory Compliance Invariant) -->
     <aside
       aria-label="Official immigration verification disclaimer"
-      class="rounded-lg border border-border-strong border-l-4 border-l-cinnabar bg-surface p-5 shadow-xs"
+      class="border border-[var(--border-hairline)] border-l-2 border-l-[var(--accent-seal)] bg-[var(--bg-surface)] p-5"
     >
       <p class="text-xs font-bold tracking-widest text-cinnabar uppercase">
         Official Verification Disclaimer
