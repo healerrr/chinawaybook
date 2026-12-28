@@ -951,6 +951,467 @@
           "meta": "57 Countries · 24 Provinces"
         }
       ]
+    },
+    {
+      "slug": "chengdu-panda-base",
+      "plateId": "chengdu-panda-base",
+      "path": "/landmarks/chengdu-panda-base/",
+      "name": "Chengdu Research Base of Giant Panda Breeding",
+      "shortTitle": "Chengdu Panda Base",
+      "eyebrow": "Chengdu · Sichuan Basin · 3.07 sq km Bamboo Conservation Reserve",
+      "region": "Chengdu · Sichuan",
+      "heroLead": "Covering over three square kilometers of shaded Sichuan bamboo ridges north of Chengdu, the Giant Panda Base rewards early risers above all else. Arrive at the 07:30 gate opening to witness lively juvenile bamboo feeding before midday warmth sends most bears into deep afternoon naps.",
+      "seo": {
+        "title": "Chengdu Giant Panda Base Guide: 07:30 Feeding & Gates",
+        "description": "Plan a quiet Chengdu Giant Panda Base morning: 07:30 feeding window, South vs West Gate routing, internal shuttle loops, and foreign passport tickets."
+      },
+      "schema": {
+        "addressLocality": "Chengdu",
+        "addressRegion": "Sichuan",
+        "latitude": 30.7331,
+        "longitude": 104.1449,
+        "openingHours": "Mo-Su 07:30-17:00",
+        "touristType": [
+          "Wildlife & conservation travelers",
+          "Family itineraries",
+          "Independent rail travelers"
+        ]
+      },
+      "quickFacts": [
+        {
+          "label": "Peak Active Window",
+          "value": "07:30 – 10:00",
+          "note": "Cool morning air triggers bamboo foraging; most bears nap past 11:00"
+        },
+        {
+          "label": "Official Entry",
+          "value": "55 CNY (~$7.60)",
+          "note": "Timed morning (07:30–12:00) or afternoon slot; bring physical passport"
+        },
+        {
+          "label": "Park Shuttle",
+          "value": "30 CNY Unlimited",
+          "note": "Essential for bridging the 3 km hillside distance between South and West Gates"
+        },
+        {
+          "label": "Ideal Duration",
+          "value": "3.5 – 4 Hours",
+          "note": "Finish by 11:30 and return downtown for Sichuan lunch and teahouses"
+        }
+      ],
+      "tables": [
+        {
+          "id": "gates-comparison",
+          "eyebrow": "Gate Selection",
+          "heading": "South Gate vs. West Gate vs. Dujiangyan Panda Valley",
+          "intro": "After its major hillside expansion, choosing the right Chengdu entrance gate determines whether you spend your first golden hour watching feeding juveniles or queuing for shuttle buses.",
+          "headers": [
+            "Entry Option",
+            "Key Enclosures Nearby",
+            "Transit from Taikoo Li",
+            "Crowd & Terrain Verdict"
+          ],
+          "rows": [
+            [
+              "South Gate (Historic Main Gate)",
+              "Moon Nursery, Sun Nursery, Adult Villas, Red Panda Path & Museum",
+              "28–35 min Didi (~35 CNY) or Metro Line 3 → Panda Ave + shuttle",
+              "Closest to classic shaded nurseries; arrive by 07:15 to beat tour buses that surge after 08:45."
+            ],
+            [
+              "West Gate (New Expansion Ridge)",
+              "Adventure Valley, Star/Cloud Villas & 69.8 m Bamboo Tower",
+              "35–42 min Didi (~45 CNY) or Metro Line 3 → Junqu General Hospital",
+              "Shorter security lines and wider paved walkways; downhill slope when exiting via South Gate."
+            ],
+            [
+              "Dujiangyan Panda Valley (Alternative)",
+              "Semi-wild mountain bamboo ravine 60 km northwest of Chengdu",
+              "30 min bullet train to Lidui Park + 15 min taxi",
+              "Far quieter than the urban base—ideal to pair with Dujiangyan Ancient Irrigation System on Day 2."
+            ]
+          ],
+          "footnote": "Morning-slot tickets (07:30–12:00) sell out 2–3 days ahead during spring, summer holidays, and weekends. Book with your passport number via the official WeChat mini-program or Trip.com."
+        },
+        {
+          "id": "morning-traverse",
+          "eyebrow": "Timed Sequence",
+          "heading": "Optimal 07:30 – 11:30 South-to-West Morning Loop",
+          "intro": "Walk the classic nurseries while cool dew remains on the bamboo, then ride the electric shuttle westward before exiting prior to peak noon heat.",
+          "headers": [
+            "Time Window",
+            "Reserve Zone",
+            "What to Observe",
+            "Logistics Tip"
+          ],
+          "rows": [
+            [
+              "07:30 – 08:30",
+              "Moon & Sun Nurseries (South Sector)",
+              "Juvenile giant pandas tumbling on timber platforms and chewing fresh shoots",
+              "Skip the lower photo stops near the gate and head straight uphill to the nurseries first."
+            ],
+            [
+              "08:30 – 09:30",
+              "Adult Villas & Red Panda Woodland",
+              "Solitary adult bears foraging plus free-roaming red pandas along shaded paths",
+              "Keep voices low and turn camera flash completely off near red panda boardwalks."
+            ],
+            [
+              "09:30 – 10:45",
+              "Electric Shuttle → West Ridge & Bamboo Tower",
+              "Spacious terraced valley enclosures and panoramic forest views from the tower",
+              "Board the 30 CNY electric shuttle at Sun Nursery rather than walking 2.5 km uphill."
+            ],
+            [
+              "10:45 – 11:30",
+              "Giant Panda Museum & Swan Lake Exit",
+              "Climate-controlled conservation ecology exhibits as outdoor bears nap",
+              "Call a Didi from the designated South or West pickup zone back to Wenshu or Taikoo Li."
+            ]
+          ]
+        }
+      ],
+      "logisticsTips": {
+        "eyebrow": "Field Logistics",
+        "heading": "Four Practical Details for a Stress-Free Panda Morning",
+        "intro": "Chengdu’s humid basin climate and strict timed-entry queues make a little preparation go a long way.",
+        "items": [
+          {
+            "badge": "Timing",
+            "title": "Never Book the Afternoon Slot Between May and September",
+            "detail": "Giant pandas dislike temperatures above 26°C (79°F). By 11:30 in late spring and summer, keepers shift most bears into cooled indoor dens where viewing glass reflects crowds. Always target the 07:30 morning entry.",
+            "note": "Cooler October–March mornings keep pandas active outdoors past 11:30."
+          },
+          {
+            "badge": "Ticketing",
+            "title": "Carry Your Physical Passport for Gate Verification",
+            "detail": "Foreign visitors enter via the dedicated manual passport inspection lane at both South and West Gates. Confirm your exact half-day slot (AM vs. PM)—afternoon tickets cannot scan in during morning hours.",
+            "note": "Reserve 3–7 days ahead during April–May, July–August, and national weekends."
+          },
+          {
+            "badge": "Mobility",
+            "title": "Buy the 30 CNY Internal Electric Shuttle Wristband",
+            "detail": "The expanded base covers hilly terrain spanning over 3 square kilometers. Paying 30 CNY for hop-on/hop-off shuttle rides saves 5,000+ uphill steps between the historic South nurseries and West Expansion valley.",
+            "note": "Shuttle queues form near 10:30; take your main uphill ride before 09:45."
+          },
+          {
+            "badge": "Quiet Etiquette",
+            "title": "Skip Paid Celebrity-Bear Queues in Favor of Quiet Villas",
+            "detail": "During peak weekends, viral celebrity bear Hua Hua (No. 6 Villa) can draw 90-minute lines for a 3-minute glance. Walking 200 meters farther to Star, Cloud, or Moon Villas gives calm, unhurried observation of active pandas with near-zero waits.",
+            "note": "No. 6 Villa closes on Mondays for bear rest."
+          }
+        ]
+      },
+      "affiliateSection": {
+        "eyebrow": "Chengdu Basecamp",
+        "heading": "Stay Central Along Metro Line 3 or Near Wenshu Monastery",
+        "intro": "Base yourself in Taikoo Li or Wenshu Monastery so a 06:55 Didi reaches South Gate right before the 07:30 doors open."
+      },
+      "affiliatePlacements": [
+        "landmark-chengdu-hotels"
+      ],
+      "disclaimer": {
+        "title": "Official Conservation Reserve Ticketing & Entry Notice",
+        "body": "Half-day admission quotas, passport real-name reservation windows, Bamboo Tower access, and seasonal viewing policies are regulated directly by the Chengdu Research Base of Giant Panda Breeding. Always verify current ticket release schedules and opening hours on the official reserve portal before visiting.",
+        "officialReference": "Official Reference: Chengdu Research Base of Giant Panda Breeding (panda.org.cn)"
+      },
+      "faqs": [
+        {
+          "question": "What time should I arrive at Chengdu Giant Panda Base to see pandas awake?",
+          "answer": "Aim to reach South Gate or West Gate by 07:15 for the 07:30 opening. Giant pandas are fed fresh bamboo between 07:30 and 09:30 when temperatures are coolest, before retreating for long late-morning naps."
+        },
+        {
+          "question": "Is South Gate or West Gate better for first-time visitors?",
+          "answer": "South Gate gives fastest immediate walking access to the famous Moon and Sun Nurseries and Red Panda path, while West Gate has shorter security lines and connects into the newer Adventure Valley. Entering South at 07:30 and looping via electric shuttle toward West works smoothly."
+        },
+        {
+          "question": "Can foreign visitors still hold a giant panda in Chengdu?",
+          "answer": "No. To protect giant pandas from disease transmission and stress, official panda-holding photo programs were permanently discontinued across China’s accredited conservation reserves. Ethical observation and keeper-education tours remain available."
+        },
+        {
+          "question": "How do I get to Chengdu Panda Base from Taikoo Li or Chunxi Road?",
+          "answer": "At 06:55 in the morning, a Didi rideshare takes just 28 to 35 minutes (~35 CNY) door-to-door. By subway, ride Metro Line 3 north to Panda Avenue Station (Exit A) and transfer to the 10-minute 408 park shuttle bus."
+        },
+        {
+          "question": "How many days ahead do Chengdu Panda Base tickets sell out?",
+          "answer": "Morning slots typically stay open 2 to 5 days out during shoulder months, but sell out rapidly during May, July–August, October, and weekends. Reserve your passport-linked morning slot 5 to 7 days prior."
+        }
+      ],
+      "tripStack": {
+        "path": "/landmarks/chengdu-panda-base/",
+        "title": "Chengdu Panda Base Guide",
+        "category": "landmark",
+        "region": "Chengdu · Sichuan",
+        "summary": "07:30 feeding window, South vs West Gate routing, electric shuttle loop, and passport ticket logistics."
+      },
+      "relatedLinks": [
+        {
+          "title": "Where to Stay in Chengdu",
+          "category": "City Basecamp",
+          "description": "Compare Taikoo Li, Kuanzhai Alley, and Wenshu Monastery by TFU airport express and Panda Base distance.",
+          "to": "/stays/chengdu-where-to-stay/",
+          "meta": "4 Districts Audited"
+        },
+        {
+          "title": "14-Day Grand China Rail Loop",
+          "category": "Flagship Itinerary",
+          "description": "See how 3 nights in Chengdu sit cleanly between Xi’an’s Qin vaults and Guilin’s karst valley.",
+          "to": "/itineraries/14-day-grand-china/",
+          "meta": "Days 7–9 · Sichuan"
+        },
+        {
+          "title": "China Travel Budget & Rail Estimator",
+          "category": "Interactive Exhibit",
+          "description": "Compare Chengdu’s affordable dining and hotel rates alongside Beijing, Xi’an, and Shanghai.",
+          "to": "/exhibits/china-trip-budget-estimator/",
+          "meta": "CNY / USD Ledger"
+        },
+        {
+          "title": "Terracotta Army Field Guide",
+          "category": "Northern Rail Hub",
+          "description": "Only 3.5 hours north of Chengdu East by bullet train straight through the Qinling tunnels.",
+          "to": "/landmarks/terracotta-army/",
+          "meta": "Xi’an · 3.5h HSR"
+        }
+      ]
+    },
+    {
+      "slug": "suzhou-classical-gardens",
+      "plateId": "suzhou-gardens",
+      "path": "/landmarks/suzhou-classical-gardens/",
+      "name": "Suzhou Classical Gardens & I.M. Pei’s Suzhou Museum",
+      "shortTitle": "Suzhou Classical Gardens",
+      "eyebrow": "Suzhou · Jiangsu · UNESCO Jiangnan Water Gardens · 25 Min from Shanghai",
+      "region": "Suzhou · Yangtze Delta",
+      "heroLead": "Just 25 minutes west of Shanghai Hongqiao by 350 km/h bullet train, Suzhou preserves China’s finest Ming and Qing scholar gardens alongside I.M. Pei’s serene geometric Suzhou Museum. Pairing an 07:30 garden entrance with a pre-booked museum slot turns a crowded day trip into an effortless architectural study.",
+      "seo": {
+        "title": "Suzhou Classical Gardens & Museum — Shanghai Rail Guide",
+        "description": "Plan a 25-minute Shanghai-to-Suzhou rail day trip covering Humble Administrator’s Garden, I.M. Pei’s Suzhou Museum bookings, and Pingjiang canals."
+      },
+      "schema": {
+        "addressLocality": "Suzhou",
+        "addressRegion": "Jiangsu",
+        "latitude": 31.324,
+        "longitude": 120.6295,
+        "openingHours": "Tu-Su 07:30-17:30",
+        "touristType": [
+          "Architecture & design travelers",
+          "Shanghai rail day-trippers",
+          "Classical garden scholars"
+        ]
+      },
+      "quickFacts": [
+        {
+          "label": "Shanghai Rail Link",
+          "value": "23 – 30 Minutes",
+          "note": "Direct G-trains from Shanghai Hongqiao to Suzhou Station every 10–15 min"
+        },
+        {
+          "label": "Peak Garden Ticket",
+          "value": "80 CNY (~$11)",
+          "note": "Humble Administrator’s Garden (70 CNY off-peak); enter strictly at 07:30"
+        },
+        {
+          "label": "Suzhou Museum",
+          "value": "Free (Booked 7d Out)",
+          "note": "I.M. Pei masterpiece next door; strict passport reservation; closed Mondays"
+        },
+        {
+          "label": "Ideal Pacing",
+          "value": "Full Day or 1 Night",
+          "note": "Overnighting beside Pingjiang Road unlocks 07:30 silence before day tours"
+        }
+      ],
+      "tables": [
+        {
+          "id": "garden-comparison",
+          "eyebrow": "Garden Selection",
+          "heading": "Choosing Among Suzhou’s Three Most Celebrated Classical Gardens",
+          "intro": "Attempting four gardens in one day causes visual fatigue. Pick one monumental water garden paired with one intimate scholar courtyard for maximum spatial contrast.",
+          "headers": [
+            "Garden / Museum",
+            "Built / Character",
+            "Typical Entry",
+            "Best Visiting Strategy"
+          ],
+          "rows": [
+            [
+              "Humble Administrator’s Garden (Zhuozheng Yuan)",
+              "1509 Ming · Largest water garden (60% pond, borrowed pagoda vista)",
+              "80 CNY peak / 70 CNY off-peak",
+              "Enter at 07:30 sharp; focus on Central Pond, Hall of Distant Fragrance, and western pagoda view before 09:15."
+            ],
+            [
+              "Suzhou Museum (Main Pavilion by I.M. Pei)",
+              "2006 Modernist · White stucco, grey granite roofs & contemporary rock garden",
+              "Free (passport slot required)",
+              "Reserve 7 days prior on the official WeChat/website portal; book the 10:00 slot immediately after the garden."
+            ],
+            [
+              "Master of the Nets Garden (Wangshi Yuan)",
+              "Song/Qing · Compact jewel-box proportions; finest architectural restraint",
+              "40 CNY peak / 30 CNY off-peak",
+              "Far calmer than Lion Grove; late afternoon or evening classical Kunqu music sessions bring courtyards alive."
+            ],
+            [
+              "Lingering Garden (Liu Yuan)",
+              "1593 Ming · Dramatic Taihu limestone scholars’ rocks & labyrinthine halls",
+              "55 CNY peak / 45 CNY off-peak",
+              "Strongest alternative if Humble Administrator’s morning slots are full; 15 min west of Suzhou Station."
+            ]
+          ],
+          "footnote": "Book trains specifically to Suzhou Station (苏州站)—not Suzhou North (苏州北站), which sits 40 minutes away in the northern suburbs."
+        },
+        {
+          "id": "shanghai-day-loop",
+          "eyebrow": "25-Minute Rail Loop",
+          "heading": "Chronological Shanghai → Suzhou Architectural Day Schedule",
+          "intro": "Board an early 06:50 bullet train from Shanghai Hongqiao to reach Humble Administrator’s Garden right as the wooden doors unlatch.",
+          "headers": [
+            "Time",
+            "Stop",
+            "Transit / Access",
+            "Field Focus"
+          ],
+          "rows": [
+            [
+              "06:50 – 07:15",
+              "Shanghai Hongqiao → Suzhou Station",
+              "Direct G-Series bullet train (~40 CNY)",
+              "Exit South Plaza; take a 10-minute Didi or Metro Line 6 to Humble Administrator’s Garden."
+            ],
+            [
+              "07:30 – 09:45",
+              "Humble Administrator’s Garden",
+              "Pre-booked passport e-ticket",
+              "Walk counterclockwise through Central and Western sections before tour flags pack the bridges."
+            ],
+            [
+              "10:00 – 11:45",
+              "I.M. Pei’s Suzhou Museum",
+              "2-minute walk west along Dongbei Street",
+              "Study the main skylight hall, geometric water court, and Ming-Qing jade and calligraphy galleries."
+            ],
+            [
+              "12:00 – 15:30",
+              "Pingjiang Historic Canal & Master of the Nets",
+              "10-minute walk south along canal lanes",
+              "Lunch on Suzhou sweet-savory broth noodles, wander quiet side alleys, then finish at Master of the Nets."
+            ],
+            [
+              "16:30 – 17:00",
+              "Suzhou Station → Shanghai Hongqiao",
+              "Direct return G-train every 10–15 min",
+              "Arrive back in Shanghai in time for an unhurried Former French Concession dinner."
+            ]
+          ]
+        }
+      ],
+      "logisticsTips": {
+        "eyebrow": "Field Logistics",
+        "heading": "Four Essentials That Save Hours on a Suzhou Rail Day Trip",
+        "intro": "Station naming and Monday museum closures trip up more Shanghai day-trippers than anything else.",
+        "items": [
+          {
+            "badge": "Station Rule",
+            "title": "Select Suzhou Station (苏州站), Never Suzhou North (苏州北站)",
+            "detail": "Suzhou Station lies right beside the historic moat, just 10 minutes by taxi from Humble Administrator’s Garden and Pingjiang Road. Suzhou North sits far outside the old city and adds 40–50 minutes of transit each way.",
+            "note": "Check exact station characters on 12306 or Trip.com before confirming payment."
+          },
+          {
+            "badge": "Monday Trap",
+            "title": "Never Schedule Your Suzhou Trip on a Monday",
+            "detail": "While classical gardens stay open seven days a week, I.M. Pei’s Suzhou Museum is strictly closed on Mondays. Visiting Tuesday through Friday unlocks both landmarks in a single 200-meter walk and avoids heavy weekend Shanghai crowds.",
+            "note": "Suzhou Museum reservations open 7 days in advance and frequently fill by Day 4."
+          },
+          {
+            "badge": "Design Contrast",
+            "title": "Read Suzhou Against Beijing’s Axial Courtyard Architecture",
+            "detail": "Where Beijing’s Forbidden City and Siheyuan organize space around rigid north-south symmetry, Suzhou gardens deliberately hide sightlines behind curved white walls, hexagonal windows, and crooked bridges so a two-acre plot feels boundless.",
+            "note": "Explore the structural contrast in our Siheyuan & Dou-Gong Interactive Exhibit."
+          },
+          {
+            "badge": "Overnight Upgrade",
+            "title": "Consider Spending One Night Beside Pingjiang Road",
+            "detail": "Staying one quiet night in a whitewashed canal courtyard lets you hear Suzhou’s water lanes after day-trippers vanish at 17:00 and stroll into Humble Administrator’s Garden effortlessly at 07:30.",
+            "note": "Suzhou falls inside the 240-hour visa-free transit cross-province Jiangsu zone."
+          }
+        ]
+      },
+      "affiliateSection": {
+        "eyebrow": "Rail & Canal Stays",
+        "heading": "Reserve Your 25-Minute Bullet Train or Overnight Canal Courtyard",
+        "intro": "Lock in Suzhou Station high-speed rail seats 15 days ahead or compare restored Pingjiang courtyard hotels."
+      },
+      "affiliatePlacements": [
+        "landmark-suzhou-hotels",
+        "guide-trains-trip"
+      ],
+      "disclaimer": {
+        "title": "Official Garden Admission, Museum Quota & Rail Notice",
+        "body": "Classical garden seasonal pricing, Suzhou Museum free real-name reservation windows, Monday closures, and Shanghai–Suzhou bullet train timetables are administered exclusively by Suzhou Cultural Heritage authorities and China Railway 12306. Always verify live reservation rules and opening hours on official portals prior to travel.",
+        "officialReference": "Official Reference: Suzhou Museum (szmuseum.com) & Suzhou Garden Administration"
+      },
+      "faqs": [
+        {
+          "question": "How long is the bullet train from Shanghai to Suzhou?",
+          "answer": "Direct high-speed G-series trains run from Shanghai Hongqiao or Shanghai Railway Station to central Suzhou Station in 23 to 30 minutes, departing every 10 to 15 minutes throughout the day."
+        },
+        {
+          "question": "Do I need advance reservations for I.M. Pei’s Suzhou Museum?",
+          "answer": "Yes. Admission is free, but daily timed-entry slots are strictly capped and must be reserved with your passport number up to 7 days in advance on Suzhou Museum’s official booking system. Walk-up entry is rarely available."
+        },
+        {
+          "question": "Which single Suzhou garden should I pick if I only have half a day?",
+          "answer": "Choose Humble Administrator’s Garden (Zhuozheng Yuan) if you can enter right at 07:30 for its expansive lotus ponds and adjacent location next to Suzhou Museum. If arriving midday when main crowds peak, Master of the Nets Garden (Wangshi Yuan) feels far calmer and showcases consummate architectural proportion."
+        },
+        {
+          "question": "Which Suzhou train station is closest to the classical gardens?",
+          "answer": "Always book Suzhou Station (苏州站), located just 2.5 km (10 minutes by Didi or Metro Line 6) from Humble Administrator’s Garden, Suzhou Museum, and Pingjiang Road. Avoid Suzhou North Station."
+        },
+        {
+          "question": "Can I visit Suzhou from Shanghai under China’s 240-hour visa-free transit policy?",
+          "answer": "Yes. Jiangsu Province (including Suzhou) and Shanghai share seamless cross-province travel privileges under the 240-hour visa-free transit program for eligible passport holders."
+        }
+      ],
+      "tripStack": {
+        "path": "/landmarks/suzhou-classical-gardens/",
+        "title": "Suzhou Classical Gardens Guide",
+        "category": "landmark",
+        "region": "Suzhou · Jiangsu",
+        "summary": "25-minute Shanghai rail loop covering Humble Administrator’s Garden at 07:30, Suzhou Museum tickets, and Pingjiang canals."
+      },
+      "relatedLinks": [
+        {
+          "title": "Where to Stay in Shanghai",
+          "category": "Primary Basecamp",
+          "description": "Base near Metro Line 2/10 in Jing’an or the French Concession for quick morning trains from Shanghai Hongqiao.",
+          "to": "/stays/shanghai-where-to-stay/",
+          "meta": "25 Min East by HSR"
+        },
+        {
+          "title": "Siheyuan & Dou-Gong Architectural Exhibit",
+          "category": "Northern Contrast",
+          "description": "Compare Jiangnan’s asymmetric water gardens against Beijing’s axial courtyard symmetry and nail-free brackets.",
+          "to": "/exhibits/chinese-courtyard-anatomy/",
+          "meta": "Interactive SVG Exhibit"
+        },
+        {
+          "title": "14-Day Grand China Rail Loop",
+          "category": "Flagship Itinerary",
+          "description": "See how Shanghai and a Suzhou garden day close out a two-week overland circuit from Beijing and Chengdu.",
+          "to": "/itineraries/14-day-grand-china/",
+          "meta": "Days 12–14 · Yangtze Delta"
+        },
+        {
+          "title": "China High-Speed Rail Field Guide",
+          "category": "Transport Manual",
+          "description": "Master 12306 passport e-ticket gates and choosing the right station suffix across Chinese cities.",
+          "to": "/guides/china-high-speed-rail/",
+          "meta": "350 km/h Network"
+        }
+      ]
     }
   ]
 }

@@ -19,19 +19,25 @@ const VALID_SITE_ROUTES = new Set<string>([
   '/exhibits/china-rail-corridor/',
   '/exhibits/terracotta-vaults/',
   '/exhibits/china-climate-calendar/',
+  '/exhibits/china-trip-budget-estimator/',
+  '/exhibits/chinese-courtyard-anatomy/',
   '/guides/',
   '/tools/240-hour-visa-free-checker/',
   '/itineraries/10-day-classic-china/',
   '/itineraries/7-day-beijing-xian-shanghai/',
+  '/itineraries/14-day-grand-china/',
   '/landmarks/forbidden-city/',
   '/landmarks/terracotta-army/',
   '/landmarks/zhangjiajie/',
   '/landmarks/li-river/',
+  '/landmarks/chengdu-panda-base/',
+  '/landmarks/suzhou-classical-gardens/',
   '/stays/beijing-where-to-stay/',
   '/stays/xian-where-to-stay/',
   '/stays/zhangjiajie-where-to-stay/',
   '/stays/guilin-yangshuo-where-to-stay/',
   '/stays/shanghai-where-to-stay/',
+  '/stays/chengdu-where-to-stay/',
   '/guides/china-high-speed-rail/',
   '/guides/china-esim-comparison/',
   '/guides/alipay-wechat-pay-setup/',
@@ -52,12 +58,12 @@ describe('Structured editorial content, plates & SEO invariants', () => {
   const guides = getAllGuides()
   const plates = getAllEditorialPlates()
 
-  it('contains all expected core entries (2 itineraries, 4 landmarks, 5 stays, 5 guides, 5 plates)', () => {
-    expect(itineraries).toHaveLength(2)
-    expect(landmarks).toHaveLength(4)
-    expect(stays).toHaveLength(5)
+  it('contains all expected core entries (3 itineraries, 6 landmarks, 6 stays, 5 guides, 7 plates)', () => {
+    expect(itineraries).toHaveLength(3)
+    expect(landmarks).toHaveLength(6)
+    expect(stays).toHaveLength(6)
     expect(guides).toHaveLength(5)
-    expect(plates).toHaveLength(5)
+    expect(plates).toHaveLength(7)
   })
 
   it('enforces unique titles, unique 120–160 char descriptions, trailing-slash routes, and >=4 FAQs across all content entries', () => {

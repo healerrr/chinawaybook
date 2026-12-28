@@ -24,6 +24,22 @@ function escapeXml(value: string): string {
 
 const EXHIBIT_ITEMS: FeedItem[] = [
   {
+    title: 'Chinese Siheyuan Courtyard & Dou-Gong Timber Exhibit',
+    path: '/exhibits/chinese-courtyard-anatomy/',
+    description:
+      'Inspect Beijing’s traditional Siheyuan courtyard plan and interlocking nail-free Dou-Gong timber brackets in an interactive SVG architectural diagram.',
+    category: 'Interactive Exhibits',
+    pubDate: 'Mon, 28 Dec 2026 09:00:00 +0000',
+  },
+  {
+    title: 'China Travel Budget & Rail Fare Estimator — Exhibit',
+    path: '/exhibits/china-trip-budget-estimator/',
+    description:
+      'Estimate daily China travel costs in CNY and USD across mid-range, boutique, and luxury tiers—comparing bullet train classes, room sharing, and museum fees.',
+    category: 'Interactive Exhibits',
+    pubDate: 'Mon, 28 Dec 2026 08:30:00 +0000',
+  },
+  {
     title: 'China 12-Month Climate & Holiday Crowd Planner Exhibit',
     path: '/exhibits/china-climate-calendar/',
     description:

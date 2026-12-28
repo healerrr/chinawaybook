@@ -1173,5 +1173,240 @@
         "meta": "57 Countries · 65 Ports"
       }
     ]
+  },
+  {
+    "slug": "chengdu-where-to-stay",
+    "path": "/stays/chengdu-where-to-stay/",
+    "city": "Chengdu",
+    "region": "Chengdu · Sichuan Basin",
+    "breadcrumbLabel": "Where to Stay in Chengdu",
+    "eyebrow": "Neighborhood Stays · Chengdu · Sichuan",
+    "title": "Where to Stay in Chengdu: Taikoo Li, Kuanzhai & Wenshu Guide",
+    "description": "Compare Chengdu’s four top areas—Taikoo Li, Kuanzhai Alley, Wenshu Monastery, and Hi-Tech South—by TFU/CTU airports, Chengdu East HSR, and Panda Base.",
+    "heroTitle": "Where to Stay in Chengdu: Taikoo Li, Kuanzhai & Wenshu Guide",
+    "heroSummary": "Chengdu’s relaxed teahouse rhythm and circular ring-road metro make district choice straightforward once you account for two details: Tianfu Airport (TFU) lies 65 km southeast of downtown, and morning Giant Panda Base runs start earliest along Metro Line 3. Compare four vetted bases below.",
+    "tripStackSummary": "Compare Taikoo Li / Chunxi Road, Kuanzhai Alley & People’s Park, Wenshu Monastery, and Hi-Tech South by TFU/CTU airports, Chengdu East HSR, and Panda Base.",
+    "quickVerdicts": [
+      {
+        "label": "Best First-Time Hub",
+        "district": "Taikoo Li & Chunxi Road",
+        "detail": "Direct Metro Line 2 to Chengdu East HSR, Line 3 north toward Panda Base, and Daci Temple courtyard design."
+      },
+      {
+        "label": "Best Teahouse Atmosphere",
+        "district": "Kuanzhai Alley & People’s Park",
+        "detail": "Walk to morning Heming Teahouse bamboo chairs, historic lanes, and quiet backstreet Sichuan kitchens."
+      },
+      {
+        "label": "Best Calm Heritage Value",
+        "district": "Wenshu Monastery Quarter",
+        "detail": "Low-rise grey-tile courtyards, vegetarian temple dining, and shorter morning rides north to Panda Base."
+      },
+      {
+        "label": "Best Modern High-Rise Calm",
+        "district": "South Hi-Tech (Metro Line 1/18)",
+        "detail": "Quick express rail link to Tianfu Airport (TFU) and spacious modern suites for late-night arrivals."
+      }
+    ],
+    "comparisonIntro": "Audit Chengdu’s four primary lodging districts by direct subway transfer to Chengdu East Railway Station (for Xi’an and Chongqing trains), both airports (TFU and CTU), and 07:30 Giant Panda Base access.",
+    "neighborhoods": [
+      {
+        "id": "taikoo-li-chunxi",
+        "name": "Taikoo Li & Chunxi Road",
+        "chineseName": "太古里 · 春熙路",
+        "tagline": "Central Metro & Courtyard Luxury",
+        "bestFor": "First-time visitors wanting single-seat metro connections to Chengdu East HSR, Panda Base Line 3, and top Sichuan dining",
+        "metroLines": "Metro Line 2 & Line 3 (Chunxi Road Interchange)",
+        "midRangeUsd": "$85 – $185",
+        "strengths": "Best dual-line rail connectivity in Chengdu; blends Tang-era Daci Temple courtyards with refined modern hotels and late-night hotpot lanes.",
+        "watchOut": "Chunxi Road pedestrian plazas stay lively past 22:00—choose streets just east or south of Taikoo Li for quieter rooms.",
+        "vibeSummary": "Low-rise timber-eave pavilions surrounding ancient Daci Temple anchor Chengdu’s liveliest pedestrian core. Morning coffee sits beside century-old temple incense before metro commutes fan out across the basin.",
+        "topWalkingAccess": [
+          "Daci Temple & Sino-Ocean Taikoo Li courtyards — 2 to 8 minutes",
+          "Chunxi Road Metro Interchange (Lines 2 & 3) — 4 to 7 minutes",
+          "Anshun Bridge & Jinjiang riverside promenade — 15 minutes"
+        ],
+        "idealStayLength": "2 to 3 nights"
+      },
+      {
+        "id": "kuanzhai-peoples-park",
+        "name": "Kuanzhai Alley & People’s Park",
+        "chineseName": "宽窄巷子 · 人民公园",
+        "tagline": "Teahouse Life & Qing Alleys",
+        "bestFor": "Slow-paced travelers drawn to morning bamboo-chair teahouses, neighborhood Sichuan markets, and leafy central avenues",
+        "metroLines": "Metro Line 2 (People’s Park) & Line 4 (Kuanzhai Alley)",
+        "midRangeUsd": "$70 – $140",
+        "strengths": "Step straight into People’s Park for 08:30 jasmine tea; easy Metro Line 2 direct link straight to Chengdu East HSR Station.",
+        "watchOut": "Main Kuanzhai Alley lanes fill with domestic snack crowds by late afternoon—stay two blocks south near Kuixinglou or People’s Park.",
+        "vibeSummary": "Where Chengdu’s famous unhurried tempo is felt most vividly. Beneath tall plane trees, locals play mahjong beside lotus ponds while narrow residential lanes hide acclaimed handmade dumpling and mapo tofu counters.",
+        "topWalkingAccess": [
+          "People’s Park & century-old Heming Teahouse — 5 to 10 minutes",
+          "Kuanzhai Qing Dynasty courtyard lanes — 5 to 8 minutes",
+          "Kuixinglou Street Sichuan food corridor — 10 minutes"
+        ],
+        "idealStayLength": "2 to 3 nights"
+      },
+      {
+        "id": "wenshu-monastery",
+        "name": "Wenshu Monastery Quarter",
+        "chineseName": "文殊院片区",
+        "tagline": "Quiet Heritage & Northern Access",
+        "bestFor": "Architecture lovers, budget-conscious design seekers, and early risers heading to Chengdu Giant Panda Base",
+        "metroLines": "Metro Line 1 (Wenshu Monastery) · Short hop to Line 3",
+        "midRangeUsd": "$55 – $110",
+        "strengths": "Noticeably calmer and 20–30 percent cheaper than Taikoo Li; shaved 10–15 minutes off morning Didi drives north to the Giant Panda Base.",
+        "watchOut": "Requires one quick metro transfer at Tianfu Square to reach Chengdu East HSR Station (total ~28 min).",
+        "vibeSummary": "Restored grey-brick tea lanes wrap around Chengdu’s best-preserved Buddhist temple complex. Morning bells, courtyard tea service, and unpretentious noodle shops replace glossy mall facades.",
+        "topWalkingAccess": [
+          "Wenshu Monastery & tranquil bamboo garden teahouse — 3 to 6 minutes",
+          "Dongzikou traditional pastry & dan dan noodle lanes — 5 minutes",
+          "Wenshu Monastery Metro Line 1 station — 6 minutes"
+        ],
+        "idealStayLength": "2 to 3 nights"
+      },
+      {
+        "id": "south-hitech-line18",
+        "name": "South Hi-Tech & South Railway Hub",
+        "chineseName": "城南高新区 · 火车南站",
+        "tagline": "Fast TFU Express Rail Base",
+        "bestFor": "Late-night Tianfu International Airport (TFU) arrivals or travelers connecting via Metro Line 18 airport express",
+        "metroLines": "Metro Line 1 & Line 18 Express (South Railway Station)",
+        "midRangeUsd": "$75 – $155",
+        "strengths": "33-minute non-stop Line 18 express rail directly from Tianfu International Airport (TFU); wide international chain suites.",
+        "watchOut": "Lacks walkable historic alleys and sits 35–45 minutes south of the Giant Panda Base—best for a single arrival/departure night.",
+        "vibeSummary": "Broad boulevards, contemporary glass towers, and riverside parks south of the Third Ring Road. Functionally smooth for airport logistics though less atmospheric than old-town Chengdu.",
+        "topWalkingAccess": [
+          "South Railway Station (Line 18 Express to TFU Airport) — 5 to 10 minutes",
+          "SKP sunken botanical plaza & Twin Towers promenade — 12 minutes",
+          "Jincheng Greenway cycling loop — 15 minutes"
+        ],
+        "idealStayLength": "1 night (airport staging)"
+      }
+    ],
+    "transferTable": {
+      "eyebrow": "Dual-Airport & Rail Audit",
+      "heading": "Tianfu (TFU), Shuangliu (CTU), Chengdu East HSR & Panda Base Times",
+      "intro": "Chengdu operates two international/domestic airports: check your airline code carefully, as Tianfu (TFU) is nearly three times farther from central districts than Shuangliu (CTU).",
+      "airportColumnLabel": "TFU / CTU Airports",
+      "hsrColumnLabel": "Chengdu East HSR",
+      "landmarkColumnLabel": "Giant Panda Base",
+      "rows": [
+        {
+          "district": "Taikoo Li / Chunxi Rd",
+          "airportTime": "TFU 60–75 min (Line 18+1/2) · CTU 30 min Didi",
+          "hsrTime": "18 min direct on Metro Line 2",
+          "landmarkTime": "30–35 min Didi (07:00) or Line 3 + shuttle",
+          "transitTip": "Direct Line 2 to Chengdu East HSR makes Xi’an and Guilin train transfers effortless with rolling bags."
+        },
+        {
+          "district": "Kuanzhai / People’s Park",
+          "airportTime": "TFU 65–75 min · CTU 28 min Didi",
+          "hsrTime": "24 min direct on Metro Line 2",
+          "landmarkTime": "32–38 min Didi (07:00)",
+          "transitTip": "Pre-schedule a 06:50 Didi to South Gate on your Panda Base morning to beat ring-road commuter traffic."
+        },
+        {
+          "district": "Wenshu Monastery",
+          "airportTime": "TFU 60–70 min (Line 18+1) · CTU 35 min Didi",
+          "hsrTime": "28 min via Line 1 → Line 2",
+          "landmarkTime": "22–28 min Didi directly north",
+          "transitTip": "Shortest car transfer to the Giant Panda Base; Metro Line 1 connects directly south to South Station."
+        },
+        {
+          "district": "South Hi-Tech (Line 18)",
+          "airportTime": "TFU 33 min express train · CTU 20 min Didi",
+          "hsrTime": "22 min via Line 7",
+          "landmarkTime": "45–55 min Didi across city",
+          "transitTip": "Smart single-night option only if landing at TFU past 23:00 after Metro Line 18 express winds down."
+        }
+      ]
+    },
+    "bookingNotesIntro": "Chengdu’s dual-airport layout and relaxed dining culture reward four straightforward booking checks.",
+    "bookingNotes": [
+      {
+        "title": "Confirm Whether Your Flight Uses Tianfu (TFU) or Shuangliu (CTU)",
+        "badge": "Dual Airports",
+        "summary": "Nearly all international long-haul and visa-free transit flights now arrive at Chengdu Tianfu (TFU), 65 km southeast of town, while Shuangliu (CTU) handles select domestic trunk routes closer to central Chengdu.",
+        "actionTip": "From TFU, ride Metro Line 18 Express (33 min to South Station) rather than paying 200+ CNY for peak-hour highway taxis."
+      },
+      {
+        "title": "Stay Along Metro Line 2 for Frictionless Chengdu East HSR Boarding",
+        "badge": "Rail Hub Access",
+        "summary": "Direct Fuxing bullet trains from Xi’an North (3h 25m) and onward to Guilin or Chongqing depart Chengdu East Railway Station (成都东站), linked directly to Taikoo Li and People’s Park on Metro Line 2.",
+        "actionTip": "Allow 45 minutes total from hotel lobby to platform gate at Chengdu East."
+      },
+      {
+        "title": "Verify 240-Hour Visa-Free Transit Boundaries in Sichuan",
+        "badge": "Entry Policy",
+        "summary": "Chengdu Tianfu (TFU) and Shuangliu (CTU) are approved 240-hour visa-free transit ports, permitting stays across 11 designated Sichuan cities including Chengdu, Leshan (Giant Buddha), and Dujiangyan.",
+        "actionTip": "Confirm your cross-province itinerary in our 240-Hour Calculator before booking side trips toward western Tibetan plateaus outside the permitted list."
+      },
+      {
+        "title": "Request Non-Spicy Broth Options When Staying Near Hotpot Streets",
+        "badge": "Local Dining",
+        "summary": "Even in Sichuan’s capital, nearly every respected hotpot house offers split yuan-yang pots combining mellow mushroom or bone broth alongside peppercorn chili oil.",
+        "actionTip": "Show '微辣' (mild spice) or '鸳鸯锅' (split pot) to enjoy Chengdu’s culinary scene comfortably from Night 1."
+      }
+    ],
+    "affiliatePlacementId": "stay-chengdu-trip",
+    "affiliateSectionEyebrow": "Foreign-Guest Verified Inventory",
+    "affiliateSectionHeading": "Compare Taikoo Li, Kuanzhai Alley & Wenshu Monastery Hotels",
+    "affiliateSectionIntro": "Filter foreign-passport-registered Chengdu properties with direct Line 2/3 subway access and free cancellation.",
+    "faqEyebrow": "Chengdu Lodging Q&A",
+    "faqHeading": "Frequently Asked Questions About Staying in Chengdu",
+    "faqs": [
+      {
+        "question": "Which Chengdu neighborhood is best for first-time international visitors?",
+        "answer": "Taikoo Li / Chunxi Road is the most balanced base for first-timers: it sits directly on the Metro Line 2 and Line 3 interchange for fast rides to Chengdu East HSR and the Giant Panda Base, with historic Daci Temple courtyards steps away."
+      },
+      {
+        "question": "How long does it take to get from Chengdu Tianfu Airport (TFU) to downtown?",
+        "answer": "Metro Line 18 Express reaches Chengdu South Station in 33 minutes (plus 15–20 minutes on Line 1 to central districts, total ~55–65 minutes). A taxi or Didi takes 60 to 80 minutes depending on ring-road traffic."
+      },
+      {
+        "question": "Should I stay near the Giant Panda Base itself?",
+        "answer": "No. The Panda Base lies in a quiet northern suburb with limited evening dining or cultural sights. Staying centrally in Taikoo Li or Wenshu Monastery keeps every museum and teahouse walkable while keeping the 07:00 Didi ride to the Panda Base under 30 minutes."
+      },
+      {
+        "question": "How many nights should I spend in Chengdu on a two-week China trip?",
+        "answer": "Three nights is the sweet spot: Morning 1 for the Giant Panda Base and Wenshu teahouses, Day 2 for a 1-hour bullet-train excursion to Leshan Giant Buddha or Sanxingdui Bronze Museum, and relaxed evenings exploring People’s Park and Sichuan kitchens."
+      },
+      {
+        "question": "Is Chengdu included in China’s 240-hour visa-free transit cross-province network?",
+        "answer": "Yes. Eligible transit visitors may enter or exit via Chengdu TFU/CTU and travel overland by bullet train between Xi’an, Chengdu, Chongqing, Guilin, Beijing, and Shanghai within 240 hours."
+      }
+    ],
+    "relatedEyebrow": "Continue Your Sichuan Planning",
+    "relatedHeading": "Pair Chengdu Stays with the Panda Base & 14-Day Rail Loop",
+    "relatedLinks": [
+      {
+        "title": "Chengdu Giant Panda Base Field Guide",
+        "category": "Sichuan Landmark",
+        "description": "Master the 07:30 feeding window, South vs. West Gate strategy, and internal shuttle routing.",
+        "to": "/landmarks/chengdu-panda-base/",
+        "meta": "Chengdu · 07:30 Entry"
+      },
+      {
+        "title": "14-Day Grand China High-Speed Rail Loop",
+        "category": "Flagship Route",
+        "description": "See how 3 nights in Chengdu link Xi’an’s Qin vaults smoothly southward to Guilin and Shanghai.",
+        "to": "/itineraries/14-day-grand-china/",
+        "meta": "14 Days · 5 Hubs"
+      },
+      {
+        "title": "China Travel Budget & Rail Estimator",
+        "category": "Interactive Exhibit",
+        "description": "Model Chengdu’s modest hotel and dining costs alongside Beijing and Shanghai in CNY and USD.",
+        "to": "/exhibits/china-trip-budget-estimator/",
+        "meta": "Interactive SVG Ledger"
+      },
+      {
+        "title": "Where to Stay in Xi’an",
+        "category": "Northern Rail Link",
+        "description": "Just 3.5 hours north of Chengdu by bullet train across the Qinling Mountains.",
+        "to": "/stays/xian-where-to-stay/",
+        "meta": "Xi’an · 3.5h HSR"
+      }
+    ]
   }
 ]

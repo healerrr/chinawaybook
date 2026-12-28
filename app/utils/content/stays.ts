@@ -9,6 +9,7 @@ export type StaySlug =
   | 'zhangjiajie-where-to-stay'
   | 'guilin-yangshuo-where-to-stay'
   | 'shanghai-where-to-stay'
+  | 'chengdu-where-to-stay'
 
 export interface StayQuickVerdict {
   label: string

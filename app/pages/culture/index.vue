@@ -10,7 +10,7 @@ const siteName = config.public.siteName
 const path = '/culture/'
 const title = 'Chinese Architecture, Heritage & Landscape Dossiers'
 const description =
-  'Architectural essays and heritage field guides covering Beijing’s Forbidden City, Xi’an’s Terracotta Army, Zhangjiajie’s ridges, and Li River karst.'
+  'Architectural and heritage field dossiers covering the Forbidden City, Terracotta Army, Zhangjiajie, Li River, Chengdu Panda Base, and Suzhou gardens.'
 
 const landmarks = getAllLandmarks().map(item => ({
   ...item,
@@ -69,7 +69,7 @@ usePageSeo({
     <section aria-labelledby="culture-essays-heading" class="grid gap-12 lg:grid-cols-12 lg:items-start">
       <aside class="space-y-5 lg:sticky lg:top-8 lg:col-span-4">
         <p class="editorial-eyebrow text-[var(--accent-pine)]">
-          CURATED ARCHIVE · 04 SITES
+          CURATED ARCHIVE · 06 SITES
         </p>
         <h2 id="culture-essays-heading" class="font-serif text-3xl font-normal text-[var(--ink-primary)]">
           Reading Place Before Arrival
@@ -78,15 +78,21 @@ usePageSeo({
           Each dossier breaks down spatial orientation, gate security lines, seasonal lighting, and ticketing release
           clocks so you spend your hours observing architecture and terrain rather than queuing.
         </p>
-        <div class="border-t border-[var(--border-hairline)] pt-4">
+        <div class="space-y-3 border-t border-[var(--border-hairline)] pt-4">
           <p class="editorial-eyebrow text-[var(--ink-secondary)]">
-            FEATURED INTERACTIVE
+            FEATURED ARCHITECTURAL EXHIBITS
           </p>
           <NuxtLink
             to="/exhibits/forbidden-city-axis/"
-            class="editorial-link mt-1.5 inline-block font-serif text-lg font-normal text-[var(--accent-seal)]"
+            class="editorial-link block font-serif text-lg font-normal text-[var(--accent-seal)]"
           >
-            Forbidden City Central Axis SVG Exhibit →
+            Forbidden City Central Axis SVG →
+          </NuxtLink>
+          <NuxtLink
+            to="/exhibits/chinese-courtyard-anatomy/"
+            class="editorial-link block font-serif text-lg font-normal text-[var(--accent-pine)]"
+          >
+            Siheyuan Courtyard &amp; Dou-Gong Timber →
           </NuxtLink>
         </div>
       </aside>
@@ -139,6 +145,13 @@ usePageSeo({
                 class="editorial-link text-[var(--accent-pine)]"
               >
                 Open Interactive Axis Plan →
+              </NuxtLink>
+              <NuxtLink
+                v-if="landmark.slug === 'suzhou-classical-gardens'"
+                to="/exhibits/chinese-courtyard-anatomy/"
+                class="editorial-link text-[var(--accent-pine)]"
+              >
+                Compare with Northern Siheyuan →
               </NuxtLink>
             </div>
           </div>

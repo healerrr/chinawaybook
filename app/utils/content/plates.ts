@@ -6,6 +6,8 @@ export type EditorialPlateId =
   | 'terracotta-army'
   | 'zhangjiajie'
   | 'li-river'
+  | 'chengdu-panda-base'
+  | 'suzhou-gardens'
 
 export interface EditorialPlateNote {
   id: string

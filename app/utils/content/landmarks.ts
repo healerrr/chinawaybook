@@ -4,7 +4,13 @@ import type { EditorialPlateId } from '~/utils/content/plates'
 import type { FaqSchemaItem } from '~/utils/seo'
 import type { TripStackItem } from '~/utils/trip-stack'
 
-export type LandmarkSlug = 'forbidden-city' | 'terracotta-army' | 'zhangjiajie' | 'li-river'
+export type LandmarkSlug =
+  | 'forbidden-city'
+  | 'terracotta-army'
+  | 'zhangjiajie'
+  | 'li-river'
+  | 'chengdu-panda-base'
+  | 'suzhou-classical-gardens'
 
 export interface LandmarkQuickFact {
   label: string

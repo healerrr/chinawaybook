@@ -9,9 +9,9 @@ const siteUrl = config.public.siteUrl
 const siteName = config.public.siteName
 
 const path = '/cities/'
-const title = 'Chinese Cities & Neighborhood Stays — Basecamp Index'
+const title = 'Chinese Cities & Neighborhood Stays — 6-Hub Basecamp Index'
 const description =
-  'Neighborhood basecamp guides and city dossiers for Beijing, Xi’an, Zhangjiajie, Guilin, and Shanghai—comparing metro lines, HSR transfers, and foreign stays.'
+  'Neighborhood basecamp guides for Beijing, Xi’an, Zhangjiajie, Guilin, Shanghai, and Chengdu—comparing metro lines, HSR transfers, and foreign-ready hotels.'
 
 const stays = getAllStays()
 const landmarks = getAllLandmarks().map(item => ({
@@ -24,7 +24,8 @@ const railDistances = [
   { city: 'Xi’an', stations: 'Xi’an North (西安北) · XIY', idealNights: '2 Nights', stayLink: '/stays/xian-where-to-stay/', landmarkLink: '/landmarks/terracotta-army/' },
   { city: 'Zhangjiajie', stations: 'Zhangjiajie West (张家界西) · DYG', idealNights: '2 Nights', stayLink: '/stays/zhangjiajie-where-to-stay/', landmarkLink: '/landmarks/zhangjiajie/' },
   { city: 'Guilin & Yangshuo', stations: 'Guilin North/West · Yangshuo (Xingping)', idealNights: '2–3 Nights', stayLink: '/stays/guilin-yangshuo-where-to-stay/', landmarkLink: '/landmarks/li-river/' },
-  { city: 'Shanghai', stations: 'Shanghai Hongqiao (上海虹桥) · PVG / SHA', idealNights: '2–3 Nights', stayLink: '/stays/shanghai-where-to-stay/', landmarkLink: '/itineraries/7-day-beijing-xian-shanghai/' },
+  { city: 'Shanghai', stations: 'Shanghai Hongqiao (上海虹桥) · PVG / SHA', idealNights: '2–3 Nights', stayLink: '/stays/shanghai-where-to-stay/', landmarkLink: '/landmarks/suzhou-classical-gardens/' },
+  { city: 'Chengdu', stations: 'Chengdu East (成都东) · TFU / CTU', idealNights: '3 Nights', stayLink: '/stays/chengdu-where-to-stay/', landmarkLink: '/landmarks/chengdu-panda-base/' },
 ]
 
 usePageSeo({
@@ -65,10 +66,10 @@ usePageSeo({
       </div>
       <div class="lg:col-span-4 lg:text-right">
         <NuxtLink
-          to="/itineraries/10-day-classic-china/"
+          to="/itineraries/14-day-grand-china/"
           class="editorial-link font-mono text-xs tracking-[0.12em] text-[var(--accent-pine)] uppercase"
         >
-          Link All 4 Cities in 10 Days →
+          Link 5 Hubs in Our 14-Day Grand Loop →
         </NuxtLink>
       </div>
     </header>
@@ -136,7 +137,7 @@ usePageSeo({
           02 · RAIL TERMINALS &amp; CORRIDOR HUBS
         </p>
         <h2 id="city-matrix-heading" class="font-serif text-2xl font-normal text-[var(--ink-primary)] sm:text-3xl">
-          Five Core Hubs by Station &amp; Recommended Stay Length
+          Six Core Hubs by Station &amp; Recommended Stay Length
         </h2>
       </div>
 

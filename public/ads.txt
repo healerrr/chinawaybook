@@ -1,0 +1,8 @@
+# ChinaWaybook — Authorized Digital Sellers (IAB ads.txt)
+# Replace pub-0000000000000000 with your verified Google AdSense publisher ID
+# after account approval, then uncomment the line below before deploying.
+#
+# google.com, pub-0000000000000000, DIRECT, f08c47fec0942fa0
+#
+# When upgrading to Journey by Mediavine or Raptive, paste their managed ads.txt
+# entries here or configure a redirect from /ads.txt to their hosted endpoint.

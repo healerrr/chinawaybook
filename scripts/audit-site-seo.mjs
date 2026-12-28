@@ -10,10 +10,13 @@ const CORE_ROUTES_WITH_HERO_PLATE = new Set([
   '/',
   '/itineraries/10-day-classic-china/',
   '/itineraries/7-day-beijing-xian-shanghai/',
+  '/itineraries/14-day-grand-china/',
   '/landmarks/forbidden-city/',
   '/landmarks/terracotta-army/',
   '/landmarks/zhangjiajie/',
   '/landmarks/li-river/',
+  '/landmarks/chengdu-panda-base/',
+  '/landmarks/suzhou-classical-gardens/',
 ])
 
 const CORE_ROUTES_WITH_EXHIBIT = new Set([
@@ -21,6 +24,8 @@ const CORE_ROUTES_WITH_EXHIBIT = new Set([
   '/exhibits/china-rail-corridor/',
   '/exhibits/terracotta-vaults/',
   '/exhibits/china-climate-calendar/',
+  '/exhibits/china-trip-budget-estimator/',
+  '/exhibits/chinese-courtyard-anatomy/',
 ])
 
 const CORE_ROUTES_WITH_FAQ = new Set([
@@ -29,18 +34,24 @@ const CORE_ROUTES_WITH_FAQ = new Set([
   '/exhibits/china-rail-corridor/',
   '/exhibits/terracotta-vaults/',
   '/exhibits/china-climate-calendar/',
+  '/exhibits/china-trip-budget-estimator/',
+  '/exhibits/chinese-courtyard-anatomy/',
   '/tools/240-hour-visa-free-checker/',
   '/itineraries/10-day-classic-china/',
   '/itineraries/7-day-beijing-xian-shanghai/',
+  '/itineraries/14-day-grand-china/',
   '/landmarks/forbidden-city/',
   '/landmarks/terracotta-army/',
   '/landmarks/zhangjiajie/',
   '/landmarks/li-river/',
+  '/landmarks/chengdu-panda-base/',
+  '/landmarks/suzhou-classical-gardens/',
   '/stays/beijing-where-to-stay/',
   '/stays/xian-where-to-stay/',
   '/stays/zhangjiajie-where-to-stay/',
   '/stays/guilin-yangshuo-where-to-stay/',
   '/stays/shanghai-where-to-stay/',
+  '/stays/chengdu-where-to-stay/',
   '/guides/china-high-speed-rail/',
   '/guides/china-esim-comparison/',
   '/guides/alipay-wechat-pay-setup/',
@@ -57,18 +68,24 @@ const CORE_ROUTES_WITH_TABLE = new Set([
   '/exhibits/china-rail-corridor/',
   '/exhibits/terracotta-vaults/',
   '/exhibits/china-climate-calendar/',
+  '/exhibits/china-trip-budget-estimator/',
+  '/exhibits/chinese-courtyard-anatomy/',
   '/tools/240-hour-visa-free-checker/',
   '/itineraries/10-day-classic-china/',
   '/itineraries/7-day-beijing-xian-shanghai/',
+  '/itineraries/14-day-grand-china/',
   '/landmarks/forbidden-city/',
   '/landmarks/terracotta-army/',
   '/landmarks/zhangjiajie/',
   '/landmarks/li-river/',
+  '/landmarks/chengdu-panda-base/',
+  '/landmarks/suzhou-classical-gardens/',
   '/stays/beijing-where-to-stay/',
   '/stays/xian-where-to-stay/',
   '/stays/zhangjiajie-where-to-stay/',
   '/stays/guilin-yangshuo-where-to-stay/',
   '/stays/shanghai-where-to-stay/',
+  '/stays/chengdu-where-to-stay/',
   '/guides/china-high-speed-rail/',
   '/guides/china-esim-comparison/',
   '/guides/alipay-wechat-pay-setup/',
@@ -81,13 +98,18 @@ const ROUTES_REQUIRING_DISCLAIMER = new Set([
   '/exhibits/china-rail-corridor/',
   '/exhibits/terracotta-vaults/',
   '/exhibits/china-climate-calendar/',
+  '/exhibits/china-trip-budget-estimator/',
+  '/exhibits/chinese-courtyard-anatomy/',
   '/tools/240-hour-visa-free-checker/',
   '/itineraries/10-day-classic-china/',
   '/itineraries/7-day-beijing-xian-shanghai/',
+  '/itineraries/14-day-grand-china/',
   '/landmarks/forbidden-city/',
   '/landmarks/terracotta-army/',
   '/landmarks/zhangjiajie/',
   '/landmarks/li-river/',
+  '/landmarks/chengdu-panda-base/',
+  '/landmarks/suzhou-classical-gardens/',
   '/guides/china-high-speed-rail/',
   '/guides/china-esim-comparison/',
   '/guides/alipay-wechat-pay-setup/',
@@ -105,19 +127,25 @@ const EXPECTED_JSONLD_TYPES = {
   '/exhibits/china-rail-corridor/': ['Article', 'WebPage', 'FAQPage', 'BreadcrumbList'],
   '/exhibits/terracotta-vaults/': ['Article', 'WebPage', 'FAQPage', 'BreadcrumbList'],
   '/exhibits/china-climate-calendar/': ['Article', 'WebPage', 'FAQPage', 'BreadcrumbList'],
+  '/exhibits/china-trip-budget-estimator/': ['Article', 'WebPage', 'FAQPage', 'BreadcrumbList'],
+  '/exhibits/chinese-courtyard-anatomy/': ['Article', 'WebPage', 'FAQPage', 'BreadcrumbList'],
   '/guides/': ['CollectionPage', 'BreadcrumbList'],
   '/tools/240-hour-visa-free-checker/': ['WebPage', 'FAQPage', 'BreadcrumbList'],
   '/itineraries/10-day-classic-china/': ['TouristTrip', 'WebPage', 'FAQPage', 'BreadcrumbList'],
   '/itineraries/7-day-beijing-xian-shanghai/': ['TouristTrip', 'WebPage', 'FAQPage', 'BreadcrumbList'],
+  '/itineraries/14-day-grand-china/': ['TouristTrip', 'WebPage', 'FAQPage', 'BreadcrumbList'],
   '/landmarks/forbidden-city/': ['TouristAttraction', 'WebPage', 'FAQPage', 'BreadcrumbList'],
   '/landmarks/terracotta-army/': ['TouristAttraction', 'WebPage', 'FAQPage', 'BreadcrumbList'],
   '/landmarks/zhangjiajie/': ['TouristAttraction', 'WebPage', 'FAQPage', 'BreadcrumbList'],
   '/landmarks/li-river/': ['TouristAttraction', 'WebPage', 'FAQPage', 'BreadcrumbList'],
+  '/landmarks/chengdu-panda-base/': ['TouristAttraction', 'WebPage', 'FAQPage', 'BreadcrumbList'],
+  '/landmarks/suzhou-classical-gardens/': ['TouristAttraction', 'WebPage', 'FAQPage', 'BreadcrumbList'],
   '/stays/beijing-where-to-stay/': ['WebPage', 'FAQPage', 'BreadcrumbList'],
   '/stays/xian-where-to-stay/': ['WebPage', 'FAQPage', 'BreadcrumbList'],
   '/stays/zhangjiajie-where-to-stay/': ['WebPage', 'FAQPage', 'BreadcrumbList'],
   '/stays/guilin-yangshuo-where-to-stay/': ['WebPage', 'FAQPage', 'BreadcrumbList'],
   '/stays/shanghai-where-to-stay/': ['WebPage', 'FAQPage', 'BreadcrumbList'],
+  '/stays/chengdu-where-to-stay/': ['WebPage', 'FAQPage', 'BreadcrumbList'],
   '/guides/china-high-speed-rail/': ['Article', 'FAQPage', 'BreadcrumbList'],
   '/guides/china-esim-comparison/': ['Article', 'FAQPage', 'BreadcrumbList'],
   '/guides/alipay-wechat-pay-setup/': ['Article', 'FAQPage', 'BreadcrumbList'],
@@ -201,10 +229,19 @@ const routes = rawRoutes.filter(r => !r.endsWith('.xml'))
 const routeSet = new Set(routes)
 
 // 1. Check required static infrastructure files
-for (const file of ['robots.txt', 'sitemap.xml', 'rss.xml', 'favicon.svg', 'favicon.ico', '_headers']) {
+for (const file of ['robots.txt', 'sitemap.xml', 'rss.xml', 'ads.txt', 'manifest.webmanifest', '404.html', 'favicon.svg', 'favicon.ico', '_headers']) {
   const abs = path.join(outDir, file)
   if (!fs.existsSync(abs) || fs.statSync(abs).size === 0) {
     fail(`Missing or empty static infrastructure file in .output/public/: ${file}`)
+  }
+}
+
+// 1a. Verify custom 404.html editorial fallback
+const errorHtmlPath = path.join(outDir, '404.html')
+if (fs.existsSync(errorHtmlPath)) {
+  const errorHtml = fs.readFileSync(errorHtmlPath, 'utf8')
+  if (!errorHtml.includes('ChinaWaybook')) {
+    fail('404.html is missing ChinaWaybook masthead / editorial layout')
   }
 }
 
@@ -217,8 +254,8 @@ if (fs.existsSync(rssPath)) {
     fail('rss.xml is missing valid RSS 2.0 root or <channel> element')
   }
   rssItemsCount = (rssXml.match(/<item>/g) || []).length
-  if (rssItemsCount < 15) {
-    fail(`rss.xml expected >= 15 <item> entries, found ${rssItemsCount}`)
+  if (rssItemsCount < 25) {
+    fail(`rss.xml expected >= 25 <item> entries, found ${rssItemsCount}`)
   }
 }
 
@@ -266,8 +303,8 @@ if (fs.existsSync(postersDir)) {
     }
   }
 }
-if (posterStats.length < 5) {
-  fail(`Expected at least 5 poster images in .output/public/posters/, found ${posterStats.length}`)
+if (posterStats.length < 7) {
+  fail(`Expected at least 7 poster images in .output/public/posters/, found ${posterStats.length}`)
 }
 
 // 5. Audit all 17 prerendered HTML routes
@@ -332,6 +369,9 @@ for (const route of routes) {
   const robotsMeta = findMeta('name', 'robots')?.content || ''
   if (/noindex/i.test(robotsMeta)) {
     fail(`[${route}] Unexpected noindex meta tag: ${robotsMeta}`)
+  }
+  if (!/max-image-preview:\s*large/i.test(robotsMeta)) {
+    fail(`[${route}] Missing max-image-preview:large directive in robots meta tag`)
   }
 
   // Open Graph & Twitter

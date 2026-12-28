@@ -582,6 +582,357 @@
           "meta": "6 Essential Apps"
         }
       ]
+    },
+    {
+      "slug": "14-day-grand-china",
+      "plateId": "china-macro",
+      "path": "/itineraries/14-day-grand-china/",
+      "name": "14-Day Grand China High-Speed Rail Loop (Beijing, Xi’an, Chengdu, Guilin & Shanghai)",
+      "shortTitle": "14-Day Grand China Rail Loop",
+      "eyebrow": "Grand Overland Loop · 5 Regions · 350 km/h Rail Spine",
+      "region": "Beijing → Xi’an → Chengdu → Guilin → Shanghai & Suzhou",
+      "heroLead": "Designed for travelers with two full weeks and a tourist visa or 30-day visa-free passport, this 14-day grand loop unites China’s imperial north, Qin archaeology, Sichuan teahouses and giant pandas, Guangxi’s limestone karst river, and the architectural refinement of Shanghai and Suzhou.",
+      "seo": {
+        "title": "14-Day Grand China Rail Loop: Beijing to Shanghai & Chengdu",
+        "description": "Two-week China high-speed rail loop linking Beijing, Xi’an, Chengdu, Guilin, Shanghai, and Suzhou with daily schedules, 5 rail legs, and realistic budgets."
+      },
+      "quickFacts": [
+        {
+          "label": "Total Duration",
+          "value": "14 Days / 13 Nights",
+          "note": "Beijing (3n) → Xi’an (2n) → Chengdu (3n) → Guilin/Yangshuo (2n) → Shanghai/Suzhou (3n)"
+        },
+        {
+          "label": "Entry Requirement",
+          "value": "30-Day Visa-Free / L-Visa",
+          "note": "Exceeds the 240-hour (10-day) transit limit—ideal for 30-day visa-free passports or standard visas"
+        },
+        {
+          "label": "Corridor Spine",
+          "value": "4 Rail + 1 Flight (or All Rail)",
+          "note": "Direct bullet trains link Beijing–Xi’an–Chengdu–Guilin plus Shanghai–Suzhou"
+        },
+        {
+          "label": "Mid-Range Budget",
+          "value": "$1,950 – $2,750 pp",
+          "note": "Excl. international airfare; twin-share 4-star stays, 2nd/1st rail & cruises"
+        }
+      ],
+      "chapters": [
+        {
+          "id": "grand-beijing",
+          "dayRange": "Days 1–3",
+          "region": "Beijing · North China",
+          "title": "Imperial Axis, Courtyard Hutongs & Mutianyu Wall",
+          "nights": "3 Nights",
+          "summary": "Land in Beijing (PEK/PKX) and base in Dongcheng. Walk the Forbidden City south-to-north axis at 08:30, climb Jingshan Hilltop at dusk, ride out to Mutianyu Great Wall on Day 3, and explore quiet northern Siheyuan alleys.",
+          "landmarkPath": "/landmarks/forbidden-city/",
+          "landmarkLabel": "Read Forbidden City Dossier →",
+          "stayPath": "/stays/beijing-where-to-stay/",
+          "stayLabel": "Where to Stay in Beijing"
+        },
+        {
+          "id": "grand-xian",
+          "dayRange": "Days 4–5",
+          "region": "Xi’an · Shaanxi",
+          "title": "Terracotta Army Vaults & Ming City Wall",
+          "nights": "2 Nights",
+          "summary": "Glide 1,080 km from Beijing West to Xi’an North in 4.5 hours. Cycle the Ming City Wall at sunset, then execute the 08:30 Terracotta Army anti-crowd loop across Pits 1, 3, 2, and Lishan Bronze Chariots.",
+          "landmarkPath": "/landmarks/terracotta-army/",
+          "landmarkLabel": "Read Terracotta Army Dossier →",
+          "stayPath": "/stays/xian-where-to-stay/",
+          "stayLabel": "Where to Stay in Xi’an"
+        },
+        {
+          "id": "grand-chengdu",
+          "dayRange": "Days 6–8",
+          "region": "Chengdu · Sichuan Basin",
+          "title": "07:30 Giant Panda Base, Teahouses & Sanxingdui",
+          "nights": "3 Nights",
+          "summary": "Cross beneath the dramatic Qinling Mountains in 3h 25m by bullet train into Chengdu East. Beat morning warmth at the Giant Panda Base, linger in People’s Park bamboo teahouses, and add a half-day rail hop to Sanxingdui Bronze Museum or Leshan Giant Buddha.",
+          "landmarkPath": "/landmarks/chengdu-panda-base/",
+          "landmarkLabel": "Read Chengdu Panda Base Guide →",
+          "stayPath": "/stays/chengdu-where-to-stay/",
+          "stayLabel": "Where to Stay in Chengdu"
+        },
+        {
+          "id": "grand-guilin",
+          "dayRange": "Days 9–10",
+          "region": "Guilin & Yangshuo · Guangxi",
+          "title": "83 km Li River Cruise & Yulong Valley Cycling",
+          "nights": "2 Nights",
+          "summary": "Ride south from Chengdu East to Guilin West (~6h 15m) or fly TFU→KWL (1h 40m). Sail the 4-star morning Zhujiang Pier boat past Nine Horses Cliff to Yangshuo, then unwind overnight along silent Yulong River rice paddies.",
+          "landmarkPath": "/landmarks/li-river/",
+          "landmarkLabel": "Read Li River Dossier →",
+          "stayPath": "/stays/guilin-yangshuo-where-to-stay/",
+          "stayLabel": "Where to Stay in Guilin & Yangshuo"
+        },
+        {
+          "id": "grand-shanghai-suzhou",
+          "dayRange": "Days 11–14",
+          "region": "Shanghai & Suzhou · Yangtze Delta",
+          "title": "Suzhou Classical Gardens, French Concession & The Bund",
+          "nights": "3 Nights",
+          "summary": "Fly Guilin (KWL) → Shanghai Hongqiao (SHA, 2h 15m) to save an 8.5-hour rail slog. Spend one full day 25 minutes west in Suzhou exploring Humble Administrator’s Garden and I.M. Pei’s Suzhou Museum, framed by Shanghai’s plane-tree lanes and sunrise Bund.",
+          "landmarkPath": "/landmarks/suzhou-classical-gardens/",
+          "landmarkLabel": "Read Suzhou Gardens Guide →",
+          "stayPath": "/stays/shanghai-where-to-stay/",
+          "stayLabel": "Where to Stay in Shanghai"
+        }
+      ],
+      "dailySchedule": [
+        {
+          "day": "Day 1",
+          "base": "Beijing (Night 1)",
+          "morning": "Arrive Beijing Capital (PEK) or Daxing (PKX); clear immigration and activate pre-installed China eSIM.",
+          "afternoonEvening": "Check into Dongcheng hotel; late-afternoon walk through Temple of Heaven and Peking duck dinner.",
+          "logisticsNote": "Test Alipay metro QR on the Airport Express into Dongzhimen."
+        },
+        {
+          "day": "Day 2",
+          "base": "Beijing (Night 2)",
+          "morning": "08:30 Forbidden City entry via Donghuamen moat bypass; walk Outer Court, Inner Court & Treasure Wing.",
+          "afternoonEvening": "Exit North Gate to Jingshan Hilltop overlook; evening walk along Dongsi courtyard alleys.",
+          "logisticsNote": "Reserve Forbidden City passport tickets 7 days prior at 20:00 CST; closed Mondays."
+        },
+        {
+          "day": "Day 3",
+          "base": "Beijing (Night 3)",
+          "morning": "07:30 transfer to Mutianyu Great Wall; ride cable car to Tower 14 and walk west ridge ramparts.",
+          "afternoonEvening": "Return by 15:00; visit Beijing Ancient Architecture Museum (Xiannongtan) or Summer Palace.",
+          "logisticsNote": "Pack carry-on ready for Day 4 morning rail departure from Beijing West."
+        },
+        {
+          "day": "Day 4",
+          "base": "Xi’an (Night 4)",
+          "morning": "Board 09:00 Fuxing G-train from Beijing West → Xi’an North (4h 25m at 350 km/h).",
+          "afternoonEvening": "Check in near Yongningmen (South Gate); sunset bicycle loop atop the Ming City Wall + Muslim Quarter noodles.",
+          "logisticsNote": "Metro Line 2 links Xi’an North directly to Yongningmen in 30 min."
+        },
+        {
+          "day": "Day 5",
+          "base": "Xi’an (Night 5)",
+          "morning": "07:30 transfer to Terracotta Army; follow anti-crowd order: Pit 1 → Pit 3 → Pit 2 → Lishan Bronze Chariots.",
+          "afternoonEvening": "Return mid-afternoon for Shaanxi History Museum (pre-booked) and Giant Wild Goose Pagoda dusk walk.",
+          "logisticsNote": "Book Shaanxi History Museum free passport slot 3 days ahead."
+        },
+        {
+          "day": "Day 6",
+          "base": "Chengdu (Night 6)",
+          "morning": "Board 09:30 bullet train Xi’an North → Chengdu East across the Qinling tunnel corridor (3h 25m).",
+          "afternoonEvening": "Check into Taikoo Li or Wenshu Monastery; browse Daci Temple courtyards and try mild split-pot Sichuan hotpot.",
+          "logisticsNote": "Metro Line 2 connects Chengdu East straight to Chunxi Road in 18 min."
+        },
+        {
+          "day": "Day 7",
+          "base": "Chengdu (Night 7)",
+          "morning": "06:55 Didi to Chengdu Giant Panda Base South Gate for 07:30 opening; Moon/Sun Nurseries + West Ridge shuttle.",
+          "afternoonEvening": "Return by 12:00; leisurely afternoon sipping jasmine tea in bamboo chairs at People’s Park Heming Teahouse.",
+          "logisticsNote": "Reserve AM Panda Base passport ticket 3–7 days prior."
+        },
+        {
+          "day": "Day 8",
+          "base": "Chengdu (Night 8)",
+          "morning": "Half-day rail excursion: Option A Sanxingdui Bronze Museum (18 min HSR to Guanghan North) OR Option B Leshan Giant Buddha (50 min HSR).",
+          "afternoonEvening": "Evening walk through Wenshu Monastery lanes and traditional Sichuan opera face-changing theater.",
+          "logisticsNote": "Sanxingdui requires passport tickets booked 5 days ahead."
+        },
+        {
+          "day": "Day 9",
+          "base": "Guilin (Night 9)",
+          "morning": "Depart Chengdu East on morning G-train to Guilin West (~6h 15m) OR 1h 40m nonstop flight TFU→KWL.",
+          "afternoonEvening": "Check into central Guilin Two Rivers hotel; sunset stroll past Sun & Moon Twin Pagodas and Guilin rice noodles.",
+          "logisticsNote": "Pack one rolling bag easy to bring straight onto tomorrow’s 4-star riverboat."
+        },
+        {
+          "day": "Day 10",
+          "base": "Yangshuo Yulong Valley (Night 10)",
+          "morning": "08:15 transfer to Zhujiang Pier; sail 4-star Li River upper-deck cruise (09:00–13:30) through karst peaks.",
+          "afternoonEvening": "Transfer 15 min to quiet Yulong River valley retreat; golden-hour cycling along flat rice-paddy lanes.",
+          "logisticsNote": "Check suitcases into the 4-star boat’s lower luggage bay for seamless transfer."
+        },
+        {
+          "day": "Day 11",
+          "base": "Shanghai (Night 11)",
+          "morning": "Silent hand-poled bamboo raft on the Yulong River (08:00) before midday private car to Guilin Airport (KWL).",
+          "afternoonEvening": "Afternoon 2h 15m nonstop flight KWL → Shanghai Hongqiao (SHA); check into Former French Concession or Jing’an.",
+          "logisticsNote": "Allow 90 minutes by car from Yulong Valley to Guilin Liangjiang Airport (KWL)."
+        },
+        {
+          "day": "Day 12",
+          "base": "Shanghai (Night 12 · Suzhou Day Trip)",
+          "morning": "06:50 bullet train Shanghai Hongqiao → Suzhou Station (25 min); enter Humble Administrator’s Garden at 07:30.",
+          "afternoonEvening": "10:00 pre-booked I.M. Pei Suzhou Museum + Pingjiang canal lunch + Master of the Nets; 16:30 train back to Shanghai.",
+          "logisticsNote": "Avoid scheduling Suzhou on a Monday when Suzhou Museum is closed."
+        },
+        {
+          "day": "Day 13",
+          "base": "Shanghai (Night 13)",
+          "morning": "07:30 sunrise walk along The Bund & Rockbund; mid-morning coffee along sycamore-lined Anfu and Wukang Roads.",
+          "afternoonEvening": "West Bund Museum or Shanghai Museum East (free reservation); farewell Jiangnan tasting dinner.",
+          "logisticsNote": "Confirm Pudong (PVG) terminal and Maglev or Line 2 transfer timing for tomorrow."
+        },
+        {
+          "day": "Day 14",
+          "base": "International Departure (PVG)",
+          "morning": "Final morning bakery stop in Jing’an or Yu Garden tea house; pick up luggage.",
+          "afternoonEvening": "Ride Metro Line 2 or 430 km/h Maglev to Shanghai Pudong International Airport (PVG) for homeward flight.",
+          "logisticsNote": "Allow 3 hours prior to long-haul departure at PVG for exit immigration."
+        }
+      ],
+      "railCorridorLegs": [
+        {
+          "leg": "Leg 1 · Beijing → Xi’an",
+          "stations": "Beijing West (北京西) → Xi’an North (西安北)",
+          "serviceAndTime": "Direct 350 km/h Fuxing G-Train · 4h 25m",
+          "estFare": "515–660 CNY ($72–$92) 2nd · 824–1,060 CNY 1st",
+          "transferTip": "First Class is worth considering here if departing straight after three busy Beijing walking days."
+        },
+        {
+          "leg": "Leg 2 · Xi’an → Chengdu",
+          "stations": "Xi’an North (西安北) → Chengdu East (成都东)",
+          "serviceAndTime": "Direct High-Speed D/G-Train through Qinling Tunnels · 3h 25m – 3h 55m",
+          "estFare": "263–330 CNY ($37–$46) 2nd · 421–528 CNY 1st",
+          "transferTip": "One of China’s finest mountain rail engineering crossings; Metro Line 2 links Chengdu East directly downtown."
+        },
+        {
+          "leg": "Leg 3 · Chengdu → Guilin",
+          "stations": "Chengdu East (成都东) → Guilin West (桂林西) OR Flight TFU → KWL",
+          "serviceAndTime": "Direct G-Train 6h 05m – 6h 40m (or 1h 40m nonstop flight)",
+          "estFare": "465–510 CNY ($65–$71) rail · ~$85–$140 flight",
+          "transferTip": "Direct rail skips the 65 km TFU airport commute and drops you effortlessly at Guilin West in early afternoon."
+        },
+        {
+          "leg": "Leg 4 · Guilin → Shanghai (Hybrid Flight)",
+          "stations": "Guilin Liangjiang (KWL) → Shanghai Hongqiao (SHA)",
+          "serviceAndTime": "Nonstop Domestic Flight · 2h 15m (vs. 8h 30m rail)",
+          "estFare": "650–1,050 CNY ($90–$146)",
+          "transferTip": "Flying into Hongqiao (SHA) rather than Pudong (PVG) places you just 25 minutes by Metro Line 10 from the French Concession."
+        },
+        {
+          "leg": "Leg 5 · Shanghai ↔ Suzhou Day Loop",
+          "stations": "Shanghai Hongqiao (上海虹桥) ↔ Suzhou Station (苏州站)",
+          "serviceAndTime": "Direct G-Train · 23–28 minutes (departures every 10–15 min)",
+          "estFare": "40 CNY ($6) each way 2nd Class",
+          "transferTip": "Always pick Suzhou Station (not Suzhou North) so Humble Administrator’s Garden is a 10-minute ride."
+        }
+      ],
+      "budgetItems": [
+        {
+          "category": "Hotels (13 Nights · 4-Star Foreign-Friendly, Per Person Twin Share)",
+          "estimate": "$780 – $1,220 (5,620 – 8,780 CNY)",
+          "leadTime": "30–60 days ahead (free cancellation)",
+          "note": "Lower rates in Xi’an and Chengdu balance slightly higher boutique stays in Beijing, Yulong Valley, and Shanghai."
+        },
+        {
+          "category": "Intercity Rail (4 Legs) + Guilin→Shanghai Flight",
+          "estimate": "$290 – $440 (2,090 – 3,170 CNY)",
+          "leadTime": "15 days ahead for rail; 30–45 days for KWL→SHA flight",
+          "note": "Assumes 2nd Class rail (add ~$110 pp if upgrading the two longest legs to 1st Class)."
+        },
+        {
+          "category": "Landmarks, 4-Star Li River Cruise, Panda Base & Suzhou",
+          "estimate": "$175 – $235 (1,260 – 1,690 CNY)",
+          "leadTime": "7 days ahead (Forbidden City & Suzhou Museum)",
+          "note": "Covers Forbidden City, Mutianyu, Terracotta Army, Panda Base + shuttle, Li River 4-star boat, and Suzhou gardens."
+        },
+        {
+          "category": "Daily Dining, Teahouses, Metro & Didi Rides (14 Days)",
+          "estimate": "$520 – $760 (3,740 – 5,470 CNY)",
+          "leadTime": "Pay locally via Alipay / WeChat Pay (zero tipping)",
+          "note": "Nearly all meals and urban rides remain below the 200 CNY Alipay international card fee threshold."
+        },
+        {
+          "category": "15-Day China eSIM Data Plan (International Routing)",
+          "estimate": "$30 – $55 (215 – 395 CNY)",
+          "leadTime": "3–5 days before departure",
+          "note": "Covers uninterrupted maps, translation, 12306 rail checks, and QR payments across all 5 provinces."
+        },
+        {
+          "category": "Estimated 14-Day Mid-Range Total (Excl. International Airfare)",
+          "estimate": "$1,795 – $2,710 pp (12,925 – 19,505 CNY)",
+          "leadTime": "Solo travelers add ~$680–$1,050 for private rooms",
+          "note": "Interactive tier and rail-class adjustments are available in our China Budget & Rail Estimator Exhibit."
+        }
+      ],
+      "disclaimer": {
+        "title": "Official Visa, Rail Timetable & Heritage Reservation Notice",
+        "body": "A 14-day itinerary exceeds China’s 240-hour (10-day) transit-without-visa ceiling and therefore requires either an eligible 30-day unilateral visa-free passport or a standard Chinese L tourist visa. Always verify entry eligibility directly with your nearest Chinese Embassy or NIA portal, and confirm live 12306 train times and museum quotas prior to booking.",
+        "officialReference": "Verify Entry Rules: National Immigration Administration (en.nia.gov.cn) & China Railway 12306"
+      },
+      "faqs": [
+        {
+          "question": "Can I complete this 14-day China itinerary on the 240-hour visa-free transit policy?",
+          "answer": "No. The 240-hour visa-free transit policy caps stays at 10 full days counted from 00:00 the day after arrival. This 14-day loop is built for nationalities eligible for China’s 30-day unilateral visa-free entry (most European nations, Australia, New Zealand, Japan, South Korea, Singapore, etc.) or travelers holding a standard Chinese tourist visa (L-visa)."
+        },
+        {
+          "question": "Should I take the train or fly between Chengdu, Guilin, and Shanghai?",
+          "answer": "Ride the direct 6-hour bullet train from Chengdu East to Guilin West (comfortable and avoids the long TFU airport trek), then fly nonstop from Guilin (KWL) to Shanghai Hongqiao (SHA, 2h 15m) to skip an 8.5-hour daytime train across eastern China."
+        },
+        {
+          "question": "Could I swap Guilin for Zhangjiajie on this 14-day loop?",
+          "answer": "Yes. Chengdu East connects directly to Zhangjiajie West via Chongqing in roughly 5.5 hours by rail, and Zhangjiajie (DYG) has direct flights to Shanghai. Choose Guilin for serene water scenery and cycling, or Zhangjiajie for dramatic vertical sandstone cliffs."
+        },
+        {
+          "question": "What is the best time of year for a 14-day Beijing-to-Shanghai grand loop?",
+          "answer": "Mid-April to late May and mid-September to early November deliver comfortable temperatures across all five provinces—from crisp northern Beijing mornings to mild Chengdu bamboo parks and clear Suzhou garden light. Avoid May 1–5 and October 1–7 national holidays."
+        },
+        {
+          "question": "How far in advance should I book museums and high-speed trains across 14 days?",
+          "answer": "Book refundable hotels 45–60 days ahead, reserve intercity high-speed rail seats on the exact 15-day release mark, and lock in Forbidden City, Suzhou Museum, and Chengdu Panda Base passport tickets exactly 7 days prior to each visit date."
+        }
+      ],
+      "tripStack": {
+        "path": "/itineraries/14-day-grand-china/",
+        "title": "14-Day Grand China Rail Loop",
+        "category": "itinerary",
+        "region": "Beijing · Xi’an · Chengdu · Guilin · Shanghai",
+        "summary": "Two-week 5-region overland circuit linking imperial Beijing, Xi’an, Chengdu pandas, Li River karst, Shanghai, and Suzhou."
+      },
+      "relatedLinks": [
+        {
+          "title": "China Travel Budget & Rail Estimator",
+          "category": "Interactive Exhibit",
+          "description": "Use the 14-Day Grand preset to model CNY and USD spend across Mid-Range, Boutique, and Luxury tiers.",
+          "to": "/exhibits/china-trip-budget-estimator/",
+          "meta": "Interactive SVG Ledger"
+        },
+        {
+          "title": "Chengdu Giant Panda Base Guide",
+          "category": "Days 6–8 · Sichuan",
+          "description": "07:30 morning feeding loop, South vs West Gate routing, and electric shuttle strategy.",
+          "to": "/landmarks/chengdu-panda-base/",
+          "meta": "Chengdu · 07:30 Entry"
+        },
+        {
+          "title": "Suzhou Classical Gardens Guide",
+          "category": "Day 12 · Yangtze Delta",
+          "description": "25-minute Shanghai rail loop pairing Humble Administrator’s Garden with I.M. Pei’s Suzhou Museum.",
+          "to": "/landmarks/suzhou-classical-gardens/",
+          "meta": "Suzhou · 25 Min HSR"
+        },
+        {
+          "title": "Where to Stay in Chengdu",
+          "category": "Days 6–8 · Basecamp",
+          "description": "Compare Taikoo Li, Kuanzhai Alley, Wenshu Monastery, and TFU airport express rail access.",
+          "to": "/stays/chengdu-where-to-stay/",
+          "meta": "4 Districts Audited"
+        },
+        {
+          "title": "10-Day Classic China Itinerary",
+          "category": "240h Transit Option",
+          "description": "Using the 240-hour visa-free transit window? Switch to our 10-day Beijing–Xi’an–Zhangjiajie–Guilin corridor.",
+          "to": "/itineraries/10-day-classic-china/",
+          "meta": "10 Days · 240h Ready"
+        },
+        {
+          "title": "China 12-Month Climate & Crowd Matrix",
+          "category": "Interactive Exhibit",
+          "description": "Check monthly rainfall, visibility, and Golden Week surges across all five hubs before booking flights.",
+          "to": "/exhibits/china-climate-calendar/",
+          "meta": "12 Months · Interactive"
+        }
+      ]
     }
   ]
 }

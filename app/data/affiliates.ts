@@ -49,6 +49,8 @@ export type AffiliatePlacementId =
   | 'landmark-terracotta-hotels'
   | 'landmark-zhangjiajie-hotels'
   | 'landmark-liriver-hotels'
+  | 'landmark-chengdu-hotels'
+  | 'landmark-suzhou-hotels'
   | 'guide-esim-airalo'
   | 'guide-esim-holafly'
   | 'guide-trains-trip'
@@ -58,6 +60,7 @@ export type AffiliatePlacementId =
   | 'stay-zhangjiajie-trip'
   | 'stay-guilin-trip'
   | 'stay-shanghai-trip'
+  | 'stay-chengdu-trip'
 
 export const AFFILIATE_PARTNERS: Record<AffiliatePartnerId, AffiliatePartnerConfig> = {
   trip_com: {
@@ -237,6 +240,31 @@ export const AFFILIATE_PLACEMENTS: Record<AffiliatePlacementId, AffiliatePlaceme
     ctaLabel: 'View Guilin & Yangshuo Stays',
     badge: 'Karst Valley Stays',
   },
+  'landmark-chengdu-hotels': {
+    id: 'landmark-chengdu-hotels',
+    partner: 'trip_com',
+    category: 'hotels',
+    sid: 'c3d_landmark_chengdu_hotels',
+    path: '/hotels/chengdu-hotels-list-28/',
+    title: 'Stay Near Metro Line 3 or Taikoo Li for 07:30 Panda Base Entry',
+    description:
+      'Compare foreign-passport-verified Chengdu hotels near Chunxi Road, Wenshu Monastery, and Kuanzhai Alley for easy morning transit.',
+    ctaLabel: 'Browse Chengdu Hotels',
+    badge: 'Chengdu · Panda Base',
+  },
+  'landmark-suzhou-hotels': {
+    id: 'landmark-suzhou-hotels',
+    partner: 'trip_com',
+    category: 'hotels',
+    sid: 'c3d_landmark_suzhou_hotels',
+    path: '/hotels/',
+    query: { city: 'suzhou' },
+    title: 'Compare Suzhou Pingjiang Canal Stays or Shanghai Rail Tickets',
+    description:
+      'Stay overnight in a whitewashed Suzhou courtyard beside Humble Administrator’s Garden to enter cleanly at 07:30 before Shanghai day-trippers.',
+    ctaLabel: 'View Suzhou Courtyard Stays',
+    badge: 'Jiangnan · Old Town',
+  },
   'guide-esim-airalo': {
     id: 'guide-esim-airalo',
     partner: 'airalo',
@@ -338,6 +366,17 @@ export const AFFILIATE_PLACEMENTS: Record<AffiliatePlacementId, AffiliatePlaceme
     description: 'Filter foreign-passport-friendly Shanghai stays along Metro Line 2 and Line 10 for direct PVG and Hongqiao HSR access.',
     ctaLabel: 'Check Shanghai Rates',
     badge: 'Shanghai Stays',
+  },
+  'stay-chengdu-trip': {
+    id: 'stay-chengdu-trip',
+    partner: 'trip_com',
+    category: 'hotels',
+    sid: 'c3d_stay_chengdu_trip',
+    path: '/hotels/chengdu-hotels-list-28/',
+    title: 'Compare Taikoo Li, Kuanzhai Alley & Wenshu Monastery Hotels',
+    description: 'Browse verified foreign-guest-friendly Chengdu stays along Metro Lines 2 and 3 for direct Chengdu East HSR and Panda Base connections.',
+    ctaLabel: 'Check Chengdu Rates',
+    badge: 'Chengdu Stays',
   },
 }
 

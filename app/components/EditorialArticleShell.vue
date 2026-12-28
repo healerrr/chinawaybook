@@ -136,11 +136,10 @@ function formatIndex(idx: number): string {
         <slot name="sidebar-extra" />
       </div>
 
-      <!-- Quiet Reserved Vertical Space for Future Sticky Sidebar Display Ads -->
-      <div
-        class="hidden lg:block lg:min-h-[540px]"
-        data-ad-slot="sidebar-sticky"
-        aria-hidden="true"
+      <!-- Quiet Zero-CLS Reserved Display-Ad Rail -->
+      <EditorialAdSlot
+        slot-id="sidebar-sticky"
+        variant="sidebar-sticky"
       />
     </aside>
   </div>

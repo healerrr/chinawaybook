@@ -3,7 +3,10 @@ import type { EditorialPlateId } from '~/utils/content/plates'
 import type { FaqSchemaItem } from '~/utils/seo'
 import type { TripStackItem } from '~/utils/trip-stack'
 
-export type ItinerarySlug = '10-day-classic-china' | '7-day-beijing-xian-shanghai'
+export type ItinerarySlug =
+  | '10-day-classic-china'
+  | '7-day-beijing-xian-shanghai'
+  | '14-day-grand-china'
 
 export interface ItineraryQuickFact {
   label: string

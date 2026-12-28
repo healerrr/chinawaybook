@@ -9,12 +9,14 @@ const siteName = config.public.siteName
 const path = '/exhibits/'
 const title = 'Interactive Exhibits & Travel Tools — ChinaWaybook'
 const description =
-  'Interactive zero-WebGL SVG exhibits and transit tools from ChinaWaybook: Forbidden City Axis, 2,120 km Rail Profile, Terracotta Vaults, and Climate Matrix.'
+  'Six zero-WebGL interactive SVG exhibits and transit tools: Forbidden City Axis, Rail Profile, Terracotta Vaults, Climate, Budget Estimator, and Siheyuan.'
 
 const palacePlate = getEditorialPlate('forbidden-city')
 const corridorPlate = getEditorialPlate('china-macro')
 const terracottaPlate = getEditorialPlate('terracotta-army')
 const climatePlate = getEditorialPlate('li-river')
+const suzhouPlate = getEditorialPlate('suzhou-gardens')
+const pandaPlate = getEditorialPlate('chengdu-panda-base')
 
 usePageSeo({
   title,
@@ -56,15 +58,15 @@ usePageSeo({
       </div>
       <div class="lg:col-span-4 lg:text-right">
         <p class="editorial-eyebrow text-[var(--accent-pine)]">
-          04 SVG EXHIBITS · 01 VISA ENGINE · ZERO WEBGL
+          06 SVG EXHIBITS · 01 VISA ENGINE · ZERO WEBGL
         </p>
       </div>
     </header>
 
-    <!-- Asymmetric 7/5 Lead Exhibit + Companion Rail Exhibit -->
+    <!-- Band 1: Asymmetric 7/5 Lead Exhibit 01 + Exhibits 02 & 03 -->
     <section aria-labelledby="exhibit-catalog-heading" class="grid gap-10 lg:grid-cols-12">
       <h2 id="exhibit-catalog-heading" class="sr-only">
-        Published Exhibits and Tools
+        Published Architectural and Corridor Exhibits
       </h2>
 
       <!-- Exhibit 01 -->
@@ -185,50 +187,135 @@ usePageSeo({
       </div>
     </section>
 
-    <!-- Exhibit 04 + Tool 05 (6/6 Asymmetric Content Split) -->
-    <section aria-labelledby="tools-band-heading" class="grid gap-10 border-t border-[var(--border-hairline)] pt-16 lg:grid-cols-12">
-      <article class="exhibition-card flex flex-col justify-between p-6 sm:p-8 lg:col-span-7">
-        <div class="space-y-4">
-          <p class="editorial-eyebrow text-[var(--accent-seal)]">
-            EXHIBIT 04 · 12-MONTH SEASONAL &amp; HOLIDAY MATRIX
-          </p>
-          <NuxtLink to="/exhibits/china-climate-calendar/" class="editorial-plate-frame block aspect-[16/9]">
-            <img
-              :src="climatePlate.src"
-              :alt="climatePlate.alt"
-              :width="climatePlate.width"
-              :height="climatePlate.height"
-              loading="lazy"
-              decoding="async"
-              class="editorial-plate-img h-full w-full object-cover"
-            >
-          </NuxtLink>
-          <h2 id="tools-band-heading" class="font-serif text-3xl font-normal text-[var(--ink-primary)]">
-            <NuxtLink to="/exhibits/china-climate-calendar/" class="transition-colors hover:text-[var(--accent-seal)]">
-              China 12-Month Climate &amp; Golden Week Crowd Planner
-            </NuxtLink>
-          </h2>
-          <p class="text-sm leading-relaxed text-[var(--ink-secondary)]">
-            Compare monthly temperatures, monsoon rainfall, and national holiday surges across Beijing, Xi’an,
-            Zhangjiajie, Guilin, and Shanghai before choosing your flight dates.
-          </p>
-        </div>
+    <!-- Band 2: Exhibits 04, 05 & 06 (Asymmetric 5/7 Split) -->
+    <section aria-labelledby="new-exhibits-heading" class="grid gap-10 border-t border-[var(--border-hairline)] pt-16 lg:grid-cols-12">
+      <h2 id="new-exhibits-heading" class="sr-only">
+        Climate, Budget, and Courtyard Architecture Exhibits
+      </h2>
 
-        <div class="mt-6 border-t border-[var(--border-hairline)] pt-4">
-          <NuxtLink
-            to="/exhibits/china-climate-calendar/"
-            class="editorial-link text-sm font-semibold text-[var(--accent-seal)]"
-          >
-            Launch Climate Matrix Exhibit →
-          </NuxtLink>
-        </div>
-      </article>
-
+      <!-- Left 5 Cols: Exhibit 04 & Exhibit 05 -->
       <div class="flex flex-col justify-between gap-6 lg:col-span-5">
         <article class="exhibition-card flex flex-1 flex-col justify-between p-6">
-          <div class="space-y-3">
+          <div class="space-y-3.5">
+            <p class="editorial-eyebrow text-[var(--accent-seal)]">
+              EXHIBIT 04 · 12-MONTH SEASONAL MATRIX
+            </p>
+            <NuxtLink to="/exhibits/china-climate-calendar/" class="editorial-plate-frame block aspect-[16/9]">
+              <img
+                :src="climatePlate.src"
+                :alt="climatePlate.alt"
+                :width="climatePlate.width"
+                :height="climatePlate.height"
+                loading="lazy"
+                decoding="async"
+                class="editorial-plate-img h-full w-full object-cover"
+              >
+            </NuxtLink>
+            <h3 class="font-serif text-2xl font-normal text-[var(--ink-primary)]">
+              <NuxtLink to="/exhibits/china-climate-calendar/" class="transition-colors hover:text-[var(--accent-seal)]">
+                China 12-Month Climate &amp; Golden Week Planner
+              </NuxtLink>
+            </h3>
+            <p class="text-sm leading-relaxed text-[var(--ink-secondary)]">
+              Compare monthly temperatures, monsoon rainfall, and national holiday surges across five hubs before
+              choosing your flight dates.
+            </p>
+          </div>
+          <div class="mt-5 border-t border-[var(--border-hairline)] pt-3.5">
+            <NuxtLink to="/exhibits/china-climate-calendar/" class="editorial-link text-sm font-semibold text-[var(--accent-seal)]">
+              Launch Climate Matrix Exhibit →
+            </NuxtLink>
+          </div>
+        </article>
+
+        <article class="exhibition-card flex flex-1 flex-col justify-between p-6">
+          <div class="space-y-3.5">
+            <p class="editorial-eyebrow text-[var(--accent-seal)]">
+              EXHIBIT 05 · CNY / USD COST LEDGER
+            </p>
+            <NuxtLink to="/exhibits/china-trip-budget-estimator/" class="editorial-plate-frame block aspect-[16/9]">
+              <img
+                :src="pandaPlate.src"
+                :alt="pandaPlate.alt"
+                :width="pandaPlate.width"
+                :height="pandaPlate.height"
+                loading="lazy"
+                decoding="async"
+                class="editorial-plate-img h-full w-full object-cover"
+              >
+            </NuxtLink>
+            <h3 class="font-serif text-2xl font-normal text-[var(--ink-primary)]">
+              <NuxtLink to="/exhibits/china-trip-budget-estimator/" class="transition-colors hover:text-[var(--accent-seal)]">
+                China Travel Budget &amp; High-Speed Rail Estimator
+              </NuxtLink>
+            </h3>
+            <p class="text-sm leading-relaxed text-[var(--ink-secondary)]">
+              Model daily spend across 6 cities, 3 hotel tiers, and 2nd/1st/Business rail classes—complete with solo
+              occupancy math and the 200 RMB Alipay fee rule.
+            </p>
+          </div>
+          <div class="mt-5 border-t border-[var(--border-hairline)] pt-3.5">
+            <NuxtLink to="/exhibits/china-trip-budget-estimator/" class="editorial-link text-sm font-semibold text-[var(--accent-seal)]">
+              Launch Budget Estimator Exhibit →
+            </NuxtLink>
+          </div>
+        </article>
+      </div>
+
+      <!-- Right 7 Cols: Lead Architectural Feature Exhibit 06 + Tool 07 -->
+      <div class="flex flex-col justify-between gap-6 lg:col-span-7">
+        <article class="exhibition-card flex flex-1 flex-col justify-between p-6 sm:p-8">
+          <div class="space-y-5">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <span class="editorial-eyebrow text-[var(--accent-seal)]">
+                EXHIBIT 06 · DUAL ARCHITECTURAL ANATOMY
+              </span>
+              <span class="editorial-eyebrow text-[var(--accent-pine)]">
+                SIHEYUAN + DOU-GONG TIMBER
+              </span>
+            </div>
+
+            <NuxtLink to="/exhibits/chinese-courtyard-anatomy/" class="editorial-plate-frame block aspect-[16/9]">
+              <img
+                :src="suzhouPlate.src"
+                :alt="suzhouPlate.alt"
+                :width="suzhouPlate.width"
+                :height="suzhouPlate.height"
+                loading="lazy"
+                decoding="async"
+                class="editorial-plate-img h-full w-full object-cover"
+              >
+            </NuxtLink>
+
+            <h3 class="font-serif text-3xl font-normal text-[var(--ink-primary)]">
+              <NuxtLink to="/exhibits/chinese-courtyard-anatomy/" class="transition-colors hover:text-[var(--accent-seal)]">
+                Chinese Courtyard House (Siheyuan) &amp; Nail-Free Dou-Gong Brackets
+              </NuxtLink>
+            </h3>
+
+            <p class="text-base leading-relaxed text-[var(--ink-secondary)]">
+              Toggle between a Beijing Siheyuan residential plan and a dissected Dou-Gong eaves cross-section to inspect
+              how winter solar angles, brick screen walls, and unbolted timber joinery absorbed centuries of northern
+              weather and seismic shear.
+            </p>
+          </div>
+
+          <div class="mt-6 flex flex-wrap items-center justify-between gap-4 border-t border-[var(--border-hairline)] pt-5">
+            <NuxtLink
+              to="/exhibits/chinese-courtyard-anatomy/"
+              class="inline-flex items-center border border-[var(--accent-seal)] bg-[var(--accent-seal)] px-5 py-2.5 text-sm font-semibold text-[var(--bg-surface)] transition-colors hover:bg-[var(--accent-seal-hover)]"
+            >
+              Launch Exhibit 06 →
+            </NuxtLink>
+            <span class="editorial-eyebrow text-[var(--ink-secondary)]">11 NODES · 2 VIEWS · AUDIO</span>
+          </div>
+        </article>
+
+        <!-- Tool 07: 240-Hour Visa Compliance Engine -->
+        <article class="exhibition-card flex flex-col justify-between p-6 sm:flex-row sm:items-center sm:gap-6">
+          <div class="space-y-2">
             <p class="editorial-eyebrow text-[var(--accent-pine)]">
-              TOOL 05 · ENTRY COMPLIANCE ENGINE
+              TOOL 07 · ENTRY COMPLIANCE ENGINE
             </p>
             <h3 class="font-serif text-2xl font-normal text-[var(--ink-primary)]">
               <NuxtLink to="/tools/240-hour-visa-free-checker/" class="transition-colors hover:text-[var(--accent-seal)]">
@@ -240,22 +327,13 @@ usePageSeo({
               counted from 00:00 CST the morning after arrival.
             </p>
           </div>
-          <div class="mt-5 border-t border-[var(--border-hairline)] pt-3.5">
-            <NuxtLink to="/tools/240-hour-visa-free-checker/" class="editorial-link text-sm font-semibold text-[var(--accent-seal)]">
-              Open 240-Hour Calculator →
-            </NuxtLink>
-          </div>
+          <NuxtLink
+            to="/tools/240-hour-visa-free-checker/"
+            class="mt-4 inline-flex shrink-0 items-center border border-[var(--ink-primary)] bg-[var(--ink-primary)] px-4 py-2.5 text-sm font-semibold text-[var(--bg-surface)] transition-colors hover:border-[var(--accent-seal)] hover:bg-[var(--accent-seal)] sm:mt-0"
+          >
+            Open Calculator →
+          </NuxtLink>
         </article>
-
-        <aside class="border border-[var(--border-hairline)] bg-[var(--bg-muted)] p-6">
-          <p class="editorial-eyebrow text-[var(--accent-pine)]">
-            INTERACTIVE PHILOSOPHY
-          </p>
-          <p class="mt-2 text-sm leading-relaxed text-[var(--ink-secondary)]">
-            Every ChinaWaybook exhibit pairs crisp SVG drafting with 600+ words of static prose, native comparison
-            tables, and keyboard accessibility—built for instant mobile reading and full search crawlability.
-          </p>
-        </aside>
       </div>
     </section>
   </div>

@@ -1,0 +1,16 @@
+{
+  "name": "ChinaWaybook",
+  "short_name": "ChinaWaybook",
+  "description": "Independent English-language digital magazine and practical field guide to China travel, geography, architecture, high-speed rail, and living culture.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#F6F3EC",
+  "theme_color": "#F6F3EC",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}

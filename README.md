@@ -7,29 +7,32 @@ An English-language digital magazine and practical field guide to China travel, 
 - **Framework**: Nuxt 4 (`app/`), strict TypeScript, Tailwind CSS v4, pnpm, 100% static prerendering (`nitro.prerender`).
 - **Visual System ("Archival Museum Editorial")**: Warm cotton paper palette (`#F6F3EC`, `#FDFCF9`, `#ECE7DC`), deep pine-soot ink (`#181A1B`), `1px` hairlines (`#DDD7CA`), restrained seal cinnabar (`#9E2F26`) and deep pine (`#264540`). Typography pairs `Newsreader` (display serifs at regular `400`), `Source Sans 3` (body & tabular tables), and `IBM Plex Mono` (archival metadata & coordinates).
 - **Zero-WebGL Interactive Philosophy**: No Three.js, MapLibre GL, or `.glb` bundles. All interactive exhibits are built with lightweight inline architectural SVG, deterministic TypeScript interpolation engines, optional subtle Web Audio synthesis, and 600+ words of static SSR editorial context.
-- **Ad-Ready Editorial Layout**: Core dispatches use `EditorialArticleShell` (`minmax(0, 720px)` reading measure + `300px` sticky Table of Contents and reserved vertical sidebar space for display ads).
+- **Ad-Ready Editorial Layout**: Core dispatches use `EditorialArticleShell` (`minmax(0, 720px)` reading measure + `300px` sticky Table of Contents and zero-CLS `EditorialAdSlot` display-ad rail).
 
-## Published Route Inventory (33 Static HTML Routes + RSS & Sitemap)
+## Published Route Inventory (39 Static HTML Routes + RSS, Sitemap & 404)
 
 - **Homepage & 5 Editorial Channels**: `/`, `/itineraries/`, `/cities/`, `/culture/`, `/exhibits/`, `/guides/`
-- **High-Speed Rail Itineraries (2)**:
+- **High-Speed Rail Itineraries (3)**:
   - `/itineraries/10-day-classic-china/`
   - `/itineraries/7-day-beijing-xian-shanghai/`
-- **Interactive SVG Exhibits & Compliance Tools (5)**:
+  - `/itineraries/14-day-grand-china/`
+- **Interactive SVG Exhibits & Compliance Tools (7)**:
   - `/exhibits/forbidden-city-axis/` — 1,450 m south-to-north architectural plan & elevation scrubber
   - `/exhibits/china-rail-corridor/` — 2,120 km Beijing-to-Hong Kong elevation & rail-vs-flight cross-section
   - `/exhibits/terracotta-vaults/` — Pits 1–3 & Lishan Garden formation cutaway and 08:30 anti-crowd loop
   - `/exhibits/china-climate-calendar/` — 12-month × 5-city temperature, rainfall, and holiday crowd matrix
+  - `/exhibits/china-trip-budget-estimator/` — CNY/USD daily trip budget & high-speed rail class estimator
+  - `/exhibits/chinese-courtyard-anatomy/` — Beijing Siheyuan courtyard plan & nail-free Dou-Gong timber section
   - `/tools/240-hour-visa-free-checker/` — 57 countries, 65 open ports, exact next-day 00:00 CST deadline engine
-- **Architectural & Landscape Dossiers (4)**:
-  - `/landmarks/forbidden-city/`, `/landmarks/terracotta-army/`, `/landmarks/zhangjiajie/`, `/landmarks/li-river/`
-- **City Neighborhood Stay Guides (5)**:
-  - `/stays/beijing-where-to-stay/`, `/stays/xian-where-to-stay/`, `/stays/zhangjiajie-where-to-stay/`, `/stays/guilin-yangshuo-where-to-stay/`, `/stays/shanghai-where-to-stay/`
+- **Architectural & Landscape Dossiers (6)**:
+  - `/landmarks/forbidden-city/`, `/landmarks/terracotta-army/`, `/landmarks/zhangjiajie/`, `/landmarks/li-river/`, `/landmarks/chengdu-panda-base/`, `/landmarks/suzhou-classical-gardens/`
+- **City Neighborhood Stay Guides (6)**:
+  - `/stays/beijing-where-to-stay/`, `/stays/xian-where-to-stay/`, `/stays/zhangjiajie-where-to-stay/`, `/stays/guilin-yangshuo-where-to-stay/`, `/stays/shanghai-where-to-stay/`, `/stays/chengdu-where-to-stay/`
 - **Evergreen Field Guides (5)**:
   - `/guides/china-high-speed-rail/`, `/guides/china-esim-comparison/`, `/guides/alipay-wechat-pay-setup/`, `/guides/best-time-to-visit-china/`, `/guides/china-travel-apps-checklist/`
 - **Publication & Compliance Pages (6)**:
   - `/about/`, `/contact/`, `/privacy-policy/`, `/terms/`, `/editorial-policy/`, `/affiliate-disclosure/`
-- **Syndication & Discovery**: `/rss.xml`, `/sitemap.xml`, `/robots.txt`
+- **Syndication, Monetization & Discovery**: `/rss.xml`, `/sitemap.xml`, `/robots.txt`, `/ads.txt`, `/manifest.webmanifest`, `/404.html`
 
 ## Development & Verification Scripts
 
@@ -49,3 +52,4 @@ See [.env.example](.env.example):
 
 - `NUXT_PUBLIC_SITE_URL` — Canonical site origin (default: `https://chinawaybook.com`)
 - `NUXT_PUBLIC_GA4_ID` — Optional Google Analytics 4 measurement ID
+- `NUXT_PUBLIC_ADSENSE_CLIENT` — Optional Google AdSense publisher ID (`ca-pub-...`) enabling zero-CLS `EditorialAdSlot` units

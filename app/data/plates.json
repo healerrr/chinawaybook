@@ -248,6 +248,104 @@
           "practicalTip": "Stay along the quieter Yulong River valley (Ten-Mile Gallery) rather than noisy West Street, and rent an e-scooter or bicycle the next morning."
         }
       ]
+    },
+    {
+      "id": "chengdu-panda-base",
+      "plateNumber": "FIG. 06",
+      "title": "Chengdu Giant Panda Research Base — South vs. West Gate Topology",
+      "caption": "FIG. 06 — Morning feeding sequence across Chengdu’s 3.07 sq km bamboo conservation reserve, linking South Gate nurseries to West Expansion ridges.",
+      "targetRoute": "/landmarks/chengdu-panda-base/",
+      "src": "/posters/chengdu-panda-base.webp",
+      "width": 1280,
+      "height": 720,
+      "alt": "Archival site plate of the Chengdu Giant Panda Research Base showing South Gate historic nurseries, West Expansion Bamboo Tower, and optimal 07:30 route",
+      "notes": [
+        {
+          "id": "south-gate-nurseries",
+          "index": "01",
+          "badge": "07:30 Priority",
+          "label": "Moon & Sun Nursery Enclosures",
+          "region": "South Historic Sector",
+          "summary": "Shaded bamboo-lined slopes housing juvenile giant pandas during their peak morning bamboo feeding window between 07:30 and 09:30.",
+          "practicalTip": "Enter the South Gate right at 07:30 opening and walk directly uphill to Moon Nursery before midday heat puts the bears to sleep."
+        },
+        {
+          "id": "west-expansion-ridge",
+          "index": "02",
+          "badge": "Quieter Gate",
+          "label": "West Gate & Adventure Valley",
+          "region": "Western Expansion Ridge",
+          "summary": "Broad, newly landscaped enclosures spanning hillside terraces with shorter entry queues and panoramic views from the 69.8-meter Bamboo Tower.",
+          "practicalTip": "Take the internal electric shuttle (30 CNY unlimited) across the hillside connector between South nurseries and West ridges to save 40 minutes of steep stairs."
+        },
+        {
+          "id": "red-panda-woodland",
+          "index": "03",
+          "badge": "Walk-Through",
+          "label": "Red Panda Open Woodland",
+          "region": "Mid-Reserve Bamboo Path",
+          "summary": "Quiet footpath winding through dense culms where crimson red pandas forage along low branches within a few meters of the railing.",
+          "practicalTip": "Visit around 09:45 right after finishing the giant panda nurseries; keep camera flash strictly disabled and voices low."
+        },
+        {
+          "id": "panda-museum-lake",
+          "index": "04",
+          "badge": "Midday Shade",
+          "label": "Giant Panda Museum & Swan Lake",
+          "region": "Lower South Basin",
+          "summary": "Air-conditioned conservation museum detailing Sichuan corridor ecology, best toured once pandas retreat indoors around 11:00.",
+          "practicalTip": "Exit before 11:30 for an unhurried Sichuan lunch near Wenshu Monastery or Taikoo Li back in central Chengdu."
+        }
+      ]
+    },
+    {
+      "id": "suzhou-gardens",
+      "plateNumber": "FIG. 07",
+      "title": "Suzhou Classical Gardens — Borrowed Scenery & Moon-Gate Plate",
+      "caption": "FIG. 07 — Asymmetric water garden composition of Humble Administrator’s Garden framing the North Temple Pagoda alongside I.M. Pei’s Suzhou Museum.",
+      "targetRoute": "/landmarks/suzhou-classical-gardens/",
+      "src": "/posters/suzhou-gardens.webp",
+      "width": 1280,
+      "height": 720,
+      "alt": "Archival landscape and architectural plate of Suzhou's Humble Administrator's Garden showing its central pond, zigzag bridges, moon gate, and Suzhou Museum roof",
+      "notes": [
+        {
+          "id": "central-pond-islands",
+          "index": "01",
+          "badge": "Water Spine",
+          "label": "Central Pond & Hall of Distant Fragrance",
+          "region": "Humble Administrator’s Garden · 1509",
+          "summary": "Over sixty percent of the garden’s central core is open water broken by pine-crowned islands, zigzag bridges, and lotus pavilions designed to unfold step by step.",
+          "practicalTip": "Enter at 07:30 sharp—tour buses arrive after 09:15 and pack the narrow covered corridors until mid-afternoon."
+        },
+        {
+          "id": "borrowed-scenery-axis",
+          "index": "02",
+          "badge": "Jiejing Framing",
+          "label": "North Temple Pagoda Sightline",
+          "region": "Western Pond Terrace",
+          "summary": "Ming landscape designers aligned openings between cypress canopies so the distant nine-story North Temple Pagoda appears to stand directly inside the garden boundary.",
+          "practicalTip": "Stand beside the west bridge looking southwest on clear mornings to see the classic pagoda reflection intact in the pond."
+        },
+        {
+          "id": "im-pei-suzhou-museum",
+          "index": "03",
+          "badge": "2006 Modernism",
+          "label": "I.M. Pei’s Suzhou Museum",
+          "region": "Adjacent East Wall · Free Ticket",
+          "summary": "Completed in 2006 by Suzhou-born architect I.M. Pei, translating traditional white stucco walls and grey slate roofs into sharp geometric skylights over a rock garden.",
+          "practicalTip": "Free admission requires a passport reservation released 7 days in advance; closed Mondays."
+        },
+        {
+          "id": "pingjiang-canal-lanes",
+          "index": "04",
+          "badge": "Water Town",
+          "label": "Pingjiang Historic Canal Quarter",
+          "region": "10 Min Walk South of Garden",
+          "summary": "Flagstone lanes following a Song Dynasty canal grid lined with small tea rooms, Kunqu opera halls, and arched stone footbridges.",
+          "practicalTip": "Skip the crowded main Pingjiang Road strip at noon and turn one block east into Daxinqiao or Xuanqiao Alley for silent canalside coffee."
+        }
+      ]
     }
   ]
 }
