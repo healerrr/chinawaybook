@@ -3,7 +3,12 @@ import type { AffiliatePlacementId } from '~/data/affiliates'
 import type { FaqSchemaItem } from '~/utils/seo'
 import type { TripStackItem } from '~/utils/trip-stack'
 
-export type StaySlug = 'beijing-where-to-stay' | 'xian-where-to-stay'
+export type StaySlug =
+  | 'beijing-where-to-stay'
+  | 'xian-where-to-stay'
+  | 'zhangjiajie-where-to-stay'
+  | 'guilin-yangshuo-where-to-stay'
+  | 'shanghai-where-to-stay'
 
 export interface StayQuickVerdict {
   label: string

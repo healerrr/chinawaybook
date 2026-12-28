@@ -7,6 +7,8 @@ export type GuideSlug =
   | 'china-high-speed-rail'
   | 'china-esim-comparison'
   | 'alipay-wechat-pay-setup'
+  | 'best-time-to-visit-china'
+  | 'china-travel-apps-checklist'
 
 export interface GuideHighlightMetric {
   label: string

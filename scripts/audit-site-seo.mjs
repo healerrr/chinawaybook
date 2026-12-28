@@ -4,50 +4,86 @@ import process from 'node:process'
 
 const rootDir = process.cwd()
 const outDir = path.resolve(rootDir, '.output', 'public')
-const siteUrl = (process.env.NUXT_PUBLIC_SITE_URL || 'https://china3dguide.com').replace(/\/+$/, '')
+const siteUrl = (process.env.NUXT_PUBLIC_SITE_URL || 'https://chinawaybook.com').replace(/\/+$/, '')
 
-const CORE_ROUTES_WITH_3D = new Set([
+const CORE_ROUTES_WITH_HERO_PLATE = new Set([
   '/',
   '/itineraries/10-day-classic-china/',
+  '/itineraries/7-day-beijing-xian-shanghai/',
   '/landmarks/forbidden-city/',
   '/landmarks/terracotta-army/',
   '/landmarks/zhangjiajie/',
   '/landmarks/li-river/',
+])
+
+const CORE_ROUTES_WITH_EXHIBIT = new Set([
+  '/exhibits/forbidden-city-axis/',
+  '/exhibits/china-rail-corridor/',
+  '/exhibits/terracotta-vaults/',
+  '/exhibits/china-climate-calendar/',
 ])
 
 const CORE_ROUTES_WITH_FAQ = new Set([
   '/',
+  '/exhibits/forbidden-city-axis/',
+  '/exhibits/china-rail-corridor/',
+  '/exhibits/terracotta-vaults/',
+  '/exhibits/china-climate-calendar/',
   '/tools/240-hour-visa-free-checker/',
   '/itineraries/10-day-classic-china/',
+  '/itineraries/7-day-beijing-xian-shanghai/',
   '/landmarks/forbidden-city/',
   '/landmarks/terracotta-army/',
   '/landmarks/zhangjiajie/',
   '/landmarks/li-river/',
   '/stays/beijing-where-to-stay/',
   '/stays/xian-where-to-stay/',
+  '/stays/zhangjiajie-where-to-stay/',
+  '/stays/guilin-yangshuo-where-to-stay/',
+  '/stays/shanghai-where-to-stay/',
   '/guides/china-high-speed-rail/',
   '/guides/china-esim-comparison/',
   '/guides/alipay-wechat-pay-setup/',
+  '/guides/best-time-to-visit-china/',
+  '/guides/china-travel-apps-checklist/',
 ])
 
 const CORE_ROUTES_WITH_TABLE = new Set([
   '/',
+  '/itineraries/',
+  '/cities/',
+  '/guides/',
+  '/exhibits/forbidden-city-axis/',
+  '/exhibits/china-rail-corridor/',
+  '/exhibits/terracotta-vaults/',
+  '/exhibits/china-climate-calendar/',
   '/tools/240-hour-visa-free-checker/',
   '/itineraries/10-day-classic-china/',
+  '/itineraries/7-day-beijing-xian-shanghai/',
   '/landmarks/forbidden-city/',
   '/landmarks/terracotta-army/',
   '/landmarks/zhangjiajie/',
   '/landmarks/li-river/',
   '/stays/beijing-where-to-stay/',
   '/stays/xian-where-to-stay/',
+  '/stays/zhangjiajie-where-to-stay/',
+  '/stays/guilin-yangshuo-where-to-stay/',
+  '/stays/shanghai-where-to-stay/',
   '/guides/china-high-speed-rail/',
   '/guides/china-esim-comparison/',
   '/guides/alipay-wechat-pay-setup/',
+  '/guides/best-time-to-visit-china/',
+  '/guides/china-travel-apps-checklist/',
 ])
 
 const ROUTES_REQUIRING_DISCLAIMER = new Set([
+  '/exhibits/forbidden-city-axis/',
+  '/exhibits/china-rail-corridor/',
+  '/exhibits/terracotta-vaults/',
+  '/exhibits/china-climate-calendar/',
   '/tools/240-hour-visa-free-checker/',
   '/itineraries/10-day-classic-china/',
+  '/itineraries/7-day-beijing-xian-shanghai/',
   '/landmarks/forbidden-city/',
   '/landmarks/terracotta-army/',
   '/landmarks/zhangjiajie/',
@@ -55,25 +91,43 @@ const ROUTES_REQUIRING_DISCLAIMER = new Set([
   '/guides/china-high-speed-rail/',
   '/guides/china-esim-comparison/',
   '/guides/alipay-wechat-pay-setup/',
+  '/guides/best-time-to-visit-china/',
+  '/guides/china-travel-apps-checklist/',
 ])
 
 const EXPECTED_JSONLD_TYPES = {
   '/': ['Organization', 'WebPage', 'WebSite', 'FAQPage'],
+  '/itineraries/': ['CollectionPage', 'BreadcrumbList'],
+  '/cities/': ['CollectionPage', 'BreadcrumbList'],
+  '/culture/': ['CollectionPage', 'BreadcrumbList'],
+  '/exhibits/': ['CollectionPage', 'BreadcrumbList'],
+  '/exhibits/forbidden-city-axis/': ['Article', 'WebPage', 'FAQPage', 'BreadcrumbList'],
+  '/exhibits/china-rail-corridor/': ['Article', 'WebPage', 'FAQPage', 'BreadcrumbList'],
+  '/exhibits/terracotta-vaults/': ['Article', 'WebPage', 'FAQPage', 'BreadcrumbList'],
+  '/exhibits/china-climate-calendar/': ['Article', 'WebPage', 'FAQPage', 'BreadcrumbList'],
+  '/guides/': ['CollectionPage', 'BreadcrumbList'],
   '/tools/240-hour-visa-free-checker/': ['WebPage', 'FAQPage', 'BreadcrumbList'],
   '/itineraries/10-day-classic-china/': ['TouristTrip', 'WebPage', 'FAQPage', 'BreadcrumbList'],
+  '/itineraries/7-day-beijing-xian-shanghai/': ['TouristTrip', 'WebPage', 'FAQPage', 'BreadcrumbList'],
   '/landmarks/forbidden-city/': ['TouristAttraction', 'WebPage', 'FAQPage', 'BreadcrumbList'],
   '/landmarks/terracotta-army/': ['TouristAttraction', 'WebPage', 'FAQPage', 'BreadcrumbList'],
   '/landmarks/zhangjiajie/': ['TouristAttraction', 'WebPage', 'FAQPage', 'BreadcrumbList'],
   '/landmarks/li-river/': ['TouristAttraction', 'WebPage', 'FAQPage', 'BreadcrumbList'],
   '/stays/beijing-where-to-stay/': ['WebPage', 'FAQPage', 'BreadcrumbList'],
   '/stays/xian-where-to-stay/': ['WebPage', 'FAQPage', 'BreadcrumbList'],
+  '/stays/zhangjiajie-where-to-stay/': ['WebPage', 'FAQPage', 'BreadcrumbList'],
+  '/stays/guilin-yangshuo-where-to-stay/': ['WebPage', 'FAQPage', 'BreadcrumbList'],
+  '/stays/shanghai-where-to-stay/': ['WebPage', 'FAQPage', 'BreadcrumbList'],
   '/guides/china-high-speed-rail/': ['Article', 'FAQPage', 'BreadcrumbList'],
   '/guides/china-esim-comparison/': ['Article', 'FAQPage', 'BreadcrumbList'],
   '/guides/alipay-wechat-pay-setup/': ['Article', 'FAQPage', 'BreadcrumbList'],
+  '/guides/best-time-to-visit-china/': ['Article', 'FAQPage', 'BreadcrumbList'],
+  '/guides/china-travel-apps-checklist/': ['Article', 'FAQPage', 'BreadcrumbList'],
   '/about/': ['AboutPage', 'Organization'],
   '/contact/': ['ContactPage'],
   '/privacy-policy/': ['WebPage'],
   '/terms/': ['WebPage'],
+  '/editorial-policy/': ['Organization', 'WebPage', 'BreadcrumbList'],
   '/affiliate-disclosure/': ['WebPage'],
 }
 
@@ -142,14 +196,29 @@ if (!fs.existsSync(outDir)) {
   process.exit(1)
 }
 
-const routes = extractPrerenderRoutes()
+const rawRoutes = extractPrerenderRoutes()
+const routes = rawRoutes.filter(r => !r.endsWith('.xml'))
 const routeSet = new Set(routes)
 
 // 1. Check required static infrastructure files
-for (const file of ['robots.txt', 'sitemap.xml', 'favicon.svg', 'favicon.ico', '_headers']) {
+for (const file of ['robots.txt', 'sitemap.xml', 'rss.xml', 'favicon.svg', 'favicon.ico', '_headers']) {
   const abs = path.join(outDir, file)
   if (!fs.existsSync(abs) || fs.statSync(abs).size === 0) {
     fail(`Missing or empty static infrastructure file in .output/public/: ${file}`)
+  }
+}
+
+// 1b. Verify RSS 2.0 feed validity
+const rssPath = path.join(outDir, 'rss.xml')
+let rssItemsCount = 0
+if (fs.existsSync(rssPath)) {
+  const rssXml = fs.readFileSync(rssPath, 'utf8')
+  if (!/<rss\b[^>]*version=["']2\.0["']/i.test(rssXml) || !rssXml.includes('<channel>')) {
+    fail('rss.xml is missing valid RSS 2.0 root or <channel> element')
+  }
+  rssItemsCount = (rssXml.match(/<item>/g) || []).length
+  if (rssItemsCount < 15) {
+    fail(`rss.xml expected >= 15 <item> entries, found ${rssItemsCount}`)
   }
 }
 
@@ -385,15 +454,33 @@ for (const route of routes) {
     fail(`[${route}] Expected native <table> in SSR HTML, found 0`)
   }
 
-  if (CORE_ROUTES_WITH_3D.has(route)) {
+  if (CORE_ROUTES_WITH_HERO_PLATE.has(route)) {
     if (!/fetchpriority=["']high["']/i.test(html)) {
-      fail(`[${route}] 3D page missing fetchpriority="high" on hero poster image`)
+      fail(`[${route}] Editorial plate page missing fetchpriority="high" on hero image`)
     }
-    if (!html.includes('Explore in 3D')) {
-      fail(`[${route}] 3D page missing SSR "Explore in 3D" facade button`)
+    if (!/<figure\b/i.test(html)) {
+      fail(`[${route}] Editorial plate page missing semantic <figure> wrapper`)
     }
-    if (!html.includes('Diorama Key')) {
-      fail(`[${route}] 3D page missing SSR hotspot directory ("Diorama Key")`)
+    if (!html.includes('FIG.')) {
+      fail(`[${route}] Editorial plate page missing archival "FIG." caption`)
+    }
+  }
+
+  if (CORE_ROUTES_WITH_EXHIBIT.has(route)) {
+    if (!/<svg\b/i.test(html)) {
+      fail(`[${route}] Interactive exhibit page missing inline SVG stage in SSR HTML`)
+    }
+    const mainMatch = html.match(/<main\b[^>]*>([\s\S]*?)<\/main>/i)
+    const strippedMainText = (mainMatch?.[1] || '')
+      .replace(/<script\b[\s\S]*?<\/script>/gi, ' ')
+      .replace(/<style\b[\s\S]*?<\/style>/gi, ' ')
+      .replace(/<svg\b[\s\S]*?<\/svg>/gi, ' ')
+      .replace(/<[^>]+>/g, ' ')
+      .replace(/\s+/g, ' ')
+      .trim()
+    const wordCount = strippedMainText ? strippedMainText.split(' ').length : 0
+    if (wordCount < 400) {
+      fail(`[${route}] Interactive exhibit page has only ${wordCount} static words (minimum 400 required)`)
     }
   }
 
@@ -440,7 +527,7 @@ for (const route of routes) {
   })
 }
 
-// 6. Inspect initial entry JS chunks for zero MapLibre / Three.js leaks
+// 6. Inspect ALL emitted _nuxt JS/CSS assets for zero MapLibre / Three.js leaks
 let entryJsBytes = 0
 let mapEngineLeaks = 0
 for (const jsRel of entryJsSet) {
@@ -451,24 +538,37 @@ for (const jsRel of entryJsSet) {
   }
   const content = fs.readFileSync(abs, 'utf8')
   entryJsBytes += Buffer.byteLength(content, 'utf8')
-  if (/maplibregl|MapLibreGL|AttributionControl|NavigationControl|WebGLRenderer|OrbitControls/.test(content)) {
+  if (/maplibre-gl|maplibregl|MapLibreGL|AttributionControl|NavigationControl|WebGLRenderer|OrbitControls/.test(content)) {
     mapEngineLeaks += 1
-    fail(`3D map runtime leaked into initial entry JS chunk: ${jsRel}`)
+    fail(`3D/WebGL runtime leaked into initial entry JS chunk: ${jsRel}`)
+  }
+}
+
+const nuxtAssetsDir = path.join(outDir, '_nuxt')
+let totalBundlesScanned = 0
+if (fs.existsSync(nuxtAssetsDir)) {
+  for (const name of fs.readdirSync(nuxtAssetsDir).filter(f => /\.(js|mjs|css)$/i.test(f))) {
+    totalBundlesScanned += 1
+    const content = fs.readFileSync(path.join(nuxtAssetsDir, name), 'utf8')
+    if (/maplibre-gl|maplibregl|MapLibreGL|WebGLRenderer|OrbitControls/.test(content)) {
+      mapEngineLeaks += 1
+      fail(`3D/WebGL artifact detected in build output _nuxt/${name}`)
+    }
   }
 }
 
 // 7. Print clean report
-console.log('\n=== China 3D Guide — Global Overseas SEO & CWV Asset Audit ===\n')
+console.log('\n=== ChinaWaybook — Static Editorial SEO & CWV Asset Audit ===\n')
 console.table(routeRows)
 
-console.log('--- Poster Images (< 150 KB budget) ---')
+console.log('--- Archival Plate Images (< 150 KB budget) ---')
 console.table(posterStats)
 
 console.log(
-  `Summary: ${routes.length} routes audited | ${internalLinksVerified} internal links verified | ${affiliateLinksVerified} affiliate links verified`,
+  `Summary: ${routes.length} HTML routes audited | ${rssItemsCount} RSS items verified | ${internalLinksVerified} internal links verified | ${affiliateLinksVerified} affiliate links verified`,
 )
 console.log(
-  `Initial JS chunks inspected: ${entryJsSet.size} (${(entryJsBytes / 1024).toFixed(1)} KB uncompressed total) | 3D engine leaks: ${mapEngineLeaks}`,
+  `Initial JS chunks inspected: ${entryJsSet.size} (${(entryJsBytes / 1024).toFixed(1)} KB uncompressed) | All _nuxt bundles scanned: ${totalBundlesScanned} | 3D/WebGL leaks: ${mapEngineLeaks}`,
 )
 
 if (warnings.length > 0) {
@@ -486,4 +586,4 @@ if (errors.length > 0) {
   process.exit(1)
 }
 
-console.log('\nPASS: All 17 routes, sitemap, robots.txt, JSON-LD, affiliate compliance, and 3D CWV budgets verified with 0 errors.\n')
+console.log(`\nPASS: All ${routes.length} routes, sitemap, robots.txt, JSON-LD, affiliate compliance, and zero-3D budgets verified with 0 errors.\n`)

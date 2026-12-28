@@ -1,10 +1,9 @@
 import rawItineraries from '~/data/itineraries.json'
-import type { DioramaAssetId } from '~/utils/diorama/assets'
-import type { MapCameraKeyframe } from '~/utils/map/types'
+import type { EditorialPlateId } from '~/utils/content/plates'
 import type { FaqSchemaItem } from '~/utils/seo'
 import type { TripStackItem } from '~/utils/trip-stack'
 
-export type ItinerarySlug = '10-day-classic-china'
+export type ItinerarySlug = '10-day-classic-china' | '7-day-beijing-xian-shanghai'
 
 export interface ItineraryQuickFact {
   label: string
@@ -13,7 +12,7 @@ export interface ItineraryQuickFact {
 }
 
 export interface ItineraryChapter {
-  keyframeId: string
+  id: string
   dayRange: string
   region: string
   title: string
@@ -58,7 +57,7 @@ export interface ItineraryRelatedLink {
 
 export interface ItineraryEntry {
   slug: ItinerarySlug
-  dioramaId: DioramaAssetId
+  plateId: EditorialPlateId
   path: string
   name: string
   shortTitle: string
@@ -70,7 +69,6 @@ export interface ItineraryEntry {
     description: string
   }
   quickFacts: ItineraryQuickFact[]
-  cameraKeyframes: MapCameraKeyframe[]
   chapters: ItineraryChapter[]
   dailySchedule: ItineraryDayRow[]
   railCorridorLegs: ItineraryRailLeg[]

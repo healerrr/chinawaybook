@@ -1,43 +1,63 @@
+import fs from 'node:fs'
+import path from 'node:path'
 import { describe, expect, it } from 'vitest'
 import { AFFILIATE_PLACEMENTS } from '~/data/affiliates'
 import { getAllGuides } from '~/utils/content/guides'
 import { getAllItineraries } from '~/utils/content/itineraries'
 import { getAllLandmarks } from '~/utils/content/landmarks'
+import { getAllEditorialPlates, getEditorialPlate, PLATE_BUDGETS } from '~/utils/content/plates'
 import { getAllStays } from '~/utils/content/stays'
-import { getDioramaAsset } from '~/utils/diorama/assets'
 import { normalizeCanonicalPath } from '~/utils/seo'
 
 const VALID_SITE_ROUTES = new Set<string>([
   '/',
+  '/itineraries/',
+  '/cities/',
+  '/culture/',
+  '/exhibits/',
+  '/exhibits/forbidden-city-axis/',
+  '/exhibits/china-rail-corridor/',
+  '/exhibits/terracotta-vaults/',
+  '/exhibits/china-climate-calendar/',
+  '/guides/',
   '/tools/240-hour-visa-free-checker/',
   '/itineraries/10-day-classic-china/',
+  '/itineraries/7-day-beijing-xian-shanghai/',
   '/landmarks/forbidden-city/',
   '/landmarks/terracotta-army/',
   '/landmarks/zhangjiajie/',
   '/landmarks/li-river/',
   '/stays/beijing-where-to-stay/',
   '/stays/xian-where-to-stay/',
+  '/stays/zhangjiajie-where-to-stay/',
+  '/stays/guilin-yangshuo-where-to-stay/',
+  '/stays/shanghai-where-to-stay/',
   '/guides/china-high-speed-rail/',
   '/guides/china-esim-comparison/',
   '/guides/alipay-wechat-pay-setup/',
+  '/guides/best-time-to-visit-china/',
+  '/guides/china-travel-apps-checklist/',
   '/about/',
   '/contact/',
   '/privacy-policy/',
   '/terms/',
+  '/editorial-policy/',
   '/affiliate-disclosure/',
 ])
 
-describe('Phase 4 structured content & SEO invariants', () => {
+describe('Structured editorial content, plates & SEO invariants', () => {
   const landmarks = getAllLandmarks()
   const itineraries = getAllItineraries()
   const stays = getAllStays()
   const guides = getAllGuides()
+  const plates = getAllEditorialPlates()
 
-  it('contains all expected MVP core entries (1 itinerary, 4 landmarks, 2 stays, 3 guides)', () => {
-    expect(itineraries).toHaveLength(1)
+  it('contains all expected core entries (2 itineraries, 4 landmarks, 5 stays, 5 guides, 5 plates)', () => {
+    expect(itineraries).toHaveLength(2)
     expect(landmarks).toHaveLength(4)
-    expect(stays).toHaveLength(2)
-    expect(guides).toHaveLength(3)
+    expect(stays).toHaveLength(5)
+    expect(guides).toHaveLength(5)
+    expect(plates).toHaveLength(5)
   })
 
   it('enforces unique titles, unique 120–160 char descriptions, trailing-slash routes, and >=4 FAQs across all content entries', () => {
@@ -105,11 +125,23 @@ describe('Phase 4 structured content & SEO invariants', () => {
     }
   })
 
-  it('wires every landmark and itinerary to a valid compressed 3D diorama asset and registered affiliate placements', () => {
+  it('wires every landmark and itinerary to a valid static editorial plate under the LCP byte budget and registered affiliates', () => {
+    const publicDir = path.resolve(process.cwd(), 'public')
+
+    for (const plate of plates) {
+      const absPath = path.join(publicDir, plate.src.replace(/^\/+/, ''))
+      expect(fs.existsSync(absPath)).toBe(true)
+      const stat = fs.statSync(absPath)
+      expect(stat.size).toBeGreaterThan(0)
+      expect(stat.size).toBeLessThanOrEqual(PLATE_BUDGETS.maxPlateBytes)
+      expect(plate.width).toBe(1280)
+      expect(plate.height).toBe(720)
+      expect(plate.notes.length).toBeGreaterThanOrEqual(4)
+    }
+
     for (const landmark of landmarks) {
-      const asset = getDioramaAsset(landmark.dioramaId)
-      expect(asset.budgetPass).toBe(true)
-      expect(asset.hotspots.length).toBeGreaterThanOrEqual(4)
+      const plate = getEditorialPlate(landmark.plateId)
+      expect(plate.notes.length).toBeGreaterThanOrEqual(4)
       expect(landmark.tables.length).toBeGreaterThanOrEqual(2)
       expect(landmark.affiliatePlacements.length).toBeGreaterThanOrEqual(1)
       for (const placementId of landmark.affiliatePlacements) {
@@ -117,16 +149,17 @@ describe('Phase 4 structured content & SEO invariants', () => {
       }
     }
 
-    const classic = itineraries[0]!
-    const macroAsset = getDioramaAsset(classic.dioramaId)
-    expect(macroAsset.id).toBe('china-macro')
-    expect(classic.cameraKeyframes.length).toBeGreaterThanOrEqual(4)
-    expect(classic.dailySchedule).toHaveLength(10)
-    expect(classic.railCorridorLegs.length).toBeGreaterThanOrEqual(3)
-    for (const chapter of classic.chapters) {
-      expect(VALID_SITE_ROUTES.has(chapter.landmarkPath)).toBe(true)
-      if (chapter.stayPath) {
-        expect(VALID_SITE_ROUTES.has(chapter.stayPath)).toBe(true)
+    for (const itinerary of itineraries) {
+      const routePlate = getEditorialPlate(itinerary.plateId)
+      expect(routePlate.notes.length).toBeGreaterThanOrEqual(4)
+      expect(itinerary.chapters.length).toBeGreaterThanOrEqual(3)
+      expect(itinerary.dailySchedule.length).toBeGreaterThanOrEqual(7)
+      expect(itinerary.railCorridorLegs.length).toBeGreaterThanOrEqual(3)
+      for (const chapter of itinerary.chapters) {
+        expect(VALID_SITE_ROUTES.has(chapter.landmarkPath)).toBe(true)
+        if (chapter.stayPath) {
+          expect(VALID_SITE_ROUTES.has(chapter.stayPath)).toBe(true)
+        }
       }
     }
   })

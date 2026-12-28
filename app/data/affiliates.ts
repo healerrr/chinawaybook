@@ -55,6 +55,9 @@ export type AffiliatePlacementId =
   | 'guide-payments-esim'
   | 'stay-beijing-trip'
   | 'stay-xian-trip'
+  | 'stay-zhangjiajie-trip'
+  | 'stay-guilin-trip'
+  | 'stay-shanghai-trip'
 
 export const AFFILIATE_PARTNERS: Record<AffiliatePartnerId, AffiliatePartnerConfig> = {
   trip_com: {
@@ -68,7 +71,7 @@ export const AFFILIATE_PARTNERS: Record<AffiliatePartnerId, AffiliatePartnerConf
       curr: 'USD',
       Allianceid: 'REPLACE_TRIP_ALLIANCE_ID',
     },
-    disclosureNote: 'Affiliate partner — booking via this link supports China 3D Guide at no extra cost.',
+    disclosureNote: 'Affiliate partner — booking via this link supports ChinaWaybook at no extra cost.',
   },
   airalo: {
     id: 'airalo',
@@ -77,10 +80,10 @@ export const AFFILIATE_PARTNERS: Record<AffiliatePartnerId, AffiliatePartnerConf
     baseUrl: 'https://www.airalo.com',
     subIdParam: 'sub_id',
     defaultParams: {
-      utm_source: 'china3dguide',
+      utm_source: 'chinawaybook',
       utm_medium: 'affiliate',
     },
-    disclosureNote: 'Affiliate partner — helps fund our 3D diorama cartography at no extra cost to you.',
+    disclosureNote: 'Affiliate partner — helps fund independent field reporting at no extra cost to you.',
   },
   holafly: {
     id: 'holafly',
@@ -89,7 +92,7 @@ export const AFFILIATE_PARTNERS: Record<AffiliatePartnerId, AffiliatePartnerConf
     baseUrl: 'https://esim.holafly.com',
     subIdParam: 'subid',
     defaultParams: {
-      utm_source: 'china3dguide',
+      utm_source: 'chinawaybook',
       utm_medium: 'affiliate',
     },
     disclosureNote: 'Affiliate partner — supports independent travel guides at no added cost.',
@@ -300,6 +303,41 @@ export const AFFILIATE_PLACEMENTS: Record<AffiliatePlacementId, AffiliatePlaceme
     description: 'Stay inside the South Gate City Wall or near Metro Line 2 for effortless Terracotta Army & rail transfers.',
     ctaLabel: 'Check Xi’an Rates',
     badge: 'Xi’an Stays',
+  },
+  'stay-zhangjiajie-trip': {
+    id: 'stay-zhangjiajie-trip',
+    partner: 'trip_com',
+    category: 'hotels',
+    sid: 'c3d_stay_zhangjiajie_trip',
+    path: '/hotels/',
+    query: { city: 'zhangjiajie' },
+    title: 'Compare Wulingyuan East Gate & Downtown Zhangjiajie Stays',
+    description: 'Filter foreign-guest-friendly boutique hotels within walking distance of Wulingyuan Mark Gate or Tianmen Cableway.',
+    ctaLabel: 'Check Zhangjiajie Rates',
+    badge: 'Zhangjiajie Stays',
+  },
+  'stay-guilin-trip': {
+    id: 'stay-guilin-trip',
+    partner: 'trip_com',
+    category: 'hotels',
+    sid: 'c3d_stay_guilin_trip',
+    path: '/hotels/',
+    query: { city: 'yangshuo' },
+    title: 'Compare Guilin Riverside & Yangshuo Yulong Valley Hotels',
+    description: 'Pair one night near Guilin’s morning Zhujiang Pier shuttle with quiet karst-facing retreats along the Yulong River.',
+    ctaLabel: 'Check Guilin & Yangshuo Rates',
+    badge: 'Guilin & Yangshuo',
+  },
+  'stay-shanghai-trip': {
+    id: 'stay-shanghai-trip',
+    partner: 'trip_com',
+    category: 'hotels',
+    sid: 'c3d_stay_shanghai_trip',
+    path: '/hotels/shanghai-hotels-list-2/',
+    title: 'Compare Former French Concession, Jing’an & Bund Hotels',
+    description: 'Filter foreign-passport-friendly Shanghai stays along Metro Line 2 and Line 10 for direct PVG and Hongqiao HSR access.',
+    ctaLabel: 'Check Shanghai Rates',
+    badge: 'Shanghai Stays',
   },
 }
 

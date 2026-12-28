@@ -205,11 +205,11 @@
     "relatedHeading": "Pair Your Basecamp with Spatial Guides & Transit Logistics",
     "relatedLinks": [
       {
-        "title": "Forbidden City 3D Diorama & South-to-North Route",
-        "category": "3D Landmark",
+        "title": "Forbidden City Guide & South-to-North Route",
+        "category": "Architectural Landmark",
         "description": "Inspect the Meridian Gate entry axis, Outer Court halls, and Jingshan exit before booking your Dongcheng or Wangfujing stay.",
         "to": "/landmarks/forbidden-city/",
-        "meta": "Beijing · 3D Model"
+        "meta": "Beijing · Imperial Axis"
       },
       {
         "title": "10-Day Classic China High-Speed Rail Itinerary",
@@ -437,14 +437,14 @@
       }
     ],
     "relatedEyebrow": "Continue Your Xi'an Planning",
-    "relatedHeading": "Connect Your Basecamp with 3D Archaeology & Rail Logistics",
+    "relatedHeading": "Connect Your Basecamp with Archaeology & Rail Logistics",
     "relatedLinks": [
       {
-        "title": "Terracotta Army 3D Diorama & Pit 1–3 Strategy",
-        "category": "3D Landmark",
+        "title": "Terracotta Army Guide & Pit 1–3 Strategy",
+        "category": "Historical Landmark",
         "description": "Explore the spatial layout of Pits 1, 2, and 3, bronze chariot hall timing, and fastest routes from central Xi'an.",
         "to": "/landmarks/terracotta-army/",
-        "meta": "Xi'an · 3D Model"
+        "meta": "Xi'an · Qin Vaults"
       },
       {
         "title": "China High-Speed Rail Guide",
@@ -466,6 +466,711 @@
         "description": "Follow the complete Beijing → Xi'an → Zhangjiajie → Guilin rail loop engineered for 240-hour visa-free travelers.",
         "to": "/itineraries/10-day-classic-china/",
         "meta": "10 Days · Route"
+      }
+    ]
+  },
+  {
+    "slug": "zhangjiajie-where-to-stay",
+    "path": "/stays/zhangjiajie-where-to-stay/",
+    "city": "Zhangjiajie",
+    "region": "Zhangjiajie · Hunan Province",
+    "breadcrumbLabel": "Where to Stay in Zhangjiajie",
+    "eyebrow": "Neighborhood Stays · Zhangjiajie · Hunan",
+    "title": "Where to Stay in Zhangjiajie: Wulingyuan East Gate vs Downtown",
+    "description": "Compare Wulingyuan East Gate, South Gate, Yongding Downtown, and Tianmen Mountain stays in Zhangjiajie by park entry timing, DYG airport, and HSR access.",
+    "heroTitle": "Where to Stay in Zhangjiajie: Wulingyuan East Gate vs Downtown",
+    "heroSummary": "Zhangjiajie is split across two hubs 40 minutes apart: Yongding downtown (home to the airport, HSR station, and Tianmen Mountain) and Wulingyuan Town beside the National Forest Park’s East Gate. Choosing the right base determines whether you enter Avatar Mountain at 07:30 or lose two hours commuting.",
+    "tripStackSummary": "Compare Wulingyuan East Gate, Forest Park South Gate, Yongding Downtown, and Tianmen Cableway stays by park access and HSR transfers.",
+    "quickVerdicts": [
+      {
+        "label": "Best for Forest Park",
+        "district": "Wulingyuan East Gate",
+        "detail": "5–10 minute walk to the Mark Gate turnstiles for first-wave Bailong Elevator access."
+      },
+      {
+        "label": "Best for Quiet Valleys",
+        "district": "Forest Park South Gate",
+        "detail": "Steps from Golden Whip Stream and Yellow Stone Village with boutique valley inns."
+      },
+      {
+        "label": "Best for Tianmen & Transit",
+        "district": "Yongding (Cableway Quarter)",
+        "detail": "12–15 minutes from DYG Airport and Zhangjiajie West HSR; walk straight to Tianmen Cableway."
+      },
+      {
+        "label": "Ideal 2-Night Split",
+        "district": "2 Nights Wulingyuan",
+        "detail": "Skip hotel changes on a 2-night stay; drop bags at a luggage desk if visiting Tianmen on exit day."
+      }
+    ],
+    "comparisonIntro": "Every district below is audited for foreign-passport hotel registration, early park-entry efficiency, and reliable transfers to Zhangjiajie West High-Speed Rail Station and Hehua Airport (DYG).",
+    "neighborhoods": [
+      {
+        "id": "wulingyuan-east-gate",
+        "name": "Wulingyuan East Gate (Mark Gate)",
+        "chineseName": "武陵源标志门",
+        "tagline": "No. 1 Forest Park Basecamp",
+        "bestFor": "First-time visitors prioritizing Avatar Mountain (Yuanjiajie), Bailong Elevator, and Tianzi Mountain",
+        "metroLines": "Park Eco-Shuttle Terminal + Direct Bus to Zhangjiajie West HSR",
+        "midRangeUsd": "$75 – $145",
+        "strengths": "Walkable to the park’s primary East Gate for 07:30 entry; highest concentration of design-forward boutique hotels and English-speaking hosts.",
+        "watchOut": "35–45 minutes from Zhangjiajie West HSR Station and DYG Airport; book an early Didi or hotel pickup on departure morning.",
+        "vibeSummary": "A compact mountain resort town lining the Suoxi River right outside Wulingyuan’s signature pagoda entrance. Evenings are relaxed, with local Tujia clay-pot restaurants, tea houses, and quiet riverside lanes just two blocks off Xibu Street.",
+        "topWalkingAccess": [
+          "Wulingyuan Mark Gate (East Entrance) — 5 to 12 minutes on foot",
+          "Bailong Elevator shuttle boarding bay — inside East Gate",
+          "Suoxi riverside promenade and Tujia restaurants — 3 to 8 minutes"
+        ],
+        "idealStayLength": "2 to 3 nights"
+      },
+      {
+        "id": "forest-park-south-gate",
+        "name": "Forest Park South Gate (Luoguta)",
+        "chineseName": "张家界国家森林公园南门",
+        "tagline": "Canyon Trail & Retreat Base",
+        "bestFor": "Hikers and slow travelers wanting immediate morning access to Golden Whip Stream and quieter mountain guesthouses",
+        "metroLines": "South Gate Eco-Bus Hub + 35-Min Inter-Gate Shuttle",
+        "midRangeUsd": "$65 – $130",
+        "strengths": "Step directly onto the shaded 5.7 km Golden Whip Stream trail before tour coaches arrive; calmer village atmosphere than East Gate.",
+        "watchOut": "Longer shuttle ride to reach Bailong Cliff Elevator and Tianzi Cableway; fewer late-evening dining choices.",
+        "vibeSummary": "Tucked inside a narrow forested valley south of the sandstone peaks, Luoguta feels closer to a mountain village than a town. Boutique wood-and-stone lodges sit beneath sheer canyon cliffs with birdsong at dawn.",
+        "topWalkingAccess": [
+          "National Forest Park South Gate — 3 to 10 minutes on foot",
+          "Golden Whip Stream western trailhead — immediate park entry",
+          "Yellow Stone Village (Huangshizhai) cableway shuttle — 5 minutes"
+        ],
+        "idealStayLength": "1 to 2 nights"
+      },
+      {
+        "id": "yongding-tianmen-cableway",
+        "name": "Yongding Downtown & Tianmen Cableway",
+        "chineseName": "永定区 · 天门山索道周边",
+        "tagline": "Airport, HSR & Tianmen Hub",
+        "bestFor": "Late-night DYG arrivals, early morning bullet train departures, or travelers adding Tianmen Mountain’s Heaven’s Gate",
+        "metroLines": "15 Min to Zhangjiajie West HSR · 12 Min to DYG Airport",
+        "midRangeUsd": "$60 – $115",
+        "strengths": "Walkable to the lower station of the 7.5 km Tianmen Mountain Cableway; effortless transfers to both railway and airport terminals.",
+        "watchOut": "40 minutes from Zhangjiajie National Forest Park (Avatar Pillars)—staying here for multiple Forest Park days adds tiring round-trip commutes.",
+        "vibeSummary": "Zhangjiajie’s practical urban center along the Lishui River. Modern business hotels, bakeries, pharmacies, and the dramatic urban cableway station lifting passengers straight up toward Tianmen’s cliffside arch.",
+        "topWalkingAccess": [
+          "Tianmen Mountain Lower Cableway Station — 5 to 12 minutes on foot",
+          "72 Qilou illuminated stilt-house complex — 10 minutes by taxi",
+          "Lishui riverside walkway and local noodle shops — 5 minutes"
+        ],
+        "idealStayLength": "1 night (arrival or exit buffer)"
+      },
+      {
+        "id": "zimugang-middle-gate",
+        "name": "Zimugang & Mountain-Rim Boutiques",
+        "chineseName": "梓木岗门 · 山居精品民宿",
+        "tagline": "Architectural Countryside Stays",
+        "bestFor": "Couples and photographers seeking serene cliff-facing design lodges away from tour-group hotels",
+        "metroLines": "Zimugang Park Entrance (Direct Eco-Shuttle to Bailong)",
+        "midRangeUsd": "$120 – $230",
+        "strengths": "Sweeping morning valley fog views right from terraced rooms; quick private-car hops to the quieter Zimugang entrance.",
+        "watchOut": "Requires Didi or pre-arranged hotel shuttles for evening dining and station transfers.",
+        "vibeSummary": "Set along rural terraced hillsides bordering the park’s southern-east rim, independent Chinese architects have converted timber farmsteads into minimalist stone-and-glass retreats overlooking sandstone spires.",
+        "topWalkingAccess": [
+          "Private hillside valley trails and rice terraces — direct doorstep access",
+          "Zimugang Park Gate — 5 to 10 minutes by hotel shuttle",
+          "Wulingyuan Mark Gate — 12 to 18 minutes by car"
+        ],
+        "idealStayLength": "2 nights"
+      }
+    ],
+    "transferTable": {
+      "eyebrow": "Door-to-Door Transfer Audit",
+      "heading": "Airport, High-Speed Rail & Park Gate Transfer Times",
+      "intro": "Zhangjiajie has no urban subway; transfers rely on fixed-fare taxis, Didi rideshares, and dedicated park shuttle buses.",
+      "airportColumnLabel": "Hehua Airport (DYG)",
+      "hsrColumnLabel": "Zhangjiajie West HSR",
+      "landmarkColumnLabel": "Forest Park / Tianmen",
+      "rows": [
+        {
+          "district": "Wulingyuan East Gate",
+          "airportTime": "45–55 min taxi (~110–140 CNY)",
+          "hsrTime": "35–45 min taxi (~80–100 CNY) or 45 min direct shuttle (13 CNY)",
+          "landmarkTime": "5–10 min walk to Forest Park East Gate",
+          "transitTip": "Ask your East Gate hotel to arrange a fixed-price driver if arriving on a late evening flight."
+        },
+        {
+          "district": "Forest Park South Gate",
+          "airportTime": "40–50 min taxi (~100–130 CNY)",
+          "hsrTime": "35–45 min taxi (~85–110 CNY)",
+          "landmarkTime": "3–8 min walk to South Gate & Golden Whip Stream",
+          "transitTip": "Ideal if you plan to enter South Gate on Day 1 and exit East Gate (use luggage forwarding)."
+        },
+        {
+          "district": "Yongding / Tianmen",
+          "airportTime": "12–18 min taxi (~20–30 CNY)",
+          "hsrTime": "15–20 min taxi (~25–35 CNY)",
+          "landmarkTime": "5–10 min walk to Tianmen Cableway; 40 min to Forest Park",
+          "transitTip": "Use Tianmen Cableway’s official luggage storage if visiting Tianmen on your departure morning."
+        },
+        {
+          "district": "Zimugang Boutiques",
+          "airportTime": "45–55 min private car",
+          "hsrTime": "40–50 min private car",
+          "landmarkTime": "8–12 min hotel shuttle to Zimugang or East Gate",
+          "transitTip": "Most boutique lodges include one complimentary daily drop-off at the nearest park entrance."
+        }
+      ]
+    },
+    "bookingNotesIntro": "Mountain park stays operate differently from Beijing and Xi’an city hotels. Confirm these four operational points before finalizing your reservation.",
+    "bookingNotes": [
+      {
+        "title": "Match Your Hotel Gate to Your Timed Park Ticket",
+        "badge": "Timed Entry Rule",
+        "summary": "Zhangjiajie National Forest Park issues 4-day passes linked to a specific entry gate and morning time window on Day 1. Booking an East Gate hotel while holding a South Gate ticket creates an unnecessary 35-minute taxi detour.",
+        "actionTip": "Select East Gate (Wulingyuan Mark Gate) for both your hotel and your Day 1 entry slot."
+      },
+      {
+        "title": "Use Official Luggage Forwarding Between Wulingyuan and Downtown",
+        "badge": "Baggage Logistics",
+        "summary": "Local baggage courier desks connect Wulingyuan East Gate hotels directly with Zhangjiajie West HSR Station and Tianmen Cableway for roughly 25–40 CNY per suitcase.",
+        "actionTip": "Ship large suitcases to the station desk on your final morning so you can tour Tianmen Mountain hands-free before catching the afternoon train to Guilin."
+      },
+      {
+        "title": "Verify Foreign-Guest Registration & Heating/AC",
+        "badge": "Comfort Check",
+        "summary": "Subtropical mountain humidity in Hunan feels chilly in spring and autumn nights and damp in summer. Boutique hotels booked via Trip.com clearly show foreign-passport acceptance and verified room climate control.",
+        "actionTip": "Filter for properties rated 4.7+ with recent international reviews confirming passport check-in and reliable dehumidification."
+      },
+      {
+        "title": "Book Peak Spring & Autumn Rooms 4–6 Weeks Ahead",
+        "badge": "Peak Seasons",
+        "summary": "Small architectural lodges near Wulingyuan East Gate often hold only 15 to 30 rooms and sell out quickly during mid-April to May and mid-September to October.",
+        "actionTip": "Lock in a free-cancellation room as soon as your Xi’an–Zhangjiajie flight or train date is set."
+      }
+    ],
+    "affiliatePlacementId": "stay-zhangjiajie-trip",
+    "affiliateSectionEyebrow": "Foreign-Guest Verified Inventory",
+    "affiliateSectionHeading": "Compare Wulingyuan East Gate & Downtown Zhangjiajie Hotels",
+    "affiliateSectionIntro": "Browse vetted hotels with transparent foreign-passport registration and English cancellation terms right beside the East Gate and Tianmen Cableway.",
+    "faqEyebrow": "Zhangjiajie Lodging Q&A",
+    "faqHeading": "Frequently Asked Questions About Staying in Zhangjiajie",
+    "faqs": [
+      {
+        "question": "Should I stay in Wulingyuan or Zhangjiajie downtown for a 2-night trip?",
+        "answer": "Stay both nights in Wulingyuan near the East Gate (Mark Gate). It puts you within a 10-minute walk of the National Forest Park entrance for 07:30 entry to Bailong Elevator and Avatar Mountain, saving two 80-minute round-trip commutes."
+      },
+      {
+        "question": "Can I visit Tianmen Mountain without staying a night in downtown Zhangjiajie?",
+        "answer": "Yes. On Day 3 (your departure day to Guilin), check out of Wulingyuan at 08:00, ride 40 minutes downtown, store luggage at Tianmen Cableway or Zhangjiajie West Station, tour Tianmen Mountain in 4 hours, and board a late-afternoon bullet train."
+      },
+      {
+        "question": "Are boutique mountain hotels in Wulingyuan easy to reach without speaking Chinese?",
+        "answer": "Yes. Most well-reviewed East Gate properties add guests on WeChat ahead of arrival, share exact Didi pin coordinates in Chinese, and can book discounted park tickets or drivers via translated messaging."
+      },
+      {
+        "question": "How far is Wulingyuan East Gate from Zhangjiajie West High-Speed Rail Station?",
+        "answer": "Roughly 30 kilometers, taking 35 to 45 minutes by Didi or metered taxi (80–100 CNY) or about 45 minutes via the direct public shuttle bus outside the rail station exit."
+      },
+      {
+        "question": "Is staying inside the mountain park (Dingxiangrong village) recommended?",
+        "answer": "Generally no for first-time international visitors. Park-interior guesthouses require carrying bags up eco-shuttle transfers, have limited evening dining, and offer fewer English-ready services than Wulingyuan East Gate."
+      }
+    ],
+    "relatedEyebrow": "Continue Your Hunan Planning",
+    "relatedHeading": "Connect Your Basecamp with Forest Park Trails & Rail Legs",
+    "relatedLinks": [
+      {
+        "title": "Zhangjiajie Guide: Wulingyuan Gates, Lifts & Trails",
+        "category": "Landscape Landmark",
+        "description": "Map the East Gate → Bailong Elevator → Yuanjiajie → Tianzi Cableway circuit and Golden Whip Stream walk.",
+        "to": "/landmarks/zhangjiajie/",
+        "meta": "Hunan · Quartz Pillars"
+      },
+      {
+        "title": "Where to Stay in Guilin & Yangshuo",
+        "category": "Next Corridor Basecamp",
+        "description": "Compare Guilin riverside hotels against quiet Yulong River valley retreats and Xingping Ancient Town.",
+        "to": "/stays/guilin-yangshuo-where-to-stay/",
+        "meta": "Guangxi · Karst Basin"
+      },
+      {
+        "title": "China 2,100 km Rail Corridor Exhibit",
+        "category": "Interactive Exhibit",
+        "description": "Inspect the Xi’an → Zhangjiajie → Guilin mountain elevation profile and rail-versus-flight trade-offs.",
+        "to": "/exhibits/china-rail-corridor/",
+        "meta": "SVG Profile · 5 Hubs"
+      },
+      {
+        "title": "10-Day Classic China High-Speed Rail Itinerary",
+        "category": "Itinerary",
+        "description": "See how Days 6 and 7 in Zhangjiajie connect Xi’an’s Qin vaults cleanly into Guilin’s Li River.",
+        "to": "/itineraries/10-day-classic-china/",
+        "meta": "10 Days · 4 Regions"
+      }
+    ]
+  },
+  {
+    "slug": "guilin-yangshuo-where-to-stay",
+    "path": "/stays/guilin-yangshuo-where-to-stay/",
+    "city": "Guilin & Yangshuo",
+    "region": "Guilin & Yangshuo · Guangxi",
+    "breadcrumbLabel": "Where to Stay in Guilin & Yangshuo",
+    "eyebrow": "Neighborhood Stays · Guilin & Yangshuo · Guangxi",
+    "title": "Where to Stay in Guilin & Yangshuo: Yulong Valley vs Xingping",
+    "description": "Compare Guilin city center, Yangshuo West Street, Yulong River valley, and Xingping Ancient Town stays by Li River cruise pier, HSR station, and pace.",
+    "heroTitle": "Where to Stay in Guilin & Yangshuo: Yulong Valley vs Xingping",
+    "heroSummary": "The classic mistake in Guangxi is spending all three nights in urban Guilin or right on noisy Yangshuo West Street. Pairing one convenient night in central Guilin before the morning Zhujiang Pier boat with two quiet nights along the Yulong River valley or Xingping delivers the calm karst scenery travelers actually picture.",
+    "tripStackSummary": "Compare Yulong River Ten-Mile Gallery, Xingping Ancient Town, Guilin Two Rivers center, and Yangshuo West Street by cruise pier and Hong Kong rail access.",
+    "quickVerdicts": [
+      {
+        "label": "Best Overall Karst Stay",
+        "district": "Yulong River Valley",
+        "detail": "Quiet rice paddies, karst-facing terraces, and flat morning cycling just 15 min from Yangshuo."
+      },
+      {
+        "label": "Best for Rail & Photo Views",
+        "district": "Xingping Ancient Town",
+        "detail": "15 minutes from Yangshuo HSR Station and walkable to the 20-RMB Li River bend."
+      },
+      {
+        "label": "Best Pre-Cruise Night",
+        "district": "Guilin Two Rivers Center",
+        "detail": "Easy evening arrival from Zhangjiajie HSR and short morning shuttle to Zhujiang Pier."
+      },
+      {
+        "label": "Best Walkable Nightlife",
+        "district": "Yangshuo West Street Rim",
+        "detail": "Abundant cafes and bike rentals—choose side lanes 10 min east of the neon main strip."
+      }
+    ],
+    "comparisonIntro": "Compare the four Guangxi lodging zones below by proximity to Zhujiang Cruise Pier, Yangshuo High-Speed Rail Station (located in Xingping), and direct trains to Hong Kong West Kowloon.",
+    "neighborhoods": [
+      {
+        "id": "yulong-river-valley",
+        "name": "Yulong River Valley (Ten-Mile Gallery)",
+        "chineseName": "阳朔遇龙河 · 十里画廊",
+        "tagline": "Quiet Karst Boutique Valley",
+        "bestFor": "Design-conscious travelers, couples, and families seeking peaceful limestone peaks, bamboo rafting, and flat cycling lanes",
+        "metroLines": "15 Min to Yangshuo Pier · 55 Min to Yangshuo HSR Station",
+        "midRangeUsd": "$90 – $195",
+        "strengths": "Floor-to-ceiling karst views across rice paddies; silent nights far from West Street bar music; e-bikes and bicycles rent straight from hotel gates.",
+        "watchOut": "No direct train station inside the valley—allow 60 minutes by pre-booked car to reach Yangshuo HSR Station (Xingping).",
+        "vibeSummary": "Where Guangxi’s scenery feels genuinely unhurried. Architectural limestone-and-timber hotels sit beside emerald irrigation canals and stone arch bridges along the quiet tributary of the Li River.",
+        "topWalkingAccess": [
+          "Yulong River car-free cycling and walking towpath — direct doorstep access",
+          "Hand-poled bamboo raft piers (Chaoyang / Gongnong Bridge) — 5 to 15 minutes",
+          "Moon Hill & Ten-Mile Gallery valley loop — 15 minutes by e-scooter"
+        ],
+        "idealStayLength": "2 to 3 nights"
+      },
+      {
+        "id": "xingping-ancient-town",
+        "name": "Xingping Ancient Town & 20-RMB Bend",
+        "chineseName": "兴坪古镇",
+        "tagline": "Iconic River Bend & HSR Access",
+        "bestFor": "Short 2-night stays skipping the full Guilin cruise, dawn photographers, and fast Hong Kong rail departures",
+        "metroLines": "15 Min Direct Shuttle to Yangshuo HSR Station",
+        "midRangeUsd": "$65 – $135",
+        "strengths": "Closest base to Yangshuo High-Speed Rail Station (15 min) and the famous 20-yuan banknote shoreline lookout; quieter than central Yangshuo.",
+        "watchOut": "Smaller restaurant selection than Yangshuo town; cobblestone lanes require rolling suitcases a few minutes from drop-off points.",
+        "vibeSummary": "A Ming-era riverside market lane framed by five steep sugarloaf peaks where the Li River executes its cleanest S-bend. Dawn mist lifts off the water while fishermen pole narrow wooden skiffs past the gravel shoal.",
+        "topWalkingAccess": [
+          "20-RMB Yellow Cloth Shoal viewpoint — 15 minutes along the riverbank",
+          "Laozhai Hill summit trailhead — 10 minutes from Xingping pier",
+          "Yangshuo High-Speed Rail Station shuttle bus — 15 minutes"
+        ],
+        "idealStayLength": "1 to 2 nights"
+      },
+      {
+        "id": "guilin-two-rivers",
+        "name": "Guilin City Center (Two Rivers & Four Lakes)",
+        "chineseName": "桂林市区 · 两江四湖",
+        "tagline": "Pre-Cruise Transit Hub",
+        "bestFor": "Night 1 arrival after the afternoon bullet train from Zhangjiajie before boarding the 09:00 Li River 4-star cruise",
+        "metroLines": "15–25 Min to Guilin / Guilin North / Guilin West HSR",
+        "midRangeUsd": "$65 – $125",
+        "strengths": "Straightforward 35–40 minute morning taxi or hotel shuttle to Zhujiang Cruise Pier; lakeside evening strolls past Sun & Moon Pagodas.",
+        "watchOut": "Urban apartment blocks dominate the skyline—save your core karst nights for Yangshuo or Xingping downstream.",
+        "vibeSummary": "A tree-lined prefectural city ringed by canals and solitary limestone hillocks. Ideal as a comfortable one-night staging post for dinner and early pier check-in before sailing south.",
+        "topWalkingAccess": [
+          "Sun & Moon Twin Pagodas & Banyan Lake promenade — 5 to 12 minutes",
+          "Zhengyang Pedestrian Street & Guilin rice-noodle shops — 8 minutes",
+          "Elephant Trunk Hill riverside park — 10 to 15 minutes"
+        ],
+        "idealStayLength": "1 night (pre-cruise staging)"
+      },
+      {
+        "id": "yangshuo-west-street-rim",
+        "name": "Yangshuo Town (East of West Street)",
+        "chineseName": "阳朔县城 · 西街外围",
+        "tagline": "Walkable Cafes & Cruise Landing",
+        "bestFor": "Solo travelers who want easy walking access to western bakeries, beer-fish restaurants, and morning tour pickups without calling taxis",
+        "metroLines": "5 Min Walk from Li River Cruise Landing · 50 Min to Yangshuo HSR",
+        "midRangeUsd": "$55 – $110",
+        "strengths": "Disembark the 4-star Li River cruise practically beside your hotel; widest choice of budget-to-midrange stays and English-friendly cafes.",
+        "watchOut": "Core West Street stays loud with amplified bar music until midnight—strictly choose quiet lanes along Pantao Road or the riverfront north of the pier.",
+        "vibeSummary": "Energetic small-town hub wedged tight between vertical karst walls. Stay ten minutes outside the neon pedestrian strip to keep both walkability and quiet sleep.",
+        "topWalkingAccess": [
+          "Yangshuo Longtoushan Cruise Disembarkation Quay — 5 to 10 minutes",
+          "Li River riverside boardwalk — 5 minutes",
+          "E-scooter & bicycle rental hubs for Yulong Valley — 3 minutes"
+        ],
+        "idealStayLength": "1 to 2 nights"
+      }
+    ],
+    "transferTable": {
+      "eyebrow": "River, Rail & Airport Audit",
+      "heading": "Guilin Airport, High-Speed Rail & Cruise Pier Transfer Times",
+      "intro": "Remember that Yangshuo High-Speed Rail Station sits in Xingping—nearly an hour north of Yangshuo town—making station-to-hotel planning essential.",
+      "airportColumnLabel": "Liangjiang Airport (KWL)",
+      "hsrColumnLabel": "Guilin / Yangshuo HSR",
+      "landmarkColumnLabel": "Zhujiang Pier / Li River",
+      "rows": [
+        {
+          "district": "Yulong River Valley",
+          "airportTime": "75–90 min private car (~280–340 CNY)",
+          "hsrTime": "55–65 min car to Yangshuo HSR (~160–200 CNY)",
+          "landmarkTime": "15 min taxi from Yangshuo Cruise Pier",
+          "transitTip": "Let your Yulong boutique hotel book a vetted station driver so you reach the Hong Kong G-train stress-free."
+        },
+        {
+          "district": "Xingping Ancient Town",
+          "airportTime": "80–95 min private car",
+          "hsrTime": "15 min shuttle bus (5 CNY) or taxi (25 CNY) to Yangshuo HSR",
+          "landmarkTime": "Walkable to 20-RMB bend & Xingping bamboo piers",
+          "transitTip": "Best choice if catching an early morning bullet train to Hong Kong West Kowloon or Guangzhou South."
+        },
+        {
+          "district": "Guilin Two Rivers",
+          "airportTime": "40–50 min taxi (~90–120 CNY)",
+          "hsrTime": "15–25 min taxi to Guilin North or Guilin West HSR",
+          "landmarkTime": "35–45 min taxi to Zhujiang Cruise Pier (09:00 boat)",
+          "transitTip": "Take your large suitcases directly onto the 4-star cruise boat so you arrive downstream in Yangshuo with luggage intact."
+        },
+        {
+          "district": "Yangshuo Town Rim",
+          "airportTime": "75–85 min direct airport bus or private car",
+          "hsrTime": "50 min shuttle bus (20 CNY) to Yangshuo HSR",
+          "landmarkTime": "5–10 min walk from cruise arrival quay",
+          "transitTip": "Check exact street noise reviews; avoid rooms directly facing West Street’s bar corridor."
+        }
+      ]
+    },
+    "bookingNotesIntro": "Guangxi combines river logistics with multi-station rail departures. Keep these four practical details in mind when booking.",
+    "bookingNotes": [
+      {
+        "title": "Do Not Confuse Yangshuo Town with Yangshuo HSR Station",
+        "badge": "Station Trap",
+        "summary": "Yangshuo High-Speed Rail Station is physically located near Xingping—50 to 65 minutes from Yangshuo town and Yulong River hotels. Underestimating this transfer causes missed Hong Kong and Guangzhou trains.",
+        "actionTip": "Depart Yulong Valley hotels at least 2 hours before your scheduled Yangshuo HSR train departure."
+      },
+      {
+        "title": "Carry Suitcases Directly Aboard the 4-Star Li River Cruise",
+        "badge": "Seamless Transfer",
+        "summary": "Official 4-star sightseeing boats departing Zhujiang Pier include dedicated lower-deck luggage storage racks, allowing you to check out of Guilin in the morning and disembark directly in Yangshuo with your bags.",
+        "actionTip": "Book a 4-star boat ticket 3–5 days ahead with your physical passport number."
+      },
+      {
+        "title": "Confirm 240-Hour Permitted Stay Zone Coverage",
+        "badge": "Visa Transit Note",
+        "summary": "Guilin (including Yangshuo and Xingping under Guilin prefecture) is explicitly included among Guangxi’s 12 permitted cities for China’s 240-hour visa-free transit policy.",
+        "actionTip": "Always keep hotel booking confirmations printed or offline for border inspection when exiting via Hong Kong West Kowloon."
+      },
+      {
+        "title": "Ask for Upper-Floor Karst-View Rooms in Yulong Valley",
+        "badge": "Room Selection",
+        "summary": "Lower ground-floor rooms near riverside rice paddies can feel humid after summer rain and have partial tree cover, whereas 3rd- to 5th-floor balcony rooms open unobstructed limestone horizons.",
+        "actionTip": "Spend the modest $15–$25 nightly differential for an upper-floor mountain-view terrace."
+      }
+    ],
+    "affiliatePlacementId": "stay-guilin-trip",
+    "affiliateSectionEyebrow": "Foreign-Guest Verified Inventory",
+    "affiliateSectionHeading": "Compare Guilin Riverside & Yangshuo Yulong Valley Hotels",
+    "affiliateSectionIntro": "Filter foreign-passport-verified karst retreats in Yulong Valley, Xingping riverfront inns, and central Guilin pre-cruise hotels with free cancellation.",
+    "faqEyebrow": "Guilin & Yangshuo Lodging Q&A",
+    "faqHeading": "Frequently Asked Questions About Staying in Guilin & Yangshuo",
+    "faqs": [
+      {
+        "question": "How should I split 3 nights between Guilin and Yangshuo?",
+        "answer": "Spend Night 1 in central Guilin (Two Rivers area) so you can easily reach Zhujiang Pier for the 09:00 4-star Li River cruise, then spend Nights 2 and 3 in the quiet Yulong River valley or Xingping."
+      },
+      {
+        "question": "Is Yulong River valley too far from restaurants in the evening?",
+        "answer": "Not at all. Most Yulong Valley boutique hotels operate refined in-house kitchens, and a 10- to 15-minute Didi ride (about 20 CNY) connects you cleanly to Yangshuo town cafes whenever you want variety."
+      },
+      {
+        "question": "Should I stay in Xingping or Yangshuo if I am taking the train to Hong Kong?",
+        "answer": "Both work smoothly. Xingping puts you just 15 minutes from Yangshuo HSR Station for relaxed morning departures, while Yulong Valley offers wider cycling routes and takes 60 minutes by car to the same station."
+      },
+      {
+        "question": "Which Guilin train station serves the direct bullet train to Hong Kong West Kowloon?",
+        "answer": "Direct cross-border G-series trains typically stop at Guilin West (桂林西) and/or Yangshuo Station (阳朔站 in Xingping). Always check the exact Chinese station name printed on your 12306 or Trip.com e-ticket."
+      },
+      {
+        "question": "Can foreign visitors rent e-scooters near Yulong River valley hotels?",
+        "answer": "Yes. Small low-speed electric bicycles (requiring no Chinese driver’s license) are rented right outside Yulong Valley and Yangshuo hotels for 40–60 CNY per day and cover the entire Ten-Mile Gallery loop comfortably."
+      }
+    ],
+    "relatedEyebrow": "Continue Your Guangxi Planning",
+    "relatedHeading": "Connect Your Karst Stay with River Cruises & Onward Exits",
+    "relatedLinks": [
+      {
+        "title": "Li River Guide: Guilin to Yangshuo Cruise & Karst",
+        "category": "Landscape Landmark",
+        "description": "Compare 4-star Zhujiang Pier boats against the Xingping rail shortcut and golden-hour 20-RMB viewpoints.",
+        "to": "/landmarks/li-river/",
+        "meta": "Guangxi · 83 km Karst"
+      },
+      {
+        "title": "China 2,100 km Rail Corridor Exhibit",
+        "category": "Interactive Exhibit",
+        "description": "Trace the Guilin/Yangshuo → Hong Kong West Kowloon cross-border bullet train exit leg.",
+        "to": "/exhibits/china-rail-corridor/",
+        "meta": "SVG Profile · HK Exit"
+      },
+      {
+        "title": "240-Hour Visa-Free Transit Calculator",
+        "category": "Entry Compliance Tool",
+        "description": "Confirm that your Beijing arrival and Hong Kong West Kowloon exit fit inside the 240-hour deadline.",
+        "to": "/tools/240-hour-visa-free-checker/",
+        "meta": "57 Countries · 65 Ports"
+      },
+      {
+        "title": "Where to Stay in Zhangjiajie",
+        "category": "Previous Corridor Basecamp",
+        "description": "Compare Wulingyuan East Gate against Yongding downtown before riding south into Guangxi.",
+        "to": "/stays/zhangjiajie-where-to-stay/",
+        "meta": "Hunan · Basecamp"
+      }
+    ]
+  },
+  {
+    "slug": "shanghai-where-to-stay",
+    "path": "/stays/shanghai-where-to-stay/",
+    "city": "Shanghai",
+    "region": "Shanghai Municipality · East China",
+    "breadcrumbLabel": "Where to Stay in Shanghai",
+    "eyebrow": "Neighborhood Stays · Shanghai · East China",
+    "title": "Where to Stay in Shanghai: French Concession vs Bund & Jing’an",
+    "description": "Compare Former French Concession, Jing’an, The Bund, and Lujiazui stays in Shanghai by PVG Maglev, Hongqiao HSR station access, metro lines, and pace.",
+    "heroTitle": "Where to Stay in Shanghai: French Concession vs Bund & Jing’an",
+    "heroSummary": "Shanghai’s metro network spans over 800 kilometers, yet staying on the wrong side of the Huangpu River still turns casual coffee mornings into 40-minute commutes. Compare the tree-lined Former French Concession, Metro Line 2’s Jing’an spine, historic Bund hotels, and Lujiazui towers before booking.",
+    "tripStackSummary": "Compare Former French Concession, Jing'an Temple, The Bund/People's Square, and Lujiazui by PVG Maglev, Hongqiao HSR, and walkability.",
+    "quickVerdicts": [
+      {
+        "label": "Best for Atmosphere",
+        "district": "Former French Concession",
+        "detail": "Plane-tree boulevards, Art Deco lane houses, independent coffee roasters, and calm evenings."
+      },
+      {
+        "label": "Best Transit Spine",
+        "district": "Jing’an Temple (Line 2)",
+        "detail": "Single-seat Metro Line 2 ride to both Hongqiao HSR/Airport and Pudong Airport (PVG)."
+      },
+      {
+        "label": "Best First-Timer Views",
+        "district": "The Bund & East Nanjing",
+        "detail": "Walkable to heritage riverfront architecture, Yu Garden, and Line 2/10 interchanges."
+      },
+      {
+        "label": "Best Skyline Luxury",
+        "district": "Lujiazui (Pudong)",
+        "detail": "High-floor glass towers facing the historic Bund; 10 minutes to Longyang Road Maglev."
+      }
+    ],
+    "comparisonIntro": "Each Shanghai district below is evaluated on direct Metro Line 2 and Line 10 rail connectivity, walking appeal, and foreign-guest hotel reliability.",
+    "neighborhoods": [
+      {
+        "id": "former-french-concession",
+        "name": "Former French Concession (Xuhui & Huangpu)",
+        "chineseName": "原法租界 · 安福路 / 淮海中路",
+        "tagline": "Plane Trees, Cafes & Lane Houses",
+        "bestFor": "Design travelers, walkers, and food-focused visitors wanting Shanghai’s finest neighborhood streetscape",
+        "metroLines": "Lines 1, 7, 10 & 12 (Changshu Rd / South Shaanxi Rd / Middle Huaihai Rd)",
+        "midRangeUsd": "$135 – $240",
+        "strengths": "Unmatched tree-lined walking streets (Anfu Rd, Wukang Rd, Fuxing Rd), restored 1930s Art Deco architecture, and effortless Line 10 direct rides to Hongqiao HSR.",
+        "watchOut": "Boutique heritage lane hotels often have compact rooms and fill up quickly on spring and autumn weekends.",
+        "vibeSummary": "Where Shanghai slows down to human scale. Sycamore-shaded sidewalks link historic garden villas, quiet bookstores, bakeries, and refined Shanghainese dining rooms—just three metro stops west of The Bund.",
+        "topWalkingAccess": [
+          "Wukang Mansion & Anfu Road café district — 5 to 12 minutes on foot",
+          "Fuxing Park & Sinan Mansions historic blocks — 10 minutes",
+          "Metro Line 10 direct train to Hongqiao Railway Station — 30 minutes"
+        ],
+        "idealStayLength": "2 to 4 nights"
+      },
+      {
+        "id": "jingan-temple",
+        "name": "Jing’an Temple & West Nanjing Road",
+        "chineseName": "静安寺 · 南京西路",
+        "tagline": "Zero-Transfer Metro Line 2 Hub",
+        "bestFor": "Rail travelers arriving at Shanghai Hongqiao and flying out of Pudong (PVG) who want polished international 4–5 star hotels",
+        "metroLines": "Lines 2, 7 & 14 (Jing’an Temple / West Nanjing Rd)",
+        "midRangeUsd": "$125 – $220",
+        "strengths": "Metro Line 2 links Hongqiao HSR (25 min) and PVG Airport / Maglev directly without a single transfer; borders the northern edge of the French Concession.",
+        "watchOut": "Main avenues feel sleek and corporate compared with the intimate backstreets ten minutes south.",
+        "vibeSummary": "Shanghai’s cleanest urban hinge: gilded temple roofs framed by modernist towers, with tree-lined Julu Road and Yanping Road dining lanes tucked immediately behind the main boulevard.",
+        "topWalkingAccess": [
+          "Jing’an Temple & Jing’an Park — 3 to 8 minutes",
+          "Julu Road & Fumin Road evening bistros — 8 to 12 minutes",
+          "Zhangyuan historic Shikumen courtyard quarter — 12 minutes"
+        ],
+        "idealStayLength": "2 to 3 nights"
+      },
+      {
+        "id": "the-bund-huangpu",
+        "name": "The Bund & Rockbund (Huangpu)",
+        "chineseName": "外滩 · 洛克外滩源",
+        "tagline": "Historic Waterfront & Classic Skyline",
+        "bestFor": "First-time visitors on a 2-night express stop prioritizing sunrise Bund walks, Yu Garden, and Pudong skyline views",
+        "metroLines": "Lines 2 & 10 (East Nanjing Rd / Yuyuan Garden)",
+        "midRangeUsd": "$145 – $280",
+        "strengths": "Step onto the neoclassical waterfront promenade before 07:30 ahead of evening crowds; Rockbund galleries and Suzhou Creek bridges sit right beside you.",
+        "watchOut": "East Nanjing Road pedestrian mall gets intensely crowded after 17:00—choose properties slightly north near Rockbund or along Suzhou Creek.",
+        "vibeSummary": "Monumental 1920s granite banking halls facing Pudong’s futuristic skyline across the Huangpu River. Quiet in early morning light and electric after dusk.",
+        "topWalkingAccess": [
+          "The Bund riverfront promenade — 2 to 6 minutes",
+          "Rockbund Art Museum & Waibaidu Bridge — 5 minutes",
+          "Yu Garden & Old City Bazaar — 15 minutes south"
+        ],
+        "idealStayLength": "2 nights"
+      },
+      {
+        "id": "lujiazui-pudong",
+        "name": "Lujiazui Financial District (Pudong)",
+        "chineseName": "浦东陆家嘴",
+        "tagline": "High-Altitude Skyline Towers",
+        "bestFor": "Luxury tower enthusiasts and early-morning Pudong International Airport (PVG) departures",
+        "metroLines": "Lines 2 & 14 (Lujiazui) · 15 Min to Maglev",
+        "midRangeUsd": "$165 – $320",
+        "strengths": "Dramatic 60th-floor hotel views across the river; quickest taxi or Maglev connection to PVG Airport.",
+        "watchOut": "Wide multi-lane boulevards and elevated walkways feel sterile for casual evening strolling; requires crossing back under the river to Puxi for neighborhood dining.",
+        "vibeSummary": "China’s signature vertical skyline cluster—Shanghai Tower, Jin Mao, and SWFC—best suited to one splurge night before an early PVG flight rather than a walking-focused city stay.",
+        "topWalkingAccess": [
+          "Pudong Riverside Promenade facing The Bund — 5 to 10 minutes",
+          "Shanghai Tower 118th-floor observation deck — 5 minutes",
+          "Museum of Art Pudong (MAP) — 8 minutes"
+        ],
+        "idealStayLength": "1 to 2 nights"
+      }
+    ],
+    "transferTable": {
+      "eyebrow": "Airport, Maglev & HSR Audit",
+      "heading": "Pudong Airport (PVG), Hongqiao HSR & Sightseeing Transfer Times",
+      "intro": "Shanghai’s two primary gateways sit at opposite edges of the city: Pudong (PVG) to the far east and Hongqiao (SHA + Hongqiao HSR Station) to the west.",
+      "airportColumnLabel": "Pudong Airport (PVG)",
+      "hsrColumnLabel": "Shanghai Hongqiao HSR",
+      "landmarkColumnLabel": "The Bund / French Concession",
+      "rows": [
+        {
+          "district": "Former French Concession",
+          "airportTime": "50–65 min taxi (~190 CNY) or 55 min Maglev + Line 2/10",
+          "hsrTime": "25–30 min direct on Metro Line 10 (no transfer)",
+          "landmarkTime": "Walkable neighborhood; 12 min metro to The Bund",
+          "transitTip": "Use Metro Line 10 straight from Hongqiao HSR to South Shaanxi Rd or Shanghai Library to bypass elevated highway rush hour."
+        },
+        {
+          "district": "Jing’an Temple",
+          "airportTime": "45–60 min taxi or 45 min Maglev + Line 2",
+          "hsrTime": "25 min direct on Metro Line 2 (single seat)",
+          "landmarkTime": "10 min walk to French Concession; 10 min metro to Bund",
+          "transitTip": "Metro Line 2 runs straight from Hongqiao HSR through Jing'an and East Nanjing Rd all the way to PVG."
+        },
+        {
+          "district": "The Bund / Rockbund",
+          "airportTime": "45–55 min taxi or 40 min Maglev + Line 2",
+          "hsrTime": "30–35 min direct on Metro Line 2 or Line 10",
+          "landmarkTime": "2–6 min walk to The Bund; 15 min to French Concession",
+          "transitTip": "East Nanjing Rd Station (Lines 2 & 10) connects directly to both Hongqiao HSR and Longyang Rd Maglev."
+        },
+        {
+          "district": "Lujiazui (Pudong)",
+          "airportTime": "35–45 min taxi (~150 CNY) or 30 min Maglev + Line 2",
+          "hsrTime": "38 min direct on Metro Line 2",
+          "landmarkTime": "1 stop under the river on Line 2 to The Bund",
+          "transitTip": "Optimal final night if boarding a morning international departure out of Pudong (PVG)."
+        }
+      ]
+    },
+    "bookingNotesIntro": "Shanghai is mainland China’s easiest city for English-speaking visitors, yet choosing the right rail line and hotel wing still saves hours.",
+    "bookingNotes": [
+      {
+        "title": "Prioritize Proximity to Metro Line 2 or Line 10",
+        "badge": "Transit Rule",
+        "summary": "Line 2 connects Hongqiao HSR, Jing’an, People’s Square, The Bund, Lujiazui, and Pudong Airport/Maglev; Line 10 runs directly through the Former French Concession, Xintiandi, and Yu Garden to Hongqiao HSR.",
+        "actionTip": "Stay within a 6-minute walk of a Line 2 or Line 10 station for effortless suitcase logistics."
+      },
+      {
+        "title": "Distinguish Shanghai Hongqiao Station from Shanghai Station",
+        "badge": "Station Check",
+        "summary": "Nearly all 350 km/h Fuxing bullet trains from Beijing South and Xi’an North terminate at Shanghai Hongqiao (上海虹桥站), not the older downtown Shanghai Railway Station (上海站).",
+        "actionTip": "Verify the exact Chinese station name on your 12306/Trip.com ticket before setting your hotel transfer."
+      },
+      {
+        "title": "Tap Foreign Visa/Mastercard or Alipay Directly at Subway Gates",
+        "badge": "Easy Entry",
+        "summary": "Shanghai Metro supports both Alipay Transport QR codes and contactless bank-card tap-in on many urban lines, with full English station signage throughout.",
+        "actionTip": "Activate Shanghai Metro inside Alipay’s Transport tab once so bus, ferry, and subway rides work seamlessly."
+      },
+      {
+        "title": "Use the 430 km/h Maglev Only When Traveling Light",
+        "badge": "PVG Airport Tip",
+        "summary": "The Pudong Maglev covers 30 km to Longyang Road in 8 minutes (50 CNY, 40 CNY with flight boarding pass), where you transfer onto Metro Line 2 or a short taxi.",
+        "actionTip": "With two or more travelers and large suitcases, a direct fixed-meter taxi or Didi from PVG is often simpler and similarly priced."
+      }
+    ],
+    "affiliatePlacementId": "stay-shanghai-trip",
+    "affiliateSectionEyebrow": "Foreign-Guest Verified Inventory",
+    "affiliateSectionHeading": "Compare Vetted Former French Concession, Jing’an & Bund Hotels",
+    "affiliateSectionIntro": "Filter foreign-passport-verified Shanghai hotels near Metro Line 2 and Line 10 with transparent cancellation policies and English desk support.",
+    "faqEyebrow": "Shanghai Lodging Q&A",
+    "faqHeading": "Frequently Asked Questions About Staying in Shanghai",
+    "faqs": [
+      {
+        "question": "Should first-time visitors stay in Puxi (French Concession/Bund) or Pudong (Lujiazui)?",
+        "answer": "Stay in Puxi—specifically the Former French Concession, Jing’an, or Rockbund near The Bund. Puxi holds Shanghai’s walkable historic architecture, independent restaurants, and cafes, while Lujiazui in Pudong is better visited for sunset views or saved for a single night before an early PVG flight."
+      },
+      {
+        "question": "Which Shanghai neighborhood is easiest for catching bullet trains to Beijing, Suzhou, or Xi’an?",
+        "answer": "Jing’an Temple (Metro Line 2) and the Former French Concession (Metro Line 10) both offer direct 25- to 30-minute single-seat subway rides straight into Shanghai Hongqiao Railway Station without traffic delays."
+      },
+      {
+        "question": "Is Shanghai eligible for China’s 240-hour visa-free transit policy?",
+        "answer": "Yes. Both Shanghai Pudong International Airport (PVG) and Shanghai Hongqiao International Airport (SHA), plus Shanghai’s international cruise ports, are approved 240-hour transit entry and exit ports with cross-province access across Beijing, Shaanxi, Jiangsu, Zhejiang, and 20 other regions."
+      },
+      {
+        "question": "How many nights should I spend in Shanghai on a 7-day China trip?",
+        "answer": "Two to three nights is ideal on a 7-day Beijing–Xi’an–Shanghai route—enough for early-morning Bund walks, Former French Concession architecture, a museum afternoon at West Bund, and an optional 25-minute bullet-train day trip to Suzhou’s classical gardens."
+      },
+      {
+        "question": "Do Shanghai boutique hotels in the Former French Concession accept foreign passports?",
+        "answer": "Nearly all 3- to 5-star properties and major design hotels in central Shanghai register foreign passports smoothly. Always book via Trip.com or major international chains where foreign-guest acceptance is pre-verified."
+      }
+    ],
+    "relatedEyebrow": "Continue Your East China Planning",
+    "relatedHeading": "Connect Shanghai with High-Speed Rail & Express Routes",
+    "relatedLinks": [
+      {
+        "title": "7-Day Beijing, Xi’an & Shanghai Express Route",
+        "category": "Express Itinerary",
+        "description": "Link Beijing’s imperial axis, Xi’an’s Qin vaults, and Shanghai’s waterfront by 350 km/h Fuxing bullet train.",
+        "to": "/itineraries/7-day-beijing-xian-shanghai/",
+        "meta": "7 Days · 3 Hubs"
+      },
+      {
+        "title": "China High-Speed Rail Field Guide",
+        "category": "Transport Manual",
+        "description": "Master 15-day 12306 ticket releases, Hongqiao station boarding gates, and seat classes.",
+        "to": "/guides/china-high-speed-rail/",
+        "meta": "Rail · 350 km/h"
+      },
+      {
+        "title": "Where to Stay in Beijing",
+        "category": "Northern Basecamp",
+        "description": "Compare Dongcheng hutongs, Wangfujing, and Qianmen at the northern end of the rail express.",
+        "to": "/stays/beijing-where-to-stay/",
+        "meta": "Beijing · 4 Districts"
+      },
+      {
+        "title": "240-Hour Visa-Free Transit Calculator",
+        "category": "Entry Compliance Tool",
+        "description": "Check your Beijing PEK arrival and Shanghai PVG onward third-country departure window.",
+        "to": "/tools/240-hour-visa-free-checker/",
+        "meta": "57 Countries · 65 Ports"
       }
     ]
   }

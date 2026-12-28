@@ -865,11 +865,11 @@
         "meta": "Rail · Booking"
       },
       {
-        "title": "Forbidden City 3D Diorama & Visiting Guide",
-        "category": "3D Landmark",
+        "title": "Forbidden City Central Axis & Visiting Guide",
+        "category": "Architectural Landmark",
         "description": "Plan your Beijing central-axis route using metro QR codes and pre-booked passport museum entry.",
         "to": "/landmarks/forbidden-city/",
-        "meta": "Beijing · 3D Model"
+        "meta": "Beijing · Imperial Axis"
       },
       {
         "title": "240-Hour Visa-Free Transit Calculator",
@@ -877,6 +877,571 @@
         "description": "Verify your exact 10-day arrival-to-departure window across 57 passports and 65 entry ports.",
         "to": "/tools/240-hour-visa-free-checker/",
         "meta": "Visa Tool · 240h"
+      }
+    ]
+  },
+  {
+    "slug": "best-time-to-visit-china",
+    "path": "/guides/best-time-to-visit-china/",
+    "region": "Beijing · Xi'an · Zhangjiajie · Guilin · Shanghai",
+    "articleSection": "Seasonal Planning",
+    "datePublished": "2026-12-28",
+    "dateModified": "2026-12-28",
+    "readTimeLabel": "9 min read",
+    "breadcrumbLabel": "Best Time to Visit China",
+    "eyebrow": "Field Guide · Climate, Visibility & Public Holidays",
+    "title": "Best Time to Visit China: Monthly Weather & Holiday Calendar",
+    "description": "Plan the best months to visit Beijing, Xi’an, Zhangjiajie, Guilin, and Shanghai with regional climate tables, rain windows, and Golden Week crowd dates.",
+    "heroTitle": "Best Time to Visit China: Regional Weather, Sightlines & Holiday Crowds",
+    "heroSummary": "China spans five climatic zones across fifteen degrees of latitude, meaning a clear crisp afternoon in Beijing can coincide with monsoon downpours in Guilin. Aligning your trip with spring and autumn shoulder windows—while avoiding two national holiday surges—makes more difference than hotel budgets.",
+    "tripStackSummary": "Compare quarterly weather across Beijing, Xi'an, Zhangjiajie, Guilin, and Shanghai plus exact Golden Week and Spring Festival blackout dates.",
+    "metrics": [
+      {
+        "label": "Peak Sweet Spots",
+        "value": "Apr–May & Sep–Nov",
+        "note": "Balanced temperatures across north, central mountains, and southern karst"
+      },
+      {
+        "label": "Strict Avoid Dates",
+        "value": "Oct 1–7 & May 1–5",
+        "note": "National Day Golden Week & Labor Day hit maximum rail and park capacity"
+      },
+      {
+        "label": "Southern Rain Peak",
+        "value": "May–June (Plum Rain)",
+        "note": "Lush Li River mist, though heavy showers can temporarily suspend bamboo rafts"
+      },
+      {
+        "label": "Quietest Museums",
+        "value": "Nov–Early Mar",
+        "note": "Cold dry northern air with clear light and easy Forbidden City tickets (excl. CNY)"
+      }
+    ],
+    "primaryTable": {
+      "id": "seasonal-regional-matrix",
+      "eyebrow": "Regional Climate Matrix",
+      "heading": "Season-by-Season Conditions Across Five Major Hubs",
+      "intro": "Compare typical daytime temperatures, precipitation patterns, and sightseeing visibility across China’s primary international rail routes.",
+      "headers": [
+        "Season Window",
+        "Beijing & Xi'an",
+        "Zhangjiajie (Hunan)",
+        "Guilin & Yangshuo",
+        "Shanghai & Jiangnan"
+      ],
+      "rows": [
+        {
+          "label": "Spring (Mid-Apr – May)",
+          "badge": "Top Pick",
+          "cells": [
+            "18–26°C · Mild dry air, blooming park courtyards; occasional breezy dust days in early April.",
+            "16–24°C · Green sandstone valleys, crisp morning clouds lifting cleanly by 09:00.",
+            "20–27°C · High river levels ideal for 4-star Li River cruises; intermittent warm showers.",
+            "17–25°C · Pleasant riverside walks and Suzhou garden foliage before June humidity arrives."
+          ]
+        },
+        {
+          "label": "Summer (Jun – Aug)",
+          "badge": "Hot & Busy",
+          "cells": [
+            "28–36°C · Intense midday sun inside stone courtyards; start visits right at 08:30.",
+            "24–33°C · High mountain shade offers relief; afternoon thunderstorms create sea-of-clouds views.",
+            "27–35°C · Heavy June rain tapers in July–August; humid evenings with vivid sunset clouds.",
+            "28–37°C · June 'Meiyu' plum rain followed by muggy summer heat and domestic school crowds."
+          ]
+        },
+        {
+          "label": "Autumn (Mid-Sep – Early Nov)",
+          "badge": "Best Overall",
+          "cells": [
+            "14–24°C · Golden ginkgo avenues, clear blue northern skies, prime Great Wall visibility.",
+            "15–23°C · Highest clear-sky ratio on Yuanjiajie and Tianzi summits all year.",
+            "20–28°C · Dry calm water producing mirror-like karst reflections along Xingping.",
+            "18–26°C · Crisp low-humidity weather; prime hairy-crab and osmanthus season in October."
+          ]
+        },
+        {
+          "label": "Winter (Mid-Nov – Early Mar)",
+          "badge": "Low Crowd",
+          "cells": [
+            "-4 to 8°C · Dry crisp air, occasional snow dusting red palace roofs; indoor heating everywhere.",
+            "2–11°C · Frost-dusted sandstone spires; icy cliff trails may close briefly after freezing rain.",
+            "8–16°C · Cool mist, low river levels (shorter cruise stretches possible), calm Yulong valley.",
+            "4–12°C · Damp chill outdoors; quiet galleries, easy last-minute bullet train tickets."
+          ]
+        }
+      ],
+      "footnote": "For an interactive month-by-month visual comparison across all 12 months, open our China 12-Month Climate & Holiday Crowd Planner Exhibit."
+    },
+    "secondaryTable": {
+      "id": "chinese-public-holidays",
+      "eyebrow": "National Crowd Calendar",
+      "heading": "Chinese Public Holidays & High-Congestion Windows to Plan Around",
+      "intro": "China’s domestic holiday calendar drives dramatic spikes in high-speed rail demand and museum ticket sellouts. Plan international itineraries cleanly outside these dates whenever possible.",
+      "headers": [
+        "Holiday Window",
+        "Typical Timing",
+        "Rail & Hotel Impact",
+        "Practical Field Strategy"
+      ],
+      "rows": [
+        {
+          "label": "Spring Festival (Lunar New Year)",
+          "badge": "Chunyun Peak",
+          "cells": [
+            "Late January – Mid-February (7–8 days; 40-day Chunyun migration)",
+            "Severely constrained intercity rail tickets; major hotels open, some small eateries close for Days 1–3.",
+            "Stay fixed in one hub like Beijing or Shanghai rather than chaining multi-city rail transfers."
+          ]
+        },
+        {
+          "label": "Qingming Festival",
+          "badge": "3-Day Surge",
+          "cells": [
+            "Early April (Apr 4–6)",
+            "Short weekend spikes in scenic parks near Beijing, Xi'an, and Hangzhou.",
+            "Book museum tickets right at the 7-day release mark; schedule city walks on the main Saturday."
+          ]
+        },
+        {
+          "label": "Labor Day Holiday",
+          "badge": "Avoid",
+          "cells": [
+            "May 1–5 (5 consecutive days)",
+            "Extreme crowding across Great Wall, Terracotta Army, Zhangjiajie lifts, and West Lake.",
+            "Finish travel by April 29 or start May 6—prices and queues drop sharply overnight."
+          ]
+        },
+        {
+          "label": "Summer School Vacation",
+          "badge": "Steady High",
+          "cells": [
+            "July 5 – August 25",
+            "Family tour groups pack Beijing museums and Xi'an vaults daily; 15-day rail booking mandatory.",
+            "Book Forbidden City tickets at exactly 20:00 CST 7 days out and enter landmarks at 08:30 sharp."
+          ]
+        },
+        {
+          "label": "National Day Golden Week",
+          "badge": "Strict Avoid",
+          "cells": [
+            "October 1–7 (7 consecutive days)",
+            "Highest annual visitor volume nationwide; rail seats sell out in seconds and hotel rates double.",
+            "Shift autumn trips to September 12–28 or October 10–November 5 for effortless conditions."
+          ]
+        }
+      ],
+      "footnote": "Exact annual holiday bridge days (tiaoxiu) are published each November by China’s State Council General Office."
+    },
+    "walkthroughEyebrow": "4-Step Timing Protocol",
+    "walkthroughHeading": "How to Lock In Your Ideal China Travel Window",
+    "walkthroughIntro": "Use this four-step check before booking long-haul flights so weather, national holidays, and ticket lead windows align cleanly.",
+    "walkthroughSteps": [
+      {
+        "stepNumber": "01",
+        "title": "Eliminate the Two Major Blackout Weeks First",
+        "timingTag": "3–6 Months Out",
+        "description": "Cross off October 1–7 (National Day Golden Week) and May 1–5 (Labor Day) on your calendar immediately. Even seasoned China travelers avoid intercity rail and mountain cableways during these twelve days.",
+        "checkpoint": "Confirm your arrival and departure sit cleanly outside Oct 1–7, May 1–5, and the 10-day core of Lunar New Year."
+      },
+      {
+        "stepNumber": "02",
+        "title": "Match North-to-South Direction to Temperature Shift",
+        "timingTag": "Route Design",
+        "description": "In April or late October, northern China warms up later and cools down earlier than Guangxi. Starting in Beijing in early October and moving south to Guilin follows mild temperatures all the way down.",
+        "checkpoint": "Pair Beijing/Xi'an with mild shoulder weeks (14–25°C) while keeping mountain parks out of peak June monsoon."
+      },
+      {
+        "stepNumber": "03",
+        "title": "Check Monday Museum Closures Across Your Day Grid",
+        "timingTag": "Day-by-Day Map",
+        "description": "Most major Chinese national museums—including Beijing’s Forbidden City, National Museum, and Shaanxi History Museum—close strictly on Mondays except national holidays.",
+        "checkpoint": "Never schedule Forbidden City or major municipal museum days on a Monday; use Monday for Great Wall or rail legs."
+      },
+      {
+        "stepNumber": "04",
+        "title": "Set Calendar Alerts for 15-Day Rail & 7-Day Museum Windows",
+        "timingTag": "Pre-Departure",
+        "description": "During peak April–May and September–October shoulder seasons, prime morning G-series trains and Forbidden City slots sell out quickly even on non-holiday weekdays.",
+        "checkpoint": "Add exact CST alerts 15 days out for China Railway tickets and 7 days out (20:00 CST) for Palace Museum slots."
+      }
+    ],
+    "fieldTipsEyebrow": "Micro-Climate Notes",
+    "fieldTipsHeading": "Packing & Field Tactics by Region",
+    "fieldTips": [
+      {
+        "title": "Layer for 15°C Elevation Swings in Zhangjiajie",
+        "detail": "Yuanjiajie and Tianzi plateaus sit above 1,000 meters—typically 6–8°C cooler and breezier than Wulingyuan valley town. Pack a compact windproof shell even in May or September."
+      },
+      {
+        "title": "Embrace Soft Morning Rain in Guilin & Yangshuo",
+        "detail": "Light drizzle along the Li River produces the classic mist bands seen in Song Dynasty ink paintings. Carry a lightweight foldable umbrella and slip-resistant walking shoes rather than canceling river plans."
+      },
+      {
+        "title": "Winter in Beijing Rewards Early Light Photographers",
+        "detail": "Between late November and February, low-angle northern sunlight turns glazed yellow palace roofs luminous gold while midday temperatures stay crisp and skies clear after northern wind fronts."
+      },
+      {
+        "title": "Book Refundable Shoulder-Season Hotels Early",
+        "detail": "Design-forward boutique hotels in Wulingyuan East Gate and Yangshuo Yulong Valley often have fewer than 25 rooms and book out first during mid-October and late April."
+      }
+    ],
+    "disclaimer": {
+      "title": "Official Holiday Schedule & Weather Advisory Verification",
+      "authorityLabel": "China Meteorological Administration & State Council",
+      "body": "Official public holiday dates (including adjusted weekend workdays), national park weather closures, and seasonal Li River water-level cruise notices are issued annually by Chinese government authorities and local scenic administrations. Always verify current holiday dates and official weather advisories before confirming non-refundable travel.",
+      "lastReviewed": "December 2026"
+    },
+    "affiliateSectionEyebrow": "Lock In Shoulder-Season Availability",
+    "affiliateSectionHeading": "Reserve Refundable Hotels & 15-Day Bullet Train Pre-Orders",
+    "affiliateSectionIntro": "Secure free-cancellation rooms early for April–May and October shoulder seasons, then queue rail seats as China Railway releases inventory.",
+    "affiliatePlacements": [
+      "itinerary-hotels-trip",
+      "itinerary-trains-trip"
+    ],
+    "faqEyebrow": "Seasonal Planning Q&A",
+    "faqHeading": "Frequently Asked Questions About When to Visit China",
+    "faqs": [
+      {
+        "question": "What are the single best two months to visit China for first-time travelers?",
+        "answer": "Mid-April to late May (excluding May 1–5) and mid-September to early November (excluding October 1–7) deliver the best balance of comfortable daytime walking weather, clear mountain visibility, and manageable crowds across Beijing, Xi'an, Zhangjiajie, Guilin, and Shanghai."
+      },
+      {
+        "question": "Is visiting China in October a bad idea because of Golden Week?",
+        "answer": "Only October 1 through 7 is congested. From October 9 through November 5 is arguably the finest month of the entire year—autumn foliage peaks in Beijing, skies clear over Zhangjiajie, and hotel prices return to normal immediately after October 7."
+      },
+      {
+        "question": "Does rain ruin a trip to Guilin and Zhangjiajie in May or June?",
+        "answer": "Light showers actually enhance karst mist and canyon atmosphere, though sustained heavy downpours in June can temporarily pause bamboo rafts on the Yulong River or obscure summit overlooks in Zhangjiajie. Building two nights in each mountain/river stop gives you a clean weather buffer."
+      },
+      {
+        "question": "Is winter worth considering for a 7- to 10-day China rail trip?",
+        "answer": "Yes, especially for architectural and cultural travelers focusing on Beijing, Xi'an, and Shanghai. Expect cold dry days (-4 to 8°C in Beijing) balanced by crystal-clear light, drastically shorter museum lines, and lower 4-star hotel rates outside Lunar New Year."
+      },
+      {
+        "question": "When is Chinese New Year (Spring Festival) and how does it affect travel?",
+        "answer": "Spring Festival shifts each year between late January and mid-February based on the lunar calendar. During the surrounding 2-week peak, intercity train tickets sell out within minutes, so international visitors should stay anchored in one or two cities rather than attempting fast multi-city rail hops."
+      }
+    ],
+    "relatedEyebrow": "Pair Timing with Route & Tools",
+    "relatedHeading": "Continue Planning Your Seasonal China Itinerary",
+    "relatedLinks": [
+      {
+        "title": "China 12-Month Climate & Holiday Crowd Exhibit",
+        "category": "Interactive Exhibit",
+        "description": "Scrub all 12 months across 5 cities in an interactive SVG chart comparing temperatures, rainfall, and Golden Week peaks.",
+        "to": "/exhibits/china-climate-calendar/",
+        "meta": "SVG Matrix · 12 Months"
+      },
+      {
+        "title": "10-Day Classic China High-Speed Rail Itinerary",
+        "category": "Flagship Route",
+        "description": "Trace Beijing, Xi'an, Zhangjiajie, and Guilin north-to-south inside a 240-hour visa-free window.",
+        "to": "/itineraries/10-day-classic-china/",
+        "meta": "10 Days · 4 Regions"
+      },
+      {
+        "title": "7-Day Beijing, Xi'an & Shanghai Express Route",
+        "category": "Express Itinerary",
+        "description": "Fast 350 km/h city-and-heritage rail loop linking China's imperial capitals and eastern financial metropolis.",
+        "to": "/itineraries/7-day-beijing-xian-shanghai/",
+        "meta": "7 Days · 3 Hubs"
+      },
+      {
+        "title": "Essential China Travel Apps & Packing Checklist",
+        "category": "Field Guide",
+        "description": "Install Amap, Alipay, WeChat, Pleco, and check China's CCC power-bank airline rule before boarding.",
+        "to": "/guides/china-travel-apps-checklist/",
+        "meta": "Pre-Departure Kit"
+      }
+    ]
+  },
+  {
+    "slug": "china-travel-apps-checklist",
+    "path": "/guides/china-travel-apps-checklist/",
+    "region": "Nationwide Mainland China",
+    "articleSection": "Pre-Departure Tech",
+    "datePublished": "2026-12-28",
+    "dateModified": "2026-12-28",
+    "readTimeLabel": "8 min read",
+    "breadcrumbLabel": "China Travel Apps & Checklist",
+    "eyebrow": "Field Guide · Apps, Power-Bank Rules & Arrival Kit",
+    "title": "Essential China Travel Apps & Pre-Departure Packing Checklist",
+    "description": "Set up Amap, Didi, Alipay, WeChat, Pleco, and 12306 before landing in China, plus power-bank CCC airline rules and a practical pre-departure checklist.",
+    "heroTitle": "Essential China Travel Apps & Practical Pre-Departure Checklist",
+    "heroSummary": "Modern daily life in mainland China runs through a distinct mobile ecosystem: Google Maps lacks accurate Chinese street coordinates, rideshares live inside Alipay mini-programs, and domestic flights inspect power banks strictly for printed CCC certification marks. Set up this six-app stack on home Wi-Fi before flying.",
+    "tripStackSummary": "Six-app China software stack (Alipay, WeChat, Amap, Apple Maps, Pleco, Trip.com) plus CCC power-bank rules and passport readiness checklist.",
+    "metrics": [
+      {
+        "label": "Core App Stack",
+        "value": "6 Essential Apps",
+        "note": "Alipay, WeChat, Amap/Apple Maps, Trip.com, Pleco, offline translator"
+      },
+      {
+        "label": "Map Reality",
+        "value": "Skip Google Maps",
+        "note": "Use Amap English mode or Apple Maps for accurate GPS & metro exits"
+      },
+      {
+        "label": "Airline Battery Rule",
+        "value": "CCC Mark + ≤100Wh",
+        "note": "Domestic Chinese flights inspect power banks for visible CCC & Wh labels"
+      },
+      {
+        "label": "Setup Timing",
+        "value": "3–7 Days Prior",
+        "note": "SMS verification & card binding work far more reliably before departure"
+      }
+    ],
+    "primaryTable": {
+      "id": "china-essential-apps-table",
+      "eyebrow": "Software Stack Audit",
+      "heading": "The Six Essential China Travel Apps (And What Replaces Western Defaults)",
+      "intro": "Install and verify every app below while you still receive SMS codes on your home SIM card.",
+      "headers": [
+        "App / Mini-Program",
+        "Replaces",
+        "English Support",
+        "Primary Role in China"
+      ],
+      "rows": [
+        {
+          "label": "Alipay (支付宝)",
+          "badge": "Must-Have #1",
+          "cells": [
+            "Apple Pay, Uber, Transit Cards",
+            "Full English UI + built-in translator",
+            "QR merchant payments, subway/bus QR codes, and built-in English DiDi ride-hailing mini-program."
+          ]
+        },
+        {
+          "label": "WeChat (微信)",
+          "badge": "Must-Have #2",
+          "cells": [
+            "WhatsApp + Table Menus",
+            "Full English UI + image translation",
+            "Messaging boutique hotels/drivers, scanning restaurant table QR menus, backup card payment, museum mini-programs."
+          ]
+        },
+        {
+          "label": "Amap (高德地图) / Apple Maps",
+          "badge": "Navigation",
+          "cells": [
+            "Google Maps",
+            "Amap has full English mode; Apple Maps uses AutoNavi data inside China",
+            "Exact GCJ-02 street GPS pins, subway exit letters, live bus arrival times, and walking directions."
+          ]
+        },
+        {
+          "label": "Trip.com (or Railway 12306)",
+          "badge": "Rail & Hotels",
+          "cells": [
+            "Booking.com / Eurail",
+            "Full English UI + 24/7 support",
+            "Foreign-passport high-speed rail reservations, refundable foreign-friendly hotels, and domestic flights."
+          ]
+        },
+        {
+          "label": "Pleco Dictionary",
+          "badge": "Offline Ready",
+          "cells": [
+            "Phrasebooks",
+            "English–Chinese dictionary",
+            "Offline lookup of Chinese station signs, dish ingredients, and handwritten characters without needing signal."
+          ]
+        },
+        {
+          "label": "Google Translate / DeepL (Offline Pack)",
+          "badge": "Translation",
+          "cells": [
+            "Live Menu & Sign Reader",
+            "Instant camera & voice mode",
+            "Download Simplified Chinese offline language packs; works seamlessly over international-routed China eSIMs."
+          ]
+        }
+      ],
+      "footnote": "Google Maps suffers from China's GCJ-02 coordinate offset and outdated subway exits—always rely on Amap (English mode) or Apple Maps once inside mainland China."
+    },
+    "secondaryTable": {
+      "id": "packing-security-checklist",
+      "eyebrow": "Hardware & Security Audit",
+      "heading": "China-Specific Packing & Airport/Rail Security Rules",
+      "intro": "Chinese aviation and high-speed rail security checks enforce clear hardware rules that frequently catch first-time visitors off guard.",
+      "headers": [
+        "Item / Requirement",
+        "Strict Rule (Air vs. HSR)",
+        "Why It Matters",
+        "Recommended Action"
+      ],
+      "rows": [
+        {
+          "label": "Power Bank (Portable Battery)",
+          "badge": "Strict Check",
+          "cells": [
+            "Carry-on ONLY · ≤100Wh (27,000 mAh); domestic flights inspect for clear CCC mark & printed capacity",
+            "Unlabeled, scratched-off, or non-CCC power banks are routinely confiscated at domestic Chinese airport security.",
+            "Bring a 10,000–20,000 mAh bank with crisp printed Wh rating (or rent shared Meituan/Monster banks inside cafes via Alipay)."
+          ]
+        },
+        {
+          "label": "Physical Passport + Offline Copies",
+          "badge": "Daily Carry",
+          "cells": [
+            "Required daily at HSR stations, museums, domestic flights, and hotel check-in",
+            "Digital photos of passports are NOT accepted at rail turnstiles or Forbidden City / Terracotta Army scanners.",
+            "Keep your physical passport in a slim zippered pouch alongside printed hotel confirmations & onward 240h exit ticket."
+          ]
+        },
+        {
+          "label": "Universal Plug Adapter (Type A/I)",
+          "badge": "220V / 50Hz",
+          "cells": [
+            "Mainland China uses flat 2-prong (Type A) and angled 3-prong (Type I) sockets",
+            "Most modern 4-star hotels and Fuxing train seats have universal sockets + USB ports, though older cafés may not.",
+            "Pack one compact multi-port GaN charger (Type A/C) rated 100–240V."
+          ]
+        },
+        {
+          "label": "Aerosols, Pocket Knives & Lighters",
+          "badge": "HSR Limits",
+          "cells": [
+            "Pressurized sprays ≤150 ml on HSR; pocket knives >6 cm & lighters/matches restricted on flights",
+            "Every single high-speed train station runs airport-style X-ray belts on all suitcases and backpacks.",
+            "Leave Swiss Army knives at home and keep sunscreen/deodorant bottles under 120 ml."
+          ]
+        },
+        {
+          "label": "Pocket Tissues & Hand Sanitizer",
+          "badge": "Daily Comfort",
+          "cells": [
+            "Allowed in daypacks (keep alcohol gel travel-sized)",
+            "Historic parks, hutong restrooms, and older local eateries occasionally lack paper towels or stall toilet paper.",
+            "Tuck one flat packet of tissues into every daypack before heading out."
+          ]
+        }
+      ],
+      "footnote": "Shared power-bank rental kiosks inside Chinese cafés, malls, and metro stations can be unlocked directly inside Alipay for ~3–5 RMB/hour if you prefer packing light."
+    },
+    "walkthroughEyebrow": "72-Hour Launch Sequence",
+    "walkthroughHeading": "Four Final Checks Three Days Before Departure",
+    "walkthroughIntro": "Run through this quick technical rehearsal on home Wi-Fi so your first hour after landing at PEK, PKX, or PVG runs effortlessly.",
+    "walkthroughSteps": [
+      {
+        "stepNumber": "01",
+        "title": "Install & Test Your China eSIM Profile",
+        "timingTag": "3–5 Days Prior",
+        "description": "Scan your Airalo or Holafly eSIM QR code at home, label the line 'China Travel', and keep data roaming turned OFF until your aircraft touches down in mainland China.",
+        "checkpoint": "Verify your phone is carrier-unlocked and supports dual-SIM eSIM profiles before purchasing."
+      },
+      {
+        "stepNumber": "02",
+        "title": "Complete Passport Verification in Alipay & WeChat",
+        "timingTag": "3–5 Days Prior",
+        "description": "Bind at least two foreign cards (e.g., one Visa and one Mastercard with zero foreign-transaction fees), complete passport selfie verification, and toggle Alipay’s Transport tab.",
+        "checkpoint": "Alert your home card issuer of China travel dates so automated fraud filters do not block QR charges."
+      },
+      {
+        "stepNumber": "03",
+        "title": "Save Chinese Addresses for Every Hotel & Rail Station",
+        "timingTag": "48 Hours Prior",
+        "description": "Bookmark your hotels, airports, and exact railway station characters (e.g., 北京西站, 西安北站, 上海虹桥站) in Amap or Apple Maps and save screenshots in an offline album.",
+        "checkpoint": "You can show a taxi driver the full-screen Chinese address card even if cellular reception dips underground."
+      },
+      {
+        "stepNumber": "04",
+        "title": "Download Offline Translation & Print 240h Proof",
+        "timingTag": "24 Hours Prior",
+        "description": "Download Simplified Chinese inside Google Translate or Apple Translate, and keep PDF + paper copies of your confirmed onward third-region ticket and first-night hotel voucher.",
+        "checkpoint": "Airline check-in desks require visible onward-ticket confirmation before issuing boarding passes for 240h transit."
+      }
+    ],
+    "fieldTipsEyebrow": "Ground-Level Tech Tips",
+    "fieldTipsHeading": "Smooth Digital Navigation Once You Land",
+    "fieldTips": [
+      {
+        "title": "Hail Rides Inside Alipay’s Built-In DiDi Mini-Program",
+        "detail": "You do not need a Chinese phone number or standalone DiDi app. Open Alipay → tap 'Transport' or search 'DiDi Travel' → type destinations in English → pay automatically with your linked Visa/Mastercard."
+      },
+      {
+        "title": "Switch Amap (Gaode Maps) to Official English Mode",
+        "detail": "Amap now ships an official English interface (Settings → Language → English) with real-time subway transfers, exact exit letters (e.g., Exit C2), and live traffic estimates across every mainland city."
+      },
+      {
+        "title": "Use WeChat’s Built-In Camera Scanner for Restaurant Menus",
+        "detail": "When a restaurant table has a QR menu sticker, scan it inside WeChat, tap the top-right three dots, and select 'Translate'—the entire photo menu and checkout flow translates cleanly into English."
+      },
+      {
+        "title": "Do Not Rely Solely on Airport Public Wi-Fi",
+        "detail": "Many mainland airport Wi-Fi networks require receiving an SMS verification code or passport kiosk printout and still restrict Western apps. Landing with an active roaming eSIM eliminates all friction."
+      }
+    ],
+    "disclaimer": {
+      "title": "Official Aviation Security & App Policy Verification Notice",
+      "authorityLabel": "Civil Aviation Administration of China (CAAC) & China Railway",
+      "body": "Civil Aviation Administration of China (CAAC) lithium battery regulations (including CCC certification enforcement on domestic flights), China Railway baggage restrictions, and third-party payment app transaction caps are subject to official revision. Always verify current airline battery rules and official app policies prior to departure.",
+      "lastReviewed": "December 2026"
+    },
+    "affiliateSectionEyebrow": "Pre-Departure Connectivity",
+    "affiliateSectionHeading": "Keep Your Entire App Stack Running from Touchdown",
+    "affiliateSectionIntro": "Install an international-routed China eSIM at home so Alipay, WeChat, Amap, translation, and email connect automatically at the arrival gate.",
+    "affiliatePlacements": [
+      "guide-esim-airalo",
+      "guide-esim-holafly"
+    ],
+    "faqEyebrow": "Apps & Packing Q&A",
+    "faqHeading": "Frequently Asked Questions About China Apps & Packing",
+    "faqs": [
+      {
+        "question": "Does Google Maps work in China if I use an international eSIM?",
+        "answer": "While an international-routed eSIM lets Google Maps load, its map tiles inside mainland China suffer from the GCJ-02 coordinate offset (pins appear hundreds of meters off the actual street) and missing recent subway lines. Use Amap in English mode or Apple Maps instead."
+      },
+      {
+        "question": "Do I need a Chinese SIM card or local phone number to use DiDi or Alipay?",
+        "answer": "No. Both Alipay and WeChat register cleanly with foreign mobile numbers, and the DiDi Travel mini-program inside Alipay lets you book taxis and private cars using English addresses without a mainland phone number."
+      },
+      {
+        "question": "Will Chinese domestic flights confiscate my foreign-bought power bank?",
+        "answer": "CAAC domestic aviation checks strictly verify clearly printed capacity ratings (≤100Wh) and, on domestic flights within mainland China, inspect for valid China Compulsory Certification (CCC) marks on portable batteries. If your older bank lacks a CCC mark or legible Wh rating, leave it at home or rent low-cost shared power banks on the ground via Alipay."
+      },
+      {
+        "question": "Do I need a separate VPN if I already bought an Airalo or Holafly China eSIM?",
+        "answer": "No for cellular data—roaming eSIMs from Airalo and Holafly route traffic outside mainland gateways so Gmail, WhatsApp, Instagram, and Western news work automatically on 5G/4G. A VPN is only needed if you plan to use hotel Wi-Fi on a laptop."
+      },
+      {
+        "question": "What should I bring in my carry-on for smooth 240-hour visa-free border inspection?",
+        "answer": "Pack your physical passport (3+ months validity; 6+ recommended), printed confirmed onward flight/rail ticket to a third country or region (such as Hong Kong, Japan, or Singapore), first-night hotel booking confirmation, and a black pen for filling out the arrival card."
+      }
+    ],
+    "relatedEyebrow": "Complete Your Field Readiness",
+    "relatedHeading": "Pair Your App Stack with Payment, eSIM & Rail Manuals",
+    "relatedLinks": [
+      {
+        "title": "Alipay & WeChat Pay Setup for Foreigners",
+        "category": "Payments Guide",
+        "description": "Step-by-step passport verification, 200 RMB fee threshold breakdown, and subway QR activation.",
+        "to": "/guides/alipay-wechat-pay-setup/",
+        "meta": "Alipay · WeChat"
+      },
+      {
+        "title": "China eSIM Comparison: Airalo vs. Holafly",
+        "category": "Connectivity",
+        "description": "Compare data caps, pricing, hotspot support, and dual-SIM setup before boarding your flight.",
+        "to": "/guides/china-esim-comparison/",
+        "meta": "eSIM · 5G/4G"
+      },
+      {
+        "title": "Best Time to Visit China: Monthly Weather & Holidays",
+        "category": "Seasonal Guide",
+        "description": "Check regional climate tables and avoid National Day Golden Week and Labor Day surges.",
+        "to": "/guides/best-time-to-visit-china/",
+        "meta": "12-Month Calendar"
+      },
+      {
+        "title": "China High-Speed Rail Guide",
+        "category": "Transport Manual",
+        "description": "Navigate 15-day 12306 ticket releases, station X-ray security, and passport optical e-gates.",
+        "to": "/guides/china-high-speed-rail/",
+        "meta": "Rail · 12306"
       }
     ]
   }

@@ -3,7 +3,7 @@
   "itineraries": [
     {
       "slug": "10-day-classic-china",
-      "dioramaId": "china-macro",
+      "plateId": "china-macro",
       "path": "/itineraries/10-day-classic-china/",
       "name": "10-Day Classic China High-Speed Rail Itinerary",
       "shortTitle": "10-Day Classic China Route",
@@ -12,7 +12,7 @@
       "heroLead": "Designed for first-time international visitors, this 10-day north-to-south corridor links China's imperial capital, ancient Silk Road vaults, subtropical sandstone pillars, and southern karst rivers—using high-speed rail and fitting cleanly inside a single 240-hour visa-free transit window.",
       "seo": {
         "title": "10-Day Classic China Itinerary by High-Speed Rail",
-        "description": "Plan a 10-day China high-speed rail trip across Beijing, Xi'an, Zhangjiajie, and Guilin with a 3D route diorama, daily timetable, and budget guide."
+        "description": "Plan a 10-day China high-speed rail trip across Beijing, Xi'an, Zhangjiajie, and Guilin with daily timetables, station pairs, and a clear budget guide."
       },
       "quickFacts": [
         {
@@ -36,104 +36,54 @@
           "note": "Excluding international flights; based on twin-share 4-star stays"
         }
       ],
-      "cameraKeyframes": [
-        {
-          "id": "chapter-beijing",
-          "label": "Beijing",
-          "dayRange": "Days 1–3",
-          "summary": "Arrive PEK/PKX, walk the Forbidden City south-to-north axis, climb the Mutianyu Great Wall, and explore Dongcheng hutongs.",
-          "hotspotId": "beijing-forbidden-city",
-          "camera": {
-            "center": [116.397, 39.9163],
-            "zoom": 9.8,
-            "pitch": 50,
-            "bearing": 10
-          }
-        },
-        {
-          "id": "chapter-xian",
-          "label": "Xi'an",
-          "dayRange": "Days 4–5",
-          "summary": "Ride the 4.5-hour bullet train to Xi'an North, inspect Terracotta Army Pits 1–3 at opening, and cycle the illuminated Ming City Wall.",
-          "hotspotId": "xian-terracotta-army",
-          "camera": {
-            "center": [109.12, 34.35],
-            "zoom": 9.2,
-            "pitch": 52,
-            "bearing": -14
-          }
-        },
-        {
-          "id": "chapter-zhangjiajie",
-          "label": "Zhangjiajie",
-          "dayRange": "Days 6–7",
-          "summary": "Base at Wulingyuan East Gate for a 07:30 Bailong Cliff Elevator ascent to Yuanjiajie's Avatar Pillar, Tianzi Mountain, and Golden Whip Stream.",
-          "hotspotId": "zhangjiajie-wulingyuan",
-          "camera": {
-            "center": [110.45, 29.35],
-            "zoom": 10.8,
-            "pitch": 58,
-            "bearing": -22
-          }
-        },
-        {
-          "id": "chapter-guilin",
-          "label": "Guilin & Yangshuo",
-          "dayRange": "Days 8–10",
-          "summary": "Sail a 4-star Li River cruise past Nine Horses Cliff and the 20-RMB Xingping bend, cycle the Yulong River, and exit via Hong Kong or Guangzhou.",
-          "hotspotId": "guilin-li-river-karst",
-          "camera": {
-            "center": [110.48, 24.92],
-            "zoom": 9.8,
-            "pitch": 55,
-            "bearing": -16
-          }
-        }
-      ],
       "chapters": [
         {
-          "keyframeId": "chapter-beijing",
+          "id": "chapter-beijing",
           "dayRange": "Days 1–3",
           "region": "Beijing · North China",
           "title": "Imperial Axis & Mutianyu Great Wall",
           "nights": "3 Nights",
           "summary": "Anchor your arrival in Dongcheng or Wangfujing to tackle the Forbidden City at 08:30, take a half-day Mutianyu Great Wall excursion, and savor Peking duck in traditional hutongs.",
           "landmarkPath": "/landmarks/forbidden-city/",
-          "landmarkLabel": "Inspect Forbidden City in 3D →",
+          "landmarkLabel": "Read Forbidden City Field Guide →",
           "stayPath": "/stays/beijing-where-to-stay/",
           "stayLabel": "Where to Stay in Beijing"
         },
         {
-          "keyframeId": "chapter-xian",
+          "id": "chapter-xian",
           "dayRange": "Days 4–5",
           "region": "Xi'an · Shaanxi",
           "title": "Qin Dynasty Vaults & Ancient City Wall",
           "nights": "2 Nights",
           "summary": "Glide southwest at 300 km/h into the cradle of the Silk Road. Visit Terracotta Army Pits 1–3 plus Lishan Garden's Bronze Chariots, then bike the 13.7 km City Wall at sunset.",
           "landmarkPath": "/landmarks/terracotta-army/",
-          "landmarkLabel": "Inspect Terracotta Army in 3D →",
+          "landmarkLabel": "Read Terracotta Army Field Guide →",
           "stayPath": "/stays/xian-where-to-stay/",
           "stayLabel": "Where to Stay in Xi'an"
         },
         {
-          "keyframeId": "chapter-zhangjiajie",
+          "id": "chapter-zhangjiajie",
           "dayRange": "Days 6–7",
           "region": "Zhangjiajie · Hunan",
           "title": "Quartz-Sandstone Monoliths & Canyon Trails",
           "nights": "2 Nights",
           "summary": "Trade imperial brickwork for 3,000 vertical sandstone needles. Enter Wulingyuan East Gate at 07:30 for the Bailong Elevator → Yuanjiajie → Tianzi Cableway circuit and Golden Whip Stream.",
           "landmarkPath": "/landmarks/zhangjiajie/",
-          "landmarkLabel": "Inspect Zhangjiajie in 3D →"
+          "landmarkLabel": "Read Zhangjiajie Field Guide →",
+          "stayPath": "/stays/zhangjiajie-where-to-stay/",
+          "stayLabel": "Where to Stay in Zhangjiajie"
         },
         {
-          "keyframeId": "chapter-guilin",
+          "id": "chapter-guilin",
           "dayRange": "Days 8–10",
           "region": "Guilin & Yangshuo · Guangxi",
           "title": "Li River Karst Cruise & Yulong Valley",
           "nights": "2 Nights",
           "summary": "Conclude in southern China's limestone basin: cruise 83 km down the Li River from Zhujiang Pier to Yangshuo, cycle silent paddy lanes, and exit cleanly via Hong Kong West Kowloon or Guangzhou.",
           "landmarkPath": "/landmarks/li-river/",
-          "landmarkLabel": "Inspect Li River in 3D →"
+          "landmarkLabel": "Read Li River Field Guide →",
+          "stayPath": "/stays/guilin-yangshuo-where-to-stay/",
+          "stayLabel": "Where to Stay in Guilin & Yangshuo"
         }
       ],
       "dailySchedule": [
@@ -312,32 +262,32 @@
       },
       "relatedLinks": [
         {
-          "title": "Forbidden City 3D Guide",
+          "title": "Forbidden City Field Guide",
           "category": "Days 1–3 · Landmark",
           "description": "Meridian Gate approach, 7-day 20:00 CST passport booking window, and south-to-north palace axis timing.",
           "to": "/landmarks/forbidden-city/",
-          "meta": "Beijing · 3D Diorama"
+          "meta": "Beijing · Imperial Axis"
         },
         {
-          "title": "Terracotta Army 3D Guide",
+          "title": "Terracotta Army Field Guide",
           "category": "Days 4–5 · Landmark",
-          "description": "Cutaway layout of Excavation Pits 1–3, Lishan Bronze Chariots shuttle, and Xi'an Lintong transit steps.",
+          "description": "Vault sequence across Excavation Pits 1–3, Lishan Bronze Chariots shuttle, and Xi'an Lintong transit steps.",
           "to": "/landmarks/terracotta-army/",
-          "meta": "Xi'an · 3D Diorama"
+          "meta": "Xi'an · Qin Vaults"
         },
         {
-          "title": "Zhangjiajie 3D Guide",
+          "title": "Zhangjiajie Field Guide",
           "category": "Days 6–7 · Landmark",
           "description": "Wulingyuan East Gate strategy, Bailong Cliff Elevator vs Tianzi Cableway loop, and Golden Whip Stream.",
           "to": "/landmarks/zhangjiajie/",
-          "meta": "Hunan · 3D Diorama"
+          "meta": "Hunan · Sandstone Peaks"
         },
         {
-          "title": "Li River 3D Guide",
+          "title": "Li River Field Guide",
           "category": "Days 8–10 · Landmark",
           "description": "4-star Zhujiang Pier cruise vs Xingping rail shortcut, 20-RMB bend sunset, and quiet Yulong River stays.",
           "to": "/landmarks/li-river/",
-          "meta": "Guilin & Yangshuo · 3D"
+          "meta": "Guilin & Yangshuo · Karst"
         },
         {
           "title": "240-Hour Visa-Free Transit Calculator",
@@ -366,6 +316,270 @@
           "description": "Find vetted stays near South Gate (Yongningmen) and Metro Line 2 for fast Xi'an North rail and Terracotta transfers.",
           "to": "/stays/xian-where-to-stay/",
           "meta": "2-Night Basecamp"
+        }
+      ]
+    },
+    {
+      "slug": "7-day-beijing-xian-shanghai",
+      "plateId": "forbidden-city",
+      "path": "/itineraries/7-day-beijing-xian-shanghai/",
+      "name": "7-Day Beijing, Xi’an & Shanghai Express High-Speed Rail Itinerary",
+      "shortTitle": "7-Day Beijing–Xi’an–Shanghai Express",
+      "eyebrow": "Express Triangle · 350 km/h Fuxing Spine · 240-Hour Compatible",
+      "region": "Beijing → Xi'an → Shanghai",
+      "heroLead": "Built for one-week international trips and 240-hour visa-free stopovers, this streamlined 7-day urban triangle links Beijing’s imperial axis, Xi’an’s Qin Dynasty vaults, and Shanghai’s Art Deco waterfront via direct high-speed rail—with zero mountain transfers or backtracking.",
+      "seo": {
+        "title": "7-Day Beijing, Xi’an & Shanghai Express High-Speed Rail Route",
+        "description": "Link Beijing, Xi’an, and Shanghai in 7 days by 350 km/h Fuxing bullet train with daily timetables, exact station pairs, budget notes, and 240h transit tips."
+      },
+      "quickFacts": [
+        {
+          "label": "Total Duration",
+          "value": "7 Days / 6 Nights",
+          "note": "Fits a single work-week trip with 3 full days of 240h margin"
+        },
+        {
+          "label": "Urban Triangle",
+          "value": "3 Iconic Cities",
+          "note": "Beijing (3n) → Xi'an (1–2n) → Shanghai (2n)"
+        },
+        {
+          "label": "Primary Transit",
+          "value": "350 km/h Fuxing HSR",
+          "note": "All-direct city-center rail legs + optional Suzhou garden hop"
+        },
+        {
+          "label": "Mid-Range Budget",
+          "value": "$1,150 – $1,680 pp",
+          "note": "Excluding international flights; based on twin-share 4-star stays"
+        }
+      ],
+      "chapters": [
+        {
+          "id": "express-beijing",
+          "dayRange": "Days 1–3",
+          "region": "Beijing · North China",
+          "title": "Forbidden City Axis, Mutianyu Wall & Hutongs",
+          "nights": "3 Nights",
+          "summary": "Arrive PEK/PKX and base in Dongcheng or Wangfujing. Tackle the Forbidden City at 08:30 with Jingshan sunset views, ride out to Mutianyu Great Wall on Day 3, and explore quiet northern courtyard lanes.",
+          "landmarkPath": "/landmarks/forbidden-city/",
+          "landmarkLabel": "Read Forbidden City Field Guide →",
+          "stayPath": "/stays/beijing-where-to-stay/",
+          "stayLabel": "Where to Stay in Beijing"
+        },
+        {
+          "id": "express-xian",
+          "dayRange": "Days 4–5",
+          "region": "Xi'an · Shaanxi",
+          "title": "Terracotta Army Vaults & Illuminated City Wall",
+          "nights": "1–2 Nights",
+          "summary": "Glide 1,080 km southwest from Beijing West to Xi’an North in 4h 25m. Cycle the Ming City Wall at dusk, enter Terracotta Army Pit 1 at 08:30 opening via our anti-crowd sequence, and sample Muslim Quarter noodles.",
+          "landmarkPath": "/landmarks/terracotta-army/",
+          "landmarkLabel": "Read Terracotta Army Field Guide →",
+          "stayPath": "/stays/xian-where-to-stay/",
+          "stayLabel": "Where to Stay in Xi'an"
+        },
+        {
+          "id": "express-shanghai",
+          "dayRange": "Days 6–7",
+          "region": "Shanghai · East China",
+          "title": "Former French Concession, The Bund & Optional Suzhou",
+          "nights": "2 Nights",
+          "summary": "Ride the direct eastbound G-series train into Shanghai Hongqiao (or fly XIY→SHA in 2h 15m). Walk sycamore-shaded Anfu Road, trace The Bund at sunrise, and fly onward from Pudong (PVG) to a third country.",
+          "landmarkPath": "/stays/shanghai-where-to-stay/",
+          "landmarkLabel": "Explore Shanghai Districts →",
+          "stayPath": "/stays/shanghai-where-to-stay/",
+          "stayLabel": "Where to Stay in Shanghai"
+        }
+      ],
+      "dailySchedule": [
+        {
+          "day": "Day 1",
+          "base": "Beijing (Night 1)",
+          "morning": "Arrive Beijing Capital (PEK) or Daxing (PKX); clear 240-hour visa-free desk or immigration.",
+          "afternoonEvening": "Check into Dongcheng or Wangfujing hotel; sunset stroll at Temple of Heaven and Peking duck dinner.",
+          "logisticsNote": "Activate eSIM at the arrival gate and verify Alipay Transport metro QR."
+        },
+        {
+          "day": "Day 2",
+          "base": "Beijing (Night 2)",
+          "morning": "Enter Forbidden City via Donghuamen moat bypass at 08:30; walk Three Great Halls & Treasure Wing.",
+          "afternoonEvening": "Exit North Gate to Jingshan Park Wanchun Pavilion; evening walk through Shichahai hutongs.",
+          "logisticsNote": "Reserve Forbidden City passport tickets 7 days prior at 20:00 CST; closed Mondays."
+        },
+        {
+          "day": "Day 3",
+          "base": "Beijing (Night 3)",
+          "morning": "07:30 departure to Mutianyu Great Wall; cable car to Tower 14 and walk west-to-east ridge.",
+          "afternoonEvening": "Return to Beijing by 15:00; optional Summer Palace lakeside walk or 798 Art District.",
+          "logisticsNote": "Pack light carry-on ready for tomorrow morning's Beijing West rail departure."
+        },
+        {
+          "day": "Day 4",
+          "base": "Xi'an (Night 4)",
+          "morning": "Board 09:00 Fuxing G-train from Beijing West → Xi'an North (~4h 25m at 350 km/h).",
+          "afternoonEvening": "Check in near South Gate (Yongningmen); golden-hour bicycle ride atop the Ming City Wall + Muslim Quarter dinner.",
+          "logisticsNote": "Metro Line 2 runs straight from Xi'an North basement to Yongningmen in 30 min."
+        },
+        {
+          "day": "Day 5",
+          "base": "Xi'an or Overnight Transit (Night 5)",
+          "morning": "Depart 07:30 for Terracotta Army; follow 08:30 anti-crowd loop: Pit 1 → Pit 3 → Pit 2 → Lishan Bronze Chariots.",
+          "afternoonEvening": "Option A: Take 16:00 evening flight XIY→SHA (2h 15m) into Shanghai. Option B: Stay Night 5 in Xi'an and ride morning HSR Day 6.",
+          "logisticsNote": "Option A gives you two full, unhurried days in Shanghai without a 6-hour rail ride."
+        },
+        {
+          "day": "Day 6",
+          "base": "Shanghai (Night 6)",
+          "morning": "Arrive Shanghai Hongqiao (if riding 08:00 HSR, ~6h 15m) or wake up in the Former French Concession.",
+          "afternoonEvening": "Walk Wukang Road & Anfu Road Art Deco lanes; West Bund museum gallery; evening promenade along The Bund.",
+          "logisticsNote": "Metro Line 10 links Shanghai Hongqiao directly to South Shaanxi Rd in 30 min."
+        },
+        {
+          "day": "Day 7",
+          "base": "Onward Third Country / Region",
+          "morning": "07:30 quiet sunrise walk along Rockbund & Yu Garden (or 25-min bullet train half-day hop to Suzhou Humble Administrator's Garden).",
+          "afternoonEvening": "Transfer via Metro Line 2 / Maglev to Shanghai Pudong (PVG) for onward international flight.",
+          "logisticsNote": "Ensure your PVG departure flies to a third country/region different from your Beijing origin if using 240h transit."
+        }
+      ],
+      "railCorridorLegs": [
+        {
+          "leg": "Leg 1 · Beijing → Xi'an",
+          "stations": "Beijing West (北京西) → Xi'an North (西安北)",
+          "serviceAndTime": "Direct 350 km/h Fuxing G-Train · 4h 15m – 4h 40m",
+          "estFare": "515–660 CNY ($72–$92) 2nd · 824–1,060 CNY 1st",
+          "transferTip": "Hourly departures all day; Metro Line 2 connects Xi'an North straight to central South Gate."
+        },
+        {
+          "leg": "Leg 2 · Xi'an → Shanghai",
+          "stations": "Xi'an North (西安北) → Shanghai Hongqiao (上海虹桥) OR Flight XIY → SHA",
+          "serviceAndTime": "Direct G-Train 6h 05m – 6h 45m (or 2h 15m nonstop flight)",
+          "estFare": "670–750 CNY ($94–$105) rail · ~$90–$150 flight",
+          "transferTip": "An evening flight from XIY to Hongqiao (SHA) after finishing Terracotta Army saves half of Day 6; daytime HSR is scenic and zero-stress."
+        },
+        {
+          "leg": "Optional Day Trip · Shanghai ↔ Suzhou",
+          "stations": "Shanghai Hongqiao / Shanghai Station → Suzhou Station (苏州站)",
+          "serviceAndTime": "Direct G-Train · 23–30 minutes (every 10–15 min)",
+          "estFare": "40 CNY ($6) each way 2nd Class",
+          "transferTip": "Suzhou Station sits 10 minutes by taxi from the Ming-era Humble Administrator's Garden and I.M. Pei's Suzhou Museum."
+        }
+      ],
+      "budgetItems": [
+        {
+          "category": "Hotels (6 Nights · 4-Star Foreign-Friendly, Per Person Twin Share)",
+          "estimate": "$420 – $680 (3,000 – 4,880 CNY)",
+          "leadTime": "30–60 days ahead (free cancellation)",
+          "note": "Based on $140–$225/room/night split between two travelers across Dongcheng, Xi'an South Gate, and Shanghai French Concession/Jing'an."
+        },
+        {
+          "category": "Intercity High-Speed Rail (Beijing → Xi'an → Shanghai)",
+          "estimate": "$165 – $240 (1,185 – 1,720 CNY)",
+          "leadTime": "15 days ahead via 12306 or Trip.com",
+          "note": "Covers 2nd Class G-series Fuxing fares across all corridor legs (add ~$40–$70 if upgrading Xi'an→Shanghai to a flight)."
+        },
+        {
+          "category": "Major Landmarks, Great Wall Cableway & Museums",
+          "estimate": "$95 – $135 (680 – 970 CNY)",
+          "leadTime": "7 days ahead (Forbidden City) · 3–5 days (Terracotta Army)",
+          "note": "Includes Forbidden City + Treasure Gallery, Mutianyu cableway, Xi'an City Wall bike, Terracotta Army + Lishan, and Yu Garden."
+        },
+        {
+          "category": "Daily Dining, Coffee, Metro & Airport Express/Maglev",
+          "estimate": "$290 – $430 (2,080 – 3,100 CNY)",
+          "leadTime": "Pay on the ground via Alipay / WeChat Pay",
+          "note": "Covers Peking duck, Xi'an biangbiang noodles, Shanghai xiaolongbao, metro rides, and Pudong Maglev."
+        },
+        {
+          "category": "Pre-Installed China eSIM (7–10 Days International Routing)",
+          "estimate": "$20 – $40 (145 – 290 CNY)",
+          "leadTime": "3–5 days before departure",
+          "note": "Essential for Amap navigation, Alipay metro QR codes, and translation from arrival minute one."
+        },
+        {
+          "category": "Estimated 7-Day Mid-Range Total (Excl. International Airfare)",
+          "estimate": "$990 – $1,525 pp (7,090 – 10,960 CNY)",
+          "leadTime": "Solo travelers add ~$380–$620 for private rooms",
+          "note": "Leaner than the 10-day mountain corridor with lower total transit spend and zero luggage-forwarding complexity."
+        }
+      ],
+      "disclaimer": {
+        "title": "Official 240-Hour Transit, Rail & Ticketing Verification Notice",
+        "body": "China's 240-hour visa-free transit rules, approved cross-province stay areas (covering Beijing, Shaanxi, Shanghai, and Jiangsu), China Railway 12306 bullet train timetables, and Palace Museum / Terracotta Army ticket quotas are regulated exclusively by Chinese official authorities. Always verify current eligibility directly with the National Immigration Administration (NIA) and official booking portals prior to departure.",
+        "officialReference": "Verify Entry Rules: National Immigration Administration (en.nia.gov.cn) & China Railway 12306"
+      },
+      "faqs": [
+        {
+          "question": "Does a 7-day Beijing → Xi'an → Shanghai trip qualify for China's 240-hour visa-free transit?",
+          "answer": "Yes, for eligible nationalities entering Beijing (PEK/PKX) from Country A and departing Shanghai (PVG/SHA) onward to a different Country/Region C (such as Japan, South Korea, Singapore, Europe, or Hong Kong) within 240 hours counted from 00:00 the day after arrival."
+        },
+        {
+          "question": "Should I take the bullet train or fly between Xi'an and Shanghai on a 7-day schedule?",
+          "answer": "If you finish Terracotta Army around 14:00 on Day 5, taking a 16:30–18:00 nonstop flight from Xi'an (XIY) to Shanghai Hongqiao (SHA, 2h 15m) wakes you up right in Shanghai on Day 6 morning. If you prefer staying completely rail-bound, direct 350 km/h G-trains run comfortably in roughly 6 hours 15 minutes."
+        },
+        {
+          "question": "Can I reverse this 7-day route and start in Shanghai instead of Beijing?",
+          "answer": "Yes. Landing in Shanghai Pudong (PVG), riding west to Xi'an, and finishing in Beijing works cleanly—just double-check that your Beijing Forbidden City day does not fall on a Monday when the Palace Museum is closed."
+        },
+        {
+          "question": "Is 7 days too rushed to also squeeze in Zhangjiajie or Guilin?",
+          "answer": "Yes. Adding Hunan's sandstone parks or Guangxi's karst rivers requires at least 10 days to avoid spending half your trip inside stations and airports. Keep a 7-day trip focused on Beijing, Xi'an, and Shanghai (plus an optional 25-minute Suzhou hop), or switch to our 10-Day Classic China itinerary."
+        },
+        {
+          "question": "Which Shanghai airport should I book my onward international departure from?",
+          "answer": "Most long-haul international flights depart Shanghai Pudong (PVG), while Hongqiao (SHA) handles regional flights to Tokyo Haneda, Seoul Gimpo, Taipei, and Hong Kong. Both airports are directly linked to central Shanghai on Metro Line 2 and approved for 240-hour transit exits."
+        }
+      ],
+      "tripStack": {
+        "path": "/itineraries/7-day-beijing-xian-shanghai/",
+        "title": "7-Day Beijing, Xi'an & Shanghai Express",
+        "category": "itinerary",
+        "region": "Beijing · Xi'an · Shanghai",
+        "summary": "One-week 350 km/h Fuxing bullet train schedule linking imperial Beijing, Xi'an's Terracotta Army, and Shanghai."
+      },
+      "relatedLinks": [
+        {
+          "title": "Where to Stay in Shanghai",
+          "category": "Days 6–7 · Stays",
+          "description": "Compare Former French Concession, Jing'an Temple, The Bund, and Lujiazui by Line 2/10 rail access.",
+          "to": "/stays/shanghai-where-to-stay/",
+          "meta": "Shanghai · 4 Districts"
+        },
+        {
+          "title": "Forbidden City Central Axis Exhibit",
+          "category": "Interactive Exhibit",
+          "description": "Scrub the 1,450 m south-to-north palace axis and Donghuamen bypass approach before Day 2.",
+          "to": "/exhibits/forbidden-city-axis/",
+          "meta": "Beijing · SVG Plan"
+        },
+        {
+          "title": "Terracotta Army Vaults Cutaway Exhibit",
+          "category": "Interactive Exhibit",
+          "description": "Inspect Pits 1–3 battle formation and the 08:30 anti-crowd loop before Day 5 in Xi'an.",
+          "to": "/exhibits/terracotta-vaults/",
+          "meta": "Xi'an · SVG Cutaway"
+        },
+        {
+          "title": "10-Day Classic China Itinerary",
+          "category": "Longer Corridor",
+          "description": "Have 10 days? Extend south through Zhangjiajie's quartz pillars and Guilin's Li River karst.",
+          "to": "/itineraries/10-day-classic-china/",
+          "meta": "10 Days · 4 Regions"
+        },
+        {
+          "title": "240-Hour Visa-Free Transit Calculator",
+          "category": "Entry Tool",
+          "description": "Verify your Beijing PEK entry and Shanghai PVG onward third-country departure deadline.",
+          "to": "/tools/240-hour-visa-free-checker/",
+          "meta": "57 Countries · 65 Ports"
+        },
+        {
+          "title": "Essential China Travel Apps & Checklist",
+          "category": "Pre-Departure Kit",
+          "description": "Install Alipay, WeChat, Amap English mode, and review domestic CCC power-bank rules.",
+          "to": "/guides/china-travel-apps-checklist/",
+          "meta": "6 Essential Apps"
         }
       ]
     }
