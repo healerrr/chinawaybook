@@ -1,0 +1,253 @@
+{
+  "version": "1.0.0",
+  "budgets": {
+    "maxPlateBytes": 153600
+  },
+  "plates": [
+    {
+      "id": "china-macro",
+      "plateNumber": "FIG. 01",
+      "title": "China Classic Corridor — North-to-South Relief Plate",
+      "caption": "FIG. 01 — Beijing → Xi’an → Zhangjiajie → Guilin high-speed rail corridor across 2,100 km of plains, loess basins, sandstone ridges, and limestone karst.",
+      "targetRoute": "/",
+      "src": "/posters/china-macro.webp",
+      "width": 1280,
+      "height": 720,
+      "alt": "Dawn editorial photograph of a white Chinese high-speed bullet train crossing a stone viaduct above misty karst valleys and terraced hills",
+      "notes": [
+        {
+          "id": "beijing-forbidden-city",
+          "index": "01",
+          "badge": "Imperial Axis",
+          "label": "Forbidden City Central Axis",
+          "region": "Beijing · 39.9°N",
+          "summary": "Enter strictly from the South Meridian Gate and walk north across three ceremonial marble halls toward Jingshan Park’s hilltop panorama.",
+          "practicalTip": "Reserve passport-linked tickets 7 days in advance at 20:00 Beijing time; the Palace Museum is closed on Mondays."
+        },
+        {
+          "id": "xian-terracotta-army",
+          "index": "02",
+          "badge": "Excavation Vaults",
+          "label": "Terracotta Army Pits 1–3",
+          "region": "Xi’an · 34.4°N",
+          "summary": "Three subterranean vaults housing life-sized Qin Dynasty infantry, archers, and command chariots, linked to Beijing via a 4.5-hour bullet train.",
+          "practicalTip": "Visit Pit 1 at 08:30 opening or after 15:00 to avoid peak tour buses; allow 45 minutes by metro and shuttle from Xi’an North."
+        },
+        {
+          "id": "zhangjiajie-wulingyuan",
+          "index": "03",
+          "badge": "Quartz Pillars",
+          "label": "Zhangjiajie Wulingyuan",
+          "region": "Hunan · 29.4°N",
+          "summary": "More than 3,000 vertical quartz-sandstone monoliths tower above subtropical ravines, linked via park eco-buses, cableways, and the Bailong Cliff Elevator.",
+          "practicalTip": "Stay near the East Gate (Wulingyuan Town) to enter before 07:30 and reach the Yuanjiajie overlook ahead of group coaches."
+        },
+        {
+          "id": "guilin-li-river-karst",
+          "index": "04",
+          "badge": "Karst Waterway",
+          "label": "Li River Karst Peaks",
+          "region": "Guangxi · 24.9°N",
+          "summary": "Towering limestone spires flank the 83 km river route from Guilin to Yangshuo, showcasing southern China’s classic ink-wash valley.",
+          "practicalTip": "Book a 4-star morning river cruise from Zhujiang Pier or take the high-speed train to Yangshuo Station (Xingping) for late-afternoon light."
+        }
+      ]
+    },
+    {
+      "id": "forbidden-city",
+      "plateNumber": "FIG. 02",
+      "title": "Forbidden City Central Axis — Site Elevation & Gate Plan",
+      "caption": "FIG. 02 — South-to-north ceremonial progression from Meridian Gate across the Three Great Halls to Jingshan Hilltop.",
+      "targetRoute": "/landmarks/forbidden-city/",
+      "src": "/posters/forbidden-city.webp",
+      "width": 1280,
+      "height": 720,
+      "alt": "Archival elevation plate of Beijing's Forbidden City central axis showing the palace moat, Meridian Gate, three ceremonial halls, and Jingshan Park overlook",
+      "notes": [
+        {
+          "id": "meridian-gate",
+          "index": "01",
+          "badge": "South Entry",
+          "label": "Meridian Gate & Golden Water Bridges",
+          "region": "South Axis · Entry Only",
+          "summary": "The U-shaped Meridian Gate (Wumen) is the sole visitor entrance to the Palace Museum, opening directly onto five curved marble bridges over the Inner Golden Water River.",
+          "practicalTip": "Approach via Donghuamen along the outer moat rather than queuing through Tiananmen Square security if you did not book a separate Tiananmen reservation."
+        },
+        {
+          "id": "hall-of-supreme-harmony",
+          "index": "02",
+          "badge": "Outer Court",
+          "label": "Three Great Ceremonial Halls",
+          "region": "Central Marble Terrace",
+          "summary": "Perched on a three-tiered white marble Sumi-dan terrace, the Halls of Supreme, Central, and Preserving Harmony formed the imperial throne stage of the Ming and Qing dynasties.",
+          "practicalTip": "Step onto the eastern and western marble wings for clear architectural sightlines without crowding the central threshold."
+        },
+        {
+          "id": "inner-court-palaces",
+          "index": "03",
+          "badge": "Inner Court",
+          "label": "Palace of Heavenly Purity & Treasure Wing",
+          "region": "Northern Residential Quarter",
+          "summary": "Beyond the Gate of Heavenly Purity, the scale shifts from monumental state plazas to quieter residential courtyards, cypress groves, and the eastern Treasure Gallery.",
+          "practicalTip": "Add the 10 RMB Treasure Gallery ticket when booking—it houses the Nine-Dragon Wall and stays noticeably calmer than the central spine."
+        },
+        {
+          "id": "jingshan-hill-overlook",
+          "index": "04",
+          "badge": "Exit Panorama",
+          "label": "Jingshan Park Wanchun Pavilion",
+          "region": "North of Gate of Divine Prowess",
+          "summary": "Built from soil excavated for the palace moat, Jingshan’s five peaks sit directly across the northern street from the exit gate, framing the golden-roof axis.",
+          "practicalTip": "Exit via the North Gate (Shenwumen), cross the underpass, and climb 10 minutes to Wanchun Pavilion roughly 60 minutes before sunset."
+        }
+      ]
+    },
+    {
+      "id": "terracotta-army",
+      "plateNumber": "FIG. 03",
+      "title": "Terracotta Army Excavation Vaults — Museum Site Plan",
+      "caption": "FIG. 03 — Subterranean vault orientation of Qin Shi Huang’s mausoleum museum across Pit 1, Pit 3, and Pit 2.",
+      "targetRoute": "/landmarks/terracotta-army/",
+      "src": "/posters/terracotta-army.webp",
+      "width": 1280,
+      "height": 720,
+      "alt": "Editorial site plate of Xi'an's Terracotta Army Museum showing Pit 1's main infantry hangar, Pit 2, Pit 3 command vault, and recommended walking order",
+      "notes": [
+        {
+          "id": "pit-1-vanguard",
+          "index": "01",
+          "badge": "Pit 1 East",
+          "label": "Pit 1 Vanguard & Opening Terrace",
+          "region": "Main Exhibition Hangar",
+          "summary": "Three rows of unarmored crossbow and infantry vanguard face east inside the 230-meter-long Pit 1 hangar, forming the iconic first view.",
+          "practicalTip": "Walk straight to the eastern viewing rail at 08:30 opening before looping to Pits 3 and 2; tour groups bottleneck here between 10:30 and 14:30."
+        },
+        {
+          "id": "pit-1-corridors",
+          "index": "02",
+          "badge": "Pit 1 West",
+          "label": "Rammed-Earth Corridors & Restoration Zone",
+          "region": "Pit 1 Rear Section",
+          "summary": "Nine parallel rammed-earth partition walls divide over 6,000 warriors and wooden chariot positions; the western half exposes active archaeological reassembly trenches.",
+          "practicalTip": "Continue along the quieter north and west walkways of Pit 1 to see unexcavated soil strata and ceramic fragment numbering close up."
+        },
+        {
+          "id": "pit-2-mixed-corps",
+          "index": "03",
+          "badge": "Pit 2 · L-Shape",
+          "label": "Pit 2 Mixed Archers, Chariots & Cavalry",
+          "region": "Northeast Vault",
+          "summary": "The L-shaped Pit 2 contains four specialized combat units plus glass-cased individual statues, including the intact Kneeling Archer showing fine boot tread and hair-knot detail.",
+          "practicalTip": "Save 25 minutes for the illuminated display cases along Pit 2’s perimeter for the closest eye-level look at sculpted facial features."
+        },
+        {
+          "id": "pit-3-command-hq",
+          "index": "04",
+          "badge": "Pit 3 · U-Shape",
+          "label": "Pit 3 Command Headquarters",
+          "region": "Northwest Vault",
+          "summary": "Compact and U-shaped, Pit 3 represents the army’s ceremonial command post with 68 high-ranking guards facing inward around a four-horse war chariot.",
+          "practicalTip": "Visit Pit 3 second right after Pit 1; it takes 15 minutes and gives structural context for how the full subterranean formation was commanded."
+        }
+      ]
+    },
+    {
+      "id": "zhangjiajie",
+      "plateNumber": "FIG. 04",
+      "title": "Zhangjiajie Wulingyuan — Sandstone Plateau & Valley Plate",
+      "caption": "FIG. 04 — Quartz-sandstone relief across Yuanjiajie, Bailong Cliff Elevator, Tianzi Plateau, and Golden Whip Stream.",
+      "targetRoute": "/landmarks/zhangjiajie/",
+      "src": "/posters/zhangjiajie.webp",
+      "width": 1280,
+      "height": 720,
+      "alt": "Fine-art dawn photograph of Zhangjiajie Wulingyuan's towering quartz-sandstone pillars crowned with pine evergreens rising through pale ivory canyon mist",
+      "notes": [
+        {
+          "id": "avatar-hallelujah-column",
+          "index": "01",
+          "badge": "Yuanjiajie",
+          "label": "Southern Sky Column (Avatar Pillar)",
+          "region": "Upper Rim Loop · 1,074 m",
+          "summary": "A 150-meter sheer quartz-sandstone needle crowned with clinging pines along the Yuanjiajie clifftop promenade, beside the Natural First Bridge Under Heaven arch.",
+          "practicalTip": "Walk the flat 2 km Yuanjiajie cliff trail counterclockwise for clear morning side-light before fog lifts from the canyon floor."
+        },
+        {
+          "id": "bailong-cliff-elevator",
+          "index": "02",
+          "badge": "Vertical Transit",
+          "label": "Bailong Cliff Elevator",
+          "region": "Eastern Escarpment",
+          "summary": "A 326-meter double-deck glass cliff elevator lifting visitors from the valley floor straight onto the Yuanjiajie plateau in roughly 90 seconds.",
+          "practicalTip": "Enter via East Gate (Wulingyuan) by 07:30 to ride up with minimal wait, then descend by Tianzi Mountain Cableway to avoid afternoon down-queues."
+        },
+        {
+          "id": "tianzi-mountain-plateau",
+          "index": "03",
+          "badge": "Summit Ridge",
+          "label": "Tianzi Mountain & Imperial Brushes",
+          "region": "Northern Plateau",
+          "summary": "A high northern tableland connected to Yuanjiajie by free park eco-shuttle, opening sweeping downward views over clusters of needle-like sandstone spires.",
+          "practicalTip": "Allow 45 minutes for the scenic ridge shuttle between Yuanjiajie and Tianzi Mountain; carry a light windbreaker even in summer."
+        },
+        {
+          "id": "golden-whip-stream",
+          "index": "04",
+          "badge": "Canyon Floor",
+          "label": "Golden Whip Stream Canyon Walk",
+          "region": "Lower Valley · 5.7 km",
+          "summary": "A shaded, flat riverside footpath winding directly beneath vertical canyon walls, offering the reverse low-angle perspective looking straight up at the monoliths.",
+          "practicalTip": "Keep snacks sealed inside zippered backpacks—wild macaques patrol the middle stretch of the stream trail."
+        }
+      ]
+    },
+    {
+      "id": "li-river",
+      "plateNumber": "FIG. 05",
+      "title": "Guilin–Yangshuo Li River — Karst Waterway Plate",
+      "caption": "FIG. 05 — 83 km limestone karst channel from Zhujiang Pier past Nine Horses Cliff and Xingping to Yangshuo.",
+      "targetRoute": "/landmarks/li-river/",
+      "src": "/posters/li-river.webp",
+      "width": 1280,
+      "height": 720,
+      "alt": "Quiet dawn photograph of the Li River near Xingping reflecting conical limestone karst mountains in calm emerald water with a lone bamboo raft",
+      "notes": [
+        {
+          "id": "zhujiang-pier-launch",
+          "index": "01",
+          "badge": "Embarkation",
+          "label": "Zhujiang Pier (Guilin Cruise Start)",
+          "region": "North Corridor · 09:00 Departure",
+          "summary": "Official departure quay for 4-star upper-deck Li River sightseeing boats sailing 4 hours downstream through the most concentrated limestone karst valley.",
+          "practicalTip": "Book upper-deck seats on a 4-star boat (not 3-star) at least 3 days ahead; carry your physical passport for pier boarding checks."
+        },
+        {
+          "id": "nine-horses-fresco-hill",
+          "index": "02",
+          "badge": "Cliff Landmark",
+          "label": "Nine Horses Fresco Hill",
+          "region": "Mid-River Canyon Bend",
+          "summary": "A sheer 100-meter layered limestone cliff where mineral streaks form subtle silhouettes resembling galloping horses along the outer bend of the river.",
+          "practicalTip": "Move to the open top deck right after passing Yangdi village—this 45-minute stretch to Xingping delivers the densest peak relief."
+        },
+        {
+          "id": "xingping-20rmb-bend",
+          "index": "03",
+          "badge": "Iconic View",
+          "label": "Yellow Cloth Shoal & 20-RMB River Bend",
+          "region": "Xingping Ancient Town",
+          "summary": "Where the Li River sweeps cleanly around a cluster of five conical sugarloaf peaks immortalized on the reverse of China’s 20-yuan banknote.",
+          "practicalTip": "If skipping the full cruise, ride the high-speed train to Yangshuo Station (located in Xingping) and walk 15 minutes to the riverside lookout for late afternoon."
+        },
+        {
+          "id": "yangshuo-west-street",
+          "index": "04",
+          "badge": "Valley Finish",
+          "label": "Yangshuo Landing & Moon Hill Valley",
+          "region": "South Basin · Yulong River",
+          "summary": "Cruises disembark at Yangshuo’s riverside quay, gateway to quiet flat cycling lanes through rice paddies and beneath the natural limestone arch of Moon Hill.",
+          "practicalTip": "Stay along the quieter Yulong River valley (Ten-Mile Gallery) rather than noisy West Street, and rent an e-scooter or bicycle the next morning."
+        }
+      ]
+    }
+  ]
+}

@@ -1,6 +1,6 @@
 import rawLandmarks from '~/data/landmarks.json'
 import type { AffiliatePlacementId } from '~/data/affiliates'
-import type { DioramaAssetId } from '~/utils/diorama/assets'
+import type { EditorialPlateId } from '~/utils/content/plates'
 import type { FaqSchemaItem } from '~/utils/seo'
 import type { TripStackItem } from '~/utils/trip-stack'
 
@@ -52,7 +52,7 @@ export interface LandmarkDisclaimer {
 
 export interface LandmarkEntry {
   slug: LandmarkSlug
-  dioramaId: DioramaAssetId
+  plateId: EditorialPlateId
   path: string
   name: string
   shortTitle: string

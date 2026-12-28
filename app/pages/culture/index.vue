@@ -1,0 +1,149 @@
+<script setup lang="ts">
+import { getAllLandmarks } from '~/utils/content/landmarks'
+import { getEditorialPlate } from '~/utils/content/plates'
+import { buildBreadcrumbSchema, buildWebPageSchema } from '~/utils/seo'
+
+const config = useRuntimeConfig()
+const siteUrl = config.public.siteUrl
+const siteName = config.public.siteName
+
+const path = '/culture/'
+const title = 'Chinese Architecture, Heritage & Landscape Dossiers'
+const description =
+  'Architectural essays and heritage field guides covering Beijing’s Forbidden City, Xi’an’s Terracotta Army, Zhangjiajie’s ridges, and Li River karst.'
+
+const landmarks = getAllLandmarks().map(item => ({
+  ...item,
+  plate: getEditorialPlate(item.plateId),
+}))
+
+usePageSeo({
+  title,
+  description,
+  path,
+  ogImage: landmarks[0]?.plate.src,
+  ogImageAlt: landmarks[0]?.plate.alt,
+  jsonLd: [
+    buildWebPageSchema({
+      type: 'CollectionPage',
+      siteUrl,
+      siteName,
+      path,
+      title,
+      description,
+    }),
+    buildBreadcrumbSchema(siteUrl, [
+      { name: 'Home', path: '/' },
+      { name: 'Culture', path },
+    ]),
+  ],
+})
+</script>
+
+<template>
+  <div class="space-y-20 lg:space-y-24">
+    <header class="grid gap-8 border-b border-[var(--border-hairline)] pb-12 lg:grid-cols-12 lg:items-end">
+      <div class="space-y-4 lg:col-span-8">
+        <p class="editorial-eyebrow text-[var(--accent-seal)]">
+          CHANNEL 03 · CULTURE, ARCHITECTURE &amp; LANDSCAPE
+        </p>
+        <h1 class="font-serif text-4xl font-normal tracking-[-0.025em] text-[var(--ink-primary)] sm:text-5xl">
+          Monuments, Excavations &amp; Living Terrain
+        </h1>
+        <p class="editorial-prose text-[var(--ink-secondary)]">
+          Field dossiers pairing imperial urban geometry, Qin funerary archaeology, quartz-sandstone geology, and
+          karst river navigation with exact visiting rules and crowd-timing windows.
+        </p>
+      </div>
+      <div class="lg:col-span-4 lg:text-right">
+        <NuxtLink
+          to="/exhibits/forbidden-city-axis/"
+          class="editorial-link font-mono text-xs tracking-[0.12em] text-[var(--accent-seal)] uppercase"
+        >
+          Interactive Forbidden City Axis →
+        </NuxtLink>
+      </div>
+    </header>
+
+    <!-- Asymmetric 4-Col Sticky Intro + 8-Col Stacked Visual Essays -->
+    <section aria-labelledby="culture-essays-heading" class="grid gap-12 lg:grid-cols-12 lg:items-start">
+      <aside class="space-y-5 lg:sticky lg:top-8 lg:col-span-4">
+        <p class="editorial-eyebrow text-[var(--accent-pine)]">
+          CURATED ARCHIVE · 04 SITES
+        </p>
+        <h2 id="culture-essays-heading" class="font-serif text-3xl font-normal text-[var(--ink-primary)]">
+          Reading Place Before Arrival
+        </h2>
+        <p class="text-sm leading-relaxed text-[var(--ink-secondary)]">
+          Each dossier breaks down spatial orientation, gate security lines, seasonal lighting, and ticketing release
+          clocks so you spend your hours observing architecture and terrain rather than queuing.
+        </p>
+        <div class="border-t border-[var(--border-hairline)] pt-4">
+          <p class="editorial-eyebrow text-[var(--ink-secondary)]">
+            FEATURED INTERACTIVE
+          </p>
+          <NuxtLink
+            to="/exhibits/forbidden-city-axis/"
+            class="editorial-link mt-1.5 inline-block font-serif text-lg font-normal text-[var(--accent-seal)]"
+          >
+            Forbidden City Central Axis SVG Exhibit →
+          </NuxtLink>
+        </div>
+      </aside>
+
+      <div class="space-y-14 lg:col-span-8">
+        <article
+          v-for="(landmark, idx) in landmarks"
+          :key="landmark.slug"
+          class="space-y-5"
+          :class="idx > 0 ? 'border-t border-[var(--border-hairline)] pt-12' : ''"
+        >
+          <figure class="space-y-2.5">
+            <NuxtLink :to="landmark.path" class="editorial-plate-frame block aspect-[16/9]">
+              <img
+                :src="landmark.plate.src"
+                :alt="landmark.plate.alt"
+                :width="landmark.plate.width"
+                :height="landmark.plate.height"
+                :fetchpriority="idx === 0 ? 'high' : undefined"
+                :loading="idx === 0 ? 'eager' : 'lazy'"
+                decoding="async"
+                class="editorial-plate-img h-full w-full object-cover"
+              >
+            </NuxtLink>
+            <figcaption class="editorial-figure-caption flex flex-wrap items-baseline justify-between gap-2">
+              <span>{{ landmark.plate.caption }}</span>
+              <span class="editorial-eyebrow text-[var(--ink-secondary)]">{{ landmark.plate.plateNumber }}</span>
+            </figcaption>
+          </figure>
+
+          <div class="space-y-3">
+            <p class="editorial-eyebrow text-[var(--accent-pine)]">
+              {{ String(idx + 1).padStart(2, '0') }} · {{ landmark.region }}
+            </p>
+            <h3 class="font-serif text-3xl font-normal text-[var(--ink-primary)]">
+              <NuxtLink :to="landmark.path" class="transition-colors hover:text-[var(--accent-seal)]">
+                {{ landmark.name }}
+              </NuxtLink>
+            </h3>
+            <p class="text-base leading-relaxed text-[var(--ink-secondary)]">
+              {{ landmark.heroLead }}
+            </p>
+            <div class="flex flex-wrap items-center gap-6 pt-1 text-sm font-semibold">
+              <NuxtLink :to="landmark.path" class="editorial-link text-[var(--accent-seal)]">
+                Read Full Field Dossier →
+              </NuxtLink>
+              <NuxtLink
+                v-if="landmark.slug === 'forbidden-city'"
+                to="/exhibits/forbidden-city-axis/"
+                class="editorial-link text-[var(--accent-pine)]"
+              >
+                Open Interactive Axis Plan →
+              </NuxtLink>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+  </div>
+</template>

@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { getLandmarkBySlug } from '~/utils/content/landmarks'
-import { getDioramaAsset } from '~/utils/diorama/assets'
+import { getEditorialPlate } from '~/utils/content/plates'
 import {
   buildBreadcrumbSchema,
   buildFaqPageSchema,
@@ -13,21 +13,21 @@ const siteUrl = config.public.siteUrl
 const siteName = config.public.siteName
 
 const landmark = getLandmarkBySlug('terracotta-army')
-const diorama = getDioramaAsset(landmark.dioramaId)
+const plate = getEditorialPlate(landmark.plateId)
 
 usePageSeo({
   title: landmark.seo.title,
   description: landmark.seo.description,
   path: landmark.path,
-  ogImage: diorama.posterPath,
-  ogImageAlt: diorama.posterAlt,
+  ogImage: plate.src,
+  ogImageAlt: plate.alt,
   jsonLd: [
     buildTouristAttractionSchema({
       siteUrl,
       path: landmark.path,
       name: landmark.name,
       description: landmark.seo.description,
-      imagePath: diorama.posterPath,
+      imagePath: plate.src,
       addressLocality: landmark.schema.addressLocality,
       addressRegion: landmark.schema.addressRegion,
       latitude: landmark.schema.latitude,
@@ -53,5 +53,5 @@ usePageSeo({
 </script>
 
 <template>
-  <LandmarkPageView :landmark="landmark" :diorama="diorama" />
+  <LandmarkPageView :landmark="landmark" :plate="plate" />
 </template>
