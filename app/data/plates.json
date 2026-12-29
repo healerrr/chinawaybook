@@ -56,13 +56,16 @@
     {
       "id": "forbidden-city",
       "plateNumber": "FIG. 02",
-      "title": "Forbidden City Central Axis — Site Elevation & Gate Plan",
-      "caption": "FIG. 02 — South-to-north ceremonial progression from Meridian Gate across the Three Great Halls to Jingshan Hilltop.",
+      "title": "Forbidden City Central Axis — Dawn Courtyard & Architectural Elevation",
+      "caption": "FIG. 02 — Morning light across the Forbidden City’s glazed imperial eaves, vermilion walls, and white marble Sumi-dan terraces before tour-bus arrival.",
       "targetRoute": "/landmarks/forbidden-city/",
-      "src": "/posters/forbidden-city.webp",
+      "src": "/posters/forbidden-city-photo.webp",
       "width": 1280,
       "height": 720,
-      "alt": "Archival elevation plate of Beijing's Forbidden City central axis showing the palace moat, Meridian Gate, three ceremonial halls, and Jingshan Park overlook",
+      "alt": "Editorial dawn photograph of Beijing's Forbidden City showing weathered golden glazed roofs, muted vermilion palace walls, white marble balustrades, and empty sunlit flagstones",
+      "diagramSrc": "/posters/forbidden-city.webp",
+      "diagramAlt": "Archival V&A architectural elevation plate of the Hall of Supreme Harmony showing the three-tiered Sumi-dan marble terrace and six-station south-to-north axis",
+      "diagramCaption": "PLATE 02B — Archival south-to-north elevation and axial distance schematic (+35.05 m ridge height across three marble tiers).",
       "notes": [
         {
           "id": "meridian-gate",
@@ -252,13 +255,16 @@
     {
       "id": "chengdu-panda-base",
       "plateNumber": "FIG. 06",
-      "title": "Chengdu Giant Panda Research Base — South vs. West Gate Topology",
-      "caption": "FIG. 06 — Morning feeding sequence across Chengdu’s 3.07 sq km bamboo conservation reserve, linking South Gate nurseries to West Expansion ridges.",
+      "title": "Chengdu Giant Panda Research Base — Bamboo Morning & Gate Topology",
+      "caption": "FIG. 06 — Giant panda feeding on fresh Sichuan bamboo shoots during the cool 07:30–09:30 active morning window inside the Chengdu conservation reserve.",
       "targetRoute": "/landmarks/chengdu-panda-base/",
-      "src": "/posters/chengdu-panda-base.webp",
+      "src": "/posters/chengdu-panda-photo.webp",
       "width": 1280,
       "height": 720,
-      "alt": "Archival site plate of the Chengdu Giant Panda Research Base showing South Gate historic nurseries, West Expansion Bamboo Tower, and optimal 07:30 route",
+      "alt": "Documentary morning photograph of a giant panda sitting calmly on a mossy timber ledge in a misty Sichuan bamboo forest eating fresh green bamboo",
+      "diagramSrc": "/posters/chengdu-panda-base.webp",
+      "diagramAlt": "Archival site topology plate of Chengdu Giant Panda Research Base mapping South Gate nurseries, West Expansion Bamboo Tower, and electric shuttle loop",
+      "diagramCaption": "PLATE 06B — South Gate historic nurseries versus West Expansion ridge loop across the 3.07 sq km reserve.",
       "notes": [
         {
           "id": "south-gate-nurseries",
@@ -344,6 +350,55 @@
           "region": "10 Min Walk South of Garden",
           "summary": "Flagstone lanes following a Song Dynasty canal grid lined with small tea rooms, Kunqu opera halls, and arched stone footbridges.",
           "practicalTip": "Skip the crowded main Pingjiang Road strip at noon and turn one block east into Daxinqiao or Xuanqiao Alley for silent canalside coffee."
+        }
+      ]
+    },
+    {
+      "id": "great-wall-mutianyu",
+      "plateNumber": "FIG. 08",
+      "title": "Mutianyu Great Wall — Watchtower Elevation & Lift Loop",
+      "caption": "FIG. 08 — Ming Dynasty northern ridge fortification across Towers 06, 14 (Cable Car), and 20 (Hero’s Slope), 75 km north of central Beijing.",
+      "targetRoute": "/landmarks/great-wall-mutianyu/",
+      "src": "/posters/great-wall-mutianyu.webp",
+      "width": 1280,
+      "height": 720,
+      "alt": "Archival topographic elevation plate of Beijing's Mutianyu Great Wall showing Watchtowers 06 through 20, the Tower 14 cable car ascent, and Tower 06 toboggan descent",
+      "notes": [
+        {
+          "id": "mutianyu-tower-14",
+          "index": "01",
+          "badge": "08:30 Ascent",
+          "label": "Tower 14 Enclosed Cableway Landing",
+          "region": "Western Ridge · 540 m",
+          "summary": "The closed-cabin gondola climbs smoothly above chestnut and pine forests straight to Tower 14, giving instant access to the dramatically steep western ramparts without a 45-minute stairway slog.",
+          "practicalTip": "Buy a one-way Cable Car UP ticket (100 CNY) if you plan to walk east and descend via the Tower 6 Toboggan, or round-trip (140 CNY) in wet/icy weather."
+        },
+        {
+          "id": "mutianyu-tower-20",
+          "index": "02",
+          "badge": "High Point",
+          "label": "Tower 19–20 Hero’s Slope Summit",
+          "region": "Upper West Crest · 720 m",
+          "summary": "Six watchtowers climb steeply westward from Tower 14 to Tower 20, culminating in a commanding 360-degree view where restored granite battlements meet wild unrestored Jiankou ridges.",
+          "practicalTip": "Carry water and wear grippy shoes—the final stone steps between Tower 19 and Tower 20 reach a 40-degree grade."
+        },
+        {
+          "id": "mutianyu-middle-ridge",
+          "index": "03",
+          "badge": "Main Traverse",
+          "label": "Towers 14 → 06 Double-Crenelated Spine",
+          "region": "Central Forested Wall · 2.2 km",
+          "summary": "Unlike Badaling’s single outward parapet, Mutianyu features defensive merlons on both sides of the granite walkway and tightly spaced two-story watchtowers set every 100 to 200 meters.",
+          "practicalTip": "Walking west-to-east from Tower 14 toward Tower 6 runs gently downhill and puts morning sunlight cleanly across the distant Yanshan peaks."
+        },
+        {
+          "id": "mutianyu-tower-06",
+          "index": "04",
+          "badge": "Fun Descent",
+          "label": "Tower 06 Alpine Toboggan & Chairlift",
+          "region": "Eastern Exit Station",
+          "summary": "A hand-braked stainless steel alpine slide winds 1.5 kilometers down the wooded slope from Tower 6 back to the shuttle-bus village plaza.",
+          "practicalTip": "The toboggan closes in heavy rain or winter snow; keep your cable-car return receipt option open if storms threaten."
         }
       ]
     }

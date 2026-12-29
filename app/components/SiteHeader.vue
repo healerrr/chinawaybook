@@ -4,6 +4,7 @@ import { useTripStack } from '~/composables/useTripStack'
 const config = useRuntimeConfig()
 const route = useRoute()
 const { count: tripStackCount, toggleDrawer } = useTripStack()
+const isSearchOpen = useState<boolean>('editorial-search-open', () => false)
 
 interface HeaderNavItem {
   label: string
@@ -38,10 +39,20 @@ function isSectionActive(item: HeaderNavItem): boolean {
           <span class="hidden sm:inline">CHINA TRAVEL &amp; CULTURE</span>
         </p>
 
-        <div class="flex items-center gap-5">
-          <span class="editorial-eyebrow hidden text-[var(--ink-secondary)] md:inline">
+        <div class="flex items-center gap-4 sm:gap-5">
+          <span class="editorial-eyebrow hidden text-[var(--ink-secondary)] lg:inline">
             39.9°N — 24.9°N · ENGLISH
           </span>
+
+          <button
+            type="button"
+            class="editorial-eyebrow inline-flex cursor-pointer items-center gap-1.5 text-[var(--ink-primary)] transition-colors hover:text-[var(--accent-seal)]"
+            aria-label="Search ChinaWaybook index"
+            @click="isSearchOpen = true"
+          >
+            <span>SEARCH</span>
+            <span class="hidden text-[var(--ink-secondary)] sm:inline">(⌘K)</span>
+          </button>
 
           <button
             type="button"
@@ -61,16 +72,16 @@ function isSectionActive(item: HeaderNavItem): boolean {
       </div>
     </div>
 
-    <!-- Centered Newspaper / Magazine Masthead Wordmark -->
-    <div class="mx-auto max-w-6xl px-4 py-7 text-center sm:px-6 sm:py-9 lg:px-8">
+    <!-- Centered Newspaper / Magazine Masthead Wordmark (Compact Mobile Vertical Rhythm) -->
+    <div class="mx-auto max-w-6xl px-4 py-4 text-center sm:px-6 sm:py-8 lg:px-8">
       <NuxtLink
         to="/"
-        class="group inline-flex flex-col items-center gap-2 focus-visible:outline-[var(--accent-seal)]"
+        class="group inline-flex flex-col items-center gap-1.5 sm:gap-2 focus-visible:outline-[var(--accent-seal)]"
       >
-        <span class="font-serif text-[2.125rem] leading-none font-normal tracking-[-0.03em] text-[var(--ink-primary)] transition-opacity duration-200 group-hover:opacity-80 sm:text-[2.875rem]">
+        <span class="font-serif text-[1.875rem] leading-none font-normal tracking-[-0.03em] text-[var(--ink-primary)] transition-opacity duration-200 group-hover:opacity-80 sm:text-[2.875rem]">
           {{ config.public.siteName }}
         </span>
-        <span class="editorial-eyebrow text-[var(--ink-secondary)]">
+        <span class="editorial-eyebrow hidden text-[var(--ink-secondary)] sm:inline">
           GEOGRAPHY, ARCHITECTURE &amp; FIELD LOGISTICS ACROSS CHINA
         </span>
       </NuxtLink>
@@ -80,7 +91,7 @@ function isSectionActive(item: HeaderNavItem): boolean {
     <div class="border-y border-[var(--border-hairline)]">
       <nav
         aria-label="Primary navigation"
-        class="mx-auto flex max-w-6xl flex-wrap items-center justify-center gap-x-6 gap-y-2 px-4 py-3 sm:gap-x-10 sm:px-6 lg:px-8"
+        class="mx-auto flex max-w-6xl flex-wrap items-center justify-center gap-x-5 gap-y-1.5 px-4 py-2.5 sm:gap-x-10 sm:px-6 sm:py-3 lg:px-8"
       >
         <NuxtLink
           v-for="link in navLinks"

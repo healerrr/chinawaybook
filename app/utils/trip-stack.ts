@@ -147,3 +147,47 @@ export function parseTripStack(raw: string | null | undefined): TripStackItem[] 
     return []
   }
 }
+
+export function encodeTripStackSharePaths(items: readonly TripStackItem[]): string {
+  const paths = items.map(item => normalizeCanonicalPath(item.path))
+  return Array.from(new Set(paths)).join(',')
+}
+
+export function decodeTripStackSharePaths(rawParam: string | null | undefined): string[] {
+  if (!rawParam || typeof rawParam !== 'string') {
+    return []
+  }
+  const seen = new Set<string>()
+  const result: string[] = []
+  for (const part of rawParam.split(',')) {
+    const trimmed = part.trim()
+    if (!trimmed || !trimmed.startsWith('/')) continue
+    const normalized = normalizeCanonicalPath(trimmed)
+    if (!seen.has(normalized)) {
+      seen.add(normalized)
+      result.push(normalized)
+    }
+  }
+  return result
+}
+
+export function formatTripStackMarkdown(items: readonly TripStackItem[], siteUrl = 'https://chinawaybook.com'): string {
+  const base = siteUrl.replace(/\/+$/, '')
+  const groups = groupTripStackByCategory(items)
+  const lines: string[] = [
+    '# ChinaWaybook — Saved Trip Stack',
+    '',
+  ]
+
+  for (const group of groups) {
+    lines.push(`## ${group.label}`)
+    for (const item of group.items) {
+      const regionSuffix = item.region ? ` (${item.region})` : ''
+      lines.push(`- [ ] **${item.title}**${regionSuffix} — ${item.summary}`)
+      lines.push(`  ${base}${item.path}`)
+    }
+    lines.push('')
+  }
+
+  return lines.join('\n').trim()
+}

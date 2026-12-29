@@ -2,17 +2,20 @@
 import { computed } from 'vue'
 import type { ArticleSidebarMeta, ArticleTocItem } from '~/components/EditorialArticleShell.vue'
 import { toGuideTripStackItem, type GuidePageContent } from '~/utils/content/guides'
+import { getBilingualCardsForSlug } from '~/utils/content/taxi-cards'
 
 const props = defineProps<{
   guide: GuidePageContent
 }>()
 
 const tripStackItem = computed(() => toGuideTripStackItem(props.guide))
+const bilingualCards = computed(() => getBilingualCardsForSlug(props.guide.slug))
 
 const tocItems = computed<ArticleTocItem[]>(() => [
   { id: props.guide.primaryTable.id, label: props.guide.primaryTable.heading },
   { id: props.guide.secondaryTable.id, label: props.guide.secondaryTable.heading },
   { id: 'step-by-step', label: props.guide.walkthroughHeading },
+  ...(bilingualCards.value.length > 0 ? [{ id: 'bilingual-cards', label: 'Full-Screen Chinese Dietary Cards' }] : []),
   { id: 'field-tips', label: props.guide.fieldTipsHeading },
   { id: 'official-disclaimer', label: 'Official Verification Notice' },
   { id: 'guide-faq', label: props.guide.faqHeading },
@@ -279,6 +282,15 @@ const sidebarMeta = computed<ArticleSidebarMeta[]>(() => [
           </li>
         </ol>
       </section>
+
+      <!-- Optional Full-Screen Chinese Dietary / Field Cards -->
+      <BilingualTaxiCard
+        v-if="bilingualCards.length > 0"
+        :cards="bilingualCards"
+        eyebrow="SHOW-TO-SERVER DIETARY CARDS"
+        heading="Full-Screen Chinese Allergy, Vegan & Spice Cards"
+        intro="Tap any dietary card below to display oversized, high-contrast Chinese instructions directly to restaurant staff—works offline once loaded."
+      />
 
       <!-- Field Tactics / Troubleshooting Cards -->
       <section id="field-tips" aria-labelledby="field-tips-heading" class="scroll-mt-8 space-y-5 border-t border-[var(--border-hairline)] pt-12">

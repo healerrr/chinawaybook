@@ -1,7 +1,11 @@
 import { computed } from 'vue'
+import { getCatalogTripStackItems } from '~/utils/content/search-index'
 import {
   TRIP_STACK_STORAGE_KEY,
   addTripStackItem,
+  decodeTripStackSharePaths,
+  encodeTripStackSharePaths,
+  formatTripStackMarkdown,
   groupTripStackByCategory,
   hasTripStackItem,
   parseTripStack,
@@ -30,13 +34,47 @@ export function useTripStack() {
     isHydrated.value = true
     try {
       const raw = window.localStorage.getItem(TRIP_STACK_STORAGE_KEY)
-      const parsed = parseTripStack(raw)
-      if (parsed.length > 0 && items.value.length === 0) {
-        items.value = parsed
+      let hydrated = parseTripStack(raw)
+
+      const urlParams = new URLSearchParams(window.location.search)
+      const sharedRaw = urlParams.get('stack')
+      if (sharedRaw) {
+        const sharedPaths = decodeTripStackSharePaths(sharedRaw)
+        if (sharedPaths.length > 0) {
+          const catalog = getCatalogTripStackItems()
+          for (const sharedPath of sharedPaths) {
+            const found = catalog.find(entry => entry.path === sharedPath)
+            if (found) {
+              hydrated = addTripStackItem(hydrated, found)
+            }
+          }
+          persist(hydrated)
+          isOpen.value = true
+        }
+      }
+
+      if (hydrated.length > 0 && items.value.length === 0) {
+        items.value = hydrated
       }
     } catch {
       // Ignore read errors cleanly
     }
+  }
+
+  function buildShareUrl(): string {
+    if (typeof window === 'undefined') {
+      return ''
+    }
+    const encoded = encodeTripStackSharePaths(items.value)
+    const url = new URL(window.location.origin + '/')
+    if (encoded) {
+      url.searchParams.set('stack', encoded)
+    }
+    return url.toString()
+  }
+
+  function buildMarkdownExport(siteUrl?: string): string {
+    return formatTripStackMarkdown(items.value, siteUrl)
   }
 
   function addItem(item: TripStackItem): void {
@@ -97,5 +135,7 @@ export function useTripStack() {
     openDrawer,
     closeDrawer,
     toggleDrawer,
+    buildShareUrl,
+    buildMarkdownExport,
   }
 }

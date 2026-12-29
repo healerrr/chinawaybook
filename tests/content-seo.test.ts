@@ -32,6 +32,7 @@ const VALID_SITE_ROUTES = new Set<string>([
   '/landmarks/li-river/',
   '/landmarks/chengdu-panda-base/',
   '/landmarks/suzhou-classical-gardens/',
+  '/landmarks/great-wall-mutianyu/',
   '/stays/beijing-where-to-stay/',
   '/stays/xian-where-to-stay/',
   '/stays/zhangjiajie-where-to-stay/',
@@ -43,6 +44,7 @@ const VALID_SITE_ROUTES = new Set<string>([
   '/guides/alipay-wechat-pay-setup/',
   '/guides/best-time-to-visit-china/',
   '/guides/china-travel-apps-checklist/',
+  '/guides/china-food-dietary-qr-ordering/',
   '/about/',
   '/contact/',
   '/privacy-policy/',
@@ -58,12 +60,12 @@ describe('Structured editorial content, plates & SEO invariants', () => {
   const guides = getAllGuides()
   const plates = getAllEditorialPlates()
 
-  it('contains all expected core entries (3 itineraries, 6 landmarks, 6 stays, 5 guides, 7 plates)', () => {
+  it('contains all expected core entries (3 itineraries, 7 landmarks, 6 stays, 6 guides, 8 plates)', () => {
     expect(itineraries).toHaveLength(3)
-    expect(landmarks).toHaveLength(6)
+    expect(landmarks).toHaveLength(7)
     expect(stays).toHaveLength(6)
-    expect(guides).toHaveLength(5)
-    expect(plates).toHaveLength(7)
+    expect(guides).toHaveLength(6)
+    expect(plates).toHaveLength(8)
   })
 
   it('enforces unique titles, unique 120–160 char descriptions, trailing-slash routes, and >=4 FAQs across all content entries', () => {
@@ -143,6 +145,11 @@ describe('Structured editorial content, plates & SEO invariants', () => {
       expect(plate.width).toBe(1280)
       expect(plate.height).toBe(720)
       expect(plate.notes.length).toBeGreaterThanOrEqual(4)
+      if (plate.diagramSrc) {
+        const diagramAbs = path.join(publicDir, plate.diagramSrc.replace(/^\/+/, ''))
+        expect(fs.existsSync(diagramAbs)).toBe(true)
+        expect(fs.statSync(diagramAbs).size).toBeLessThanOrEqual(PLATE_BUDGETS.maxPlateBytes)
+      }
     }
 
     for (const landmark of landmarks) {

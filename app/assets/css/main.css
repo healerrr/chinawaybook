@@ -220,3 +220,23 @@
     transform: none;
   }
 }
+
+@media print {
+  header,
+  footer,
+  [data-ad-slot],
+  button {
+    display: none !important;
+  }
+
+  body {
+    background-color: #FFFFFF !important;
+    color: #181A1B !important;
+    font-size: 11pt !important;
+  }
+
+  .exhibition-card {
+    break-inside: avoid;
+    border-color: #CFC7B8 !important;
+  }
+}

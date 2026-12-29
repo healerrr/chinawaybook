@@ -1444,5 +1444,282 @@
         "meta": "Rail · 12306"
       }
     ]
+  },
+  {
+    "slug": "china-food-dietary-qr-ordering",
+    "path": "/guides/china-food-dietary-qr-ordering/",
+    "region": "Nationwide Mainland China",
+    "articleSection": "Dining & Culture",
+    "datePublished": "2026-12-29",
+    "dateModified": "2026-12-29",
+    "readTimeLabel": "9 min read",
+    "breadcrumbLabel": "Food, Dietary & QR Menu Guide",
+    "eyebrow": "Field Guide · QR Ordering, Allergies & Regional Dining",
+    "title": "China Food, Vegan, Allergy & QR Menu Ordering Survival Guide",
+    "description": "Order confidently at Chinese restaurants: step-by-step WeChat table QR menus, zero-tipping norms, and full-screen Chinese cards for vegan and allergy needs.",
+    "heroTitle": "How to Order Food in China: Table QR Menus, Dietary Cards & Zero-Tipping Etiquette",
+    "heroSummary": "Eating well across China is remarkably affordable and rarely requires speaking fluent Mandarin—once you decode two local mechanics: scanning the table-corner QR sticker inside WeChat or Alipay with instant screen translation, and showing crystal-clear Chinese dietary cards if you keep vegan, nut-free, or mild-spice limits.",
+    "tripStackSummary": "Master WeChat/Alipay table QR menu translation, zero-tipping etiquette, regional meal budgets, and full-screen Chinese vegan/allergy cards.",
+    "metrics": [
+      {
+        "label": "Tipping Norm",
+        "value": "0% Everywhere",
+        "note": "Menu prices include tax; leaving cash tips on the table confuses servers"
+      },
+      {
+        "label": "Table Ordering",
+        "value": "Scan Corner QR",
+        "note": "WeChat & Alipay translate Chinese digital menus with dish photos in 2 taps"
+      },
+      {
+        "label": "Everyday Meal",
+        "value": "20 – 110 CNY",
+        "note": "Hand-pulled noodles $3–$5; full regional sit-down dinner $10–$18 pp"
+      },
+      {
+        "label": "Safe Water Rule",
+        "value": "Boiled Tea / Bottled",
+        "note": "Never drink cold tap water; complimentary hot tea or warm water is standard"
+      }
+    ],
+    "primaryTable": {
+      "id": "dietary-translation-matrix",
+      "eyebrow": "Dietary & Allergy Matrix",
+      "heading": "Navigating Vegetarian, Nut-Allergy, Mild-Spice & Gluten Limits",
+      "intro": "Hidden stocks, lard, oyster sauce, and peanut oil catch unprepared diners off guard. Use the exact phrases below—or tap our full-screen Chinese cards further down this page.",
+      "headers": [
+        "Dietary Profile",
+        "Hidden Local Ingredients",
+        "Safest Regional Cuisines",
+        "Exact Chinese Survival Strategy"
+      ],
+      "rows": [
+        {
+          "label": "Strict Vegetarian / Vegan",
+          "badge": "Check Broth",
+          "cells": [
+            "Pork lard (zhuyou), bone soup bases, dried shrimp skin, oyster sauce, and chicken bouillon.",
+            "Buddhist temple dining halls (Wenshu Monastery Chengdu, Longhua Shanghai), Yunnan mushroom hotpot, tofu stir-fries.",
+            "Show '纯素，不要肉、海鲜、猪油、蚝油和鸡精'—ask specifically whether vegetable stir-fries use vegetable oil (植物油)."
+          ]
+        },
+        {
+          "label": "Peanut & Tree-Nut Allergy",
+          "badge": "High Caution",
+          "cells": [
+            "Peanut oil in Cantonese/Guangxi woks, crushed peanuts on Chengdu dan dan noodles, sesame paste in Beijing hotpot.",
+            "Plain steamed dim sum, hand-pulled Lanzhou beef noodles (skip chili oil), high-end hotel kitchens.",
+            "Always show the full-screen severe allergy card before sitting; carry an EpiPen as cross-contact in street woks is high."
+          ]
+        },
+        {
+          "label": "Mild / Zero Chili Spice",
+          "badge": "Easy Fix",
+          "cells": [
+            "Sichuan red chili oil & numbing peppercorn (mala); Hunan pickled peppers.",
+            "Jiangnan (Shanghai/Suzhou), Cantonese dim sum, Beijing roast duck, clear-broth noodle houses, split-pot hotpot.",
+            "Request '免辣' (zero chili) or '微辣' (mild) and order '鸳鸯锅' (half-clear mushroom / half-spicy split pot) in Chengdu."
+          ]
+        },
+        {
+          "label": "Gluten-Free / Celiac",
+          "badge": "Check Soy Sauce",
+          "cells": [
+            "Standard Chinese soy sauce (brewed with wheat), black vinegar, dumplings, mantou buns, and thickened sauces.",
+            "Rice-noodle bowls (Guilin mifen / Yunnan crossing-the-bridge rice noodles), plain steamed fish, white rice + salt/garlic greens.",
+            "Ask for '只放盐和蒜清炒' (stir-fried strictly with salt and garlic, zero soy sauce) or carry travel-size tamari packets."
+          ]
+        }
+      ],
+      "footnote": "Severe anaphylactic food allergies require proactive caution in busy street stalls where woks are rinsed rapidly between orders. Favor hotel restaurants or calm sit-down dining rooms where managers can confirm ingredients directly with the chef."
+    },
+    "secondaryTable": {
+      "id": "regional-dish-ledger",
+      "eyebrow": "Regional Eating Ledger",
+      "heading": "What to Order & Typical Prices Across Six Rail Hubs",
+      "intro": "Every province on ChinaWaybook’s rail corridors maintains a distinct culinary tradition. Use these benchmarks to order with confidence and spot fair neighborhood pricing.",
+      "headers": [
+        "City Hub",
+        "Signature Dishes (Pinyin)",
+        "Typical Price / Person",
+        "Ordering & Etiquette Note"
+      ],
+      "rows": [
+        {
+          "label": "Beijing",
+          "badge": "Imperial North",
+          "cells": [
+            "Peking Roast Duck (Kaoya), Zhajiangmian soybean noodles, copper-pot lamb shabu.",
+            "30 CNY noodles · 150–260 CNY roast duck dinner",
+            "Reserve landmark roast duck houses (Siji Minfu / Quanjude) via WeChat queue mini-program 60 min early."
+          ]
+        },
+        {
+          "label": "Xi’an",
+          "badge": "Silk Road Wheat",
+          "cells": [
+            "Biangbiang wide belt noodles, Roujiamo spiced meat bun, Yangrou Paomo flatbread soup.",
+            "25–65 CNY ($3.50–$9)",
+            "Step off the main Muslim Quarter tourist lane onto Sajinqiao or Dapiyuan for local neighborhood bowls."
+          ]
+        },
+        {
+          "label": "Chengdu",
+          "badge": "Sichuan Basin",
+          "cells": [
+            "Mapo Tofu, Zhong Shuijiao sweet-chili dumplings, split-pot hotpot, jasmine gaiwan tea.",
+            "35–120 CNY ($5–$17)",
+            "Order a chilled bowl of brown-sugar bingfen (ice jelly) alongside spicy dishes to cool the palate instantly."
+          ]
+        },
+        {
+          "label": "Guilin & Yangshuo",
+          "badge": "Guangxi Karst",
+          "cells": [
+            "Guilin Lu Cai dry rice noodles (Mifen), Yangshuo Beer Fish, stuffed Li River snails.",
+            "10–15 CNY noodles · 80–130 CNY riverside dinner",
+            "At morning Guilin noodle shops, pay ~8 CNY at the counter for a bowl ticket, then add pickled long beans at the self-serve bar."
+          ]
+        },
+        {
+          "label": "Shanghai & Suzhou",
+          "badge": "Jiangnan Delicate",
+          "cells": [
+            "Xiaolongbao soup dumplings, Shengjianbao pan-fried buns, Suzhou Aozao clear-broth noodles.",
+            "25–140 CNY ($3.50–$20)",
+            "Bite a tiny vent in xiaolongbao over your spoon first so the hot broth cools before eating."
+          ]
+        }
+      ],
+      "footnote": "Standard neighborhood restaurants often leave napkins off the table—a 2 CNY sealed tissue pack may appear on the bill unless declined, or carry your own pocket tissues."
+    },
+    "walkthroughEyebrow": "Table QR Ordering Walkthrough",
+    "walkthroughHeading": "Five Steps to Order from Any Chinese Table QR Code in Under Two Minutes",
+    "walkthroughIntro": "More than 85 percent of urban Chinese cafes, noodle shops, and shopping-mall restaurants now replace paper menus with a small QR sticker pasted to the corner of your table:",
+    "walkthroughSteps": [
+      {
+        "stepNumber": "01",
+        "title": "Scan the Table-Corner QR Sticker Inside WeChat or Alipay",
+        "timingTag": "Seated at Table",
+        "description": "Open WeChat (top-right '+' → Scan) or Alipay ('Scan') and point your camera at the QR decal stuck to your specific table. Because the QR embeds your exact table number, dishes route straight to your seat automatically.",
+        "checkpoint": "Prefer scanning with Alipay first if available—its built-in floating 'Translate' button converts entire mini-program pages cleanly to English."
+      },
+      {
+        "stepNumber": "02",
+        "title": "Enable Built-In Mini-Program Translation",
+        "timingTag": "2-Tap Translation",
+        "description": "In Alipay, tap the floating English translate icon on the right margin. In WeChat, tap the three dots ('...') in the top-right corner of the mini-program and choose 'Translate' (翻译). Both tools convert dish names, spice selectors, and add-ons live over the photos.",
+        "checkpoint": "Keep your eSIM cellular data active—built-in translation requires a quick cloud lookup."
+      },
+      {
+        "stepNumber": "03",
+        "title": "Set Party Size, Spice Level & Add Photo Dishes to Cart",
+        "timingTag": "Customize Order",
+        "description": "The opening prompt usually asks how many diners ('人数') are at the table so servers bring the right chopsticks and tea bowls. Tap dishes with clear photos, pick spice level (免辣 = none, 微辣 = mild), and review the RMB total in the bottom cart bar.",
+        "checkpoint": "Chinese restaurants serve dishes family-style to share in the center—for two people, 2 to 3 dishes plus white rice is plenty."
+      },
+      {
+        "stepNumber": "04",
+        "title": "Choose 'Pay Now' vs. 'Pay After Meal' & Keep Under 200 RMB",
+        "timingTag": "Checkout Flow",
+        "description": "Casual noodle and mall chains generally collect payment immediately inside the mini-program via your linked Visa/Mastercard; traditional sit-down dining rooms let you submit the order ('下单') and settle at the front counter afterward.",
+        "checkpoint": "Single bills at or below 200 CNY incur 0% foreign-card surcharge on Alipay and WeChat Pay."
+      },
+      {
+        "stepNumber": "05",
+        "title": "Show Our Bilingual Dietary Card Immediately If Needed",
+        "timingTag": "Allergy & Vegan Safety",
+        "description": "Before tapping final submit—or if a mini-program insists on a mainland +86 phone number to register—simply wave over a server, show your full-screen Chinese dietary card below, and point at photos on their tablet or printed backup menu.",
+        "checkpoint": "Nearly every restaurant keeps a staff handheld tablet that bypasses phone-number login prompts effortlessly."
+      }
+    ],
+    "fieldTipsEyebrow": "Dining Room Etiquette",
+    "fieldTipsHeading": "Four Local Habits That Help Foreign Diners Blend In",
+    "fieldTips": [
+      {
+        "title": "Never Stick Chopsticks Vertically Into a Rice Bowl",
+        "detail": "Standing chopsticks upright in rice resembles funeral incense sticks. Rest them neatly across the ceramic chopstick stand or flat along the top edge of your bowl when pausing."
+      },
+      {
+        "title": "Hot Water & Tea Are Standard—Ask Explicitly for Ice",
+        "detail": "Most Chinese dining rooms serve warm water ('Wenshui') or complimentary jasmine/barley tea rather than iced tap water. Ask for 'Bing de' (iced) for sodas or beers if you prefer cold drinks."
+      },
+      {
+        "title": "Call Servers Politely with 'Fuwuyuan' (Service Staff)",
+        "detail": "Unlike Western table service where waiters hover to check on you, Chinese servers respect privacy until summoned. Catch eye contact, raise a hand lightly, and say 'Fuwuyuan' (服务员) or 'Maidan' (买单) when ready for the check."
+      },
+      {
+        "title": "Use Dianping or Amap Photo Reviews to Pick Great Local Kitchens",
+        "detail": "Skip empty restaurants with giant English laminated photo boards near major monuments. Walk two blocks into residential side lanes and look for busy rooms with locals eating—high table turnover guarantees fresh ingredients."
+      }
+    ],
+    "disclaimer": {
+      "title": "Official Food Safety, Allergy & Digital Menu Verification Notice",
+      "authorityLabel": "ChinaWaybook Editorial Desk & Individual Restaurants",
+      "body": "Ingredient lists, cooking oils, cross-contamination practices, and mini-program ordering interfaces vary strictly by individual restaurant kitchen. Travelers with life-threatening allergies (such as peanuts, tree nuts, shellfish, or celiac disease) must always verify ingredients directly with restaurant management before consuming any dish and carry prescribed emergency medication.",
+      "lastReviewed": "December 2026"
+    },
+    "affiliateSectionEyebrow": "Stay Connected at the Table",
+    "affiliateSectionHeading": "Keep Menu Translation & Alipay QR Ordering Working Everywhere",
+    "affiliateSectionIntro": "Built-in Alipay/WeChat menu translation and instant QR checkout depend on uninterrupted cellular data—install a China eSIM before flying.",
+    "affiliatePlacements": [
+      "guide-payments-esim"
+    ],
+    "faqEyebrow": "China Dining Q&A",
+    "faqHeading": "Frequently Asked Questions About Eating & Ordering in China",
+    "faqs": [
+      {
+        "question": "Do you tip at restaurants or cafes in mainland China?",
+        "answer": "No. Tipping is not customary anywhere in mainland China—neither in neighborhood noodle shops nor mid-range sit-down restaurants. Menu prices already include tax; only upscale international hotel restaurants occasionally add a printed 10–15% service charge."
+      },
+      {
+        "question": "What if a restaurant’s WeChat QR menu asks for a Chinese +86 phone number?",
+        "answer": "Occasionally a chain loyalty mini-program prompts for a mainland mobile number. Do not worry—simply show the prompt to any server and they will immediately punch your order in on their staff tablet or hand you a paper menu."
+      },
+      {
+        "question": "Is street food and neighborhood dining in China safe for foreign travelers?",
+        "answer": "Yes, when you follow simple high-turnover hygiene rules: eat at busy stalls cooking freshly to order over roaring woks or boiling broth, avoid unpeeled raw produce washed in tap water, and stick to bottled water or hot tea."
+      },
+      {
+        "question": "Can strict vegetarians or vegans eat well in China?",
+        "answer": "Yes, with clear communication. China has a centuries-old Buddhist vegetarian culinary tradition (Su Cai) with exceptional tofu, mushroom, and temple dining halls in Beijing, Chengdu, Xi’an, and Shanghai. Outside vegetarian restaurants, always show a Chinese card excluding lard, bone stock, and oyster sauce."
+      },
+      {
+        "question": "How do I ask for the check in a Chinese restaurant?",
+        "answer": "If you did not pre-pay inside the table QR mini-program, walk to the front register or signal a server and say 'Maidan' (买单). They will scan your Alipay or WeChat Pay barcode or point to the counter QR sticker."
+      }
+    ],
+    "relatedEyebrow": "Pair Dining with Essential Logistics",
+    "relatedHeading": "Connect Your Payments, Apps & City Itineraries",
+    "relatedLinks": [
+      {
+        "title": "Alipay & WeChat Pay Setup for Foreigners",
+        "category": "Payments Guide",
+        "description": "Bind foreign Visa/Mastercards, verify passport identity, and stay under the 200 RMB zero-fee threshold.",
+        "to": "/guides/alipay-wechat-pay-setup/",
+        "meta": "0% Fee ≤ 200 RMB"
+      },
+      {
+        "title": "China Travel Budget & Rail Estimator",
+        "category": "Interactive Exhibit",
+        "description": "Model daily dining spend alongside hotels and high-speed rail across mid-range, boutique, and luxury tiers.",
+        "to": "/exhibits/china-trip-budget-estimator/",
+        "meta": "CNY / USD Ledger"
+      },
+      {
+        "title": "Essential China Travel Apps & Packing Kit",
+        "category": "Pre-Departure Guide",
+        "description": "Install Alipay, WeChat, Amap English mode, and translation apps before landing.",
+        "to": "/guides/china-travel-apps-checklist/",
+        "meta": "6 Essential Apps"
+      },
+      {
+        "title": "Where to Stay in Chengdu",
+        "category": "Culinary Capital",
+        "description": "Base near Taikoo Li, Kuanzhai Alley, or Wenshu Monastery to explore China’s UNESCO City of Gastronomy.",
+        "to": "/stays/chengdu-where-to-stay/",
+        "meta": "Sichuan Basin"
+      }
+    ]
   }
 ]

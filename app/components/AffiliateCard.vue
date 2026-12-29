@@ -17,7 +17,12 @@ const props = withDefaults(
   },
 )
 
-const resolved = computed(() => getAffiliatePlacement(props.placementId))
+const config = useRuntimeConfig()
+const resolved = computed(() =>
+  getAffiliatePlacement(props.placementId, {
+    tripAllianceId: config.public.tripAllianceId,
+  }),
+)
 
 function handleClick(): void {
   trackAffiliateClick(resolved.value.partner, props.pageSlug, resolved.value.sid)

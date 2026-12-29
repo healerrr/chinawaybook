@@ -8,6 +8,7 @@ export type EditorialPlateId =
   | 'li-river'
   | 'chengdu-panda-base'
   | 'suzhou-gardens'
+  | 'great-wall-mutianyu'
 
 export interface EditorialPlateNote {
   id: string
@@ -29,6 +30,9 @@ export interface EditorialPlate {
   width: number
   height: number
   alt: string
+  diagramSrc?: string
+  diagramAlt?: string
+  diagramCaption?: string
   notes: EditorialPlateNote[]
 }
 

@@ -10,7 +10,7 @@ const siteName = config.public.siteName
 const path = '/culture/'
 const title = 'Chinese Architecture, Heritage & Landscape Dossiers'
 const description =
-  'Architectural and heritage field dossiers covering the Forbidden City, Terracotta Army, Zhangjiajie, Li River, Chengdu Panda Base, and Suzhou gardens.'
+  'Architectural and heritage field dossiers covering the Forbidden City, Mutianyu Great Wall, Terracotta Army, Zhangjiajie, Li River, Chengdu, and Suzhou.'
 
 const landmarks = getAllLandmarks().map(item => ({
   ...item,
@@ -69,7 +69,7 @@ usePageSeo({
     <section aria-labelledby="culture-essays-heading" class="grid gap-12 lg:grid-cols-12 lg:items-start">
       <aside class="space-y-5 lg:sticky lg:top-8 lg:col-span-4">
         <p class="editorial-eyebrow text-[var(--accent-pine)]">
-          CURATED ARCHIVE · 06 SITES
+          CURATED ARCHIVE · 07 SITES
         </p>
         <h2 id="culture-essays-heading" class="font-serif text-3xl font-normal text-[var(--ink-primary)]">
           Reading Place Before Arrival

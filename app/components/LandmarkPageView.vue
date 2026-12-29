@@ -3,18 +3,23 @@ import { computed } from 'vue'
 import type { ArticleSidebarMeta, ArticleTocItem } from '~/components/EditorialArticleShell.vue'
 import type { LandmarkEntry } from '~/utils/content/landmarks'
 import type { EditorialPlate } from '~/utils/content/plates'
+import { getBilingualCardsForSlug } from '~/utils/content/taxi-cards'
 
 const props = defineProps<{
   landmark: LandmarkEntry
   plate: EditorialPlate
 }>()
 
+const taxiCards = computed(() => getBilingualCardsForSlug(props.landmark.slug))
+
 const tocItems = computed<ArticleTocItem[]>(() => [
+  ...(props.plate.diagramSrc ? [{ id: 'architectural-diagram', label: 'Spatial & Gate Topology Plate' }] : []),
   { id: 'plate-key', label: 'Key Landmarks & Sequence' },
   ...props.landmark.tables.map(table => ({
     id: table.id,
     label: table.heading,
   })),
+  ...(taxiCards.value.length > 0 ? [{ id: 'bilingual-cards', label: 'Show-to-Driver Chinese Cards' }] : []),
   { id: 'field-logistics', label: props.landmark.logisticsTips.heading },
   { id: 'booking-partners', label: 'Practical Reservations' },
   { id: 'official-notice', label: 'Official Verification Notice' },
@@ -25,6 +30,7 @@ const sidebarMeta = computed<ArticleSidebarMeta[]>(() => [
   { label: 'REGION', value: props.landmark.region },
   { label: 'COORDINATES', value: `${props.landmark.schema.latitude.toFixed(2)}°N, ${props.landmark.schema.longitude.toFixed(2)}°E` },
   { label: 'PLATE', value: props.plate.plateNumber },
+  { label: 'VERIFIED', value: 'DEC 2026' },
 ])
 </script>
 
@@ -46,9 +52,11 @@ const sidebarMeta = computed<ArticleSidebarMeta[]>(() => [
 
       <div class="flex flex-col gap-6 lg:flex-row lg:items-start lg:justify-between">
         <div class="max-w-3xl space-y-4">
-          <p class="editorial-eyebrow inline-flex items-center gap-2 text-[var(--accent-pine)]">
+          <p class="editorial-eyebrow inline-flex flex-wrap items-center gap-2 text-[var(--accent-pine)]">
             <span class="inline-block h-1.5 w-1.5 rounded-full bg-[var(--accent-seal)]" aria-hidden="true" />
-            {{ landmark.eyebrow }}
+            <span>{{ landmark.eyebrow }}</span>
+            <span aria-hidden="true">·</span>
+            <span class="text-[var(--ink-secondary)]">VERIFIED DEC 2026</span>
           </p>
 
           <h1 class="font-serif text-3xl font-normal tracking-[-0.025em] text-[var(--ink-primary)] sm:text-5xl">
@@ -110,6 +118,40 @@ const sidebarMeta = computed<ArticleSidebarMeta[]>(() => [
 
     <!-- 720px Main Reading Column + 300px Sticky TOC & Ad-Ready Sidebar -->
     <EditorialArticleShell :toc="tocItems" :meta-items="sidebarMeta">
+      <!-- Optional Companion Archival Topology Diagram (when Hero is Documentary Photo) -->
+      <section
+        v-if="plate.diagramSrc"
+        id="architectural-diagram"
+        aria-labelledby="architectural-diagram-heading"
+        class="scroll-mt-8 space-y-4 border-b border-[var(--border-hairline)] pb-12"
+      >
+        <div class="space-y-1.5">
+          <p class="editorial-eyebrow text-[var(--accent-seal)]">
+            ARCHIVAL TOPOLOGY PLATE
+          </p>
+          <h2 id="architectural-diagram-heading" class="font-serif text-2xl font-normal text-[var(--ink-primary)] sm:text-3xl">
+            Spatial Orientation &amp; Gate Sequence Schematic
+          </h2>
+        </div>
+
+        <figure class="space-y-2.5">
+          <div class="editorial-plate-frame aspect-[16/9]">
+            <img
+              :src="plate.diagramSrc"
+              :alt="plate.diagramAlt || plate.alt"
+              :width="plate.width"
+              :height="plate.height"
+              loading="lazy"
+              decoding="async"
+              class="editorial-plate-img h-full w-full object-cover"
+            >
+          </div>
+          <figcaption v-if="plate.diagramCaption" class="editorial-figure-caption">
+            {{ plate.diagramCaption }}
+          </figcaption>
+        </figure>
+      </section>
+
       <!-- SSR Field Notes Key -->
       <section id="plate-key" aria-labelledby="plate-key-heading" class="scroll-mt-8 space-y-6">
         <div class="space-y-1.5">
@@ -214,6 +256,12 @@ const sidebarMeta = computed<ArticleSidebarMeta[]>(() => [
           <strong class="font-semibold text-[var(--ink-primary)]">Note:</strong> {{ table.footnote }}
         </p>
       </section>
+
+      <!-- Bilingual Full-Screen Driver & Gate Cards -->
+      <BilingualTaxiCard
+        v-if="taxiCards.length > 0"
+        :cards="taxiCards"
+      />
 
       <!-- Structured Field Logistics Tips -->
       <section id="field-logistics" aria-labelledby="logistics-heading" class="scroll-mt-8 space-y-6 border-t border-[var(--border-hairline)] pt-12">

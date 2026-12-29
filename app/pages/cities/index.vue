@@ -74,6 +74,9 @@ usePageSeo({
       </div>
     </header>
 
+    <!-- Interactive SVG China Corridor Hub Atlas -->
+    <ChinaCorridorOverviewMap />
+
     <!-- Asymmetric 5/7 Neighborhood Stay Guides -->
     <section aria-labelledby="stay-dossiers-heading" class="grid gap-10 lg:grid-cols-12">
       <div class="space-y-3 lg:col-span-4">

@@ -1,7 +1,8 @@
 <script setup lang="ts">
-import { onBeforeUnmount, onMounted } from 'vue'
+import { onBeforeUnmount, onMounted, ref } from 'vue'
 import { useTripStack } from '~/composables/useTripStack'
 
+const config = useRuntimeConfig()
 const {
   count,
   groupedItems,
@@ -10,7 +11,48 @@ const {
   removeItem,
   clearAll,
   closeDrawer,
+  buildShareUrl,
+  buildMarkdownExport,
 } = useTripStack()
+
+const feedbackMessage = ref<string>('')
+
+function setFeedback(text: string) {
+  feedbackMessage.value = text
+  setTimeout(() => {
+    if (feedbackMessage.value === text) {
+      feedbackMessage.value = ''
+    }
+  }, 2400)
+}
+
+async function copyShareLink() {
+  if (typeof navigator === 'undefined' || !navigator.clipboard) return
+  try {
+    await navigator.clipboard.writeText(buildShareUrl())
+    setFeedback('Shareable link copied ✓')
+  }
+  catch {
+    setFeedback('Copy unavailable')
+  }
+}
+
+async function copyMarkdown() {
+  if (typeof navigator === 'undefined' || !navigator.clipboard) return
+  try {
+    await navigator.clipboard.writeText(buildMarkdownExport(config.public.siteUrl))
+    setFeedback('Markdown checklist copied ✓')
+  }
+  catch {
+    setFeedback('Copy unavailable')
+  }
+}
+
+function printStack() {
+  if (typeof window !== 'undefined') {
+    window.print()
+  }
+}
 
 function handleKeydown(event: KeyboardEvent): void {
   if (event.key === 'Escape' && isOpen.value) {
@@ -166,7 +208,36 @@ onBeforeUnmount(() => {
         </div>
       </div>
 
-      <footer class="border-t border-[var(--border-hairline)] bg-[var(--bg-surface)] px-5 py-4">
+      <footer class="space-y-3 border-t border-[var(--border-hairline)] bg-[var(--bg-surface)] px-5 py-4">
+        <div v-if="count > 0" class="space-y-2 border-b border-[var(--border-hairline)] pb-3">
+          <div class="flex flex-wrap gap-2">
+            <button
+              type="button"
+              class="cursor-pointer border border-[var(--ink-primary)] bg-[var(--ink-primary)] px-3 py-1.5 font-mono text-[10px] tracking-[0.1em] text-[var(--bg-surface)] uppercase transition-colors hover:border-[var(--accent-seal)] hover:bg-[var(--accent-seal)]"
+              @click="copyShareLink"
+            >
+              Copy Share Link
+            </button>
+            <button
+              type="button"
+              class="cursor-pointer border border-[var(--border-hairline)] bg-[var(--bg-canvas)] px-3 py-1.5 font-mono text-[10px] tracking-[0.1em] text-[var(--ink-primary)] uppercase transition-colors hover:border-[var(--accent-pine)] hover:text-[var(--accent-pine)]"
+              @click="copyMarkdown"
+            >
+              Copy Markdown
+            </button>
+            <button
+              type="button"
+              class="cursor-pointer border border-[var(--border-hairline)] bg-[var(--bg-canvas)] px-3 py-1.5 font-mono text-[10px] tracking-[0.1em] text-[var(--ink-primary)] uppercase transition-colors hover:border-[var(--accent-pine)] hover:text-[var(--accent-pine)]"
+              @click="printStack"
+            >
+              Print
+            </button>
+          </div>
+          <p v-if="feedbackMessage" class="font-mono text-[11px] text-[var(--accent-pine)]">
+            {{ feedbackMessage }}
+          </p>
+        </div>
+
         <div class="flex flex-wrap items-center justify-between gap-3">
           <div class="flex flex-wrap items-center gap-x-4 gap-y-1.5 text-xs font-semibold">
             <NuxtLink
@@ -177,11 +248,11 @@ onBeforeUnmount(() => {
               Visa Checker
             </NuxtLink>
             <NuxtLink
-              to="/itineraries/10-day-classic-china/"
+              to="/exhibits/china-trip-budget-estimator/"
               class="editorial-link text-[var(--accent-pine)]"
               @click="closeDrawer"
             >
-              10-Day Classic Route
+              Budget Estimator
             </NuxtLink>
           </div>
 

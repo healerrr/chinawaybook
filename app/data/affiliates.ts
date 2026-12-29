@@ -51,6 +51,7 @@ export type AffiliatePlacementId =
   | 'landmark-liriver-hotels'
   | 'landmark-chengdu-hotels'
   | 'landmark-suzhou-hotels'
+  | 'landmark-great-wall-hotels'
   | 'guide-esim-airalo'
   | 'guide-esim-holafly'
   | 'guide-trains-trip'
@@ -72,7 +73,6 @@ export const AFFILIATE_PARTNERS: Record<AffiliatePartnerId, AffiliatePartnerConf
     defaultParams: {
       locale: 'en-US',
       curr: 'USD',
-      Allianceid: 'REPLACE_TRIP_ALLIANCE_ID',
     },
     disclosureNote: 'Affiliate partner — booking via this link supports ChinaWaybook at no extra cost.',
   },
@@ -265,6 +265,18 @@ export const AFFILIATE_PLACEMENTS: Record<AffiliatePlacementId, AffiliatePlaceme
     ctaLabel: 'View Suzhou Courtyard Stays',
     badge: 'Jiangnan · Old Town',
   },
+  'landmark-great-wall-hotels': {
+    id: 'landmark-great-wall-hotels',
+    partner: 'trip_com',
+    category: 'hotels',
+    sid: 'c3d_landmark_great_wall_hotels',
+    path: '/hotels/beijing-hotels-list-1/',
+    title: 'Compare Dongcheng & Mutianyu Foothill Boutique Stays',
+    description:
+      'Stay near Dongzhimen for the 07:30 direct Great Wall shuttle—or overnight inside a quiet Huairou village courtyard steps from Mutianyu.',
+    ctaLabel: 'Browse Beijing & Mutianyu Stays',
+    badge: 'Great Wall Basecamp',
+  },
   'guide-esim-airalo': {
     id: 'guide-esim-airalo',
     partner: 'airalo',
@@ -382,7 +394,7 @@ export const AFFILIATE_PLACEMENTS: Record<AffiliatePlacementId, AffiliatePlaceme
 
 export function buildAffiliateUrl(
   placementId: AffiliatePlacementId,
-  overrides?: { sid?: string },
+  overrides?: { sid?: string; tripAllianceId?: string },
 ): string {
   const placement = AFFILIATE_PLACEMENTS[placementId]
   const partner = AFFILIATE_PARTNERS[placement.partner]
@@ -390,6 +402,11 @@ export function buildAffiliateUrl(
 
   for (const [key, value] of Object.entries(partner.defaultParams)) {
     url.searchParams.set(key, value)
+  }
+
+  const allianceId = overrides?.tripAllianceId?.trim()
+  if (placement.partner === 'trip_com' && allianceId) {
+    url.searchParams.set('Allianceid', allianceId)
   }
 
   if (placement.query) {
@@ -404,7 +421,7 @@ export function buildAffiliateUrl(
 
 export function getAffiliatePlacement(
   placementId: AffiliatePlacementId,
-  overrides?: { sid?: string },
+  overrides?: { sid?: string; tripAllianceId?: string },
 ): ResolvedAffiliatePlacement {
   const placement = AFFILIATE_PLACEMENTS[placementId]
   const partnerInfo = AFFILIATE_PARTNERS[placement.partner]

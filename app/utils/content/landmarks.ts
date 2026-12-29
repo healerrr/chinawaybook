@@ -11,6 +11,7 @@ export type LandmarkSlug =
   | 'li-river'
   | 'chengdu-panda-base'
   | 'suzhou-classical-gardens'
+  | 'great-wall-mutianyu'
 
 export interface LandmarkQuickFact {
   label: string

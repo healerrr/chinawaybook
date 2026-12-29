@@ -1412,6 +1412,224 @@
           "meta": "350 km/h Network"
         }
       ]
+    },
+    {
+      "slug": "great-wall-mutianyu",
+      "plateId": "great-wall-mutianyu",
+      "path": "/landmarks/great-wall-mutianyu/",
+      "name": "Mutianyu Great Wall (Huairou District, Beijing)",
+      "shortTitle": "Mutianyu Great Wall",
+      "eyebrow": "Beijing · Huairou · 40.43°N · Ming Dynasty Mountain Ramparts",
+      "region": "Beijing · Northern Ridge",
+      "heroLead": "Seventy-five kilometers north of central Beijing, the Ming Dynasty Mutianyu section balances pristine double-crenelated granite ramparts with forested mountain silence—delivering far calmer morning sightlines than Badaling while keeping modern cableways and an easy 90-minute city transfer.",
+      "seo": {
+        "title": "Mutianyu Great Wall Guide: Cable Car, Towers 14–20 & Bus",
+        "description": "Plan an uncrowded Mutianyu Great Wall morning from Beijing: Tower 14 cable car, Tower 20 climb, Tower 6 toboggan exit, direct buses, and Badaling comparison."
+      },
+      "schema": {
+        "addressLocality": "Beijing",
+        "addressRegion": "Beijing",
+        "latitude": 40.4319,
+        "longitude": 116.5604,
+        "openingHours": "Mo-Su 07:30-17:30",
+        "touristType": [
+          "First-time Beijing visitors",
+          "Scenic ridge hikers",
+          "Independent rail travelers"
+        ]
+      },
+      "quickFacts": [
+        {
+          "label": "Transfer Time",
+          "value": "75 – 95 Minutes",
+          "note": "From Dongzhimen / Dongcheng via direct tourist coach or private DiDi"
+        },
+        {
+          "label": "Base Tickets",
+          "value": "60 CNY (~$8.30)",
+          "note": "45 CNY entry + 15 CNY mandatory internal shuttle bus to lift base"
+        },
+        {
+          "label": "Cable Car / Slide",
+          "value": "100 – 140 CNY",
+          "note": "Cable car UP (Tower 14) + Toboggan DOWN (Tower 6) = 200 CNY combined"
+        },
+        {
+          "label": "Optimal Window",
+          "value": "08:30 – 12:30",
+          "note": "Depart Beijing at 07:00–07:15 to walk 2 hours before noon tour buses"
+        }
+      ],
+      "tables": [
+        {
+          "id": "wall-section-comparison",
+          "eyebrow": "Section Selection",
+          "heading": "Mutianyu vs. Badaling vs. Jinshanling Great Wall Comparison",
+          "intro": "Choosing the right Beijing Great Wall section depends on how much transfer time, hiking difficulty, and crowd tolerance you want.",
+          "headers": [
+            "Wall Section",
+            "Drive / Rail from Beijing",
+            "Crowd Level",
+            "Best Fit & Character"
+          ],
+          "rows": [
+            [
+              "Mutianyu (Recommended All-Rounder)",
+              "75–95 min direct bus (Mubus / Qianmen) or private car",
+              "Low before 10:00 · Moderate midday",
+              "Forested mountain ridges, 20 closely spaced watchtowers, enclosed cableway + toboggan descent."
+            ],
+            [
+              "Badaling (Fastest by Bullet Train)",
+              "20–35 min HSR from Beijing North / Qinghe Station",
+              "Very High (peak domestic coaches)",
+              "Widest paved ramparts with effortless rail access, but heavily congested on weekends and holidays."
+            ],
+            [
+              "Jinshanling (Photographers & Hikers)",
+              "2h 15m – 2h 40m private car northeast into Hebei",
+              "Very Low",
+              "Half-restored, half-wild Ming masonry with dramatic watchtower silhouettes; requires a full 8-hour day."
+            ]
+          ],
+          "footnote": "Carry your physical passport for Mutianyu entrance ticket verification and private-car highway checkpoints."
+        },
+        {
+          "id": "mutianyu-lift-loops",
+          "eyebrow": "Watchtower Loops",
+          "heading": "Two Proven Mutianyu Walking Loops (3 to 4 Hours on the Wall)",
+          "intro": "Mutianyu’s two separate lift companies serve different watchtowers: the enclosed Cable Car rises to Tower 14 (west), while the Chairlift & Toboggan serve Tower 6 (east).",
+          "headers": [
+            "Loop Strategy",
+            "Route Sequence",
+            "Lift Tickets Needed",
+            "Effort & Scenic Verdict"
+          ],
+          "rows": [
+            [
+              "Classic Full Traverse (Best Overall)",
+              "Cable Car UP to Tower 14 → Climb west to Tower 20 → Walk downhill east to Tower 6 → Toboggan DOWN",
+              "1-way Cable Car (100 CNY) + 1-way Toboggan (100 CNY)",
+              "Moderate · Covers the dramatic Hero’s Slope summit AND the shaded eastern ridge with zero backtracking."
+            ],
+            [
+              "Easy Western Panorama (Rain / Families)",
+              "Cable Car UP to Tower 14 → Walk west to Tower 17 or 20 → Return gently to Tower 14 → Cable Car DOWN",
+              "Round-trip Cable Car (140 CNY)",
+              "Easy–Moderate · Fully enclosed cabins operate cleanly in wind or light drizzle when the toboggan closes."
+            ],
+            [
+              "Eastern Classic Shortcut (2 Hours)",
+              "Chairlift UP to Tower 6 → Walk up to Tower 10 → Return to Tower 6 → Toboggan DOWN",
+              "Round-trip Chairlift + Toboggan (140 CNY)",
+              "Easy · Best if short on time, though misses the higher alpine views above Tower 14."
+            ]
+          ]
+        }
+      ],
+      "logisticsTips": {
+        "eyebrow": "Field Logistics",
+        "heading": "Four Operational Rules for an Effortless Mutianyu Morning",
+        "intro": "Solving the Dongzhimen transfer and lift ticketing upfront turns the Great Wall into Beijing’s easiest half-day trip.",
+        "items": [
+          {
+            "badge": "Direct Bus vs. Car",
+            "title": "Use a 07:30 Direct Tourist Express Bus or Pre-Booked Private Car",
+            "detail": "Direct English-assisted round-trip buses (Mubus or Zanbus from Dongzhimen / Qianmen, ~80 CNY round-trip) skip city-bus transfers and drop you cleanly at the visitor plaza. For 2 to 4 travelers, hiring a vetted 8-hour private car (~550–650 CNY total) lets you depart your hotel at 07:00 sharp and return by 14:30.",
+            "note": "Avoid unmarked solicitation drivers outside Dongzhimen Metro—book via your hotel desk, Trip.com, or Alipay DiDi."
+          },
+          {
+            "badge": "Two Lift Operators",
+            "title": "Do Not Buy a Round-Trip Cable Car If You Want the Toboggan",
+            "detail": "The Tower 14 enclosed cableway and the Tower 6 chairlift/toboggan are operated by two different companies and their tickets are not interchangeable. Buy one-way UP for the Cable Car and pay one-way DOWN at Tower 6 for the Toboggan.",
+            "note": "Both booths accept Alipay, WeChat Pay, and cash right on the ridge."
+          },
+          {
+            "badge": "Mandatory Shuttle",
+            "title": "Factor 15 Minutes for the Internal Mountain Shuttle Bus",
+            "detail": "Private cars and buses stop at the lower Mutianyu Tourist Service Center. Every visitor buys the 15 CNY round-trip internal electric shuttle to ride 3 kilometers uphill to the cable-car and chairlift boarding plaza.",
+            "note": "Keep your passport accessible when scanning at the upper entrance turnstile."
+          },
+          {
+            "badge": "Footwear & Wind",
+            "title": "Bring a Windproof Layer Even on Clear Spring or Autumn Days",
+            "detail": "Exposed Yanshan mountain ridges run 5–8°C cooler and noticeably windier than downtown Beijing, and worn Ming granite steps between Towers 18 and 20 get slick after rain or frost.",
+            "note": "Sneakers or light trail shoes with rubber grip handle uneven stair heights far better than flat fashion soles."
+          }
+        ]
+      },
+      "affiliateSection": {
+        "eyebrow": "Beijing Basecamp",
+        "heading": "Stay Near Dongzhimen or Dongcheng for Easy 07:00 Wall Departures",
+        "intro": "Basing in Dongcheng places you 10 minutes from the Dongzhimen express bus hub and Airport Express line."
+      },
+      "affiliatePlacements": [
+        "landmark-great-wall-hotels"
+      ],
+      "disclaimer": {
+        "title": "Official Mutianyu Ticketing, Lift & Weather Verification Notice",
+        "body": "Great Wall admission fees, internal shuttle pricing, seasonal cableway operating hours, and rain/snow toboggan suspensions are governed solely by the Beijing Mutianyu Great Wall Scenic Area Administration. Always verify same-day operating hours and official reservation rules before departing downtown Beijing.",
+        "officialReference": "Official Reference: Mutianyu Great Wall Scenic Area (mutianyugreatwall.com)"
+      },
+      "faqs": [
+        {
+          "question": "Is Mutianyu or Badaling better for first-time international visitors?",
+          "answer": "Mutianyu is noticeably better for most independent travelers. While Badaling has a fast 25-minute bullet train, it carries dense domestic tour-bus crowds; Mutianyu takes 80 minutes by road but rewards you with wooded mountain ridges, calmer morning watchtowers, and the Tower 6 toboggan descent."
+        },
+        {
+          "question": "Can I visit both the Forbidden City and Mutianyu Great Wall on the same day?",
+          "answer": "Strongly discouraged. Mutianyu takes 5.5 to 6.5 hours round-trip from central Beijing and requires serious stair climbing, while the Forbidden City deserves an unhurried 4-hour morning walk. Put the Forbidden City on Day 2 and Mutianyu on Day 3."
+        },
+        {
+          "question": "How long should I plan on the wall itself at Mutianyu?",
+          "answer": "Plan 3 to 3.5 hours atop the ramparts for the classic Tower 14 → Tower 20 → Tower 6 traverse—enough for photo stops inside watchtowers without rushing. Including highway transit, you can leave Beijing at 07:15 and be back downtown by 14:00."
+        },
+        {
+          "question": "Does the Mutianyu alpine toboggan run in winter or rain?",
+          "answer": "It operates year-round in dry weather (including crisp sunny winter days), but closes immediately during active rain, snow, or track icing for safety. In wet weather, simply buy a round-trip enclosed Cable Car ticket to Tower 14."
+        },
+        {
+          "question": "How do I avoid high-pressure souvenir stalls near the Mutianyu exit?",
+          "answer": "The exit walkway from the shuttle stop passes through a pedestrian market lane. Simply smile, say 'Bu yao, xie xie' (No thank you), and walk calmly straight ahead for 5 minutes to the main bus and car parking plaza."
+        }
+      ],
+      "tripStack": {
+        "path": "/landmarks/great-wall-mutianyu/",
+        "title": "Mutianyu Great Wall Guide",
+        "category": "landmark",
+        "region": "Beijing · Huairou",
+        "summary": "Tower 14 cable car to Tower 20 climb & Tower 6 toboggan loop, Dongzhimen transfer options, and Badaling comparison."
+      },
+      "relatedLinks": [
+        {
+          "title": "Forbidden City Field Guide",
+          "category": "Beijing Day 2",
+          "description": "Pair your Mutianyu Day 3 ridge hike with our 08:30 Donghuamen moat bypass into the Palace Museum.",
+          "to": "/landmarks/forbidden-city/",
+          "meta": "Beijing · Imperial Axis"
+        },
+        {
+          "title": "Where to Stay in Beijing",
+          "category": "City Basecamp",
+          "description": "Compare Dongcheng hutongs, Wangfujing, and Qianmen hotels for easy Dongzhimen Great Wall pickups.",
+          "to": "/stays/beijing-where-to-stay/",
+          "meta": "4 Districts Audited"
+        },
+        {
+          "title": "10-Day Classic China Itinerary",
+          "category": "Flagship Route",
+          "description": "See how Day 3 at Mutianyu fits smoothly before catching the Day 4 bullet train to Xi’an.",
+          "to": "/itineraries/10-day-classic-china/",
+          "meta": "Days 1–3 · Beijing"
+        },
+        {
+          "title": "China Food, Vegan & QR Menu Guide",
+          "category": "Dining Logistics",
+          "description": "Navigate table-corner WeChat QR ordering, zero-tipping norms, and full-screen Chinese dietary cards.",
+          "to": "/guides/china-food-dietary-qr-ordering/",
+          "meta": "Dining Survival"
+        }
+      ]
     }
   ]
 }

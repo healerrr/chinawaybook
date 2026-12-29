@@ -24,6 +24,7 @@ export default defineNuxtConfig({
       contactEmail: 'hello@chinawaybook.com',
       ga4Id: process.env.NUXT_PUBLIC_GA4_ID || '',
       adsenseClient: process.env.NUXT_PUBLIC_ADSENSE_CLIENT || '',
+      tripAllianceId: process.env.NUXT_PUBLIC_TRIP_ALLIANCE_ID || '',
     },
   },
 
@@ -95,6 +96,7 @@ export default defineNuxtConfig({
         '/landmarks/li-river/',
         '/landmarks/chengdu-panda-base/',
         '/landmarks/suzhou-classical-gardens/',
+        '/landmarks/great-wall-mutianyu/',
         '/stays/beijing-where-to-stay/',
         '/stays/xian-where-to-stay/',
         '/stays/zhangjiajie-where-to-stay/',
@@ -106,6 +108,7 @@ export default defineNuxtConfig({
         '/guides/alipay-wechat-pay-setup/',
         '/guides/best-time-to-visit-china/',
         '/guides/china-travel-apps-checklist/',
+        '/guides/china-food-dietary-qr-ordering/',
         '/about/',
         '/contact/',
         '/privacy-policy/',

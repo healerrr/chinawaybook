@@ -9,9 +9,9 @@ An English-language digital magazine and practical field guide to China travel, 
 - **Zero-WebGL Interactive Philosophy**: No Three.js, MapLibre GL, or `.glb` bundles. All interactive exhibits are built with lightweight inline architectural SVG, deterministic TypeScript interpolation engines, optional subtle Web Audio synthesis, and 600+ words of static SSR editorial context.
 - **Ad-Ready Editorial Layout**: Core dispatches use `EditorialArticleShell` (`minmax(0, 720px)` reading measure + `300px` sticky Table of Contents and zero-CLS `EditorialAdSlot` display-ad rail).
 
-## Published Route Inventory (39 Static HTML Routes + RSS, Sitemap & 404)
+## Published Route Inventory (41 Static HTML Routes + RSS, Sitemap & 404)
 
-- **Homepage & 5 Editorial Channels**: `/`, `/itineraries/`, `/cities/`, `/culture/`, `/exhibits/`, `/guides/`
+- **Homepage & 5 Editorial Channels**: `/`, `/itineraries/`, `/cities/`, `/culture/`, `/exhibits/`, `/guides/` (with built-in `Cmd+K` client-side search index & 7-hub China SVG rail atlas)
 - **High-Speed Rail Itineraries (3)**:
   - `/itineraries/10-day-classic-china/`
   - `/itineraries/7-day-beijing-xian-shanghai/`
@@ -24,12 +24,12 @@ An English-language digital magazine and practical field guide to China travel, 
   - `/exhibits/china-trip-budget-estimator/` — CNY/USD daily trip budget & high-speed rail class estimator
   - `/exhibits/chinese-courtyard-anatomy/` — Beijing Siheyuan courtyard plan & nail-free Dou-Gong timber section
   - `/tools/240-hour-visa-free-checker/` — 57 countries, 65 open ports, exact next-day 00:00 CST deadline engine
-- **Architectural & Landscape Dossiers (6)**:
-  - `/landmarks/forbidden-city/`, `/landmarks/terracotta-army/`, `/landmarks/zhangjiajie/`, `/landmarks/li-river/`, `/landmarks/chengdu-panda-base/`, `/landmarks/suzhou-classical-gardens/`
-- **City Neighborhood Stay Guides (6)**:
+- **Architectural & Landscape Dossiers (7, each with Full-Screen Bilingual Chinese Driver Cards)**:
+  - `/landmarks/forbidden-city/`, `/landmarks/great-wall-mutianyu/`, `/landmarks/terracotta-army/`, `/landmarks/zhangjiajie/`, `/landmarks/li-river/`, `/landmarks/chengdu-panda-base/`, `/landmarks/suzhou-classical-gardens/`
+- **City Neighborhood Stay Guides (6, each with Bilingual Station Cards)**:
   - `/stays/beijing-where-to-stay/`, `/stays/xian-where-to-stay/`, `/stays/zhangjiajie-where-to-stay/`, `/stays/guilin-yangshuo-where-to-stay/`, `/stays/shanghai-where-to-stay/`, `/stays/chengdu-where-to-stay/`
-- **Evergreen Field Guides (5)**:
-  - `/guides/china-high-speed-rail/`, `/guides/china-esim-comparison/`, `/guides/alipay-wechat-pay-setup/`, `/guides/best-time-to-visit-china/`, `/guides/china-travel-apps-checklist/`
+- **Evergreen Field Guides (6)**:
+  - `/guides/china-high-speed-rail/`, `/guides/china-esim-comparison/`, `/guides/alipay-wechat-pay-setup/`, `/guides/best-time-to-visit-china/`, `/guides/china-travel-apps-checklist/`, `/guides/china-food-dietary-qr-ordering/`
 - **Publication & Compliance Pages (6)**:
   - `/about/`, `/contact/`, `/privacy-policy/`, `/terms/`, `/editorial-policy/`, `/affiliate-disclosure/`
 - **Syndication, Monetization & Discovery**: `/rss.xml`, `/sitemap.xml`, `/robots.txt`, `/ads.txt`, `/manifest.webmanifest`, `/404.html`
@@ -53,3 +53,4 @@ See [.env.example](.env.example):
 - `NUXT_PUBLIC_SITE_URL` — Canonical site origin (default: `https://chinawaybook.com`)
 - `NUXT_PUBLIC_GA4_ID` — Optional Google Analytics 4 measurement ID
 - `NUXT_PUBLIC_ADSENSE_CLIENT` — Optional Google AdSense publisher ID (`ca-pub-...`) enabling zero-CLS `EditorialAdSlot` units
+- `NUXT_PUBLIC_TRIP_ALLIANCE_ID` — Optional verified Trip.com Alliance partner ID injected automatically into Trip.com deep links

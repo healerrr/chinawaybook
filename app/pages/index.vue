@@ -18,7 +18,7 @@ const siteName = config.public.siteName
 
 const title = 'ChinaWaybook — Editorial China Travel, Geography & Field Guides'
 const description =
-  'ChinaWaybook is an English digital magazine and field guide to China travel, offering high-speed rail itineraries, 240-hour transit tools, and city essays.'
+  'ChinaWaybook is an English digital magazine and field guide to China travel: high-speed rail corridors, 240h visa tools, interactive SVG exhibits, and stays.'
 
 const faqItems: FaqSchemaItem[] = [
   {
@@ -27,19 +27,24 @@ const faqItems: FaqSchemaItem[] = [
       'Yes. Linking these four stops north-to-south by high-speed rail and one short connector leg fits cleanly inside a 10-day itinerary—and aligns with China’s 240-hour visa-free transit window when you enter from one country and depart onward to a third country or region such as Hong Kong.',
   },
   {
+    question: 'What if I have two full weeks and want to add Chengdu pandas, Shanghai, and Suzhou?',
+    answer:
+      'Use our 14-Day Grand China Rail Loop connecting Beijing, Xi’an, Chengdu, Guilin/Yangshuo, Shanghai, and a 25-minute Suzhou bullet-train day trip. Because 14 days exceeds the 240-hour transit limit, it suits 30-day visa-free passports or standard L tourist visas.',
+  },
+  {
     question: 'How does ChinaWaybook verify visa-free transit, rail schedules, and museum access rules?',
     answer:
-      'Every field guide is audited against primary institutional releases—including China’s National Immigration Administration (NIA), China Railway 12306 schedules, and official palace and park reservation portals—and updated on a scheduled review cadence.',
+      'Every field guide is audited against primary institutional releases—including China’s National Immigration Administration (NIA), China Railway 12306 schedules, and official palace and park reservation portals—and stamped with its last verification date.',
   },
   {
     question: 'What are the top three things to set up before flying to China?',
     answer:
-      'First, verify your visa or 240-hour transit eligibility and book an onward third-country/region ticket if using transit. Second, install a China eSIM with international routing so maps, email, and translation work immediately on landing. Third, verify your passport and bind a foreign Visa or Mastercard inside both Alipay and WeChat Pay.',
+      'First, verify your visa or 240-hour transit eligibility and book an onward third-country/region ticket if using transit. Second, install a China eSIM with international routing so maps, menu translation, and messaging work on landing. Third, bind two foreign Visa/Mastercards inside Alipay and WeChat Pay.',
   },
   {
     question: 'How does Your Trip Stack work across ChinaWaybook?',
     answer:
-      'Select + Save to Trip Stack on any itinerary, landmark guide, stay district breakdown, or logistics checklist to pin it to your slide-out Trip Stack drawer. Your reading shortlist is stored privately in your own browser with no account required.',
+      'Select + Save to Trip Stack on any itinerary, landmark dossier, stay district guide, or field manual to pin it into your reading drawer. You can copy a shareable Trip Stack link for travel companions, export a Markdown checklist, or print an offline travel sheet.',
   },
 ]
 
@@ -71,13 +76,31 @@ usePageSeo({
 
 const corridorPlate = getEditorialPlate('china-macro')
 const classicItinerary = getItineraryBySlug('10-day-classic-china')
-const landmarks = getAllLandmarks().map((landmark) => ({
-  ...landmark,
-  plate: getEditorialPlate(landmark.plateId),
-}))
-const leadLandmark = landmarks[0]!
-const pairedLandmarks = landmarks.slice(2, 4)
-const closingLandmark = landmarks[1]!
+const grandItinerary = getItineraryBySlug('14-day-grand-china')
+
+const landmarksBySlug = Object.fromEntries(
+  getAllLandmarks().map(landmark => [
+    landmark.slug,
+    {
+      ...landmark,
+      plate: getEditorialPlate(landmark.plateId),
+    },
+  ]),
+)
+
+const leadLandmark = landmarksBySlug['forbidden-city']!
+const portraitPhotos = [
+  landmarksBySlug['zhangjiajie']!,
+  landmarksBySlug['li-river']!,
+]
+const southwestEastFeature = [
+  landmarksBySlug['chengdu-panda-base']!,
+  landmarksBySlug['suzhou-classical-gardens']!,
+]
+const architecturalPlates = [
+  landmarksBySlug['terracotta-army']!,
+  landmarksBySlug['great-wall-mutianyu']!,
+]
 
 const stays = getAllStays()
 const guides = getAllGuides()
@@ -85,35 +108,52 @@ const guides = getAllGuides()
 const stackedDispatches = [
   {
     index: '01',
-    kicker: 'INTERACTIVE EXHIBIT · BEIJING 39.9°N',
-    title: 'Walking the Forbidden City’s 1,450-Meter Imperial Axis',
-    summary: 'Scrub south to north across architectural ridge heights, marble terraces, and midday crowd bottlenecks in pure vector SVG.',
-    to: '/exhibits/forbidden-city-axis/',
-    cta: 'Launch Exhibit →',
-  },
-  {
-    index: '02',
     kicker: 'ENTRY COMPLIANCE · 57 COUNTRIES · 65 PORTS',
     title: '240-Hour China Visa-Free Transit Calculator',
-    summary: 'Verify eligible nationalities, approved entry ports across 24 provinces, and your exact next-day 00:00 CST departure cutoff.',
+    summary: 'Verify eligible nationalities, approved ports across 24 provinces, and your exact next-day 00:00 CST departure cutoff.',
     to: '/tools/240-hour-visa-free-checker/',
     cta: 'Check Eligibility →',
   },
   {
-    index: '03',
-    kicker: 'TRANSPORT MANUAL · CHINA RAILWAY 12306',
-    title: 'Foreign-Passport High-Speed Rail Boarding Guide',
-    summary: 'Exact 15-day release windows, passport e-gate lanes, station security buffers, and second- versus first-class seat layouts.',
-    to: '/guides/china-high-speed-rail/',
-    cta: 'Read Rail Guide →',
+    index: '02',
+    kicker: 'INTERACTIVE LEDGER · CNY / USD · ZERO TIPPING',
+    title: 'China Daily Budget & High-Speed Rail Fare Estimator',
+    summary: 'Model solo vs. couple spend across 6 cities, 3 hotel tiers, 2nd/1st/Business rail cabins, and the 200 RMB Alipay threshold.',
+    to: '/exhibits/china-trip-budget-estimator/',
+    cta: 'Estimate Trip Cost →',
   },
+  {
+    index: '03',
+    kicker: 'DINING SURVIVAL · FULL-SCREEN CHINESE CARDS',
+    title: 'How to Order Food in China: QR Menus, Vegan & Allergies',
+    summary: 'Decode table-corner WeChat/Alipay QR menus with built-in translation plus offline show-to-server Chinese dietary cards.',
+    to: '/guides/china-food-dietary-qr-ordering/',
+    cta: 'Open Dining Guide →',
+  },
+  {
+    index: '04',
+    kicker: '14-DAY FLAGSHIP · 5 REGIONS · 350 KM/H RAIL',
+    title: '14-Day Grand China Rail Loop (Beijing to Shanghai & Chengdu)',
+    summary: 'Unite Beijing, Xi’an, Chengdu’s Giant Panda Base, Li River karst, Shanghai, and Suzhou gardens on one coherent overland track.',
+    to: '/itineraries/14-day-grand-china/',
+    cta: 'Read 14-Day Loop →',
+  },
+] as const
+
+const exhibitIndex = [
+  { num: '01', title: 'Forbidden City 1,450 m Central Axis', to: '/exhibits/forbidden-city-axis/' },
+  { num: '02', title: '2,120 km High-Speed Rail Elevation Profile', to: '/exhibits/china-rail-corridor/' },
+  { num: '03', title: 'Terracotta Army Vaults & 08:30 Loop', to: '/exhibits/terracotta-vaults/' },
+  { num: '04', title: '12-Month Climate & Golden Week Matrix', to: '/exhibits/china-climate-calendar/' },
+  { num: '05', title: 'China Trip Budget & Rail Fare Estimator', to: '/exhibits/china-trip-budget-estimator/' },
+  { num: '06', title: 'Siheyuan Courtyard & Dou-Gong Timber Anatomy', to: '/exhibits/chinese-courtyard-anatomy/' },
 ] as const
 
 const corridorSummaryRows = [
   {
-    stop: 'Beijing · Forbidden City',
+    stop: 'Beijing · Forbidden City & Great Wall',
     nights: '3 Nights',
-    terrain: 'Imperial Axial Courtyard',
+    terrain: 'Imperial Axis & Ming Ridge',
     railLeg: 'Start (PEK / PKX Arrival)',
     landmarkTo: '/landmarks/forbidden-city/',
     stayTo: '/stays/beijing-where-to-stay/',
@@ -122,29 +162,47 @@ const corridorSummaryRows = [
   {
     stop: 'Xi’an · Terracotta Army',
     nights: '2 Nights',
-    terrain: 'Subterranean Excavation Vaults',
-    railLeg: '4h 15m–4h 40m HSR from Beijing West',
+    terrain: 'Subterranean Qin Vaults',
+    railLeg: '4h 25m HSR from Beijing West',
     landmarkTo: '/landmarks/terracotta-army/',
     stayTo: '/stays/xian-where-to-stay/',
     stayLabel: 'Xi’an Stays',
   },
   {
+    stop: 'Chengdu · Giant Panda Base',
+    nights: '3 Nights',
+    terrain: 'Sichuan Bamboo Basin & Teahouses',
+    railLeg: '3h 25m HSR from Xi’an North',
+    landmarkTo: '/landmarks/chengdu-panda-base/',
+    stayTo: '/stays/chengdu-where-to-stay/',
+    stayLabel: 'Chengdu Stays',
+  },
+  {
     stop: 'Zhangjiajie · Wulingyuan',
     nights: '2 Nights',
     terrain: '3,000+ Quartz-Sandstone Pillars',
-    railLeg: 'Direct Flight or Scenic Rail Connector',
+    railLeg: 'Flight from Xi’an or Rail Connector',
     landmarkTo: '/landmarks/zhangjiajie/',
     stayTo: '/stays/zhangjiajie-where-to-stay/',
     stayLabel: 'Zhangjiajie Stays',
   },
   {
     stop: 'Guilin & Yangshuo · Li River',
-    nights: '3 Nights',
+    nights: '2–3 Nights',
     terrain: '83 km Limestone Karst Waterway',
-    railLeg: 'HSR South to Guilin / Hong Kong Exit',
+    railLeg: '6h HSR from Chengdu / Zhangjiajie',
     landmarkTo: '/landmarks/li-river/',
     stayTo: '/stays/guilin-yangshuo-where-to-stay/',
     stayLabel: 'Guilin Stays',
+  },
+  {
+    stop: 'Shanghai & Suzhou Gardens',
+    nights: '3 Nights',
+    terrain: 'Yangtze Delta & Jiangnan Canals',
+    railLeg: '25 min G-Train Shanghai ↔ Suzhou',
+    landmarkTo: '/landmarks/suzhou-classical-gardens/',
+    stayTo: '/stays/shanghai-where-to-stay/',
+    stayLabel: 'Shanghai Stays',
   },
 ]
 </script>
@@ -152,7 +210,7 @@ const corridorSummaryRows = [
 <template>
   <div>
     <!-- Band 1: Asymmetric 7-Col Lead Story + 5-Col Stacked Dispatches -->
-    <section aria-labelledby="lead-dispatch-heading" class="pb-20 lg:pb-28">
+    <section aria-labelledby="lead-dispatch-heading" class="pb-20 lg:pb-24">
       <div class="grid gap-12 lg:grid-cols-12 lg:items-start">
         <!-- 7-Col Lead Story -->
         <article class="space-y-6 lg:col-span-7">
@@ -171,7 +229,7 @@ const corridorSummaryRows = [
             <figcaption class="editorial-figure-caption flex flex-col gap-1 sm:flex-row sm:items-baseline sm:justify-between">
               <span>{{ corridorPlate.caption }}</span>
               <span class="editorial-eyebrow shrink-0 text-[var(--ink-secondary)]">
-                {{ corridorPlate.plateNumber }} · 2,100 KM
+                {{ corridorPlate.plateNumber }} · VERIFIED DEC 2026
               </span>
             </figcaption>
           </figure>
@@ -186,21 +244,28 @@ const corridorSummaryRows = [
             </h1>
 
             <p class="editorial-prose text-[var(--ink-secondary)]">
-              {{ classicItinerary.heroLead }}
+              Independent English field dossiers covering China’s 350 km/h high-speed rail corridors, 240-hour visa-free
+              transit windows, architectural landmarks, offline Chinese driver cards, and cashless dining mechanics.
             </p>
 
-            <div class="flex flex-wrap items-center gap-6 pt-2">
+            <div class="flex flex-wrap items-center gap-5 pt-2">
               <NuxtLink
                 :to="classicItinerary.path"
                 class="inline-flex items-center border border-[var(--accent-seal)] bg-[var(--accent-seal)] px-5 py-2.5 text-sm font-semibold text-[var(--bg-surface)] transition-colors hover:bg-[var(--accent-seal-hover)]"
               >
-                Read the 10-Day Rail Blueprint →
+                10-Day Classic Route →
+              </NuxtLink>
+              <NuxtLink
+                :to="grandItinerary.path"
+                class="inline-flex items-center border border-[var(--ink-primary)] bg-[var(--bg-surface)] px-5 py-2.5 text-sm font-semibold text-[var(--ink-primary)] transition-colors hover:border-[var(--accent-seal)] hover:text-[var(--accent-seal)]"
+              >
+                14-Day Grand Loop →
               </NuxtLink>
               <NuxtLink
                 to="/itineraries/"
                 class="editorial-link text-sm font-semibold text-[var(--ink-primary)]"
               >
-                All Itineraries →
+                Compare All 3 Routes
               </NuxtLink>
             </div>
           </div>
@@ -214,13 +279,13 @@ const corridorSummaryRows = [
           <article
             v-for="(item, idx) in stackedDispatches"
             :key="item.to"
-            class="space-y-2.5"
-            :class="idx === 0 ? 'pt-6 pb-7 lg:pt-0' : 'py-7'"
+            class="space-y-2"
+            :class="idx === 0 ? 'pt-6 pb-6 lg:pt-0' : 'py-6'"
           >
             <p class="editorial-eyebrow text-[var(--accent-pine)]">
               {{ item.index }} · {{ item.kicker }}
             </p>
-            <h2 class="font-serif text-2xl font-normal leading-snug text-[var(--ink-primary)]">
+            <h2 class="font-serif text-xl font-normal leading-snug text-[var(--ink-primary)] sm:text-2xl">
               <NuxtLink :to="item.to" class="transition-colors hover:text-[var(--accent-seal)]">
                 {{ item.title }}
               </NuxtLink>
@@ -228,7 +293,7 @@ const corridorSummaryRows = [
             <p class="text-sm leading-relaxed text-[var(--ink-secondary)]">
               {{ item.summary }}
             </p>
-            <div class="pt-1">
+            <div class="pt-0.5">
               <NuxtLink :to="item.to" class="editorial-link text-xs font-semibold text-[var(--accent-seal)]">
                 {{ item.cta }}
               </NuxtLink>
@@ -238,93 +303,81 @@ const corridorSummaryRows = [
       </div>
     </section>
 
-    <!-- Band 2: Interactive Exhibit Spotlight (5-Col Editorial Intro + 7-Col Archival SVG Preview) -->
+    <!-- Band 2: Interactive Archival SVG China 7-Hub Corridor Atlas -->
+    <section
+      aria-labelledby="atlas-band-heading"
+      class="border-t border-[var(--border-hairline)] py-20 lg:py-24"
+    >
+      <div class="mb-8 grid gap-4 lg:grid-cols-12 lg:items-end">
+        <div class="space-y-2 lg:col-span-8">
+          <p class="editorial-eyebrow text-[var(--accent-pine)]">
+            CHAPTER 01 · GEOGRAPHIC ORIENTATION
+          </p>
+          <h2 id="atlas-band-heading" class="font-serif text-3xl font-normal text-[var(--ink-primary)] sm:text-4xl">
+            Orienting China’s Major Hubs Before Booking Flights
+          </h2>
+        </div>
+        <p class="text-sm leading-relaxed text-[var(--ink-secondary)] lg:col-span-4">
+          Filter by trip length and select any hub below to inspect direct bullet-train times, 240-hour transit
+          eligibility, and city stay guides.
+        </p>
+      </div>
+
+      <ChinaCorridorOverviewMap />
+    </section>
+
+    <!-- Band 3: All 6 Zero-WebGL Interactive Exhibits Spotlight -->
     <section
       aria-labelledby="exhibit-spotlight-heading"
-      class="border-t border-[var(--border-hairline)] py-20 lg:py-28"
+      class="border-t border-[var(--border-hairline)] py-20 lg:py-24"
     >
-      <div class="grid gap-10 border border-[var(--border-hairline)] bg-[var(--bg-muted)] p-6 sm:p-10 lg:grid-cols-12 lg:items-center lg:p-12">
+      <div class="grid gap-10 border border-[var(--border-hairline)] bg-[var(--bg-muted)] p-6 sm:p-10 lg:grid-cols-12 lg:items-start lg:p-12">
         <div class="space-y-5 lg:col-span-5">
           <p class="editorial-eyebrow text-[var(--accent-seal)]">
-            INTERACTIVE ARCHIVE · ZERO-WEBGL EDITION
+            INTERACTIVE EXHIBITS · 06 ZERO-WEBGL FEATURES
           </p>
           <h2 id="exhibit-spotlight-heading" class="font-serif text-3xl font-normal text-[var(--ink-primary)] sm:text-4xl">
-            The Forbidden City Central Axis, Drawn to Scale
+            Architectural Diagrams, Rail Profiles &amp; Budget Ledgers
           </h2>
           <p class="text-sm leading-relaxed text-[var(--ink-secondary)]">
-            Scrub all 1,450 meters from Meridian Gate to Jingshan Hilltop in an interactive vector plan and elevation
-            profile. Compare roof-ridge heights against 11:30 tour-group bottlenecks before you walk a single step.
+            Every interactive feature is drafted in pure vector SVG—loading instantaneously over international mobile
+            connections with full static field essays underneath.
           </p>
-          <div class="flex flex-wrap items-center gap-5 pt-2">
+          <div class="pt-1">
             <NuxtLink
-              to="/exhibits/forbidden-city-axis/"
+              to="/exhibits/"
               class="inline-flex items-center border border-[var(--ink-primary)] bg-[var(--ink-primary)] px-4 py-2 text-sm font-semibold text-[var(--bg-surface)] transition-colors hover:border-[var(--accent-seal)] hover:bg-[var(--accent-seal)]"
             >
-              Open Forbidden City Axis →
-            </NuxtLink>
-            <NuxtLink
-              to="/exhibits/china-rail-corridor/"
-              class="editorial-link text-sm font-semibold text-[var(--accent-seal)]"
-            >
-              2,120 km Rail Profile →
-            </NuxtLink>
-            <NuxtLink
-              to="/exhibits/terracotta-vaults/"
-              class="editorial-link text-sm font-semibold text-[var(--accent-pine)]"
-            >
-              Terracotta Vaults Cutaway →
+              Browse All 6 Exhibits + Visa Tool →
             </NuxtLink>
           </div>
         </div>
 
-        <div class="border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-5 lg:col-span-7">
-          <p class="editorial-eyebrow mb-3 text-[var(--ink-secondary)]">
-            SCHEMATIC PREVIEW · SOUTH MERIDIAN GATE → JINGSHAN SUMMIT (+45.7 M)
-          </p>
-          <svg
-            viewBox="0 0 640 190"
-            class="h-auto w-full"
-            role="img"
-            aria-label="Architectural elevation schematic preview of Beijing's Forbidden City from Meridian Gate across the Three Great Halls to Jingshan Hill"
+        <ol class="grid gap-3 sm:grid-cols-2 lg:col-span-7">
+          <li
+            v-for="ex in exhibitIndex"
+            :key="ex.to"
+            class="exhibition-card p-4 transition-colors hover:border-[var(--accent-seal)]"
           >
-            <line x1="28" y1="150" x2="612" y2="150" stroke="#DDD7CA" stroke-width="1" />
-            <line x1="28" y1="74" x2="612" y2="74" stroke="#DDD7CA" stroke-width="0.75" stroke-dasharray="2 4" />
-            <!-- Simplified Palace Footprint Silhouettes -->
-            <rect x="48" y="88" width="38" height="62" fill="#ECE7DC" stroke="#181A1B" stroke-width="1.1" />
-            <rect x="136" y="136" width="34" height="14" fill="#E6ECEA" stroke="#264540" stroke-width="1" />
-            <rect x="228" y="84" width="66" height="66" fill="#9E2F26" fill-opacity="0.18" stroke="#9E2F26" stroke-width="1.25" />
-            <rect x="358" y="108" width="52" height="42" fill="#ECE7DC" stroke="#181A1B" stroke-width="1.1" />
-            <rect x="454" y="122" width="36" height="28" fill="#E6ECEA" stroke="#264540" stroke-width="1" />
-            <path d="M 526 150 Q 566 56 606 150 Z" fill="#E6ECEA" stroke="#264540" stroke-width="1.15" />
-            <!-- Elevation Curve -->
-            <polyline
-              points="67,88 153,136 261,84 384,108 472,122 566,64"
-              fill="none"
-              stroke="#9E2F26"
-              stroke-width="1.75"
-            />
-            <g fill="#9E2F26">
-              <circle cx="67" cy="88" r="3.5" />
-              <circle cx="153" cy="136" r="3.5" />
-              <circle cx="261" cy="84" r="4.5" />
-              <circle cx="384" cy="108" r="3.5" />
-              <circle cx="472" cy="122" r="3.5" />
-              <circle cx="566" cy="64" r="3.5" />
-            </g>
-            <g fill="#575B5A" font-family="IBM Plex Mono, monospace" font-size="9" text-anchor="middle">
-              <text x="67" y="170">01 WUMEN</text>
-              <text x="153" y="170">02 BRIDGES</text>
-              <text x="261" y="170" fill="#9E2F26">03 GREAT HALLS</text>
-              <text x="384" y="170">04 INNER COURT</text>
-              <text x="472" y="170">05 GARDEN</text>
-              <text x="566" y="170">06 JINGSHAN</text>
-            </g>
-          </svg>
-        </div>
+            <NuxtLink :to="ex.to" class="group flex h-full flex-col justify-between gap-3">
+              <div class="space-y-1.5">
+                <p class="editorial-eyebrow text-[var(--accent-pine)]">
+                  EXHIBIT {{ ex.num }}
+                </p>
+                <p class="font-serif text-lg font-normal leading-snug text-[var(--ink-primary)] transition-colors group-hover:text-[var(--accent-seal)]">
+                  {{ ex.title }}
+                </p>
+              </div>
+              <span class="font-mono text-[11px] tracking-[0.12em] text-[var(--accent-seal)] uppercase">
+                Launch →
+              </span>
+            </NuxtLink>
+          </li>
+        </ol>
       </div>
     </section>
 
-    <!-- Band 3: 4-Col Sticky Intro + 8-Col Asymmetric Visual Essay -->
+    <!-- Band 4: 4-Col Sticky Intro + 8-Col Visual Essay Covering All 7 Landmarks -->
     <section
       aria-labelledby="landmarks-essay-heading"
       class="border-t border-[var(--border-hairline)] py-20 lg:py-28"
@@ -335,24 +388,24 @@ const corridorSummaryRows = [
             CHAPTER 02 · PLACES &amp; ARCHITECTURE
           </p>
           <h2 id="landmarks-essay-heading" class="font-serif text-3xl font-normal text-[var(--ink-primary)] sm:text-4xl">
-            Four Signature Corridor Landmarks
+            Seven Landmark Dossiers Across China
           </h2>
           <p class="text-sm leading-relaxed text-[var(--ink-secondary)]">
-            From Ming imperial courtyards and subterranean Qin vaults to Hunan’s quartz-sandstone needles and the Li
-            River karst basin, each dossier pairs site geometry with grounded entry timing.
+            Every landmark dossier pairs real morning atmosphere, site topology diagrams, official entry timing windows,
+            and one-tap full-screen Chinese taxi cards for arrival gates.
           </p>
           <div class="border-t border-[var(--border-hairline)] pt-4">
             <NuxtLink to="/culture/" class="editorial-link text-sm font-semibold text-[var(--accent-seal)]">
-              View Complete Culture Archive →
+              Open All 7 Culture Dossiers →
             </NuxtLink>
           </div>
         </aside>
 
         <div class="space-y-14 lg:col-span-8">
-          <!-- Essay Lead Frame (16:9 Uncropped Archival Architectural Plate) -->
+          <!-- Essay Lead Frame: Forbidden City Real Dawn Photography (16:10) -->
           <article class="space-y-4">
             <figure class="space-y-2.5">
-              <NuxtLink :to="leadLandmark.path" class="editorial-plate-frame block aspect-[16/9]">
+              <NuxtLink :to="leadLandmark.path" class="editorial-plate-frame block aspect-[16/10]">
                 <img
                   :src="leadLandmark.plate.src"
                   :alt="leadLandmark.plate.alt"
@@ -380,15 +433,15 @@ const corridorSummaryRows = [
                 {{ leadLandmark.heroLead }}
               </p>
               <NuxtLink :to="leadLandmark.path" class="editorial-link inline-block text-sm font-semibold text-[var(--accent-seal)]">
-                Read Field Dossier →
+                Read Forbidden City Field Dossier →
               </NuxtLink>
             </div>
           </article>
 
-          <!-- Paired Editorial Portrait Frames (4:5) -->
+          <!-- Paired Editorial Portrait Frames (4:5 Full-Bleed Dawn Photos: Zhangjiajie & Li River) -->
           <div class="grid gap-10 border-t border-[var(--border-hairline)] pt-12 sm:grid-cols-2">
             <article
-              v-for="item in pairedLandmarks"
+              v-for="item in portraitPhotos"
               :key="item.slug"
               class="space-y-4"
             >
@@ -425,63 +478,107 @@ const corridorSummaryRows = [
             </article>
           </div>
 
-          <!-- Closing Horizontal Frame (16:9 Uncropped Archaeological Plate) -->
-          <article class="space-y-4 border-t border-[var(--border-hairline)] pt-12">
-            <figure class="space-y-2.5">
-              <NuxtLink :to="closingLandmark.path" class="editorial-plate-frame block aspect-[16/9]">
-                <img
-                  :src="closingLandmark.plate.src"
-                  :alt="closingLandmark.plate.alt"
-                  :width="closingLandmark.plate.width"
-                  :height="closingLandmark.plate.height"
-                  loading="lazy"
-                  decoding="async"
-                  class="editorial-plate-img h-full w-full object-cover"
-                >
-              </NuxtLink>
-              <figcaption class="editorial-figure-caption flex flex-wrap items-baseline justify-between gap-2">
-                <span>{{ closingLandmark.plate.caption }}</span>
-                <span class="editorial-eyebrow text-[var(--ink-secondary)]">{{ closingLandmark.plate.plateNumber }}</span>
-              </figcaption>
-            </figure>
-
-            <div class="space-y-2.5">
-              <p class="editorial-eyebrow text-[var(--accent-pine)]">{{ closingLandmark.region }}</p>
-              <h3 class="font-serif text-3xl font-normal text-[var(--ink-primary)]">
-                <NuxtLink :to="closingLandmark.path" class="transition-colors hover:text-[var(--accent-seal)]">
-                  {{ closingLandmark.name }}
+          <!-- Southwest & Jiangnan Pair: Chengdu Giant Panda Photo + Suzhou Classical Gardens Plate (16:9) -->
+          <div class="grid gap-10 border-t border-[var(--border-hairline)] pt-12 sm:grid-cols-2">
+            <article
+              v-for="item in southwestEastFeature"
+              :key="item.slug"
+              class="space-y-4"
+            >
+              <figure class="space-y-2.5">
+                <NuxtLink :to="item.path" class="editorial-plate-frame block aspect-[16/9]">
+                  <img
+                    :src="item.plate.src"
+                    :alt="item.plate.alt"
+                    :width="item.plate.width"
+                    :height="item.plate.height"
+                    loading="lazy"
+                    decoding="async"
+                    class="editorial-plate-img h-full w-full object-cover"
+                  >
                 </NuxtLink>
-              </h3>
-              <p class="text-sm leading-relaxed text-[var(--ink-secondary)]">
-                {{ closingLandmark.heroLead }}
-              </p>
-              <NuxtLink :to="closingLandmark.path" class="editorial-link inline-block text-sm font-semibold text-[var(--accent-seal)]">
-                Read Terracotta Army Field Guide →
-              </NuxtLink>
-            </div>
-          </article>
+                <figcaption class="editorial-figure-caption">
+                  {{ item.plate.plateNumber }} — {{ item.region }}
+                </figcaption>
+              </figure>
+
+              <div class="space-y-2">
+                <h3 class="font-serif text-2xl font-normal text-[var(--ink-primary)]">
+                  <NuxtLink :to="item.path" class="transition-colors hover:text-[var(--accent-seal)]">
+                    {{ item.shortTitle }}
+                  </NuxtLink>
+                </h3>
+                <p class="text-sm leading-relaxed text-[var(--ink-secondary)]">
+                  {{ item.seo.description }}
+                </p>
+                <NuxtLink :to="item.path" class="editorial-link inline-block text-xs font-semibold text-[var(--accent-seal)]">
+                  Open Dossier →
+                </NuxtLink>
+              </div>
+            </article>
+          </div>
+
+          <!-- Closing Architectural & Archaeological Plates (16:9 Uncropped: Terracotta Army & Mutianyu Great Wall) -->
+          <div class="grid gap-10 border-t border-[var(--border-hairline)] pt-12 sm:grid-cols-2">
+            <article
+              v-for="item in architecturalPlates"
+              :key="item.slug"
+              class="space-y-4"
+            >
+              <figure class="space-y-2.5">
+                <NuxtLink :to="item.path" class="editorial-plate-frame block aspect-[16/9]">
+                  <img
+                    :src="item.plate.src"
+                    :alt="item.plate.alt"
+                    :width="item.plate.width"
+                    :height="item.plate.height"
+                    loading="lazy"
+                    decoding="async"
+                    class="editorial-plate-img h-full w-full object-cover"
+                  >
+                </NuxtLink>
+                <figcaption class="editorial-figure-caption">
+                  {{ item.plate.plateNumber }} — {{ item.region }}
+                </figcaption>
+              </figure>
+
+              <div class="space-y-2">
+                <h3 class="font-serif text-2xl font-normal text-[var(--ink-primary)]">
+                  <NuxtLink :to="item.path" class="transition-colors hover:text-[var(--accent-seal)]">
+                    {{ item.shortTitle }}
+                  </NuxtLink>
+                </h3>
+                <p class="text-sm leading-relaxed text-[var(--ink-secondary)]">
+                  {{ item.seo.description }}
+                </p>
+                <NuxtLink :to="item.path" class="editorial-link inline-block text-xs font-semibold text-[var(--accent-seal)]">
+                  Open Dossier →
+                </NuxtLink>
+              </div>
+            </article>
+          </div>
         </div>
       </div>
     </section>
 
-    <!-- Band 4: North-to-South Corridor Matrix -->
+    <!-- Band 5: Six-City Corridor Matrix -->
     <section
       aria-labelledby="corridor-table-heading"
-      class="border-t border-[var(--border-hairline)] py-20 lg:py-28"
+      class="border-t border-[var(--border-hairline)] py-20 lg:py-24"
     >
       <div class="space-y-8">
         <div class="grid gap-6 lg:grid-cols-12 lg:items-end">
           <div class="space-y-2 lg:col-span-8">
             <p class="editorial-eyebrow text-[var(--accent-pine)]">
-              CHAPTER 03 · CORRIDOR REFERENCE TABLE
+              CHAPTER 03 · SIX-HUB REFERENCE TABLE
             </p>
             <h2 id="corridor-table-heading" class="font-serif text-3xl font-normal text-[var(--ink-primary)] sm:text-4xl">
-              Classic North-to-South Corridor at a Glance
+              China’s Six Core Rail Hubs at a Glance
             </h2>
           </div>
           <div class="lg:col-span-4 lg:text-right">
             <NuxtLink to="/cities/" class="editorial-link font-mono text-xs tracking-[0.12em] text-[var(--accent-pine)] uppercase">
-              Explore All City Basecamps →
+              Explore All 6 City Basecamps →
             </NuxtLink>
           </div>
         </div>
@@ -490,7 +587,7 @@ const corridorSummaryRows = [
           <table class="w-full min-w-[680px] border-collapse text-left text-sm">
             <thead>
               <tr class="border-b border-[var(--border-hairline)] bg-[var(--bg-muted)] font-mono text-[11px] tracking-[0.12em] text-[var(--ink-secondary)] uppercase">
-                <th scope="col" class="px-4 py-3.5 font-medium">Stop &amp; Landmark</th>
+                <th scope="col" class="px-4 py-3.5 font-medium">Hub &amp; Landmark</th>
                 <th scope="col" class="px-4 py-3.5 font-medium">Ideal Nights</th>
                 <th scope="col" class="px-4 py-3.5 font-medium">Landscape Character</th>
                 <th scope="col" class="px-4 py-3.5 font-medium">Corridor Connection</th>
@@ -519,7 +616,7 @@ const corridorSummaryRows = [
       </div>
     </section>
 
-    <!-- Band 5: Asymmetric 5-Col City Basecamps + 7-Col Numbered Field Guides Ledger -->
+    <!-- Band 6: Asymmetric 5-Col City Basecamps + 7-Col Numbered Field Guides Ledger -->
     <section
       aria-labelledby="logistics-hub-heading"
       class="border-t border-[var(--border-hairline)] py-20 lg:py-28"
@@ -529,7 +626,7 @@ const corridorSummaryRows = [
         <div class="space-y-6 lg:col-span-5">
           <div class="space-y-2">
             <p class="editorial-eyebrow text-[var(--accent-pine)]">
-              CHAPTER 04 · CITY BASECAMPS
+              CHAPTER 04 · 06 CITY BASECAMPS
             </p>
             <h2 id="logistics-hub-heading" class="font-serif text-3xl font-normal text-[var(--ink-primary)]">
               Neighborhood Stays &amp; Field Logistics
@@ -540,20 +637,20 @@ const corridorSummaryRows = [
             <article
               v-for="stay in stays"
               :key="stay.slug"
-              class="space-y-2.5 p-6"
+              class="space-y-2 p-5"
             >
               <p class="editorial-eyebrow text-[var(--accent-pine)]">
                 NEIGHBORHOOD GUIDE · {{ stay.city }}
               </p>
-              <h3 class="font-serif text-2xl font-normal text-[var(--ink-primary)]">
+              <h3 class="font-serif text-xl font-normal text-[var(--ink-primary)]">
                 <NuxtLink :to="stay.path" class="transition-colors hover:text-[var(--accent-seal)]">
                   {{ stay.breadcrumbLabel }}
                 </NuxtLink>
               </h3>
-              <p class="text-sm leading-relaxed text-[var(--ink-secondary)]">
+              <p class="text-xs leading-relaxed text-[var(--ink-secondary)]">
                 {{ stay.description }}
               </p>
-              <div class="pt-1">
+              <div class="pt-0.5">
                 <NuxtLink :to="stay.path" class="editorial-link text-xs font-semibold text-[var(--accent-seal)]">
                   Compare Districts →
                 </NuxtLink>
@@ -566,7 +663,7 @@ const corridorSummaryRows = [
         <div class="space-y-10 lg:col-span-7 lg:border-l lg:border-[var(--border-hairline)] lg:pl-10">
           <div class="flex flex-wrap items-baseline justify-between gap-2">
             <p class="editorial-eyebrow text-[var(--accent-pine)]">
-              OPERATIONAL FIELD GUIDES
+              06 OPERATIONAL FIELD GUIDES
             </p>
             <NuxtLink to="/guides/" class="editorial-link font-mono text-[11px] tracking-[0.12em] text-[var(--ink-secondary)] uppercase">
               All Field Guides →
@@ -603,7 +700,7 @@ const corridorSummaryRows = [
       </div>
     </section>
 
-    <!-- Band 6: 4-Col Sticky Heading + 8-Col Crawlable Native <details> FAQ -->
+    <!-- Band 7: 4-Col Sticky Heading + 8-Col Crawlable Native <details> FAQ -->
     <section
       aria-labelledby="home-faq-heading"
       class="border-t border-[var(--border-hairline)] pt-20 lg:pt-28"
@@ -617,7 +714,7 @@ const corridorSummaryRows = [
             Frequently Asked Questions
           </h2>
           <p class="text-sm leading-relaxed text-[var(--ink-secondary)]">
-            Quick answers on 10-day pacing, source verification, pre-departure connectivity, and local reading lists.
+            Quick answers on 10-day vs. 14-day pacing, source verification, pre-departure connectivity, and Trip Stack sharing.
           </p>
         </div>
 

@@ -14,6 +14,7 @@
     </main>
 
     <TripStackDrawer />
+    <EditorialSearchModal />
 
     <SiteFooter />
   </div>

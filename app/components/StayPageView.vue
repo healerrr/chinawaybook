@@ -2,17 +2,20 @@
 import { computed } from 'vue'
 import type { ArticleSidebarMeta, ArticleTocItem } from '~/components/EditorialArticleShell.vue'
 import { toStayTripStackItem, type StayPageContent } from '~/utils/content/stays'
+import { getBilingualCardsForSlug } from '~/utils/content/taxi-cards'
 
 const props = defineProps<{
   stay: StayPageContent
 }>()
 
 const tripStackItem = computed(() => toStayTripStackItem(props.stay))
+const taxiCards = computed(() => getBilingualCardsForSlug(props.stay.slug))
 
 const tocItems = computed<ArticleTocItem[]>(() => [
   { id: 'neighborhood-comparison', label: `${props.stay.city} Neighborhood Matrix` },
   { id: 'district-dossiers', label: `Inside Each ${props.stay.city} District` },
   { id: 'transfer-times', label: 'Airport & HSR Transfers' },
+  ...(taxiCards.value.length > 0 ? [{ id: 'bilingual-cards', label: 'Show-to-Driver Chinese Cards' }] : []),
   { id: 'foreign-guest-notes', label: 'Foreign-Guest Booking Notes' },
   { id: 'stay-booking', label: 'Vetted Hotel Reservations' },
   { id: 'stay-faq', label: 'Neighborhood Stay FAQ' },
@@ -22,6 +25,7 @@ const sidebarMeta = computed<ArticleSidebarMeta[]>(() => [
   { label: 'CITY', value: props.stay.city },
   { label: 'DISTRICTS', value: `${props.stay.neighborhoods.length} Reviewed` },
   { label: 'FOCUS', value: 'Rail & Metro Access' },
+  { label: 'VERIFIED', value: 'DEC 2026' },
 ])
 </script>
 
@@ -43,9 +47,11 @@ const sidebarMeta = computed<ArticleSidebarMeta[]>(() => [
 
       <div class="flex flex-col gap-6 lg:flex-row lg:items-start lg:justify-between">
         <div class="max-w-3xl space-y-4">
-          <p class="editorial-eyebrow inline-flex items-center gap-2 text-[var(--accent-pine)]">
+          <p class="editorial-eyebrow inline-flex flex-wrap items-center gap-2 text-[var(--accent-pine)]">
             <span class="inline-block h-1.5 w-1.5 rounded-full bg-[var(--accent-seal)]" aria-hidden="true" />
-            {{ stay.eyebrow }}
+            <span>{{ stay.eyebrow }}</span>
+            <span aria-hidden="true">·</span>
+            <span class="text-[var(--ink-secondary)]">VERIFIED DEC 2026</span>
           </p>
 
           <h1 class="font-serif text-3xl font-normal tracking-[-0.025em] text-[var(--ink-primary)] sm:text-5xl">
@@ -276,6 +282,12 @@ const sidebarMeta = computed<ArticleSidebarMeta[]>(() => [
           </table>
         </div>
       </section>
+
+      <!-- Bilingual Full-Screen Driver & Station Cards -->
+      <BilingualTaxiCard
+        v-if="taxiCards.length > 0"
+        :cards="taxiCards"
+      />
 
       <!-- Practical Foreign-Guest Booking Notes -->
       <section id="foreign-guest-notes" aria-labelledby="foreign-guest-notes-heading" class="scroll-mt-8 space-y-5 border-t border-[var(--border-hairline)] pt-12">

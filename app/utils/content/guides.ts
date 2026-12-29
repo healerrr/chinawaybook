@@ -9,6 +9,7 @@ export type GuideSlug =
   | 'alipay-wechat-pay-setup'
   | 'best-time-to-visit-china'
   | 'china-travel-apps-checklist'
+  | 'china-food-dietary-qr-ordering'
 
 export interface GuideHighlightMetric {
   label: string

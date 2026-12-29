@@ -17,6 +17,7 @@ const CORE_ROUTES_WITH_HERO_PLATE = new Set([
   '/landmarks/li-river/',
   '/landmarks/chengdu-panda-base/',
   '/landmarks/suzhou-classical-gardens/',
+  '/landmarks/great-wall-mutianyu/',
 ])
 
 const CORE_ROUTES_WITH_EXHIBIT = new Set([
@@ -46,6 +47,7 @@ const CORE_ROUTES_WITH_FAQ = new Set([
   '/landmarks/li-river/',
   '/landmarks/chengdu-panda-base/',
   '/landmarks/suzhou-classical-gardens/',
+  '/landmarks/great-wall-mutianyu/',
   '/stays/beijing-where-to-stay/',
   '/stays/xian-where-to-stay/',
   '/stays/zhangjiajie-where-to-stay/',
@@ -57,6 +59,7 @@ const CORE_ROUTES_WITH_FAQ = new Set([
   '/guides/alipay-wechat-pay-setup/',
   '/guides/best-time-to-visit-china/',
   '/guides/china-travel-apps-checklist/',
+  '/guides/china-food-dietary-qr-ordering/',
 ])
 
 const CORE_ROUTES_WITH_TABLE = new Set([
@@ -80,6 +83,7 @@ const CORE_ROUTES_WITH_TABLE = new Set([
   '/landmarks/li-river/',
   '/landmarks/chengdu-panda-base/',
   '/landmarks/suzhou-classical-gardens/',
+  '/landmarks/great-wall-mutianyu/',
   '/stays/beijing-where-to-stay/',
   '/stays/xian-where-to-stay/',
   '/stays/zhangjiajie-where-to-stay/',
@@ -91,6 +95,7 @@ const CORE_ROUTES_WITH_TABLE = new Set([
   '/guides/alipay-wechat-pay-setup/',
   '/guides/best-time-to-visit-china/',
   '/guides/china-travel-apps-checklist/',
+  '/guides/china-food-dietary-qr-ordering/',
 ])
 
 const ROUTES_REQUIRING_DISCLAIMER = new Set([
@@ -110,11 +115,13 @@ const ROUTES_REQUIRING_DISCLAIMER = new Set([
   '/landmarks/li-river/',
   '/landmarks/chengdu-panda-base/',
   '/landmarks/suzhou-classical-gardens/',
+  '/landmarks/great-wall-mutianyu/',
   '/guides/china-high-speed-rail/',
   '/guides/china-esim-comparison/',
   '/guides/alipay-wechat-pay-setup/',
   '/guides/best-time-to-visit-china/',
   '/guides/china-travel-apps-checklist/',
+  '/guides/china-food-dietary-qr-ordering/',
 ])
 
 const EXPECTED_JSONLD_TYPES = {
@@ -140,6 +147,7 @@ const EXPECTED_JSONLD_TYPES = {
   '/landmarks/li-river/': ['TouristAttraction', 'WebPage', 'FAQPage', 'BreadcrumbList'],
   '/landmarks/chengdu-panda-base/': ['TouristAttraction', 'WebPage', 'FAQPage', 'BreadcrumbList'],
   '/landmarks/suzhou-classical-gardens/': ['TouristAttraction', 'WebPage', 'FAQPage', 'BreadcrumbList'],
+  '/landmarks/great-wall-mutianyu/': ['TouristAttraction', 'WebPage', 'FAQPage', 'BreadcrumbList'],
   '/stays/beijing-where-to-stay/': ['WebPage', 'FAQPage', 'BreadcrumbList'],
   '/stays/xian-where-to-stay/': ['WebPage', 'FAQPage', 'BreadcrumbList'],
   '/stays/zhangjiajie-where-to-stay/': ['WebPage', 'FAQPage', 'BreadcrumbList'],
@@ -151,6 +159,7 @@ const EXPECTED_JSONLD_TYPES = {
   '/guides/alipay-wechat-pay-setup/': ['Article', 'FAQPage', 'BreadcrumbList'],
   '/guides/best-time-to-visit-china/': ['Article', 'FAQPage', 'BreadcrumbList'],
   '/guides/china-travel-apps-checklist/': ['Article', 'FAQPage', 'BreadcrumbList'],
+  '/guides/china-food-dietary-qr-ordering/': ['Article', 'FAQPage', 'BreadcrumbList'],
   '/about/': ['AboutPage', 'Organization'],
   '/contact/': ['ContactPage'],
   '/privacy-policy/': ['WebPage'],
@@ -254,8 +263,8 @@ if (fs.existsSync(rssPath)) {
     fail('rss.xml is missing valid RSS 2.0 root or <channel> element')
   }
   rssItemsCount = (rssXml.match(/<item>/g) || []).length
-  if (rssItemsCount < 25) {
-    fail(`rss.xml expected >= 25 <item> entries, found ${rssItemsCount}`)
+  if (rssItemsCount < 28) {
+    fail(`rss.xml expected >= 28 <item> entries, found ${rssItemsCount}`)
   }
 }
 
@@ -303,8 +312,8 @@ if (fs.existsSync(postersDir)) {
     }
   }
 }
-if (posterStats.length < 7) {
-  fail(`Expected at least 7 poster images in .output/public/posters/, found ${posterStats.length}`)
+if (posterStats.length < 10) {
+  fail(`Expected at least 10 poster images in .output/public/posters/, found ${posterStats.length}`)
 }
 
 // 5. Audit all 17 prerendered HTML routes
@@ -548,6 +557,9 @@ for (const route of routes) {
         internalLinksVerified += 1
       }
     } else if (AFFILIATE_HOST_RE.test(href)) {
+      if (href.includes('REPLACE_TRIP_ALLIANCE_ID')) {
+        fail(`[${route}] Placeholder Alliance ID leaked into affiliate link: ${href}`)
+      }
       const relTokens = new Set((a.rel || '').toLowerCase().split(/\s+/).filter(Boolean))
       if (a.target !== '_blank' || !relTokens.has('sponsored') || !relTokens.has('noopener') || !relTokens.has('noreferrer')) {
         fail(`[${route}] Non-compliant affiliate link (${href}): target="${a.target}", rel="${a.rel}"`)

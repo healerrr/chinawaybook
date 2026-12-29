@@ -23,8 +23,8 @@ const tocItems = computed<ArticleTocItem[]>(() => [
 const sidebarMeta = computed<ArticleSidebarMeta[]>(() => [
   { label: 'DURATION', value: props.itinerary.quickFacts[0]?.value || '' },
   { label: 'CORRIDOR', value: props.itinerary.region },
-  { label: 'TRANSIT', value: '240h TWOV Compatible' },
-  { label: 'BUDGET', value: props.itinerary.quickFacts[3]?.value || '' },
+  { label: 'ENTRY FIT', value: props.itinerary.slug === '14-day-grand-china' ? '30-Day / L-Visa' : '240h TWOV Compatible' },
+  { label: 'VERIFIED', value: 'DEC 2026' },
 ])
 </script>
 
@@ -46,9 +46,11 @@ const sidebarMeta = computed<ArticleSidebarMeta[]>(() => [
 
       <div class="flex flex-col gap-6 lg:flex-row lg:items-start lg:justify-between">
         <div class="max-w-3xl space-y-4">
-          <p class="editorial-eyebrow inline-flex items-center gap-2 text-[var(--accent-pine)]">
+          <p class="editorial-eyebrow inline-flex flex-wrap items-center gap-2 text-[var(--accent-pine)]">
             <span class="inline-block h-1.5 w-1.5 rounded-full bg-[var(--accent-seal)]" aria-hidden="true" />
-            {{ itinerary.eyebrow }}
+            <span>{{ itinerary.eyebrow }}</span>
+            <span aria-hidden="true">·</span>
+            <span class="text-[var(--ink-secondary)]">VERIFIED DEC 2026</span>
           </p>
 
           <h1 class="font-serif text-3xl font-normal tracking-[-0.025em] text-[var(--ink-primary)] sm:text-5xl">

@@ -9,7 +9,7 @@ const siteName = config.public.siteName
 const path = '/guides/'
 const title = 'China Travel Field Guides — Rail, eSIMs & Payments'
 const description =
-  'Practical English field guides for China travel: high-speed rail boarding, eSIM comparisons, Alipay and WeChat Pay setup, and 240-hour transit rules.'
+  'Practical English field guides for China travel: high-speed rail, eSIMs, Alipay & WeChat Pay, climate, travel apps, and restaurant QR ordering & allergies.'
 
 const guides = getAllGuides()
 
@@ -73,7 +73,7 @@ usePageSeo({
           01 · CORE MANUALS
         </p>
         <h2 id="guides-ledger-heading" class="font-serif text-3xl font-normal text-[var(--ink-primary)]">
-          Five Essential Field Manuals Before Touchdown
+          Six Essential Field Manuals Before Touchdown
         </h2>
         <p class="text-sm leading-relaxed text-[var(--ink-secondary)]">
           Read these operational briefings before booking flights and trains. Each manual includes comparison tables,
