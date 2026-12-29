@@ -2,6 +2,7 @@ import { getAllDailyCities, UNDERRATED_CITIES_PATH, UNDERRATED_CITIES_TRIP_STACK
 import { getAllGuides, toGuideTripStackItem } from '~/utils/content/guides'
 import { getAllItineraries } from '~/utils/content/itineraries'
 import { getAllLandmarks } from '~/utils/content/landmarks'
+import { MARTIAL_ARTS_PATH, MARTIAL_ARTS_TRIP_STACK } from '~/utils/content/martial-arts'
 import { getAllStays, toStayTripStackItem } from '~/utils/content/stays'
 import type { TripStackItem } from '~/utils/trip-stack'
 
@@ -343,8 +344,50 @@ export function getEditorialSearchIndex(): EditorialSearchEntry[] {
     priorityBoost: 4,
   }
 
+  const martialArtsEntry: EditorialSearchEntry = {
+    path: MARTIAL_ARTS_PATH,
+    title: 'Shaolin, Wudang & China’s Martial Arts Mountains — Kung Fu & Rail Guide',
+    kind: 'Landmark',
+    region: 'Henan · Hubei · Sichuan · Guangdong',
+    summary:
+      'Independent field guide to Shaolin Temple, Wudang Mountain, Mount Emei, and Foshan Wing Chun—with Ming architecture, 240h visa rules, show times, and Chinese driver cards.',
+    keywords: [
+      'kung fu',
+      'kungfu',
+      'wushu',
+      'martial arts',
+      'shaolin',
+      'shaolin temple',
+      'pagoda forest',
+      'songshan',
+      'dengfeng',
+      'wudang',
+      'wudang mountain',
+      'wudangshan',
+      'tai chi',
+      'taichi',
+      'taoist',
+      'golden summit',
+      'nanyan',
+      'emei',
+      'mount emei',
+      'foshan',
+      'wing chun',
+      'ip man',
+      'wong fei hung',
+      'lion dance',
+      'monastery',
+      '少林寺',
+      '武当山',
+      '峨眉山',
+      '佛山祖庙',
+    ],
+    priorityBoost: 5,
+  }
+
   return [
     ...guides,
+    martialArtsEntry,
     underratedCitiesEntry,
     ...STATIC_EXHIBITS_AND_TOOLS,
     ...itineraries,
@@ -398,6 +441,7 @@ export function getCatalogTripStackItems(): TripStackItem[] {
   return [
     ...EXHIBIT_TRIP_STACK_ITEMS,
     UNDERRATED_CITIES_TRIP_STACK,
+    MARTIAL_ARTS_TRIP_STACK,
     ...getAllItineraries().map(item => item.tripStack),
     ...getAllLandmarks().map(item => item.tripStack),
     ...getAllStays().map(toStayTripStackItem),

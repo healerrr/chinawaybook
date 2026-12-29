@@ -24,6 +24,14 @@ function escapeXml(value: string): string {
 
 const EXHIBIT_ITEMS: FeedItem[] = [
   {
+    title: 'Shaolin, Wudang & China’s Martial Arts Mountains — Guide',
+    path: '/culture/shaolin-wudang-kung-fu-guide/',
+    description:
+      'Independent rail guide to Shaolin Temple, Wudang Mountain, Mount Emei, and Foshan—with Ming architecture, 240h visa rules, show times, and Chinese cards.',
+    category: 'Culture & Landmarks',
+    pubDate: 'Tue, 29 Dec 2026 10:00:00 +0000',
+  },
+  {
     title: '20 Underrated Chinese Cities by High-Speed Rail — Atlas',
     path: '/cities/underrated-china-cities/',
     description:

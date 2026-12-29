@@ -79,6 +79,20 @@ usePageSeo({
           clocks so you spend your hours observing architecture and terrain rather than queuing.
         </p>
         <div class="space-y-3 border-t border-[var(--border-hairline)] pt-4">
+          <p class="editorial-eyebrow text-[var(--accent-seal)]">
+            FEATURED CULTURAL DOSSIER
+          </p>
+          <NuxtLink
+            to="/culture/shaolin-wudang-kung-fu-guide/"
+            class="editorial-link block font-serif text-lg font-normal text-[var(--ink-primary)] hover:text-[var(--accent-seal)]"
+          >
+            Shaolin, Wudang &amp; China’s Martial Arts Mountains →
+          </NuxtLink>
+          <p class="text-xs leading-relaxed text-[var(--ink-secondary)]">
+            Rail access, Ming cliff monasteries, Pagoda Forest &amp; 240h visa rules across Henan, Hubei, Sichuan, and Guangdong.
+          </p>
+        </div>
+        <div class="space-y-3 border-t border-[var(--border-hairline)] pt-4">
           <p class="editorial-eyebrow text-[var(--ink-secondary)]">
             FEATURED ARCHITECTURAL EXHIBITS
           </p>
@@ -98,11 +112,42 @@ usePageSeo({
       </aside>
 
       <div class="space-y-14 lg:col-span-8">
+        <!-- Featured Thematic Cultural Dossier: Shaolin, Wudang, Emei & Foshan -->
+        <article class="border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-6 sm:p-8">
+          <div class="space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <p class="editorial-eyebrow text-[var(--accent-seal)]">
+                SPECIAL DOSSIER · MARTIAL ARTS HERITAGE &amp; MONASTIC ARCHITECTURE
+              </p>
+              <span class="border border-[var(--accent-pine)] bg-[var(--accent-pine-soft)] px-2 py-0.5 font-mono text-[10px] tracking-[0.1em] text-[var(--accent-pine)] uppercase">
+                4 / 4 Sites 240h-Eligible
+              </span>
+            </div>
+            <h3 class="font-serif text-3xl font-normal text-[var(--ink-primary)]">
+              <NuxtLink to="/culture/shaolin-wudang-kung-fu-guide/" class="transition-colors hover:text-[var(--accent-seal)]">
+                Shaolin, Wudang &amp; China’s Martial Arts Mountains
+              </NuxtLink>
+            </h3>
+            <p class="text-base leading-relaxed text-[var(--ink-secondary)]">
+              Compare Songshan’s 240-stupa Shaolin Pagoda Forest, Ming Emperor Yongle’s cliff-bolted Wudang Taoist
+              palaces, Mount Emei’s high-altitude trails, and Foshan’s Wing Chun Ancestral Temple—with direct HSR
+              gateways, show timings, anti-scam advice, and offline Chinese station cards.
+            </p>
+            <div class="flex flex-wrap items-center gap-6 pt-1 text-sm font-semibold">
+              <NuxtLink to="/culture/shaolin-wudang-kung-fu-guide/" class="editorial-link text-[var(--accent-seal)]">
+                Read Shaolin &amp; Wudang Field Guide →
+              </NuxtLink>
+              <NuxtLink to="/cities/underrated-china-cities/" class="editorial-link text-[var(--accent-pine)]">
+                Explore 20 Regional Rail Cities →
+              </NuxtLink>
+            </div>
+          </div>
+        </article>
+
         <article
           v-for="(landmark, idx) in landmarks"
           :key="landmark.slug"
-          class="space-y-5"
-          :class="idx > 0 ? 'border-t border-[var(--border-hairline)] pt-12' : ''"
+          class="space-y-5 border-t border-[var(--border-hairline)] pt-12"
         >
           <figure class="space-y-2.5">
             <NuxtLink :to="landmark.path" class="editorial-plate-frame block aspect-[16/9]">

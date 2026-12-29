@@ -9,7 +9,7 @@ An English-language digital magazine and practical field guide to China travel, 
 - **Zero-WebGL Interactive Philosophy**: No Three.js, MapLibre GL, or `.glb` bundles. All interactive exhibits are built with lightweight inline architectural SVG, deterministic TypeScript interpolation engines, optional subtle Web Audio synthesis, and 600+ words of static SSR editorial context.
 - **Ad-Ready Editorial Layout**: Core dispatches use `EditorialArticleShell` (`minmax(0, 720px)` reading measure + `300px` sticky Table of Contents and zero-CLS `EditorialAdSlot` display-ad rail).
 
-## Published Route Inventory (42 Static HTML Routes + RSS, Sitemap & 404)
+## Published Route Inventory (43 Static HTML Routes + RSS, Sitemap & 404)
 
 - **Homepage & 5 Editorial Channels**: `/`, `/itineraries/`, `/cities/`, `/culture/`, `/exhibits/`, `/guides/` (with built-in `Cmd+K` client-side search index, 7-hub China rail atlas & rotating Daily City Dispatch)
 - **Regional Rail Atlas & Daily City Dispatch (1)**:
@@ -26,8 +26,8 @@ An English-language digital magazine and practical field guide to China travel, 
   - `/exhibits/china-trip-budget-estimator/` — CNY/USD daily trip budget & high-speed rail class estimator
   - `/exhibits/chinese-courtyard-anatomy/` — Beijing Siheyuan courtyard plan & nail-free Dou-Gong timber section
   - `/tools/240-hour-visa-free-checker/` — 57 countries, 65 open ports, exact next-day 00:00 CST deadline engine
-- **Architectural & Landscape Dossiers (7, each with Full-Screen Bilingual Chinese Driver Cards)**:
-  - `/landmarks/forbidden-city/`, `/landmarks/great-wall-mutianyu/`, `/landmarks/terracotta-army/`, `/landmarks/zhangjiajie/`, `/landmarks/li-river/`, `/landmarks/chengdu-panda-base/`, `/landmarks/suzhou-classical-gardens/`
+- **Architectural & Landscape Dossiers (8, each with Full-Screen Bilingual Chinese Driver Cards)**:
+  - `/landmarks/forbidden-city/`, `/landmarks/great-wall-mutianyu/`, `/landmarks/terracotta-army/`, `/landmarks/zhangjiajie/`, `/landmarks/li-river/`, `/landmarks/chengdu-panda-base/`, `/landmarks/suzhou-classical-gardens/`, `/culture/shaolin-wudang-kung-fu-guide/` (Shaolin Temple, Wudang Mountain, Mount Emei & Foshan)
 - **City Neighborhood Stay Guides (6, each with Bilingual Station Cards)**:
   - `/stays/beijing-where-to-stay/`, `/stays/xian-where-to-stay/`, `/stays/zhangjiajie-where-to-stay/`, `/stays/guilin-yangshuo-where-to-stay/`, `/stays/shanghai-where-to-stay/`, `/stays/chengdu-where-to-stay/`
 - **Evergreen Field Guides (6)**:
