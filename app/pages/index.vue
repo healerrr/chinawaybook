@@ -131,11 +131,11 @@ const stackedDispatches = [
   },
   {
     index: '04',
-    kicker: '14-DAY FLAGSHIP · 5 REGIONS · 350 KM/H RAIL',
-    title: '14-Day Grand China Rail Loop (Beijing to Shanghai & Chengdu)',
-    summary: 'Unite Beijing, Xi’an, Chengdu’s Giant Panda Base, Li River karst, Shanghai, and Suzhou gardens on one coherent overland track.',
-    to: '/itineraries/14-day-grand-china/',
-    cta: 'Read 14-Day Loop →',
+    kicker: 'DAILY DISPATCH · 20 REGIONAL RAIL CITIES',
+    title: '20 Underrated Chinese Cities by High-Speed Rail',
+    summary: 'Explore Jingdezhen kilns, Quanzhou alleys, Datong grottoes, Dali lakes, and Chongqing—with HSR times and 240h checks.',
+    to: '/cities/underrated-china-cities/',
+    cta: 'Explore 20-City Atlas →',
   },
 ] as const
 
@@ -302,30 +302,7 @@ const corridorSummaryRows = [
       </div>
     </section>
 
-    <!-- Band 2: Interactive China 7-Hub Corridor Atlas -->
-    <section
-      aria-labelledby="atlas-band-heading"
-      class="border-t border-[var(--border-hairline)] py-16 lg:py-24"
-    >
-      <div class="mb-8 grid gap-4 lg:grid-cols-12 lg:items-end">
-        <div class="space-y-2 lg:col-span-8">
-          <p class="editorial-eyebrow text-[var(--accent-pine)]">
-            CHAPTER 01 · GEOGRAPHIC ORIENTATION
-          </p>
-          <h2 id="atlas-band-heading" class="font-serif text-3xl font-normal text-[var(--ink-primary)] sm:text-4xl">
-            Orienting China’s Major Hubs Before Booking Flights
-          </h2>
-        </div>
-        <p class="text-sm leading-relaxed text-[var(--ink-secondary)] lg:col-span-4">
-          Filter by trip length and select any hub below to inspect direct bullet-train times, 240-hour transit
-          eligibility, and city stay guides.
-        </p>
-      </div>
-
-      <ChinaCorridorOverviewMap />
-    </section>
-
-    <!-- Band 2B: Daily China City Dispatch (20 Curated Rail-Linked Cities) -->
+    <!-- Band 2: Daily China City Dispatch (Immediately Below Hero) -->
     <section
       aria-labelledby="daily-dispatch-band-heading"
       class="border-t border-[var(--border-hairline)] py-16 lg:py-24"
@@ -353,6 +330,29 @@ const corridorSummaryRows = [
       </div>
 
       <DailyCityDispatch />
+    </section>
+
+    <!-- Band 2B: Interactive China 7-Hub Corridor Atlas -->
+    <section
+      aria-labelledby="atlas-band-heading"
+      class="border-t border-[var(--border-hairline)] py-16 lg:py-24"
+    >
+      <div class="mb-8 grid gap-4 lg:grid-cols-12 lg:items-end">
+        <div class="space-y-2 lg:col-span-8">
+          <p class="editorial-eyebrow text-[var(--accent-pine)]">
+            CHAPTER 01 · GEOGRAPHIC ORIENTATION
+          </p>
+          <h2 id="atlas-band-heading" class="font-serif text-3xl font-normal text-[var(--ink-primary)] sm:text-4xl">
+            Orienting China’s Major Hubs Before Booking Flights
+          </h2>
+        </div>
+        <p class="text-sm leading-relaxed text-[var(--ink-secondary)] lg:col-span-4">
+          Filter by trip length and select any hub below to inspect direct bullet-train times, 240-hour transit
+          eligibility, and city stay guides.
+        </p>
+      </div>
+
+      <ChinaCorridorOverviewMap />
     </section>
 
     <!-- Band 3: All 6 Interactive Visual Exhibits Spotlight -->
