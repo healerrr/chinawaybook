@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import { computed, ref } from 'vue'
+import type { ArticleSidebarMeta, ArticleTocItem } from '~/components/EditorialArticleShell.vue'
 import {
   VISA_RULES,
   calculate240HourTimeline,
@@ -38,7 +40,7 @@ const faqItems: FaqSchemaItem[] = [
   {
     question: 'Can I travel across multiple provinces and exit from a different port?',
     answer:
-      'Yes. Eligible 240-hour transit travelers may move freely across the permitted stay areas of all 24 participating provinces and municipalities (such as Beijing, Shaanxi, Shanghai, Hunan, Guangxi, and Guangdong) and depart from any open port within those approved areas.',
+      'Yes. Eligible 240-hour transit travelers may move freely across the permitted stay areas of all 24 participating provinces and municipalities (such as Beijing, Shaanxi, Shanghai, Hunan, Guangxi, Sichuan, and Guangdong) and depart from any open port within those approved areas.',
   },
   {
     question: 'Does a round-trip ticket from my home country to China qualify for 240-hour transit?',
@@ -53,7 +55,7 @@ const faqItems: FaqSchemaItem[] = [
   {
     question: 'What happens if I enter a province with designated-city restrictions like Guangxi, Sichuan, or Yunnan?',
     answer:
-      'While 18 of the 24 provinces permit province-wide stays (including Beijing, Shanghai, Guangdong, Hunan, and Shaanxi), 6 provinces restrict stays to designated administrative areas (for example, 12 cities in Guangxi including Guilin and Nanning, 11 cities in Sichuan including Chengdu, and 9 cities/prefectures in Yunnan including Kunming, Dali, and Lijiang). Always keep your itinerary inside permitted administrative boundaries.',
+      'While 18 of the 24 provinces permit province-wide stays (including Beijing, Shanghai, Guangdong, Hunan, and Shaanxi), 6 provinces restrict stays to designated administrative areas (for example, 12 cities in Guangxi including Guilin and Nanning, 11 cities in Sichuan including Chengdu, and 9 cities/prefectures in Yunnan). Always keep your itinerary inside permitted administrative boundaries.',
   },
 ]
 
@@ -87,6 +89,7 @@ usePageSeo({
     buildFaqPageSchema(faqItems),
     buildBreadcrumbSchema(siteUrl, [
       { name: 'Home', path: '/' },
+      { name: 'Exhibits & Tools', path: '/exhibits/' },
       { name: '240-Hour Visa-Free Transit Calculator', path },
     ]),
   ],
@@ -96,9 +99,23 @@ const visaToolTripStackItem: TripStackItem = {
   path,
   title: '240-Hour Visa-Free Transit Calculator',
   category: 'tool',
-  region: 'National Immigration Rules',
+  region: '57 Countries · 65 Ports',
   summary: 'Check 57 eligible passports, 65 open ports, and your 00:00 next-day CST departure deadline.',
 }
+
+const tocItems: ArticleTocItem[] = [
+  { id: 'clock-mechanics', label: '00:00 Next-Day Clock Table' },
+  { id: 'eligible-passports', label: '57 Eligible Nationalities' },
+  { id: 'approved-ports', label: '65 Approved Ports & Provinces' },
+  { id: 'visa-faq', label: '240-Hour Immigration FAQ' },
+]
+
+const sidebarMeta: ArticleSidebarMeta[] = [
+  { label: 'PASSPORTS', value: '57 Eligible Countries' },
+  { label: 'OPEN PORTS', value: '65 Air / Rail / Sea' },
+  { label: 'PROVINCES', value: '24 Cross-Province' },
+  { label: 'VERIFIED', value: 'DEC 2026' },
+]
 
 const nextStepLinks = [
   {
@@ -109,39 +126,62 @@ const nextStepLinks = [
     meta: '4 Cities · High-Speed Rail',
   },
   {
-    title: 'China High-Speed Rail Guide',
-    category: 'Field Logistics',
-    description: 'Book Fuxing bullet trains 15 days ahead with a foreign passport and navigate manual or e-gate boarding lanes smoothly.',
-    to: '/guides/china-high-speed-rail/',
-    meta: 'Seat Classes & 12306 Tips',
+    title: '7-Day Beijing, Xi’an & Shanghai Express',
+    category: 'One-Week Express',
+    description: 'Streamlined urban bullet-train triangle entering Beijing and exiting Shanghai with 3 days of 240h margin.',
+    to: '/itineraries/7-day-beijing-xian-shanghai/',
+    meta: '7 Days · 240h Ready',
   },
   {
     title: 'China eSIM Comparison (Airalo vs Holafly)',
     category: 'Connectivity',
-    description: 'Compare international-routed eSIMs so Google Maps, Gmail, Alipay, and translation work the second you clear immigration.',
+    description: 'Compare international-routed eSIMs so maps, email, Alipay, and translation work the second you clear immigration.',
     to: '/guides/china-esim-comparison/',
     meta: 'Install Before Departure',
   },
   {
-    title: 'Where to Stay in Beijing',
-    category: 'Neighborhood Stays',
-    description: 'Compare Wangfujing, Dongcheng hutongs, Qianmen, and Sanlitun for effortless PEK/PKX airport arrivals and Forbidden City walks.',
-    to: '/stays/beijing-where-to-stay/',
-    meta: '4 Vetted Districts',
+    title: 'China Travel Budget & Rail Estimator',
+    category: 'Interactive Ledger',
+    description: 'Estimate your 7- to 10-day CNY and USD costs across hotels, high-speed rail cabins, and zero-tipping dining.',
+    to: '/exhibits/china-trip-budget-estimator/',
+    meta: 'CNY / USD Breakdown',
   },
 ]
 
 const regionOrder: CountryRegion[] = ['Europe', 'Americas', 'Oceania', 'Asia']
 const countriesByRegion = getEligibleCountriesByRegion()
 const groupedPorts = getPortsGroupedByProvince()
+const portSearchQuery = ref<string>('')
+
+const filteredPortGroups = computed(() => {
+  const q = portSearchQuery.value.trim().toLowerCase()
+  if (!q) {
+    return groupedPorts
+  }
+  return groupedPorts
+    .map((group) => {
+      const provinceMatches =
+        group.province.name.toLowerCase().includes(q)
+        || group.province.allowedAreas.toLowerCase().includes(q)
+      if (provinceMatches) {
+        return group
+      }
+      const matchingPorts = group.ports.filter(
+        p =>
+          p.name.toLowerCase().includes(q)
+          || p.code.toLowerCase().includes(q)
+          || p.transportMode.toLowerCase().includes(q),
+      )
+      return matchingPorts.length > 0 ? { ...group, ports: matchingPorts } : null
+    })
+    .filter((g): g is (typeof groupedPorts)[number] => g !== null)
+})
 
 const clockExamples = [
   { label: 'Early Morning Arrival', date: '2026-04-10', time: '00:15', note: 'Maximizes arrival-day bonus time' },
   { label: 'Afternoon Arrival', date: '2026-04-10', time: '14:30', note: 'Same deadline as early arrival' },
-  { label: 'Late-Night Arrival', date: '2026-04-10', time: '23:55', note: 'Clock begins 5 minutes later at 00:00' },
-  { label: 'Non-Leap Feb Rollover', date: '2025-02-20', time: '14:30', note: '28-day February handled accurately' },
+  { label: 'Late-Night Arrival', date: '2026-12-25', time: '23:55', note: 'Clock begins 5 min later; crosses into 2027' },
   { label: 'Leap-Year Feb 29 Rollover', date: '2028-02-20', time: '14:30', note: 'Includes Feb 29 in 10-day count' },
-  { label: 'Year-End Cross-Year Stay', date: '2026-12-25', time: '18:00', note: 'Spans December into January 2027' },
 ].map((example) => ({
   ...example,
   timeline: calculate240HourTimeline(example.date, example.time)!,
@@ -149,259 +189,262 @@ const clockExamples = [
 </script>
 
 <template>
-  <div class="space-y-14">
-    <!-- Hero Header -->
-    <header class="max-w-4xl space-y-4">
-      <nav aria-label="Breadcrumb" class="flex items-center gap-2 text-xs font-semibold text-muted">
-        <NuxtLink to="/" class="hover:text-ink">
+  <article class="space-y-16">
+    <!-- Archival Masthead Header -->
+    <header class="space-y-6 border-b border-[var(--border-hairline)] pb-10">
+      <nav aria-label="Breadcrumb" class="editorial-eyebrow flex flex-wrap items-center gap-2 text-[var(--ink-secondary)]">
+        <NuxtLink to="/" class="transition-colors hover:text-[var(--ink-primary)]">
           Home
         </NuxtLink>
         <span aria-hidden="true">/</span>
-        <span class="text-teal">240-Hour Visa-Free Transit Calculator</span>
+        <NuxtLink to="/exhibits/" class="transition-colors hover:text-[var(--ink-primary)]">
+          Exhibits
+        </NuxtLink>
+        <span aria-hidden="true">/</span>
+        <span class="text-[var(--accent-pine)]">240-Hour Visa-Free Transit Calculator</span>
       </nav>
 
-      <p class="inline-flex items-center gap-2 text-xs font-bold tracking-widest text-teal uppercase">
-        <span class="inline-block h-2 w-2 rounded-full bg-cinnabar" aria-hidden="true" />
-        {{ VISA_RULES.policy.summaryCounts.eligibleCountries }} Countries ·
-        {{ VISA_RULES.policy.summaryCounts.approvedPorts }} Ports ·
-        {{ VISA_RULES.policy.summaryCounts.permittedProvinces }} Provinces
-      </p>
+      <div class="flex flex-col gap-6 lg:flex-row lg:items-start lg:justify-between">
+        <div class="max-w-3xl space-y-4">
+          <p class="editorial-eyebrow inline-flex flex-wrap items-center gap-2 text-[var(--accent-pine)]">
+            <span class="inline-block h-1.5 w-1.5 rounded-full bg-[var(--accent-seal)]" aria-hidden="true" />
+            <span>
+              {{ VISA_RULES.policy.summaryCounts.eligibleCountries }} COUNTRIES ·
+              {{ VISA_RULES.policy.summaryCounts.approvedPorts }} PORTS ·
+              {{ VISA_RULES.policy.summaryCounts.permittedProvinces }} PROVINCES · VERIFIED DEC 2026
+            </span>
+          </p>
 
-      <h1 class="text-3xl font-bold tracking-tight text-ink sm:text-5xl">
-        240-Hour China Visa-Free Transit Calculator
-      </h1>
+          <h1 class="font-serif text-3xl font-normal tracking-[-0.025em] text-[var(--ink-primary)] sm:text-5xl">
+            240-Hour China Visa-Free Transit Calculator
+          </h1>
 
-      <p class="text-lg leading-relaxed text-muted">
-        Verify whether your passport, Mainland China entry port, and onward third-country/region itinerary qualify for
-        China’s 10-day (240-hour) visa-free transit scheme—and calculate your exact departure deadline counted from
-        <strong>00:00 China Standard Time (UTC+8) the day after arrival</strong>.
-      </p>
+          <p class="editorial-prose text-[var(--ink-secondary)]">
+            Verify whether your passport, Mainland China entry port, and onward third-country/region itinerary qualify
+            for China’s 10-day (240-hour) visa-free transit policy—and calculate your exact departure cutoff counted
+            from <strong class="font-semibold text-[var(--ink-primary)]">00:00 CST (UTC+8) the morning after arrival</strong>.
+          </p>
+        </div>
 
-      <div class="pt-1">
-        <TripStackButton :item="visaToolTripStackItem" />
+        <div class="shrink-0 lg:pt-6">
+          <TripStackButton :item="visaToolTripStackItem" />
+        </div>
       </div>
     </header>
 
-    <!-- Interactive Calculator + Official Disclaimer + 3-Step Affiliate Checklist (Full SSR) -->
+    <!-- Full-Width Side-by-Side Interactive Calculator + Official Disclaimer + 3-Step Checklist -->
     <VisaCheckerWidget />
 
-    <!-- Reference Section 1: 00:00 Next-Day Clock Table -->
-    <section aria-labelledby="clock-rules-heading" class="space-y-5">
-      <div class="max-w-3xl space-y-2">
-        <p class="text-xs font-bold tracking-widest text-teal uppercase">
-          Timing Mechanics
-        </p>
-        <h2 id="clock-rules-heading" class="text-2xl font-bold text-ink">
-          How the 00:00 Next-Day 240-Hour Countdown Works
-        </h2>
-        <p class="text-sm leading-relaxed text-muted">
-          Because China does not observe Daylight Saving Time and operates on a single national time zone
-          (<code>UTC+8</code>), your 240-hour stay always equals <strong>10 full calendar days starting at 00:00 the day after
-            landing</strong>. Notice below how arrival time changes your arrival-day bonus hours without shifting your final
-          departure date:
-        </p>
-      </div>
-
-      <div class="exhibition-card overflow-x-auto">
-        <table class="w-full min-w-[680px] border-collapse text-left text-sm">
-          <thead>
-            <tr class="border-b border-border bg-surface-subtle/70 text-xs font-bold tracking-wider text-muted uppercase">
-              <th scope="col" class="px-4 py-3">
-                Scenario
-              </th>
-              <th scope="col" class="px-4 py-3">
-                Arrival (CST)
-              </th>
-              <th scope="col" class="px-4 py-3">
-                240h Clock Starts
-              </th>
-              <th scope="col" class="px-4 py-3">
-                Latest Departure Deadline
-              </th>
-              <th scope="col" class="px-4 py-3">
-                Arrival-Day Bonus
-              </th>
-              <th scope="col" class="px-4 py-3">
-                Key Takeaway
-              </th>
-            </tr>
-          </thead>
-          <tbody class="divide-y divide-border">
-            <tr v-for="row in clockExamples" :key="row.label" class="bg-surface">
-              <td class="px-4 py-3 font-semibold text-ink">
-                {{ row.label }}
-              </td>
-              <td class="px-4 py-3 font-mono text-xs text-ink">
-                {{ row.timeline.arrivalDate }} {{ row.timeline.arrivalTime }}
-              </td>
-              <td class="px-4 py-3 font-mono text-xs text-muted">
-                {{ row.timeline.clockStartDate }} 00:00
-              </td>
-              <td class="px-4 py-3 font-mono text-xs font-bold text-cinnabar">
-                {{ row.timeline.deadlineLastMinuteDate }} 23:59
-              </td>
-              <td class="px-4 py-3 font-semibold text-teal">
-                +{{ row.timeline.arrivalDayBonusFormatted }}
-              </td>
-              <td class="px-4 py-3 text-xs text-muted">
-                {{ row.note }}
-              </td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
-    </section>
-
-    <!-- Reference Section 2: 57 Eligible Nationalities -->
-    <section aria-labelledby="countries-heading" class="space-y-5">
-      <div class="max-w-3xl space-y-2">
-        <p class="text-xs font-bold tracking-widest text-teal uppercase">
-          Passport Eligibility Matrix
-        </p>
-        <h2 id="countries-heading" class="text-2xl font-bold text-ink">
-          All {{ VISA_RULES.policy.summaryCounts.eligibleCountries }} Eligible Nationalities for 240-Hour Transit
-        </h2>
-        <p class="text-sm leading-relaxed text-muted">
-          Ordinary passport holders from the {{ VISA_RULES.policy.summaryCounts.eligibleCountries }} countries below qualify
-          for China’s 240-hour visa-free transit policy when holding confirmed onward travel to a third country or region.
-        </p>
-      </div>
-
-      <div class="exhibition-card overflow-x-auto">
-        <table class="w-full min-w-[640px] border-collapse text-left text-sm">
-          <thead>
-            <tr class="border-b border-border bg-surface-subtle/70 text-xs font-bold tracking-wider text-muted uppercase">
-              <th scope="col" class="w-40 px-4 py-3">
-                Region
-              </th>
-              <th scope="col" class="w-24 px-4 py-3">
-                Count
-              </th>
-              <th scope="col" class="px-4 py-3">
-                Eligible Passports
-              </th>
-            </tr>
-          </thead>
-          <tbody class="divide-y divide-border">
-            <tr v-for="region in regionOrder" :key="region" class="bg-surface align-top">
-              <th scope="row" class="px-4 py-3.5 font-bold text-ink">
-                {{ region }}
-              </th>
-              <td class="px-4 py-3.5 font-semibold text-teal">
-                {{ countriesByRegion[region].length }}
-              </td>
-              <td class="px-4 py-3.5 leading-relaxed text-muted">
-                <span
-                  v-for="(country, index) in countriesByRegion[region]"
-                  :key="country.code"
-                >
-                  <span class="text-ink">{{ country.name }}</span><span v-if="country.note" class="text-xs text-teal"> ({{ country.note }})</span><span v-if="index < countriesByRegion[region].length - 1">, </span>
-                </span>
-              </td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
-    </section>
-
-    <!-- Reference Section 3: 65 Approved Ports Across 24 Provinces -->
-    <section aria-labelledby="ports-heading" class="space-y-5">
-      <div class="max-w-3xl space-y-2">
-        <p class="text-xs font-bold tracking-widest text-teal uppercase">
-          Port &amp; Cross-Province Directory
-        </p>
-        <h2 id="ports-heading" class="text-2xl font-bold text-ink">
-          All {{ VISA_RULES.policy.summaryCounts.approvedPorts }} Approved Entry Ports Across {{ VISA_RULES.policy.summaryCounts.permittedProvinces }} Provinces
-        </h2>
-        <p class="text-sm leading-relaxed text-muted">
-          Includes international airports, passenger seaports, cross-border high-speed rail stations (including Hong Kong’s
-          West Kowloon Station Port and Yunnan’s Mohan Railway Port), and designated Greater Bay Area land crossings.
-        </p>
-      </div>
-
-      <div class="exhibition-card overflow-x-auto">
-        <table class="w-full min-w-[720px] border-collapse text-left text-sm">
-          <thead>
-            <tr class="border-b border-border bg-surface-subtle/70 text-xs font-bold tracking-wider text-muted uppercase">
-              <th scope="col" class="w-52 px-4 py-3">
-                Province / Municipality
-              </th>
-              <th scope="col" class="px-4 py-3">
-                Designated Entry Ports ({{ VISA_RULES.policy.summaryCounts.approvedPorts }})
-              </th>
-              <th scope="col" class="w-72 px-4 py-3">
-                Permitted Stay Area
-              </th>
-            </tr>
-          </thead>
-          <tbody class="divide-y divide-border">
-            <tr v-for="group in groupedPorts" :key="group.province.id" class="bg-surface align-top">
-              <th scope="row" class="px-4 py-3.5 font-bold text-ink">
-                <div>{{ group.province.name }}</div>
-                <span
-                  class="mt-1 inline-block rounded px-2 py-0.5 text-[11px] font-semibold uppercase"
-                  :class="
-                    group.province.stayScope === 'whole-province'
-                      ? 'bg-teal-soft text-teal'
-                      : 'bg-cinnabar-soft text-cinnabar'
-                  "
-                >
-                  {{ group.province.stayScope === 'whole-province' ? 'Whole Province' : 'Designated Cities' }}
-                </span>
-              </th>
-              <td class="px-4 py-3.5">
-                <ul class="space-y-1 text-xs leading-relaxed text-ink">
-                  <li v-for="port in group.ports" :key="port.id">
-                    <span class="font-semibold">{{ port.name }}</span>
-                    <span class="ml-1.5 font-mono text-[11px] text-muted">({{ port.code }} · {{ port.transportMode }})</span>
-                  </li>
-                </ul>
-              </td>
-              <td class="px-4 py-3.5 text-xs leading-relaxed text-muted">
-                {{ group.province.allowedAreas }}
-              </td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
-    </section>
-
-    <!-- Reference Section 4: Crawlable Native <details> FAQ -->
-    <section aria-labelledby="faq-heading" class="space-y-5">
-      <div class="max-w-3xl space-y-1">
-        <p class="text-xs font-bold tracking-widest text-teal uppercase">
-          Common Immigration Questions
-        </p>
-        <h2 id="faq-heading" class="text-2xl font-bold text-ink">
-          240-Hour Visa-Free Transit FAQ
-        </h2>
-      </div>
-
-      <div class="space-y-3">
-        <details
-          v-for="(item, index) in faqItems"
-          :key="item.question"
-          class="exhibition-card group p-5"
-          :open="index === 0"
-        >
-          <summary class="flex cursor-pointer list-none items-center justify-between gap-4 font-bold text-ink">
-            <span>{{ item.question }}</span>
-            <span class="shrink-0 text-sm font-bold text-teal transition-transform group-open:rotate-45" aria-hidden="true">
-              +
-            </span>
-          </summary>
-          <p class="mt-3 border-t border-border pt-3 text-sm leading-relaxed text-muted">
-            {{ item.answer }}
+    <!-- 720px Reference Column + 300px Sticky TOC & Ad-Ready Sidebar -->
+    <EditorialArticleShell :toc="tocItems" :meta-items="sidebarMeta">
+      <!-- Reference Section 1: 00:00 Next-Day Clock Table -->
+      <section id="clock-mechanics" aria-labelledby="clock-rules-heading" class="scroll-mt-8 space-y-5">
+        <div class="space-y-2">
+          <p class="editorial-eyebrow text-[var(--accent-pine)]">
+            01 · TIMING MECHANICS
           </p>
-        </details>
-      </div>
-    </section>
+          <h2 id="clock-rules-heading" class="font-serif text-2xl font-normal text-[var(--ink-primary)] sm:text-3xl">
+            How the 00:00 Next-Day 240-Hour Countdown Works
+          </h2>
+          <p class="text-base leading-relaxed text-[var(--ink-secondary)]">
+            Because China operates on a single national time zone (<code>UTC+8</code>) with no Daylight Saving Time,
+            your 240-hour stay always equals 10 full calendar days starting at 00:00 the day after landing.
+          </p>
+        </div>
+
+        <p class="editorial-eyebrow text-[var(--ink-secondary)] md:hidden">
+          Swipe table horizontally →
+        </p>
+
+        <div class="exhibition-card overflow-x-auto">
+          <table class="w-full min-w-[660px] border-collapse text-left text-sm">
+            <thead>
+              <tr class="border-b border-[var(--border-hairline)] bg-[var(--bg-muted)] font-mono text-[11px] tracking-[0.12em] text-[var(--ink-secondary)] uppercase">
+                <th scope="col" class="px-4 py-3.5 font-medium">Scenario</th>
+                <th scope="col" class="px-4 py-3.5 font-medium">Arrival (CST)</th>
+                <th scope="col" class="px-4 py-3.5 font-medium">240h Clock Starts</th>
+                <th scope="col" class="px-4 py-3.5 font-medium">Departure Cutoff</th>
+                <th scope="col" class="px-4 py-3.5 font-medium">Arrival Bonus</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-[var(--border-hairline)]">
+              <tr v-for="row in clockExamples" :key="row.label" class="bg-[var(--bg-surface)]">
+                <th scope="row" class="bg-[var(--bg-surface)] px-4 py-3.5 font-semibold text-[var(--ink-primary)]">
+                  {{ row.label }}
+                </th>
+                <td class="px-4 py-3.5 font-mono text-xs text-[var(--ink-primary)]">
+                  {{ row.timeline.arrivalDate }} {{ row.timeline.arrivalTime }}
+                </td>
+                <td class="px-4 py-3.5 font-mono text-xs text-[var(--ink-secondary)]">
+                  {{ row.timeline.clockStartDate }} 00:00
+                </td>
+                <td class="px-4 py-3.5 font-mono text-xs font-semibold text-[var(--accent-seal)]">
+                  {{ row.timeline.deadlineLastMinuteDate }} 23:59
+                </td>
+                <td class="px-4 py-3.5 font-mono text-xs font-semibold text-[var(--accent-pine)]">
+                  +{{ row.timeline.arrivalDayBonusFormatted }}
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Reference Section 2: 57 Eligible Nationalities -->
+      <section id="eligible-passports" aria-labelledby="countries-heading" class="scroll-mt-8 space-y-5 border-t border-[var(--border-hairline)] pt-12">
+        <div class="space-y-2">
+          <p class="editorial-eyebrow text-[var(--accent-pine)]">
+            02 · PASSPORT ELIGIBILITY MATRIX
+          </p>
+          <h2 id="countries-heading" class="font-serif text-2xl font-normal text-[var(--ink-primary)] sm:text-3xl">
+            All {{ VISA_RULES.policy.summaryCounts.eligibleCountries }} Eligible Nationalities
+          </h2>
+          <p class="text-base leading-relaxed text-[var(--ink-secondary)]">
+            Ordinary passport holders from the countries below qualify for 240-hour visa-free transit when holding a
+            confirmed seat onward to a third country or region.
+          </p>
+        </div>
+
+        <div class="exhibition-card overflow-x-auto">
+          <table class="w-full min-w-[600px] border-collapse text-left text-sm">
+            <thead>
+              <tr class="border-b border-[var(--border-hairline)] bg-[var(--bg-muted)] font-mono text-[11px] tracking-[0.12em] text-[var(--ink-secondary)] uppercase">
+                <th scope="col" class="w-36 px-4 py-3.5 font-medium">Region</th>
+                <th scope="col" class="w-20 px-4 py-3.5 font-medium">Count</th>
+                <th scope="col" class="px-4 py-3.5 font-medium">Eligible Passports</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-[var(--border-hairline)]">
+              <tr v-for="region in regionOrder" :key="region" class="bg-[var(--bg-surface)] align-top">
+                <th scope="row" class="bg-[var(--bg-surface)] px-4 py-3.5 font-semibold text-[var(--ink-primary)]">
+                  {{ region }}
+                </th>
+                <td class="px-4 py-3.5 font-mono text-xs font-semibold text-[var(--accent-pine)]">
+                  {{ countriesByRegion[region].length }}
+                </td>
+                <td class="px-4 py-3.5 text-xs leading-relaxed text-[var(--ink-secondary)]">
+                  <span
+                    v-for="(country, index) in countriesByRegion[region]"
+                    :key="country.code"
+                  >
+                    <span class="text-[var(--ink-primary)]">{{ country.name }}</span><span v-if="country.note" class="text-[var(--accent-pine)]"> ({{ country.note }})</span><span v-if="index < countriesByRegion[region].length - 1">, </span>
+                  </span>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Reference Section 3: 65 Approved Ports Across 24 Provinces (With Instant Filter) -->
+      <section id="approved-ports" aria-labelledby="ports-heading" class="scroll-mt-8 space-y-5 border-t border-[var(--border-hairline)] pt-12">
+        <div class="space-y-2">
+          <p class="editorial-eyebrow text-[var(--accent-pine)]">
+            03 · PORT &amp; CROSS-PROVINCE DIRECTORY
+          </p>
+          <h2 id="ports-heading" class="font-serif text-2xl font-normal text-[var(--ink-primary)] sm:text-3xl">
+            All {{ VISA_RULES.policy.summaryCounts.approvedPorts }} Approved Entry Ports Across {{ VISA_RULES.policy.summaryCounts.permittedProvinces }} Provinces
+          </h2>
+          <p class="text-base leading-relaxed text-[var(--ink-secondary)]">
+            Filter by city, airport IATA code, or province below to confirm permitted administrative boundaries.
+          </p>
+        </div>
+
+        <div class="flex items-center gap-3 border border-[var(--border-hairline)] bg-[var(--bg-surface)] px-4 py-2.5">
+          <label for="port-filter-input" class="editorial-eyebrow shrink-0 text-[var(--accent-pine)]">
+            FILTER PORTS
+          </label>
+          <input
+            id="port-filter-input"
+            v-model="portSearchQuery"
+            type="search"
+            placeholder="e.g. PEK, PVG, Chengdu, Guilin, West Kowloon..."
+            class="w-full bg-transparent text-sm text-[var(--ink-primary)] placeholder:text-[var(--ink-secondary)] focus:outline-none"
+          >
+        </div>
+
+        <p class="editorial-eyebrow text-[var(--ink-secondary)] md:hidden">
+          Swipe table horizontally →
+        </p>
+
+        <div class="exhibition-card max-h-[560px] overflow-auto">
+          <table class="w-full min-w-[680px] border-collapse text-left text-sm">
+            <thead class="sticky top-0 z-10">
+              <tr class="border-b border-[var(--border-hairline)] bg-[var(--bg-muted)] font-mono text-[11px] tracking-[0.12em] text-[var(--ink-secondary)] uppercase">
+                <th scope="col" class="w-48 px-4 py-3.5 font-medium">Province / Municipality</th>
+                <th scope="col" class="px-4 py-3.5 font-medium">Approved Entry Ports</th>
+                <th scope="col" class="w-64 px-4 py-3.5 font-medium">Permitted Stay Area</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-[var(--border-hairline)]">
+              <tr v-for="group in filteredPortGroups" :key="group.province.id" class="bg-[var(--bg-surface)] align-top">
+                <th scope="row" class="bg-[var(--bg-surface)] px-4 py-3.5 font-semibold text-[var(--ink-primary)]">
+                  <div>{{ group.province.name }}</div>
+                  <span
+                    class="mt-1.5 inline-block border border-[var(--border-hairline)] px-2 py-0.5 font-mono text-[10px] tracking-[0.08em] uppercase"
+                    :class="
+                      group.province.stayScope === 'whole-province'
+                        ? 'bg-[var(--bg-muted)] text-[var(--accent-pine)]'
+                        : 'bg-[var(--accent-seal-soft)] text-[var(--accent-seal)]'
+                    "
+                  >
+                    {{ group.province.stayScope === 'whole-province' ? 'Whole Province' : 'Designated Cities' }}
+                  </span>
+                </th>
+                <td class="px-4 py-3.5">
+                  <ul class="space-y-1 text-xs leading-relaxed text-[var(--ink-primary)]">
+                    <li v-for="port in group.ports" :key="port.id">
+                      <span class="font-semibold">{{ port.name }}</span>
+                      <span class="ml-1.5 font-mono text-[11px] text-[var(--ink-secondary)]">({{ port.code }} · {{ port.transportMode }})</span>
+                    </li>
+                  </ul>
+                </td>
+                <td class="px-4 py-3.5 text-xs leading-relaxed text-[var(--ink-secondary)]">
+                  {{ group.province.allowedAreas }}
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Reference Section 4: Crawlable Native <details> FAQ -->
+      <section id="visa-faq" aria-labelledby="faq-heading" class="scroll-mt-8 space-y-5 border-t border-[var(--border-hairline)] pt-12">
+        <div class="space-y-1.5">
+          <p class="editorial-eyebrow text-[var(--accent-pine)]">
+            04 · COMMON IMMIGRATION QUESTIONS
+          </p>
+          <h2 id="faq-heading" class="font-serif text-2xl font-normal text-[var(--ink-primary)] sm:text-3xl">
+            240-Hour Visa-Free Transit FAQ
+          </h2>
+        </div>
+
+        <div class="divide-y divide-[var(--border-hairline)] border-y border-[var(--border-hairline)]">
+          <details
+            v-for="(item, index) in faqItems"
+            :key="item.question"
+            class="group bg-[var(--bg-surface)] px-5 py-5"
+            :open="index === 0"
+          >
+            <summary class="flex cursor-pointer list-none items-center justify-between gap-4 font-serif text-lg font-normal text-[var(--ink-primary)]">
+              <span>{{ item.question }}</span>
+              <span class="shrink-0 font-mono text-sm text-[var(--accent-pine)] transition-transform duration-200 group-open:rotate-45" aria-hidden="true">
+                +
+              </span>
+            </summary>
+            <p class="mt-3 border-t border-[var(--border-hairline)] pt-3 text-sm leading-relaxed text-[var(--ink-secondary)]">
+              {{ item.answer }}
+            </p>
+          </details>
+        </div>
+      </section>
+    </EditorialArticleShell>
 
     <!-- Connected Planning Next Steps -->
     <RelatedLinksGrid
-      eyebrow="After Checking Eligibility"
-      heading="Plan Your 10-Day Route, Rail, eSIM & First-Night Stay"
+      eyebrow="AFTER CHECKING ELIGIBILITY"
+      heading="Plan Your Route, Rail, Connectivity & Budget"
       :links="nextStepLinks"
     />
-  </div>
+  </article>
 </template>

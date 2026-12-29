@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import type { ArticleSidebarMeta, ArticleTocItem } from '~/components/EditorialArticleShell.vue'
 import { getEditorialPlate } from '~/utils/content/plates'
+import { getExhibitTripStackItem } from '~/utils/content/search-index'
 import {
   ARCHITECTURAL_GLOSSARY_ROWS,
   COURTYARD_EXHIBIT_ESSAY,
@@ -46,7 +47,7 @@ const relatedLinks = [
     category: 'Companion Exhibit',
     description: 'See how Beijing scaled residential courtyard symmetry into a 1,450-meter imperial palace corridor.',
     to: '/exhibits/forbidden-city-axis/',
-    meta: '6 Stations · SVG + Audio',
+    meta: '6 Stations · Plan & Audio',
   },
   {
     title: 'Suzhou Classical Gardens Field Guide',
@@ -122,20 +123,26 @@ usePageSeo({
         <span class="text-[var(--accent-seal)]">Siheyuan &amp; Dou-Gong Anatomy</span>
       </nav>
 
-      <div class="max-w-3xl space-y-4">
-        <p class="editorial-eyebrow inline-flex items-center gap-2 text-[var(--accent-seal)]">
-          <span class="inline-block h-1.5 w-1.5 rounded-full bg-[var(--accent-seal)]" aria-hidden="true" />
-          INTERACTIVE FEATURE · CHINESE ARCHITECTURE · ZERO-WEBGL SVG EDITION
-        </p>
+      <div class="flex flex-col gap-6 lg:flex-row lg:items-start lg:justify-between">
+        <div class="max-w-3xl space-y-4">
+          <p class="editorial-eyebrow inline-flex flex-wrap items-center gap-2 text-[var(--accent-seal)]">
+            <span class="inline-block h-1.5 w-1.5 rounded-full bg-[var(--accent-seal)]" aria-hidden="true" />
+            <span>INTERACTIVE FEATURE · CHINESE ARCHITECTURE · VERIFIED DEC 2026</span>
+          </p>
 
-        <h1 class="font-serif text-3xl font-normal tracking-[-0.025em] text-[var(--ink-primary)] sm:text-5xl">
-          Inside the Chinese Courtyard House &amp; Nail-Free Timber Bracket
-        </h1>
+          <h1 class="font-serif text-3xl font-normal tracking-[-0.025em] text-[var(--ink-primary)] sm:text-5xl">
+            Inside the Chinese Courtyard House &amp; Nail-Free Timber Bracket
+          </h1>
 
-        <p class="editorial-prose text-[var(--ink-secondary)]">
-          Toggle between a Beijing Siheyuan residential plan and a dissected Dou-Gong eaves cross-section to inspect
-          how passive winter sunlight, privacy walls, and seismic mortise joinery shaped northern Chinese cities.
-        </p>
+          <p class="editorial-prose text-[var(--ink-secondary)]">
+            Toggle between a Beijing Siheyuan residential plan and a dissected Dou-Gong eaves cross-section to inspect
+            how passive winter sunlight, privacy walls, and seismic mortise joinery shaped northern Chinese cities.
+          </p>
+        </div>
+
+        <div class="shrink-0 lg:pt-6">
+          <TripStackButton :item="getExhibitTripStackItem(path)" />
+        </div>
       </div>
     </header>
 

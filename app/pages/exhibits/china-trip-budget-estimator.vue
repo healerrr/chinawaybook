@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import type { ArticleSidebarMeta, ArticleTocItem } from '~/components/EditorialArticleShell.vue'
 import { getEditorialPlate } from '~/utils/content/plates'
+import { getExhibitTripStackItem } from '~/utils/content/search-index'
 import {
   BUDGET_BENCHMARK_ROWS,
   BUDGET_EXHIBIT_ESSAY,
@@ -122,20 +123,26 @@ usePageSeo({
         <span class="text-[var(--accent-seal)]">China Budget &amp; Rail Estimator</span>
       </nav>
 
-      <div class="max-w-3xl space-y-4">
-        <p class="editorial-eyebrow inline-flex items-center gap-2 text-[var(--accent-seal)]">
-          <span class="inline-block h-1.5 w-1.5 rounded-full bg-[var(--accent-seal)]" aria-hidden="true" />
-          INTERACTIVE FEATURE · CNY / USD LEDGER · ZERO-WEBGL SVG EDITION
-        </p>
+      <div class="flex flex-col gap-6 lg:flex-row lg:items-start lg:justify-between">
+        <div class="max-w-3xl space-y-4">
+          <p class="editorial-eyebrow inline-flex flex-wrap items-center gap-2 text-[var(--accent-seal)]">
+            <span class="inline-block h-1.5 w-1.5 rounded-full bg-[var(--accent-seal)]" aria-hidden="true" />
+            <span>INTERACTIVE FEATURE · CNY / USD LEDGER · VERIFIED DEC 2026</span>
+          </p>
 
-        <h1 class="font-serif text-3xl font-normal tracking-[-0.025em] text-[var(--ink-primary)] sm:text-5xl">
-          How Much Does a Trip to China Actually Cost?
-        </h1>
+          <h1 class="font-serif text-3xl font-normal tracking-[-0.025em] text-[var(--ink-primary)] sm:text-5xl">
+            How Much Does a Trip to China Actually Cost?
+          </h1>
 
-        <p class="editorial-prose text-[var(--ink-secondary)]">
-          Model your on-the-ground budget across six major rail hubs, three hotel tiers, and three Fuxing bullet-train
-          cabins—factoring in solo room occupancy, zero-tipping dining norms, and national-park lift bundles.
-        </p>
+          <p class="editorial-prose text-[var(--ink-secondary)]">
+            Model your on-the-ground budget across six major rail hubs, three hotel tiers, and three Fuxing bullet-train
+            cabins—factoring in solo room occupancy, zero-tipping dining norms, and national-park lift bundles.
+          </p>
+        </div>
+
+        <div class="shrink-0 lg:pt-6">
+          <TripStackButton :item="getExhibitTripStackItem(path)" />
+        </div>
       </div>
     </header>
 
@@ -175,6 +182,10 @@ usePageSeo({
             Per-Person Daily Cost Benchmarks (Shoulder Season)
           </h2>
         </div>
+
+        <p class="editorial-eyebrow text-[var(--ink-secondary)] md:hidden">
+          Swipe table horizontally →
+        </p>
 
         <div class="exhibition-card overflow-x-auto">
           <table class="w-full min-w-[640px] border-collapse text-left text-sm">

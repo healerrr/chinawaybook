@@ -27,7 +27,7 @@ export const TRIP_STACK_CATEGORY_ORDER: readonly TripStackCategory[] = [
 ]
 
 export const TRIP_STACK_CATEGORY_LABELS: Record<TripStackCategory, string> = {
-  tool: 'Entry & Visa Tools',
+  tool: 'Exhibits & Planning Tools',
   itinerary: 'Routes & Itineraries',
   landmark: 'Landmarks & Sites',
   stay: 'Neighborhood Stays',

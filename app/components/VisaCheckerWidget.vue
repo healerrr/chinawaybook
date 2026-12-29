@@ -132,13 +132,13 @@ function swapEndpoints(): void {
       aria-labelledby="calculator-heading"
       class="exhibition-card overflow-hidden"
     >
-      <div class="border-b border-border bg-surface-subtle/60 px-5 py-4 sm:px-6">
+      <div class="border-b border-[var(--border-hairline)] bg-[var(--bg-muted)] px-5 py-4 sm:px-6">
         <div class="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-          <div>
-            <p class="text-xs font-bold tracking-widest text-teal uppercase">
-              Interactive Transit Eligibility &amp; Deadline Engine
+          <div class="space-y-0.5">
+            <p class="editorial-eyebrow text-[var(--accent-pine)]">
+              INTERACTIVE TRANSIT ELIGIBILITY &amp; DEADLINE CALCULATOR
             </p>
-            <h2 id="calculator-heading" class="text-xl font-bold text-ink">
+            <h2 id="calculator-heading" class="font-serif text-xl font-normal text-[var(--ink-primary)] sm:text-2xl">
               Check Your 240-Hour Transit Window
             </h2>
           </div>
@@ -158,66 +158,68 @@ function swapEndpoints(): void {
         </div>
       </div>
 
-      <div class="grid gap-8 p-5 sm:p-6 lg:grid-cols-12">
-        <!-- Input Form -->
-        <form class="space-y-5 lg:col-span-6" @submit.prevent>
-          <div class="space-y-1.5">
-            <label for="visa-passport" class="block text-sm font-semibold text-ink">
-              1. Passport Nationality
-            </label>
-            <select
-              id="visa-passport"
-              v-model="form.passportCode"
-              class="w-full border border-[var(--border-strong)] bg-[var(--bg-surface)] px-3 py-2.5 text-sm text-[var(--ink-primary)] focus:border-[var(--accent-pine)] focus:outline-none"
-            >
-              <optgroup
-                v-for="region in regionOrder"
-                :key="region"
-                :label="`Eligible · ${region} (${eligibleByRegion[region].length})`"
+      <div class="grid gap-8 p-5 sm:p-6 md:grid-cols-12">
+        <!-- Input Form (Compact 2-Column Pairings so Form & Result Fit Side-by-Side from 768px+) -->
+        <form class="space-y-4 md:col-span-6" @submit.prevent>
+          <div class="grid gap-4 sm:grid-cols-2">
+            <div class="space-y-1.5">
+              <label for="visa-passport" class="block text-xs font-semibold tracking-wide text-ink uppercase">
+                1. Passport Nationality
+              </label>
+              <select
+                id="visa-passport"
+                v-model="form.passportCode"
+                class="w-full border border-[var(--border-strong)] bg-[var(--bg-surface)] px-3 py-2 text-sm text-[var(--ink-primary)] focus:border-[var(--accent-pine)] focus:outline-none"
               >
-                <option
-                  v-for="country in eligibleByRegion[region]"
-                  :key="country.code"
-                  :value="country.code"
+                <optgroup
+                  v-for="region in regionOrder"
+                  :key="region"
+                  :label="`Eligible · ${region} (${eligibleByRegion[region].length})`"
                 >
-                  {{ country.name }}{{ country.note ? ` (${country.note})` : '' }}
-                </option>
-              </optgroup>
-              <optgroup label="Not on the 57-Country 240-Hour List">
-                <option
-                  v-for="option in VISA_RULES.nonEligiblePassportOptions"
-                  :key="option.code"
-                  :value="option.code"
-                >
-                  {{ option.name }} (Not Eligible for 240h TWOV)
-                </option>
-              </optgroup>
-            </select>
-          </div>
+                  <option
+                    v-for="country in eligibleByRegion[region]"
+                    :key="country.code"
+                    :value="country.code"
+                  >
+                    {{ country.name }}{{ country.note ? ` (${country.note})` : '' }}
+                  </option>
+                </optgroup>
+                <optgroup label="Not on the 57-Country 240-Hour List">
+                  <option
+                    v-for="option in VISA_RULES.nonEligiblePassportOptions"
+                    :key="option.code"
+                    :value="option.code"
+                  >
+                    {{ option.name }} (Not Eligible for 240h TWOV)
+                  </option>
+                </optgroup>
+              </select>
+            </div>
 
-          <div class="space-y-1.5">
-            <label for="visa-port" class="block text-sm font-semibold text-ink">
-              2. Approved Mainland China Port of Entry (65 Ports)
-            </label>
-            <select
-              id="visa-port"
-              v-model="form.entryPortId"
-              class="w-full border border-[var(--border-strong)] bg-[var(--bg-surface)] px-3 py-2.5 text-sm text-[var(--ink-primary)] focus:border-[var(--accent-pine)] focus:outline-none"
-            >
-              <optgroup
-                v-for="group in portGroups"
-                :key="group.province.id"
-                :label="`${group.province.name} (${group.ports.length})`"
+            <div class="space-y-1.5">
+              <label for="visa-port" class="block text-xs font-semibold tracking-wide text-ink uppercase">
+                2. China Entry Port (65 Ports)
+              </label>
+              <select
+                id="visa-port"
+                v-model="form.entryPortId"
+                class="w-full border border-[var(--border-strong)] bg-[var(--bg-surface)] px-3 py-2 text-sm text-[var(--ink-primary)] focus:border-[var(--accent-pine)] focus:outline-none"
               >
-                <option
-                  v-for="port in group.ports"
-                  :key="port.id"
-                  :value="port.id"
+                <optgroup
+                  v-for="group in portGroups"
+                  :key="group.province.id"
+                  :label="`${group.province.name} (${group.ports.length})`"
                 >
-                  {{ port.name }} [{{ port.code }} · {{ port.transportMode.toUpperCase() }}]
-                </option>
-              </optgroup>
-            </select>
+                  <option
+                    v-for="port in group.ports"
+                    :key="port.id"
+                    :value="port.id"
+                  >
+                    {{ port.name }} [{{ port.code }} · {{ port.transportMode.toUpperCase() }}]
+                  </option>
+                </optgroup>
+              </select>
+            </div>
           </div>
 
           <div class="grid gap-4 sm:grid-cols-2">
@@ -317,7 +319,7 @@ function swapEndpoints(): void {
               <input
                 v-model="form.hasConfirmedOnwardTicket"
                 type="checkbox"
-                class="mt-0.5 h-4 w-4 rounded border-border-strong accent-teal"
+                class="mt-0.5 h-4 w-4 border-border-strong accent-teal"
               >
               <span>
                 I hold (or will book before boarding) a confirmed air, rail, or ferry ticket with a fixed date &amp; seat to
@@ -328,7 +330,7 @@ function swapEndpoints(): void {
               <input
                 v-model="form.hasValidPassport"
                 type="checkbox"
-                class="mt-0.5 h-4 w-4 rounded border-border-strong accent-teal"
+                class="mt-0.5 h-4 w-4 border-border-strong accent-teal"
               >
               <span>
                 My passport has at least <strong>3 months</strong> remaining validity (6+ months recommended for airline check-in).
@@ -339,7 +341,7 @@ function swapEndpoints(): void {
 
         <!-- Result Panel -->
         <div
-          class="flex flex-col justify-between gap-5 border p-5 sm:p-6 lg:col-span-6"
+          class="flex flex-col justify-between gap-5 border p-5 sm:p-6 md:col-span-6"
           :class="
             result.eligible
               ? 'border-[var(--accent-pine)]/40 bg-[var(--accent-pine-soft)]/50'
@@ -371,15 +373,15 @@ function swapEndpoints(): void {
               <p class="text-[11px] font-bold tracking-wider text-muted uppercase">
                 Transit Corridor (A → Mainland China → B)
               </p>
-              <div class="mt-2 flex flex-wrap items-center gap-2 text-sm font-bold text-ink">
-                <span class="rounded bg-canvas px-2.5 py-1">{{ result.routeSummary.originName }}</span>
+              <div class="mt-2 flex flex-wrap items-center gap-2 text-sm font-semibold text-ink">
+                <span class="border border-[var(--border-hairline)] bg-canvas px-2.5 py-1">{{ result.routeSummary.originName }}</span>
                 <span class="text-teal" aria-hidden="true">→</span>
-                <span class="rounded bg-teal-soft px-2.5 py-1 text-teal">
+                <span class="border border-[var(--border-hairline)] bg-teal-soft px-2.5 py-1 text-teal">
                   {{ result.routeSummary.entryPortCode }} · {{ result.routeSummary.entryProvinceName }}
                 </span>
                 <span class="text-teal" aria-hidden="true">→</span>
                 <span
-                  class="rounded px-2.5 py-1"
+                  class="border border-[var(--border-hairline)] px-2.5 py-1"
                   :class="
                     result.routeSummary.originCode === result.routeSummary.onwardCode
                       ? 'bg-cinnabar-soft text-cinnabar'
@@ -399,7 +401,7 @@ function swapEndpoints(): void {
               <p class="text-xs font-bold tracking-wider uppercase" :class="result.eligible ? 'text-teal' : 'text-muted'">
                 {{ result.eligible ? 'Official Latest Departure Deadline (CST · UTC+8)' : 'Reference 240-Hour Window (If Route & Passport Qualified)' }}
               </p>
-              <p class="mt-1 text-2xl font-bold tracking-tight text-ink sm:text-3xl">
+              <p class="mt-1 font-serif text-2xl font-normal tracking-tight text-ink sm:text-3xl">
                 {{ result.timeline.deadlineLastMinuteDisplay }}
               </p>
               <p class="mt-1 text-xs text-muted">
@@ -518,10 +520,10 @@ function swapEndpoints(): void {
     <!-- 3-Step Pre-Departure Affiliate Checklist -->
     <section aria-labelledby="transit-checklist-heading" class="space-y-4">
       <div class="space-y-1">
-        <p class="text-xs font-bold tracking-widest text-teal uppercase">
-          3-Step 240-Hour Transit Readiness Checklist
+        <p class="editorial-eyebrow text-[var(--accent-pine)]">
+          3-STEP 240-HOUR TRANSIT READINESS CHECKLIST
         </p>
-        <h2 id="transit-checklist-heading" class="text-2xl font-bold text-ink">
+        <h2 id="transit-checklist-heading" class="font-serif text-2xl font-normal text-[var(--ink-primary)] sm:text-3xl">
           Lock In Connectivity, Intercity Rail &amp; Your Arrival Night
         </h2>
         <p class="max-w-3xl text-sm leading-relaxed text-muted">
@@ -530,7 +532,7 @@ function swapEndpoints(): void {
         </p>
       </div>
 
-      <div class="grid gap-5 lg:grid-cols-3">
+      <div class="grid gap-5 md:grid-cols-3">
         <AffiliateCard
           placement-id="visa-step1-airalo-esim"
           page-slug="240-hour-visa-free-checker"

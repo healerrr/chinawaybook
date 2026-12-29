@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import type { ArticleSidebarMeta, ArticleTocItem } from '~/components/EditorialArticleShell.vue'
 import { getEditorialPlate } from '~/utils/content/plates'
+import { getExhibitTripStackItem } from '~/utils/content/search-index'
 import {
   FORBIDDEN_CITY_AXIS_WAYPOINTS,
   FORBIDDEN_CITY_EXHIBIT_ESSAY,
@@ -36,8 +37,8 @@ const tocItems: ArticleTocItem[] = [
 const sidebarMeta: ArticleSidebarMeta[] = [
   { label: 'LENGTH', value: '1,450 Meters' },
   { label: 'STATIONS', value: '6 Axial Thresholds' },
-  { label: 'FORMAT', value: 'SVG Plan + Profile' },
-  { label: 'LOCATION', value: 'Beijing · 39.92°N' },
+  { label: 'FORMAT', value: 'Plan & Elevation' },
+  { label: 'VERIFIED', value: 'DEC 2026' },
 ]
 
 const relatedLinks = [
@@ -122,20 +123,26 @@ usePageSeo({
         <span class="text-[var(--accent-seal)]">Forbidden City Central Axis</span>
       </nav>
 
-      <div class="max-w-3xl space-y-4">
-        <p class="editorial-eyebrow inline-flex items-center gap-2 text-[var(--accent-seal)]">
-          <span class="inline-block h-1.5 w-1.5 rounded-full bg-[var(--accent-seal)]" aria-hidden="true" />
-          INTERACTIVE FEATURE · BEIJING 39.9°N · ZERO-WEBGL SVG EDITION
-        </p>
+      <div class="flex flex-col gap-6 lg:flex-row lg:items-start lg:justify-between">
+        <div class="max-w-3xl space-y-4">
+          <p class="editorial-eyebrow inline-flex flex-wrap items-center gap-2 text-[var(--accent-seal)]">
+            <span class="inline-block h-1.5 w-1.5 rounded-full bg-[var(--accent-seal)]" aria-hidden="true" />
+            <span>INTERACTIVE FEATURE · BEIJING 39.9°N · VERIFIED DEC 2026</span>
+          </p>
 
-        <h1 class="font-serif text-3xl font-normal tracking-[-0.025em] text-[var(--ink-primary)] sm:text-5xl">
-          Walking the Forbidden City’s 1,450-Meter Imperial Axis
-        </h1>
+          <h1 class="font-serif text-3xl font-normal tracking-[-0.025em] text-[var(--ink-primary)] sm:text-5xl">
+            Walking the Forbidden City’s 1,450-Meter Imperial Axis
+          </h1>
 
-        <p class="editorial-prose text-[var(--ink-secondary)]">
-          Scrub from the southern Meridian Gate across the three-tiered marble terraces of the Outer Court to Jingshan’s
-          northern hilltop overlook—comparing architectural ridge heights and midday crowd pinch points along the way.
-        </p>
+          <p class="editorial-prose text-[var(--ink-secondary)]">
+            Scrub from the southern Meridian Gate across the three-tiered marble terraces of the Outer Court to Jingshan’s
+            northern hilltop overlook—comparing architectural ridge heights and midday crowd pinch points along the way.
+          </p>
+        </div>
+
+        <div class="shrink-0 lg:pt-6">
+          <TripStackButton :item="getExhibitTripStackItem(path)" />
+        </div>
       </div>
     </header>
 

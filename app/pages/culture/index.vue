@@ -86,7 +86,7 @@ usePageSeo({
             to="/exhibits/forbidden-city-axis/"
             class="editorial-link block font-serif text-lg font-normal text-[var(--accent-seal)]"
           >
-            Forbidden City Central Axis SVG →
+            Forbidden City Central Axis Diagram →
           </NuxtLink>
           <NuxtLink
             to="/exhibits/chinese-courtyard-anatomy/"

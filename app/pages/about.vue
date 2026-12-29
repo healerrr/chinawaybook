@@ -64,7 +64,56 @@ usePageSeo({
 
     <section class="space-y-4">
       <p class="editorial-eyebrow text-[var(--accent-pine)]">
-        02 · VERIFICATION CADENCE
+        02 · EDITORIAL MASTHEAD
+      </p>
+      <h2 class="font-serif text-2xl font-normal text-[var(--ink-primary)]">
+        Editors &amp; Field Correspondents
+      </h2>
+      <div class="grid gap-5 sm:grid-cols-3">
+        <article class="exhibition-card space-y-2 p-5">
+          <p class="editorial-eyebrow text-[var(--accent-seal)]">
+            MANAGING EDITOR
+          </p>
+          <h3 class="font-serif text-xl font-normal text-[var(--ink-primary)]">
+            Linnea Vance
+          </h3>
+          <p class="text-xs leading-relaxed text-[var(--ink-secondary)]">
+            Oversees architectural essays, museum gate routing, and urban neighborhood audits across Beijing, Xi’an,
+            Shanghai, and Suzhou after a decade researching Chinese spatial history.
+          </p>
+        </article>
+
+        <article class="exhibition-card space-y-2 p-5">
+          <p class="editorial-eyebrow text-[var(--accent-pine)]">
+            RAIL &amp; TRANSIT LOGISTICS
+          </p>
+          <h3 class="font-serif text-xl font-normal text-[var(--ink-primary)]">
+            Owen Liang
+          </h3>
+          <p class="text-xs leading-relaxed text-[var(--ink-secondary)]">
+            Maintains our 240-hour visa-free transit port database, China Railway 12306 timetable benchmarks, airport
+            express comparisons, and Alipay / WeChat Pay foreign-card testing.
+          </p>
+        </article>
+
+        <article class="exhibition-card space-y-2 p-5">
+          <p class="editorial-eyebrow text-[var(--accent-pine)]">
+            SOUTHWEST &amp; KARST DESK
+          </p>
+          <h3 class="font-serif text-xl font-normal text-[var(--ink-primary)]">
+            Maya Zhou
+          </h3>
+          <p class="text-xs leading-relaxed text-[var(--ink-secondary)]">
+            Reports on Chengdu conservation reserves, Hunan sandstone parks, Guangxi river cruises, and compiles our
+            bilingual Chinese taxi and severe-allergy dining cards.
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <section class="space-y-4">
+      <p class="editorial-eyebrow text-[var(--accent-pine)]">
+        03 · VERIFICATION CADENCE
       </p>
       <h2 class="font-serif text-2xl font-normal text-[var(--ink-primary)]">
         How We Verify Practical Travel Data
@@ -114,7 +163,7 @@ usePageSeo({
 
     <section class="exhibition-card space-y-3 p-6 sm:p-8">
       <p class="editorial-eyebrow text-[var(--accent-pine)]">
-        03 · INDEPENDENCE
+        04 · INDEPENDENCE
       </p>
       <h2 class="font-serif text-2xl font-normal text-[var(--ink-primary)]">
         Editorial Independence

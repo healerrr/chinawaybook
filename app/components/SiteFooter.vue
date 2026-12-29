@@ -3,12 +3,12 @@ const config = useRuntimeConfig()
 const currentYear = 2026
 
 const dispatchLinks = [
+  { label: '14-Day Grand China Rail Loop', to: '/itineraries/14-day-grand-china/' },
   { label: '10-Day Classic China Corridor', to: '/itineraries/10-day-classic-china/' },
-  { label: 'Forbidden City Central Axis Exhibit', to: '/exhibits/forbidden-city-axis/' },
-  { label: 'China 2,120 km Rail Corridor Exhibit', to: '/exhibits/china-rail-corridor/' },
-  { label: 'Terracotta Army Vaults Cutaway', to: '/exhibits/terracotta-vaults/' },
-  { label: '240-Hour Visa-Free Transit Checker', to: '/tools/240-hour-visa-free-checker/' },
-  { label: 'Where to Stay in Zhangjiajie & Guilin', to: '/cities/' },
+  { label: '240-Hour Visa-Free Transit Calculator', to: '/tools/240-hour-visa-free-checker/' },
+  { label: 'China Travel Budget & Rail Estimator', to: '/exhibits/china-trip-budget-estimator/' },
+  { label: 'Food, Vegan, Allergy & QR Menu Guide', to: '/guides/china-food-dietary-qr-ordering/' },
+  { label: 'Forbidden City & Siheyuan Exhibits', to: '/exhibits/' },
 ] as const
 
 const complianceLinks = [

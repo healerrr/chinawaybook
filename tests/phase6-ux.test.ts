@@ -24,6 +24,15 @@ describe('Phase 6 international traveler UX modules', () => {
     const wallHits = searchEditorialIndex('great wall')
     expect(wallHits.some(item => item.path === '/landmarks/great-wall-mutianyu/')).toBe(true)
 
+    const trainHits = searchEditorialIndex('train')
+    expect(trainHits[0]?.path).toBe('/guides/china-high-speed-rail/')
+
+    const vpnHits = searchEditorialIndex('vpn')
+    expect(vpnHits.some(item => item.path === '/guides/china-esim-comparison/')).toBe(true)
+
+    const tipHits = searchEditorialIndex('tipping')
+    expect(tipHits.some(item => item.path === '/guides/china-food-dietary-qr-ordering/')).toBe(true)
+
     const foodHits = searchEditorialIndex('vegan qr')
     expect(foodHits.some(item => item.path === '/guides/china-food-dietary-qr-ordering/')).toBe(true)
 

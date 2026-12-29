@@ -49,7 +49,7 @@ function getLegCoords(fromId: string, toId: string) {
     <div class="flex flex-wrap items-center justify-between gap-4 border-b border-[var(--border-hairline)] bg-[var(--bg-muted)] px-5 py-4 sm:px-7">
       <div class="space-y-1">
         <p class="editorial-eyebrow text-[var(--accent-seal)]">
-          ARCHIVAL CORRIDOR ATLAS · ZERO-WEBGL SVG CARTOGRAPHY
+          ARCHIVAL CORRIDOR ATLAS · INTERACTIVE RAIL OVERVIEW
         </p>
         <h2 id="china-corridor-map-heading" class="font-serif text-xl font-normal text-[var(--ink-primary)] sm:text-2xl">
           How China’s Seven Core Travel Hubs Connect by Rail

@@ -9,7 +9,7 @@ const siteName = config.public.siteName
 const path = '/exhibits/'
 const title = 'Interactive Exhibits & Travel Tools — ChinaWaybook'
 const description =
-  'Six zero-WebGL interactive SVG exhibits and transit tools: Forbidden City Axis, Rail Profile, Terracotta Vaults, Climate, Budget Estimator, and Siheyuan.'
+  'Six interactive visual exhibits and transit calculators: Forbidden City Axis, Rail Profile, Terracotta Vaults, Climate Matrix, Budget Estimator, and Siheyuan.'
 
 const palacePlate = getEditorialPlate('forbidden-city')
 const corridorPlate = getEditorialPlate('china-macro')
@@ -52,13 +52,13 @@ usePageSeo({
           Lightweight Architectural Diagrams &amp; Transit Calculators
         </h1>
         <p class="editorial-prose text-[var(--ink-secondary)]">
-          Built with pure SVG vector drafting, client-side rule engines, and full static prose—never heavy WebGL
-          bundles—so every exhibit opens instantaneously on international mobile connections.
+          Interactive architectural plans, high-speed rail elevation profiles, and trip cost calculators designed to load
+          instantaneously on mobile travel connections—each paired with an in-depth static field essay.
         </p>
       </div>
       <div class="lg:col-span-4 lg:text-right">
         <p class="editorial-eyebrow text-[var(--accent-pine)]">
-          06 SVG EXHIBITS · 01 VISA ENGINE · ZERO WEBGL
+          06 VISUAL EXHIBITS · 01 VISA CALCULATOR
         </p>
       </div>
     </header>
@@ -74,7 +74,7 @@ usePageSeo({
         <div class="space-y-5">
           <div class="flex flex-wrap items-center justify-between gap-2">
             <span class="editorial-eyebrow text-[var(--accent-seal)]">
-              EXHIBIT 01 · ARCHITECTURAL SVG + AUDIO
+              EXHIBIT 01 · ARCHITECTURAL PLAN + AUDIO
             </span>
             <span class="editorial-eyebrow text-[var(--accent-pine)]">
               BEIJING · 1,450 M AXIS
@@ -113,7 +113,7 @@ usePageSeo({
           >
             Launch Exhibit 01 →
           </NuxtLink>
-          <span class="editorial-eyebrow text-[var(--ink-secondary)]">6 STATIONS · SVG + WEB AUDIO</span>
+          <span class="editorial-eyebrow text-[var(--ink-secondary)]">6 STATIONS · PLAN &amp; AUDIO</span>
         </div>
       </article>
 

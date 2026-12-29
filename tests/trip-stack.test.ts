@@ -204,7 +204,7 @@ describe('Trip Stack utilities', () => {
       const partial = groupTripStackByCategory([railGuide, visaTool])
       expect(partial.map(group => group.category)).toEqual(['tool', 'guide'])
       expect(partial.map(group => group.label)).toEqual([
-        'Entry & Visa Tools',
+        'Exhibits & Planning Tools',
         'Field Logistics Guides',
       ])
     })

@@ -179,10 +179,11 @@ function formatUsd(amount: number): string {
               class="h-1.5 w-full cursor-pointer appearance-none bg-[var(--border-hairline)] accent-[var(--accent-seal)]"
             >
             <div class="flex justify-between font-mono text-[10px] tracking-[0.1em] text-[var(--ink-secondary)] uppercase">
-              <span>5 Days</span>
-              <span>10 Days</span>
-              <span>14 Days</span>
-              <span>21 Days</span>
+              <span>5d</span>
+              <span>9d</span>
+              <span>13d</span>
+              <span>17d</span>
+              <span>21d</span>
             </div>
           </div>
 
@@ -352,17 +353,17 @@ function formatUsd(amount: number): string {
     <div class="space-y-6 p-5 sm:p-7">
       <div class="flex flex-wrap items-baseline justify-between gap-2">
         <p class="editorial-eyebrow text-[var(--accent-pine)]">
-          SVG PROPORTIONAL SPEND BREAKDOWN · CLICK ANY SEGMENT TO INSPECT
+          PROPORTIONAL COST BREAKDOWN · TAP ANY SEGMENT TO INSPECT
         </p>
         <p class="font-mono text-xs text-[var(--ink-secondary)]">
           ACTIVE: <span class="text-[var(--ink-primary)]">{{ activeCategory.label.toUpperCase() }} ({{ activeCategory.sharePct }}%)</span>
         </p>
       </div>
 
-      <div class="overflow-x-auto">
+      <div>
         <svg
           :viewBox="`0 0 ${BUDGET_SVG_BAR_WIDTH + 40} 156`"
-          class="h-auto w-full min-w-[540px]"
+          class="h-auto w-full"
           role="img"
           aria-label="Stacked horizontal bar chart showing China trip budget breakdown across lodging, high-speed rail, dining, admissions, and local transit"
         >

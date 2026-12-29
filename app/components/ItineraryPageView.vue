@@ -9,9 +9,20 @@ const props = defineProps<{
   plate: EditorialPlate
 }>()
 
+const is240hCompatible = computed(() => props.itinerary.slug !== '14-day-grand-china')
+
+const heroCaption = computed(() => {
+  if (props.itinerary.slug === '14-day-grand-china') {
+    return 'FIG. 01 — China’s 350 km/h high-speed rail spine linking Beijing, Xi’an, Chengdu, Guilin, Shanghai, and Suzhou across 14 days.'
+  }
+  if (props.itinerary.slug === '7-day-beijing-xian-shanghai') {
+    return 'FIG. 02 — Imperial Beijing central axis, starting point of the 7-day Beijing → Xi’an → Shanghai Fuxing rail triangle.'
+  }
+  return props.plate.caption
+})
+
 const tocItems = computed<ArticleTocItem[]>(() => [
-  { id: 'corridor-field-notes', label: 'Key Corridor Notes' },
-  { id: 'corridor-chapters', label: 'Regional Chapters' },
+  { id: 'corridor-chapters', label: 'Regional Chapters & Stops' },
   { id: 'daily-schedule', label: `${props.itinerary.dailySchedule.length}-Day Route Schedule` },
   { id: 'rail-corridor', label: 'High-Speed Rail Legs' },
   { id: 'route-booking', label: 'Rail & Hotel Reservations' },
@@ -63,10 +74,19 @@ const sidebarMeta = computed<ArticleSidebarMeta[]>(() => [
 
           <div class="flex flex-wrap items-center gap-5 pt-2 text-sm font-semibold">
             <NuxtLink
+              v-if="is240hCompatible"
               to="/tools/240-hour-visa-free-checker/"
               class="inline-flex items-center gap-2 border border-[var(--accent-pine)] bg-[var(--accent-pine)] px-4 py-2 text-[var(--bg-surface)] transition-colors hover:bg-[var(--accent-pine-hover)]"
             >
               <span>Verify 240-Hour Transit Eligibility</span>
+              <span aria-hidden="true">→</span>
+            </NuxtLink>
+            <NuxtLink
+              v-else
+              to="/exhibits/china-trip-budget-estimator/"
+              class="inline-flex items-center gap-2 border border-[var(--accent-pine)] bg-[var(--accent-pine)] px-4 py-2 text-[var(--bg-surface)] transition-colors hover:bg-[var(--accent-pine-hover)]"
+            >
+              <span>Model 14-Day Costs in Budget Estimator</span>
               <span aria-hidden="true">→</span>
             </NuxtLink>
             <NuxtLink
@@ -97,7 +117,7 @@ const sidebarMeta = computed<ArticleSidebarMeta[]>(() => [
           >
         </div>
         <figcaption class="editorial-figure-caption flex flex-col gap-1 sm:flex-row sm:items-baseline sm:justify-between">
-          <span>{{ plate.caption }}</span>
+          <span>{{ heroCaption }}</span>
           <span class="editorial-eyebrow shrink-0 text-[var(--ink-secondary)]">
             {{ plate.plateNumber }} · {{ itinerary.region }}
           </span>
@@ -128,46 +148,11 @@ const sidebarMeta = computed<ArticleSidebarMeta[]>(() => [
 
     <!-- 720px Main Reading Column + 300px Sticky TOC & Ad-Ready Sidebar -->
     <EditorialArticleShell :toc="tocItems" :meta-items="sidebarMeta">
-      <!-- Corridor Field Notes -->
-      <section id="corridor-field-notes" aria-labelledby="corridor-plate-heading" class="scroll-mt-8 space-y-6">
-        <div class="space-y-2">
-          <p class="editorial-eyebrow text-[var(--accent-pine)]">
-            01 · CORRIDOR FIELD NOTES
-          </p>
-          <h2 id="corridor-plate-heading" class="font-serif text-2xl font-normal text-[var(--ink-primary)] sm:text-3xl">
-            Key Anchors Along This Route
-          </h2>
-        </div>
-
-        <ol class="grid gap-4 sm:grid-cols-2">
-          <li
-            v-for="note in plate.notes"
-            :key="note.id"
-            class="exhibition-card flex flex-col justify-between gap-3 p-5"
-          >
-            <div class="space-y-2">
-              <p class="editorial-eyebrow text-[var(--accent-seal)]">
-                {{ note.index }} · {{ note.region }}
-              </p>
-              <h3 class="font-serif text-lg font-normal text-[var(--ink-primary)]">
-                {{ note.label }}
-              </h3>
-              <p class="text-sm leading-relaxed text-[var(--ink-secondary)]">
-                {{ note.summary }}
-              </p>
-            </div>
-            <p class="border-t border-[var(--border-hairline)] pt-2.5 text-xs leading-relaxed text-[var(--ink-primary)]">
-              {{ note.practicalTip }}
-            </p>
-          </li>
-        </ol>
-      </section>
-
       <!-- Regional Route Chapters -->
-      <section id="corridor-chapters" aria-labelledby="chapters-heading" class="scroll-mt-8 space-y-6 border-t border-[var(--border-hairline)] pt-12">
+      <section id="corridor-chapters" aria-labelledby="chapters-heading" class="scroll-mt-8 space-y-6">
         <div class="space-y-2">
           <p class="editorial-eyebrow text-[var(--accent-pine)]">
-            02 · GEOGRAPHIC PROGRESSION
+            01 · GEOGRAPHIC PROGRESSION
           </p>
           <h2 id="chapters-heading" class="font-serif text-2xl font-normal text-[var(--ink-primary)] sm:text-3xl">
             Corridor Chapters: Hub-by-Hub Overview
@@ -237,14 +222,18 @@ const sidebarMeta = computed<ArticleSidebarMeta[]>(() => [
           </p>
         </div>
 
+        <p class="editorial-eyebrow text-[var(--ink-secondary)] md:hidden">
+          Swipe table horizontally to view afternoon &amp; logistics →
+        </p>
+
         <div class="exhibition-card overflow-x-auto">
-          <table class="w-full min-w-[680px] border-collapse text-left text-sm">
+          <table class="w-full min-w-[780px] border-collapse text-left text-sm">
             <thead>
               <tr class="border-b border-[var(--border-hairline)] bg-[var(--bg-muted)] font-mono text-[11px] tracking-[0.12em] text-[var(--ink-secondary)] uppercase">
                 <th scope="col" class="w-20 px-4 py-3.5 font-medium">Day</th>
-                <th scope="col" class="w-36 px-4 py-3.5 font-medium">Overnight Base</th>
-                <th scope="col" class="px-4 py-3.5 font-medium">Morning Focus</th>
-                <th scope="col" class="px-4 py-3.5 font-medium">Afternoon &amp; Evening</th>
+                <th scope="col" class="w-40 px-4 py-3.5 font-medium">Overnight Base</th>
+                <th scope="col" class="min-w-[210px] px-4 py-3.5 font-medium">Morning Focus</th>
+                <th scope="col" class="min-w-[210px] px-4 py-3.5 font-medium">Afternoon &amp; Evening</th>
                 <th scope="col" class="w-52 px-4 py-3.5 font-medium">Key Logistics Note</th>
               </tr>
             </thead>
@@ -414,8 +403,19 @@ const sidebarMeta = computed<ArticleSidebarMeta[]>(() => [
           </p>
           <div class="flex flex-wrap items-center justify-between gap-3 pt-1 text-xs">
             <p class="font-semibold text-[var(--ink-primary)]">{{ itinerary.disclaimer.officialReference }}</p>
-            <NuxtLink to="/tools/240-hour-visa-free-checker/" class="editorial-link font-semibold text-[var(--accent-seal)]">
+            <NuxtLink
+              v-if="is240hCompatible"
+              to="/tools/240-hour-visa-free-checker/"
+              class="editorial-link font-semibold text-[var(--accent-seal)]"
+            >
               Check Exact 240-Hour Departure Clock →
+            </NuxtLink>
+            <NuxtLink
+              v-else
+              to="/itineraries/10-day-classic-china/"
+              class="editorial-link font-semibold text-[var(--accent-seal)]"
+            >
+              Need 240-Hour Transit? See 10-Day Route →
             </NuxtLink>
           </div>
         </div>

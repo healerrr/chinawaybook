@@ -18,7 +18,7 @@ const siteName = config.public.siteName
 
 const title = 'ChinaWaybook — Editorial China Travel, Geography & Field Guides'
 const description =
-  'ChinaWaybook is an English digital magazine and field guide to China travel: high-speed rail corridors, 240h visa tools, interactive SVG exhibits, and stays.'
+  'ChinaWaybook is an English digital magazine and field guide to China travel: high-speed rail corridors, 240h visa tools, interactive diagrams, and city stays.'
 
 const faqItems: FaqSchemaItem[] = [
   {
@@ -34,7 +34,7 @@ const faqItems: FaqSchemaItem[] = [
   {
     question: 'How does ChinaWaybook verify visa-free transit, rail schedules, and museum access rules?',
     answer:
-      'Every field guide is audited against primary institutional releases—including China’s National Immigration Administration (NIA), China Railway 12306 schedules, and official palace and park reservation portals—and stamped with its last verification date.',
+      'Every field guide is audited by our editorial desk against primary institutional releases—including China’s National Immigration Administration (NIA), China Railway 12306 schedules, and official palace and park reservation portals—and stamped with its last verification date.',
   },
   {
     question: 'What are the top three things to set up before flying to China?',
@@ -44,7 +44,7 @@ const faqItems: FaqSchemaItem[] = [
   {
     question: 'How does Your Trip Stack work across ChinaWaybook?',
     answer:
-      'Select + Save to Trip Stack on any itinerary, landmark dossier, stay district guide, or field manual to pin it into your reading drawer. You can copy a shareable Trip Stack link for travel companions, export a Markdown checklist, or print an offline travel sheet.',
+      'Select + Save to Trip Stack on any itinerary, landmark dossier, interactive exhibit, stay guide, or field manual to pin it into your reading drawer. You can copy a shareable Trip Stack link for travel companions, export a Markdown checklist, or print an offline travel sheet.',
   },
 ]
 
@@ -88,18 +88,17 @@ const landmarksBySlug = Object.fromEntries(
   ]),
 )
 
-const leadLandmark = landmarksBySlug['forbidden-city']!
-const portraitPhotos = [
-  landmarksBySlug['zhangjiajie']!,
-  landmarksBySlug['li-river']!,
+// Strict FIG. 02 -> FIG. 08 sequential pairing
+const leadForbiddenCity = landmarksBySlug['forbidden-city']! // FIG. 02
+const companionTerracotta = landmarksBySlug['terracotta-army']! // FIG. 03
+const naturePair = [
+  landmarksBySlug['zhangjiajie']!, // FIG. 04
+  landmarksBySlug['li-river']!, // FIG. 05
 ]
-const southwestEastFeature = [
-  landmarksBySlug['chengdu-panda-base']!,
-  landmarksBySlug['suzhou-classical-gardens']!,
-]
-const architecturalPlates = [
-  landmarksBySlug['terracotta-army']!,
-  landmarksBySlug['great-wall-mutianyu']!,
+const regionalTrio = [
+  landmarksBySlug['chengdu-panda-base']!, // FIG. 06
+  landmarksBySlug['suzhou-classical-gardens']!, // FIG. 07
+  landmarksBySlug['great-wall-mutianyu']!, // FIG. 08
 ]
 
 const stays = getAllStays()
@@ -209,34 +208,14 @@ const corridorSummaryRows = [
 
 <template>
   <div>
-    <!-- Band 1: Asymmetric 7-Col Lead Story + 5-Col Stacked Dispatches -->
-    <section aria-labelledby="lead-dispatch-heading" class="pb-20 lg:pb-24">
-      <div class="grid gap-12 lg:grid-cols-12 lg:items-start">
-        <!-- 7-Col Lead Story -->
+    <!-- Band 1: Above-the-Fold Editorial Headline + Primary CTAs + Lead Plate (7/5 Split) -->
+    <section aria-labelledby="lead-dispatch-heading" class="pb-16 lg:pb-24">
+      <div class="grid gap-10 lg:grid-cols-12 lg:items-start">
+        <!-- 7-Col Lead Story (Headline & CTAs Immediately Visible Above the Fold) -->
         <article class="space-y-6 lg:col-span-7">
-          <figure class="space-y-3">
-            <NuxtLink :to="classicItinerary.path" class="editorial-plate-frame block aspect-[16/10]">
-              <img
-                :src="corridorPlate.src"
-                :alt="corridorPlate.alt"
-                :width="corridorPlate.width"
-                :height="corridorPlate.height"
-                fetchpriority="high"
-                decoding="async"
-                class="editorial-plate-img h-full w-full object-cover"
-              >
-            </NuxtLink>
-            <figcaption class="editorial-figure-caption flex flex-col gap-1 sm:flex-row sm:items-baseline sm:justify-between">
-              <span>{{ corridorPlate.caption }}</span>
-              <span class="editorial-eyebrow shrink-0 text-[var(--ink-secondary)]">
-                {{ corridorPlate.plateNumber }} · VERIFIED DEC 2026
-              </span>
-            </figcaption>
-          </figure>
-
           <div class="space-y-4">
             <p class="editorial-eyebrow text-[var(--accent-seal)]">
-              LEAD DISPATCH · ISSUE 01 · BEIJING 39.9°N — GUILIN 24.9°N
+              LEAD DISPATCH · ISSUE 01 · VERIFIED DEC 2026
             </p>
 
             <h1 id="lead-dispatch-heading" class="font-serif text-4xl font-normal tracking-[-0.025em] text-[var(--ink-primary)] sm:text-5xl">
@@ -244,11 +223,11 @@ const corridorSummaryRows = [
             </h1>
 
             <p class="editorial-prose text-[var(--ink-secondary)]">
-              Independent English field dossiers covering China’s 350 km/h high-speed rail corridors, 240-hour visa-free
-              transit windows, architectural landmarks, offline Chinese driver cards, and cashless dining mechanics.
+              An independent English field guide to China’s 350 km/h bullet-train corridors, 240-hour visa-free transit
+              rules, historic landmarks, offline Chinese taxi cards, and cashless QR dining.
             </p>
 
-            <div class="flex flex-wrap items-center gap-5 pt-2">
+            <div class="flex flex-wrap items-center gap-4 pt-1">
               <NuxtLink
                 :to="classicItinerary.path"
                 class="inline-flex items-center border border-[var(--accent-seal)] bg-[var(--accent-seal)] px-5 py-2.5 text-sm font-semibold text-[var(--bg-surface)] transition-colors hover:bg-[var(--accent-seal-hover)]"
@@ -265,22 +244,42 @@ const corridorSummaryRows = [
                 to="/itineraries/"
                 class="editorial-link text-sm font-semibold text-[var(--ink-primary)]"
               >
-                Compare All 3 Routes
+                Compare 7 / 10 / 14 Days
               </NuxtLink>
             </div>
           </div>
+
+          <figure class="space-y-2.5 pt-2">
+            <NuxtLink :to="classicItinerary.path" class="editorial-plate-frame block aspect-[16/9]">
+              <img
+                :src="corridorPlate.src"
+                :alt="corridorPlate.alt"
+                :width="corridorPlate.width"
+                :height="corridorPlate.height"
+                fetchpriority="high"
+                decoding="async"
+                class="editorial-plate-img h-full w-full object-cover"
+              >
+            </NuxtLink>
+            <figcaption class="editorial-figure-caption flex flex-col gap-1 sm:flex-row sm:items-baseline sm:justify-between">
+              <span>{{ corridorPlate.caption }}</span>
+              <span class="editorial-eyebrow shrink-0 text-[var(--ink-secondary)]">
+                {{ corridorPlate.plateNumber }} · 2,100 KM
+              </span>
+            </figcaption>
+          </figure>
         </article>
 
-        <!-- 5-Col Stacked Dispatches -->
+        <!-- 5-Col Stacked Planning Tools & Dispatches -->
         <aside
-          aria-label="Featured dispatches and interactive tools"
+          aria-label="Featured planning tools and dispatches"
           class="divide-y divide-[var(--border-hairline)] border-t border-[var(--border-hairline)] lg:col-span-5 lg:border-t-0 lg:border-l lg:pl-10"
         >
           <article
             v-for="(item, idx) in stackedDispatches"
             :key="item.to"
             class="space-y-2"
-            :class="idx === 0 ? 'pt-6 pb-6 lg:pt-0' : 'py-6'"
+            :class="idx === 0 ? 'pt-6 pb-5 lg:pt-0' : 'py-5'"
           >
             <p class="editorial-eyebrow text-[var(--accent-pine)]">
               {{ item.index }} · {{ item.kicker }}
@@ -303,10 +302,10 @@ const corridorSummaryRows = [
       </div>
     </section>
 
-    <!-- Band 2: Interactive Archival SVG China 7-Hub Corridor Atlas -->
+    <!-- Band 2: Interactive China 7-Hub Corridor Atlas -->
     <section
       aria-labelledby="atlas-band-heading"
-      class="border-t border-[var(--border-hairline)] py-20 lg:py-24"
+      class="border-t border-[var(--border-hairline)] py-16 lg:py-24"
     >
       <div class="mb-8 grid gap-4 lg:grid-cols-12 lg:items-end">
         <div class="space-y-2 lg:col-span-8">
@@ -326,22 +325,22 @@ const corridorSummaryRows = [
       <ChinaCorridorOverviewMap />
     </section>
 
-    <!-- Band 3: All 6 Zero-WebGL Interactive Exhibits Spotlight -->
+    <!-- Band 3: All 6 Interactive Visual Exhibits Spotlight -->
     <section
       aria-labelledby="exhibit-spotlight-heading"
-      class="border-t border-[var(--border-hairline)] py-20 lg:py-24"
+      class="border-t border-[var(--border-hairline)] py-16 lg:py-24"
     >
       <div class="grid gap-10 border border-[var(--border-hairline)] bg-[var(--bg-muted)] p-6 sm:p-10 lg:grid-cols-12 lg:items-start lg:p-12">
         <div class="space-y-5 lg:col-span-5">
           <p class="editorial-eyebrow text-[var(--accent-seal)]">
-            INTERACTIVE EXHIBITS · 06 ZERO-WEBGL FEATURES
+            INTERACTIVE EXHIBITS · 06 VISUAL PLANNING TOOLS
           </p>
           <h2 id="exhibit-spotlight-heading" class="font-serif text-3xl font-normal text-[var(--ink-primary)] sm:text-4xl">
             Architectural Diagrams, Rail Profiles &amp; Budget Ledgers
           </h2>
           <p class="text-sm leading-relaxed text-[var(--ink-secondary)]">
-            Every interactive feature is drafted in pure vector SVG—loading instantaneously over international mobile
-            connections with full static field essays underneath.
+            Explore palace elevations, bullet-train mountain passes, seasonal weather windows, and daily CNY/USD cost
+            breakdowns—designed for instant loading on mobile travel connections.
           </p>
           <div class="pt-1">
             <NuxtLink
@@ -369,7 +368,7 @@ const corridorSummaryRows = [
                 </p>
               </div>
               <span class="font-mono text-[11px] tracking-[0.12em] text-[var(--accent-seal)] uppercase">
-                Launch →
+                Open →
               </span>
             </NuxtLink>
           </li>
@@ -377,186 +376,181 @@ const corridorSummaryRows = [
       </div>
     </section>
 
-    <!-- Band 4: 4-Col Sticky Intro + 8-Col Visual Essay Covering All 7 Landmarks -->
+    <!-- Band 4: Seven Landmark Dossiers in Strict Sequential Order (FIG. 02 → FIG. 08, Zero Dead Space) -->
     <section
       aria-labelledby="landmarks-essay-heading"
-      class="border-t border-[var(--border-hairline)] py-20 lg:py-28"
+      class="border-t border-[var(--border-hairline)] py-16 lg:py-24"
     >
-      <div class="grid gap-12 lg:grid-cols-12 lg:items-start">
-        <aside class="space-y-5 lg:sticky lg:top-8 lg:col-span-4">
-          <p class="editorial-eyebrow text-[var(--accent-pine)]">
-            CHAPTER 02 · PLACES &amp; ARCHITECTURE
-          </p>
-          <h2 id="landmarks-essay-heading" class="font-serif text-3xl font-normal text-[var(--ink-primary)] sm:text-4xl">
-            Seven Landmark Dossiers Across China
-          </h2>
-          <p class="text-sm leading-relaxed text-[var(--ink-secondary)]">
-            Every landmark dossier pairs real morning atmosphere, site topology diagrams, official entry timing windows,
-            and one-tap full-screen Chinese taxi cards for arrival gates.
-          </p>
-          <div class="border-t border-[var(--border-hairline)] pt-4">
-            <NuxtLink to="/culture/" class="editorial-link text-sm font-semibold text-[var(--accent-seal)]">
-              Open All 7 Culture Dossiers →
+      <div class="space-y-12">
+        <div class="grid gap-6 border-b border-[var(--border-hairline)] pb-8 lg:grid-cols-12 lg:items-end">
+          <div class="space-y-2 lg:col-span-8">
+            <p class="editorial-eyebrow text-[var(--accent-pine)]">
+              CHAPTER 02 · PLACES, ARCHITECTURE &amp; LANDSCAPE
+            </p>
+            <h2 id="landmarks-essay-heading" class="font-serif text-3xl font-normal text-[var(--ink-primary)] sm:text-4xl">
+              Seven Landmark Dossiers Across China
+            </h2>
+            <p class="max-w-2xl text-sm leading-relaxed text-[var(--ink-secondary)]">
+              Every dossier pairs morning crowd-timing windows, gate orientation schematics, and one-tap full-screen
+              Chinese driver cards.
+            </p>
+          </div>
+          <div class="lg:col-span-4 lg:text-right">
+            <NuxtLink to="/culture/" class="editorial-link font-mono text-xs tracking-[0.12em] text-[var(--accent-seal)] uppercase">
+              Open Complete Culture Archive →
             </NuxtLink>
           </div>
-        </aside>
+        </div>
 
-        <div class="space-y-14 lg:col-span-8">
-          <!-- Essay Lead Frame: Forbidden City Real Dawn Photography (16:10) -->
-          <article class="space-y-4">
-            <figure class="space-y-2.5">
-              <NuxtLink :to="leadLandmark.path" class="editorial-plate-frame block aspect-[16/10]">
+        <!-- Row 1 (7/5 Asymmetric Split): FIG. 02 Forbidden City + FIG. 03 Terracotta Army -->
+        <div class="grid gap-10 lg:grid-cols-12 lg:items-start">
+          <article class="space-y-3.5 lg:col-span-7">
+            <figure class="space-y-2">
+              <NuxtLink :to="leadForbiddenCity.path" class="editorial-plate-frame block aspect-[16/9]">
                 <img
-                  :src="leadLandmark.plate.src"
-                  :alt="leadLandmark.plate.alt"
-                  :width="leadLandmark.plate.width"
-                  :height="leadLandmark.plate.height"
+                  :src="leadForbiddenCity.plate.src"
+                  :alt="leadForbiddenCity.plate.alt"
+                  :width="leadForbiddenCity.plate.width"
+                  :height="leadForbiddenCity.plate.height"
                   loading="lazy"
                   decoding="async"
                   class="editorial-plate-img h-full w-full object-cover"
                 >
               </NuxtLink>
-              <figcaption class="editorial-figure-caption flex flex-wrap items-baseline justify-between gap-2">
-                <span>{{ leadLandmark.plate.caption }}</span>
-                <span class="editorial-eyebrow text-[var(--ink-secondary)]">{{ leadLandmark.plate.plateNumber }}</span>
+              <figcaption class="editorial-figure-caption flex items-baseline justify-between gap-2">
+                <span>{{ leadForbiddenCity.plate.caption }}</span>
+                <span class="editorial-eyebrow shrink-0 text-[var(--ink-secondary)]">{{ leadForbiddenCity.plate.plateNumber }}</span>
               </figcaption>
             </figure>
-
-            <div class="space-y-2.5">
-              <p class="editorial-eyebrow text-[var(--accent-pine)]">{{ leadLandmark.region }}</p>
-              <h3 class="font-serif text-3xl font-normal text-[var(--ink-primary)]">
-                <NuxtLink :to="leadLandmark.path" class="transition-colors hover:text-[var(--accent-seal)]">
-                  {{ leadLandmark.name }}
+            <div class="space-y-2">
+              <p class="editorial-eyebrow text-[var(--accent-pine)]">{{ leadForbiddenCity.region }}</p>
+              <h3 class="font-serif text-2xl font-normal text-[var(--ink-primary)] sm:text-3xl">
+                <NuxtLink :to="leadForbiddenCity.path" class="transition-colors hover:text-[var(--accent-seal)]">
+                  {{ leadForbiddenCity.name }}
                 </NuxtLink>
               </h3>
               <p class="text-sm leading-relaxed text-[var(--ink-secondary)]">
-                {{ leadLandmark.heroLead }}
+                {{ leadForbiddenCity.seo.description }}
               </p>
-              <NuxtLink :to="leadLandmark.path" class="editorial-link inline-block text-sm font-semibold text-[var(--accent-seal)]">
-                Read Forbidden City Field Dossier →
+              <NuxtLink :to="leadForbiddenCity.path" class="editorial-link inline-block text-xs font-semibold text-[var(--accent-seal)]">
+                Read Forbidden City Dossier →
               </NuxtLink>
             </div>
           </article>
 
-          <!-- Paired Editorial Portrait Frames (4:5 Full-Bleed Dawn Photos: Zhangjiajie & Li River) -->
-          <div class="grid gap-10 border-t border-[var(--border-hairline)] pt-12 sm:grid-cols-2">
-            <article
-              v-for="item in portraitPhotos"
-              :key="item.slug"
-              class="space-y-4"
-            >
-              <figure class="space-y-2.5">
-                <NuxtLink :to="item.path" class="editorial-plate-frame block aspect-[4/5]">
-                  <img
-                    :src="item.plate.src"
-                    :alt="item.plate.alt"
-                    :width="item.plate.width"
-                    :height="item.plate.height"
-                    loading="lazy"
-                    decoding="async"
-                    class="editorial-plate-img h-full w-full object-cover"
-                  >
+          <article class="space-y-3.5 lg:col-span-5">
+            <figure class="space-y-2">
+              <NuxtLink :to="companionTerracotta.path" class="editorial-plate-frame block aspect-[16/9]">
+                <img
+                  :src="companionTerracotta.plate.src"
+                  :alt="companionTerracotta.plate.alt"
+                  :width="companionTerracotta.plate.width"
+                  :height="companionTerracotta.plate.height"
+                  loading="lazy"
+                  decoding="async"
+                  class="editorial-plate-img h-full w-full object-cover"
+                >
+              </NuxtLink>
+              <figcaption class="editorial-figure-caption flex items-baseline justify-between gap-2">
+                <span>{{ companionTerracotta.region }}</span>
+                <span class="editorial-eyebrow shrink-0 text-[var(--ink-secondary)]">{{ companionTerracotta.plate.plateNumber }}</span>
+              </figcaption>
+            </figure>
+            <div class="space-y-2">
+              <p class="editorial-eyebrow text-[var(--accent-pine)]">{{ companionTerracotta.region }}</p>
+              <h3 class="font-serif text-2xl font-normal text-[var(--ink-primary)]">
+                <NuxtLink :to="companionTerracotta.path" class="transition-colors hover:text-[var(--accent-seal)]">
+                  {{ companionTerracotta.shortTitle }}
                 </NuxtLink>
-                <figcaption class="editorial-figure-caption">
-                  {{ item.plate.plateNumber }} — {{ item.region }}
-                </figcaption>
-              </figure>
+              </h3>
+              <p class="text-sm leading-relaxed text-[var(--ink-secondary)]">
+                {{ companionTerracotta.seo.description }}
+              </p>
+              <NuxtLink :to="companionTerracotta.path" class="editorial-link inline-block text-xs font-semibold text-[var(--accent-seal)]">
+                Read Terracotta Army Dossier →
+              </NuxtLink>
+            </div>
+          </article>
+        </div>
 
-              <div class="space-y-2">
-                <h3 class="font-serif text-2xl font-normal text-[var(--ink-primary)]">
-                  <NuxtLink :to="item.path" class="transition-colors hover:text-[var(--accent-seal)]">
-                    {{ item.shortTitle }}
-                  </NuxtLink>
-                </h3>
-                <p class="text-sm leading-relaxed text-[var(--ink-secondary)]">
-                  {{ item.seo.description }}
-                </p>
-                <NuxtLink :to="item.path" class="editorial-link inline-block text-xs font-semibold text-[var(--accent-seal)]">
-                  Open Dossier →
+        <!-- Row 2 (6/6 Landscape Split): FIG. 04 Zhangjiajie + FIG. 05 Li River -->
+        <div class="grid gap-10 border-t border-[var(--border-hairline)] pt-12 md:grid-cols-2">
+          <article
+            v-for="item in naturePair"
+            :key="item.slug"
+            class="space-y-3.5"
+          >
+            <figure class="space-y-2">
+              <NuxtLink :to="item.path" class="editorial-plate-frame block aspect-[16/10]">
+                <img
+                  :src="item.plate.src"
+                  :alt="item.plate.alt"
+                  :width="item.plate.width"
+                  :height="item.plate.height"
+                  loading="lazy"
+                  decoding="async"
+                  class="editorial-plate-img h-full w-full object-cover"
+                >
+              </NuxtLink>
+              <figcaption class="editorial-figure-caption flex items-baseline justify-between gap-2">
+                <span>{{ item.region }}</span>
+                <span class="editorial-eyebrow shrink-0 text-[var(--ink-secondary)]">{{ item.plate.plateNumber }}</span>
+              </figcaption>
+            </figure>
+            <div class="space-y-2">
+              <h3 class="font-serif text-2xl font-normal text-[var(--ink-primary)]">
+                <NuxtLink :to="item.path" class="transition-colors hover:text-[var(--accent-seal)]">
+                  {{ item.shortTitle }}
                 </NuxtLink>
-              </div>
-            </article>
-          </div>
+              </h3>
+              <p class="text-sm leading-relaxed text-[var(--ink-secondary)]">
+                {{ item.seo.description }}
+              </p>
+              <NuxtLink :to="item.path" class="editorial-link inline-block text-xs font-semibold text-[var(--accent-seal)]">
+                Open Dossier →
+              </NuxtLink>
+            </div>
+          </article>
+        </div>
 
-          <!-- Southwest & Jiangnan Pair: Chengdu Giant Panda Photo + Suzhou Classical Gardens Plate (16:9) -->
-          <div class="grid gap-10 border-t border-[var(--border-hairline)] pt-12 sm:grid-cols-2">
-            <article
-              v-for="item in southwestEastFeature"
-              :key="item.slug"
-              class="space-y-4"
-            >
-              <figure class="space-y-2.5">
-                <NuxtLink :to="item.path" class="editorial-plate-frame block aspect-[16/9]">
-                  <img
-                    :src="item.plate.src"
-                    :alt="item.plate.alt"
-                    :width="item.plate.width"
-                    :height="item.plate.height"
-                    loading="lazy"
-                    decoding="async"
-                    class="editorial-plate-img h-full w-full object-cover"
-                  >
+        <!-- Row 3 (4/4/4 Regional Trio): FIG. 06 Chengdu Panda Base + FIG. 07 Suzhou Gardens + FIG. 08 Mutianyu Wall -->
+        <div class="grid gap-8 border-t border-[var(--border-hairline)] pt-12 md:grid-cols-3">
+          <article
+            v-for="item in regionalTrio"
+            :key="item.slug"
+            class="space-y-3"
+          >
+            <figure class="space-y-2">
+              <NuxtLink :to="item.path" class="editorial-plate-frame block aspect-[16/9]">
+                <img
+                  :src="item.plate.src"
+                  :alt="item.plate.alt"
+                  :width="item.plate.width"
+                  :height="item.plate.height"
+                  loading="lazy"
+                  decoding="async"
+                  class="editorial-plate-img h-full w-full object-cover"
+                >
+              </NuxtLink>
+              <figcaption class="editorial-figure-caption flex items-baseline justify-between gap-2">
+                <span>{{ item.region }}</span>
+                <span class="editorial-eyebrow shrink-0 text-[var(--ink-secondary)]">{{ item.plate.plateNumber }}</span>
+              </figcaption>
+            </figure>
+            <div class="space-y-1.5">
+              <h3 class="font-serif text-xl font-normal text-[var(--ink-primary)]">
+                <NuxtLink :to="item.path" class="transition-colors hover:text-[var(--accent-seal)]">
+                  {{ item.shortTitle }}
                 </NuxtLink>
-                <figcaption class="editorial-figure-caption">
-                  {{ item.plate.plateNumber }} — {{ item.region }}
-                </figcaption>
-              </figure>
-
-              <div class="space-y-2">
-                <h3 class="font-serif text-2xl font-normal text-[var(--ink-primary)]">
-                  <NuxtLink :to="item.path" class="transition-colors hover:text-[var(--accent-seal)]">
-                    {{ item.shortTitle }}
-                  </NuxtLink>
-                </h3>
-                <p class="text-sm leading-relaxed text-[var(--ink-secondary)]">
-                  {{ item.seo.description }}
-                </p>
-                <NuxtLink :to="item.path" class="editorial-link inline-block text-xs font-semibold text-[var(--accent-seal)]">
-                  Open Dossier →
-                </NuxtLink>
-              </div>
-            </article>
-          </div>
-
-          <!-- Closing Architectural & Archaeological Plates (16:9 Uncropped: Terracotta Army & Mutianyu Great Wall) -->
-          <div class="grid gap-10 border-t border-[var(--border-hairline)] pt-12 sm:grid-cols-2">
-            <article
-              v-for="item in architecturalPlates"
-              :key="item.slug"
-              class="space-y-4"
-            >
-              <figure class="space-y-2.5">
-                <NuxtLink :to="item.path" class="editorial-plate-frame block aspect-[16/9]">
-                  <img
-                    :src="item.plate.src"
-                    :alt="item.plate.alt"
-                    :width="item.plate.width"
-                    :height="item.plate.height"
-                    loading="lazy"
-                    decoding="async"
-                    class="editorial-plate-img h-full w-full object-cover"
-                  >
-                </NuxtLink>
-                <figcaption class="editorial-figure-caption">
-                  {{ item.plate.plateNumber }} — {{ item.region }}
-                </figcaption>
-              </figure>
-
-              <div class="space-y-2">
-                <h3 class="font-serif text-2xl font-normal text-[var(--ink-primary)]">
-                  <NuxtLink :to="item.path" class="transition-colors hover:text-[var(--accent-seal)]">
-                    {{ item.shortTitle }}
-                  </NuxtLink>
-                </h3>
-                <p class="text-sm leading-relaxed text-[var(--ink-secondary)]">
-                  {{ item.seo.description }}
-                </p>
-                <NuxtLink :to="item.path" class="editorial-link inline-block text-xs font-semibold text-[var(--accent-seal)]">
-                  Open Dossier →
-                </NuxtLink>
-              </div>
-            </article>
-          </div>
+              </h3>
+              <p class="text-xs leading-relaxed text-[var(--ink-secondary)]">
+                {{ item.seo.description }}
+              </p>
+              <NuxtLink :to="item.path" class="editorial-link inline-block text-xs font-semibold text-[var(--accent-seal)]">
+                Open Guide →
+              </NuxtLink>
+            </div>
+          </article>
         </div>
       </div>
     </section>
@@ -564,9 +558,9 @@ const corridorSummaryRows = [
     <!-- Band 5: Six-City Corridor Matrix -->
     <section
       aria-labelledby="corridor-table-heading"
-      class="border-t border-[var(--border-hairline)] py-20 lg:py-24"
+      class="border-t border-[var(--border-hairline)] py-16 lg:py-24"
     >
-      <div class="space-y-8">
+      <div class="space-y-6">
         <div class="grid gap-6 lg:grid-cols-12 lg:items-end">
           <div class="space-y-2 lg:col-span-8">
             <p class="editorial-eyebrow text-[var(--accent-pine)]">
@@ -582,6 +576,10 @@ const corridorSummaryRows = [
             </NuxtLink>
           </div>
         </div>
+
+        <p class="editorial-eyebrow text-[var(--ink-secondary)] md:hidden">
+          Swipe table horizontally →
+        </p>
 
         <div class="exhibition-card overflow-x-auto">
           <table class="w-full min-w-[680px] border-collapse text-left text-sm">
@@ -619,7 +617,7 @@ const corridorSummaryRows = [
     <!-- Band 6: Asymmetric 5-Col City Basecamps + 7-Col Numbered Field Guides Ledger -->
     <section
       aria-labelledby="logistics-hub-heading"
-      class="border-t border-[var(--border-hairline)] py-20 lg:py-28"
+      class="border-t border-[var(--border-hairline)] py-16 lg:py-24"
     >
       <div class="grid gap-12 lg:grid-cols-12 lg:items-start">
         <!-- 5-Col City Basecamps -->
@@ -703,7 +701,7 @@ const corridorSummaryRows = [
     <!-- Band 7: 4-Col Sticky Heading + 8-Col Crawlable Native <details> FAQ -->
     <section
       aria-labelledby="home-faq-heading"
-      class="border-t border-[var(--border-hairline)] pt-20 lg:pt-28"
+      class="border-t border-[var(--border-hairline)] pt-16 lg:pt-24"
     >
       <div class="grid gap-12 lg:grid-cols-12 lg:items-start">
         <div class="space-y-2 lg:sticky lg:top-8 lg:col-span-4">

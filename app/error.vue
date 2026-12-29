@@ -42,7 +42,7 @@ const recoveryChannels = [
   {
     index: '04',
     label: 'Exhibits',
-    title: 'Six Zero-WebGL Interactive SVG Diagrams',
+    title: 'Six Interactive Visual Diagrams & Tools',
     to: '/exhibits/',
   },
   {

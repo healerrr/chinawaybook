@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import type { ArticleSidebarMeta, ArticleTocItem } from '~/components/EditorialArticleShell.vue'
 import { getEditorialPlate } from '~/utils/content/plates'
+import { getExhibitTripStackItem } from '~/utils/content/search-index'
 import {
   CHINA_CLIMATE_EXHIBIT_ESSAY,
   CHINA_CLIMATE_EXHIBIT_FAQS,
@@ -37,7 +38,7 @@ const sidebarMeta: ArticleSidebarMeta[] = [
   { label: 'COVERAGE', value: '12 Months · 5 Cities' },
   { label: 'TOP WINDOWS', value: 'Mid-Apr & Mid-Oct' },
   { label: 'AVOID', value: 'Oct 1–7 & May 1–5' },
-  { label: 'FORMAT', value: 'Zero-WebGL SVG' },
+  { label: 'FORMAT', value: 'Monthly Matrix' },
 ]
 
 const relatedLinks = [
@@ -67,7 +68,7 @@ const relatedLinks = [
     category: 'Interactive Exhibit',
     description: 'Inspect north-to-south terrain elevation and cruising speed across China’s bullet train spine.',
     to: '/exhibits/china-rail-corridor/',
-    meta: 'SVG Profile · 5 Hubs',
+    meta: '2,120 km Profile · 5 Hubs',
   },
 ]
 
@@ -117,20 +118,26 @@ usePageSeo({
         <span class="text-[var(--accent-seal)]">China Climate &amp; Crowd Planner</span>
       </nav>
 
-      <div class="max-w-3xl space-y-4">
-        <p class="editorial-eyebrow inline-flex items-center gap-2 text-[var(--accent-seal)]">
-          <span class="inline-block h-1.5 w-1.5 rounded-full bg-[var(--accent-seal)]" aria-hidden="true" />
-          INTERACTIVE FEATURE · 12 MONTHS · 5 CORRIDOR HUBS · ZERO-WEBGL SVG
-        </p>
+      <div class="flex flex-col gap-6 lg:flex-row lg:items-start lg:justify-between">
+        <div class="max-w-3xl space-y-4">
+          <p class="editorial-eyebrow inline-flex flex-wrap items-center gap-2 text-[var(--accent-seal)]">
+            <span class="inline-block h-1.5 w-1.5 rounded-full bg-[var(--accent-seal)]" aria-hidden="true" />
+            <span>INTERACTIVE FEATURE · 12 MONTHS · 5 CORRIDOR HUBS · VERIFIED DEC 2026</span>
+          </p>
 
-        <h1 class="font-serif text-3xl font-normal tracking-[-0.025em] text-[var(--ink-primary)] sm:text-5xl">
-          Timing China: 12-Month Weather, Rainfall &amp; Holiday Crowd Matrix
-        </h1>
+          <h1 class="font-serif text-3xl font-normal tracking-[-0.025em] text-[var(--ink-primary)] sm:text-5xl">
+            Timing China: 12-Month Weather, Rainfall &amp; Holiday Crowd Matrix
+          </h1>
 
-        <p class="editorial-prose text-[var(--ink-secondary)]">
-          Scrub January through December across Beijing, Xi’an, Zhangjiajie, Guilin, and Shanghai to balance daytime
-          temperatures, southern monsoon rainfall, and China’s major national holiday surges before booking flights.
-        </p>
+          <p class="editorial-prose text-[var(--ink-secondary)]">
+            Scrub January through December across Beijing, Xi’an, Zhangjiajie, Guilin, and Shanghai to balance daytime
+            temperatures, southern monsoon rainfall, and China’s major national holiday surges before booking flights.
+          </p>
+        </div>
+
+        <div class="shrink-0 lg:pt-6">
+          <TripStackButton :item="getExhibitTripStackItem(path)" />
+        </div>
       </div>
     </header>
 

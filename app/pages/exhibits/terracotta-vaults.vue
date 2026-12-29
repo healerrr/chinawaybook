@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import type { ArticleSidebarMeta, ArticleTocItem } from '~/components/EditorialArticleShell.vue'
 import { getEditorialPlate } from '~/utils/content/plates'
+import { getExhibitTripStackItem } from '~/utils/content/search-index'
 import {
   TERRACOTTA_EXHIBIT_ESSAY,
   TERRACOTTA_EXHIBIT_FAQS,
@@ -60,7 +61,7 @@ const relatedLinks = [
     category: 'Interactive Exhibit',
     description: 'Inspect the 4h 25m Beijing West → Xi’an North Fuxing leg and onward flight/rail transfer to Zhangjiajie.',
     to: '/exhibits/china-rail-corridor/',
-    meta: 'SVG Profile · 5 Hubs',
+    meta: '2,120 km Profile · 5 Hubs',
   },
   {
     title: '10-Day Classic China Itinerary',
@@ -117,20 +118,26 @@ usePageSeo({
         <span class="text-[var(--accent-seal)]">Terracotta Army Vaults</span>
       </nav>
 
-      <div class="max-w-3xl space-y-4">
-        <p class="editorial-eyebrow inline-flex items-center gap-2 text-[var(--accent-seal)]">
-          <span class="inline-block h-1.5 w-1.5 rounded-full bg-[var(--accent-seal)]" aria-hidden="true" />
-          INTERACTIVE FEATURE · XI’AN 34.38°N · ZERO-WEBGL SVG EDITION
-        </p>
+      <div class="flex flex-col gap-6 lg:flex-row lg:items-start lg:justify-between">
+        <div class="max-w-3xl space-y-4">
+          <p class="editorial-eyebrow inline-flex flex-wrap items-center gap-2 text-[var(--accent-seal)]">
+            <span class="inline-block h-1.5 w-1.5 rounded-full bg-[var(--accent-seal)]" aria-hidden="true" />
+            <span>INTERACTIVE FEATURE · XI’AN 34.38°N · VERIFIED DEC 2026</span>
+          </p>
 
-        <h1 class="font-serif text-3xl font-normal tracking-[-0.025em] text-[var(--ink-primary)] sm:text-5xl">
-          Inside the Terracotta Army Vaults: Qin Formation &amp; 08:30 Anti-Crowd Order
-        </h1>
+          <h1 class="font-serif text-3xl font-normal tracking-[-0.025em] text-[var(--ink-primary)] sm:text-5xl">
+            Inside the Terracotta Army Vaults: Qin Formation &amp; 08:30 Anti-Crowd Order
+          </h1>
 
-        <p class="editorial-prose text-[var(--ink-secondary)]">
-          Select each excavation pit in the cutaway diagram below to inspect how 8,000 clay infantry, archers, cavalry,
-          and command guards interlock—and trace the 1 → 3 → 2 → Lishan walking sequence that clears Pit 1 ahead of tour buses.
-        </p>
+          <p class="editorial-prose text-[var(--ink-secondary)]">
+            Select each excavation pit in the cutaway diagram below to inspect how 8,000 clay infantry, archers, cavalry,
+            and command guards interlock—and trace the 1 → 3 → 2 → Lishan walking sequence that clears Pit 1 ahead of tour buses.
+          </p>
+        </div>
+
+        <div class="shrink-0 lg:pt-6">
+          <TripStackButton :item="getExhibitTripStackItem(path)" />
+        </div>
       </div>
     </header>
 

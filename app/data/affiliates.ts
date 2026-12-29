@@ -158,11 +158,11 @@ export const AFFILIATE_PLACEMENTS: Record<AffiliatePlacementId, AffiliatePlaceme
     category: 'trains',
     sid: 'c3d_itinerary_10d_trains',
     path: '/trains/china/',
-    title: 'Reserve All 4 High-Speed Rail Legs in English',
+    title: 'Reserve Your Corridor Bullet Trains in English',
     description:
-      'Book Beijing → Xi’an, Xi’an → Zhangjiajie, and Guilin corridor bullet trains up to 15 days ahead using your foreign passport.',
-    ctaLabel: 'Search 10-Day Rail Tickets',
-    badge: '10-Day Route · Rail',
+      'Book Beijing, Xi’an, Chengdu, Zhangjiajie, Guilin, and Shanghai high-speed trains up to 15 days ahead using your foreign passport.',
+    ctaLabel: 'Search China Rail Tickets',
+    badge: 'Corridor Rail · 12306 Partner',
   },
   'itinerary-hotels-trip': {
     id: 'itinerary-hotels-trip',
@@ -171,11 +171,11 @@ export const AFFILIATE_PLACEMENTS: Record<AffiliatePlacementId, AffiliatePlaceme
     sid: 'c3d_itinerary_10d_hotels',
     path: '/hotels/',
     query: { city: 'beijing' },
-    title: 'Compare Foreign-Friendly Hotels Along the Classic Route',
+    title: 'Compare Foreign-Friendly Hotels Along Your Route',
     description:
-      'Lock in refundable rooms across Beijing, Xi’an, Wulingyuan East Gate, and Yangshuo with transparent English policies.',
-    ctaLabel: 'Browse Route Hotels',
-    badge: '10-Day Route · Stays',
+      'Lock in refundable 4-star and boutique rooms near major metro interchanges, heritage gates, and karst valleys with clear English policies.',
+    ctaLabel: 'Browse Corridor Hotels',
+    badge: 'Route Stays · Refundable',
   },
   'landmark-forbidden-city-hotels': {
     id: 'landmark-forbidden-city-hotels',

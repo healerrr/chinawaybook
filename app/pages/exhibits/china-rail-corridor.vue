@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import type { ArticleSidebarMeta, ArticleTocItem } from '~/components/EditorialArticleShell.vue'
 import { getEditorialPlate } from '~/utils/content/plates'
+import { getExhibitTripStackItem } from '~/utils/content/search-index'
 import {
   CHINA_RAIL_CORRIDOR_STATIONS,
   CHINA_RAIL_EXHIBIT_ESSAY,
@@ -117,20 +118,26 @@ usePageSeo({
         <span class="text-[var(--accent-seal)]">China Rail Corridor</span>
       </nav>
 
-      <div class="max-w-3xl space-y-4">
-        <p class="editorial-eyebrow inline-flex items-center gap-2 text-[var(--accent-seal)]">
-          <span class="inline-block h-1.5 w-1.5 rounded-full bg-[var(--accent-seal)]" aria-hidden="true" />
-          INTERACTIVE FEATURE · 39.89°N → 22.30°N · ZERO-WEBGL SVG EDITION
-        </p>
+      <div class="flex flex-col gap-6 lg:flex-row lg:items-start lg:justify-between">
+        <div class="max-w-3xl space-y-4">
+          <p class="editorial-eyebrow inline-flex flex-wrap items-center gap-2 text-[var(--accent-seal)]">
+            <span class="inline-block h-1.5 w-1.5 rounded-full bg-[var(--accent-seal)]" aria-hidden="true" />
+            <span>INTERACTIVE FEATURE · 39.89°N → 22.30°N · VERIFIED DEC 2026</span>
+          </p>
 
-        <h1 class="font-serif text-3xl font-normal tracking-[-0.025em] text-[var(--ink-primary)] sm:text-5xl">
-          Across 2,120 Kilometers by Bullet Train: Elevation, Speed &amp; Station Transfers
-        </h1>
+          <h1 class="font-serif text-3xl font-normal tracking-[-0.025em] text-[var(--ink-primary)] sm:text-5xl">
+            Across 2,120 Kilometers by Bullet Train: Elevation, Speed &amp; Station Transfers
+          </h1>
 
-        <p class="editorial-prose text-[var(--ink-secondary)]">
-          Scrub south from Beijing West across the Qinling mountain barrier to Xi’an, Zhangjiajie, Guilin, and Hong
-          Kong West Kowloon—comparing line speeds, terrain relief, and the one mountain leg where a short flight pays off.
-        </p>
+          <p class="editorial-prose text-[var(--ink-secondary)]">
+            Scrub south from Beijing West across the Qinling mountain barrier to Xi’an, Zhangjiajie, Guilin, and Hong
+            Kong West Kowloon—comparing line speeds, terrain relief, and the one mountain leg where a short flight pays off.
+          </p>
+        </div>
+
+        <div class="shrink-0 lg:pt-6">
+          <TripStackButton :item="getExhibitTripStackItem(path)" />
+        </div>
       </div>
     </header>
 
