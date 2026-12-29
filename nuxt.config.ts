@@ -22,7 +22,7 @@ export default defineNuxtConfig({
       siteUrl,
       siteName: 'ChinaWaybook',
       contactEmail: 'hello@chinawaybook.com',
-      ga4Id: process.env.NUXT_PUBLIC_GA4_ID || '',
+      ga4Id: process.env.NUXT_PUBLIC_GA4_ID || 'G-LMVK9H4864',
       adsenseClient: process.env.NUXT_PUBLIC_ADSENSE_CLIENT || '',
       tripAllianceId: process.env.NUXT_PUBLIC_TRIP_ALLIANCE_ID || '',
     },

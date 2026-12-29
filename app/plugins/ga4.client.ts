@@ -13,8 +13,10 @@ export default defineNuxtPlugin(() => {
 
   w.dataLayer = w.dataLayer || []
   if (typeof w.gtag !== 'function') {
-    w.gtag = (...args: unknown[]) => {
-      w.dataLayer!.push(args)
+    w.gtag = function gtag() {
+      // Google gtag.js requires the native Arguments object (not a plain Array) in dataLayer
+      // eslint-disable-next-line prefer-rest-params
+      w.dataLayer!.push(arguments)
     }
   }
 
