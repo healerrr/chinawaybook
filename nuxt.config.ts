@@ -77,6 +77,7 @@ export default defineNuxtConfig({
         '/',
         '/itineraries/',
         '/cities/',
+        '/cities/underrated-china-cities/',
         '/culture/',
         '/exhibits/',
         '/exhibits/forbidden-city-axis/',

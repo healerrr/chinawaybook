@@ -13,6 +13,7 @@ const VALID_SITE_ROUTES = new Set<string>([
   '/',
   '/itineraries/',
   '/cities/',
+  '/cities/underrated-china-cities/',
   '/culture/',
   '/exhibits/',
   '/exhibits/forbidden-city-axis/',

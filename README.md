@@ -9,9 +9,11 @@ An English-language digital magazine and practical field guide to China travel, 
 - **Zero-WebGL Interactive Philosophy**: No Three.js, MapLibre GL, or `.glb` bundles. All interactive exhibits are built with lightweight inline architectural SVG, deterministic TypeScript interpolation engines, optional subtle Web Audio synthesis, and 600+ words of static SSR editorial context.
 - **Ad-Ready Editorial Layout**: Core dispatches use `EditorialArticleShell` (`minmax(0, 720px)` reading measure + `300px` sticky Table of Contents and zero-CLS `EditorialAdSlot` display-ad rail).
 
-## Published Route Inventory (41 Static HTML Routes + RSS, Sitemap & 404)
+## Published Route Inventory (42 Static HTML Routes + RSS, Sitemap & 404)
 
-- **Homepage & 5 Editorial Channels**: `/`, `/itineraries/`, `/cities/`, `/culture/`, `/exhibits/`, `/guides/` (with built-in `Cmd+K` client-side search index & 7-hub China SVG rail atlas)
+- **Homepage & 5 Editorial Channels**: `/`, `/itineraries/`, `/cities/`, `/culture/`, `/exhibits/`, `/guides/` (with built-in `Cmd+K` client-side search index, 7-hub China rail atlas & rotating Daily City Dispatch)
+- **Regional Rail Atlas & Daily City Dispatch (1)**:
+  - `/cities/underrated-china-cities/` — 20 vetted lesser-known Chinese cities with daily rotation, 240h transit badges, bullet-train times, and offline Chinese station cards
 - **High-Speed Rail Itineraries (3)**:
   - `/itineraries/10-day-classic-china/`
   - `/itineraries/7-day-beijing-xian-shanghai/`

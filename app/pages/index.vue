@@ -325,6 +325,36 @@ const corridorSummaryRows = [
       <ChinaCorridorOverviewMap />
     </section>
 
+    <!-- Band 2B: Daily China City Dispatch (20 Curated Rail-Linked Cities) -->
+    <section
+      aria-labelledby="daily-dispatch-band-heading"
+      class="border-t border-[var(--border-hairline)] py-16 lg:py-24"
+    >
+      <div class="mb-8 grid gap-4 lg:grid-cols-12 lg:items-end">
+        <div class="space-y-2 lg:col-span-8">
+          <p class="editorial-eyebrow text-[var(--accent-seal)]">
+            DAILY DISPATCH · 20 REGIONAL CITIES BY RAIL
+          </p>
+          <h2 id="daily-dispatch-band-heading" class="font-serif text-3xl font-normal text-[var(--ink-primary)] sm:text-4xl">
+            Beyond the Big Six: Today’s China City Pick
+          </h2>
+        </div>
+        <div class="space-y-2 lg:col-span-4 lg:text-right">
+          <p class="text-sm leading-relaxed text-[var(--ink-secondary)]">
+            A new lesser-known destination every day with exact bullet-train times, 240-hour transit checks, and offline Chinese station cards.
+          </p>
+          <NuxtLink
+            to="/cities/underrated-china-cities/"
+            class="editorial-link inline-block font-mono text-xs tracking-[0.12em] text-[var(--accent-seal)] uppercase"
+          >
+            Open Complete 20-City Atlas →
+          </NuxtLink>
+        </div>
+      </div>
+
+      <DailyCityDispatch />
+    </section>
+
     <!-- Band 3: All 6 Interactive Visual Exhibits Spotlight -->
     <section
       aria-labelledby="exhibit-spotlight-heading"

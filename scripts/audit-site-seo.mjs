@@ -31,6 +31,7 @@ const CORE_ROUTES_WITH_EXHIBIT = new Set([
 
 const CORE_ROUTES_WITH_FAQ = new Set([
   '/',
+  '/cities/underrated-china-cities/',
   '/exhibits/forbidden-city-axis/',
   '/exhibits/china-rail-corridor/',
   '/exhibits/terracotta-vaults/',
@@ -66,6 +67,7 @@ const CORE_ROUTES_WITH_TABLE = new Set([
   '/',
   '/itineraries/',
   '/cities/',
+  '/cities/underrated-china-cities/',
   '/guides/',
   '/exhibits/forbidden-city-axis/',
   '/exhibits/china-rail-corridor/',
@@ -99,6 +101,7 @@ const CORE_ROUTES_WITH_TABLE = new Set([
 ])
 
 const ROUTES_REQUIRING_DISCLAIMER = new Set([
+  '/cities/underrated-china-cities/',
   '/exhibits/forbidden-city-axis/',
   '/exhibits/china-rail-corridor/',
   '/exhibits/terracotta-vaults/',
@@ -128,6 +131,7 @@ const EXPECTED_JSONLD_TYPES = {
   '/': ['Organization', 'WebPage', 'WebSite', 'FAQPage'],
   '/itineraries/': ['CollectionPage', 'BreadcrumbList'],
   '/cities/': ['CollectionPage', 'BreadcrumbList'],
+  '/cities/underrated-china-cities/': ['CollectionPage', 'Article', 'FAQPage', 'BreadcrumbList'],
   '/culture/': ['CollectionPage', 'BreadcrumbList'],
   '/exhibits/': ['CollectionPage', 'BreadcrumbList'],
   '/exhibits/forbidden-city-axis/': ['Article', 'WebPage', 'FAQPage', 'BreadcrumbList'],
@@ -263,8 +267,8 @@ if (fs.existsSync(rssPath)) {
     fail('rss.xml is missing valid RSS 2.0 root or <channel> element')
   }
   rssItemsCount = (rssXml.match(/<item>/g) || []).length
-  if (rssItemsCount < 28) {
-    fail(`rss.xml expected >= 28 <item> entries, found ${rssItemsCount}`)
+  if (rssItemsCount < 29) {
+    fail(`rss.xml expected >= 29 <item> entries, found ${rssItemsCount}`)
   }
 }
 

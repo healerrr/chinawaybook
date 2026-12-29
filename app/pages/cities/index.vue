@@ -74,8 +74,36 @@ usePageSeo({
       </div>
     </header>
 
-    <!-- Interactive SVG China Corridor Hub Atlas -->
+    <!-- Interactive China Corridor Hub Atlas -->
     <ChinaCorridorOverviewMap />
+
+    <!-- Daily City Dispatch: 20 Regional Cities Beyond the Big Six -->
+    <section aria-labelledby="cities-daily-dispatch-heading" class="space-y-6 border-t border-[var(--border-hairline)] pt-16">
+      <div class="grid gap-4 lg:grid-cols-12 lg:items-end">
+        <div class="space-y-2 lg:col-span-8">
+          <p class="editorial-eyebrow text-[var(--accent-seal)]">
+            DAILY DISPATCH · 20 UNDERRATED REGIONAL CITIES
+          </p>
+          <h2 id="cities-daily-dispatch-heading" class="font-serif text-2xl font-normal text-[var(--ink-primary)] sm:text-3xl">
+            Secondary Rail Cities Worth Adding to Your Route
+          </h2>
+          <p class="text-sm leading-relaxed text-[var(--ink-secondary)]">
+            Looking beyond China’s six major arrival hubs? Cycle through 20 curated regional stops—from Jingdezhen’s
+            porcelain kilns and Quanzhou’s Maritime Silk Road alleys to Datong, Dali, and Chongqing.
+          </p>
+        </div>
+        <div class="lg:col-span-4 lg:text-right">
+          <NuxtLink
+            to="/cities/underrated-china-cities/"
+            class="editorial-link font-mono text-xs tracking-[0.12em] text-[var(--accent-seal)] uppercase"
+          >
+            Browse All 20 Underrated Cities →
+          </NuxtLink>
+        </div>
+      </div>
+
+      <DailyCityDispatch />
+    </section>
 
     <!-- Asymmetric 5/7 Neighborhood Stay Guides -->
     <section aria-labelledby="stay-dossiers-heading" class="grid gap-10 lg:grid-cols-12">

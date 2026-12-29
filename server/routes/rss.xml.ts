@@ -24,6 +24,14 @@ function escapeXml(value: string): string {
 
 const EXHIBIT_ITEMS: FeedItem[] = [
   {
+    title: '20 Underrated Chinese Cities by High-Speed Rail — Atlas',
+    path: '/cities/underrated-china-cities/',
+    description:
+      'Explore 20 underrated Chinese cities reachable by rail—from Jingdezhen and Quanzhou to Datong, Dali, and Chongqing—with HSR times and 240h visa rules.',
+    category: 'Cities & Stays',
+    pubDate: 'Tue, 29 Dec 2026 09:00:00 +0000',
+  },
+  {
     title: 'Chinese Siheyuan Courtyard & Dou-Gong Timber Exhibit',
     path: '/exhibits/chinese-courtyard-anatomy/',
     description:
@@ -135,7 +143,7 @@ export default defineEventHandler((event) => {
     `    <atom:link href="${escapeXml(`${siteUrl}/rss.xml`)}" rel="self" type="application/rss+xml" />`,
     '    <description>Independent English-language digital magazine and practical field guide to China travel, geography, architecture, high-speed rail, and living culture.</description>',
     '    <language>en-us</language>',
-    '    <lastBuildDate>Mon, 28 Dec 2026 08:00:00 +0000</lastBuildDate>',
+    '    <lastBuildDate>Tue, 29 Dec 2026 09:00:00 +0000</lastBuildDate>',
     xmlItems,
     '  </channel>',
     '</rss>',

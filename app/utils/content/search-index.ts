@@ -1,3 +1,4 @@
+import { getAllDailyCities, UNDERRATED_CITIES_PATH, UNDERRATED_CITIES_TRIP_STACK } from '~/utils/content/daily-cities'
 import { getAllGuides, toGuideTripStackItem } from '~/utils/content/guides'
 import { getAllItineraries } from '~/utils/content/itineraries'
 import { getAllLandmarks } from '~/utils/content/landmarks'
@@ -306,8 +307,45 @@ export function getEditorialSearchIndex(): EditorialSearchEntry[] {
     priorityBoost: 2,
   }))
 
+  const dailyCities = getAllDailyCities()
+  const underratedCitiesEntry: EditorialSearchEntry = {
+    path: UNDERRATED_CITIES_PATH,
+    title: '20 Underrated Chinese Cities by High-Speed Rail — Daily City Dispatch',
+    kind: 'City Stay',
+    region: '20 Regional Stops · 5 Zones',
+    summary:
+      'Daily rotating showcase and complete 20-city atlas beyond Beijing and Shanghai—with bullet-train times, 240h transit badges, and Chinese station cards.',
+    keywords: [
+      'daily',
+      'daily city',
+      'underrated',
+      'tier 2',
+      'lesser known',
+      'regional',
+      'off the beaten path',
+      'cities',
+      'porcelain',
+      'silk road',
+      'yunnan',
+      'fujian',
+      'shanxi',
+      'guizhou',
+      'anhui',
+      'gansu',
+      ...dailyCities.flatMap(city => [
+        city.id,
+        city.name.toLowerCase(),
+        city.chineseName,
+        city.province.toLowerCase(),
+        city.region.toLowerCase(),
+      ]),
+    ],
+    priorityBoost: 4,
+  }
+
   return [
     ...guides,
+    underratedCitiesEntry,
     ...STATIC_EXHIBITS_AND_TOOLS,
     ...itineraries,
     ...landmarks,
@@ -359,6 +397,7 @@ export function searchEditorialIndex(query: string, limit = 10): EditorialSearch
 export function getCatalogTripStackItems(): TripStackItem[] {
   return [
     ...EXHIBIT_TRIP_STACK_ITEMS,
+    UNDERRATED_CITIES_TRIP_STACK,
     ...getAllItineraries().map(item => item.tripStack),
     ...getAllLandmarks().map(item => item.tripStack),
     ...getAllStays().map(toStayTripStackItem),
