@@ -90,12 +90,10 @@ const landmarksBySlug = Object.fromEntries(
 
 // Strict FIG. 02 -> FIG. 08 sequential pairing
 const leadForbiddenCity = landmarksBySlug['forbidden-city']! // FIG. 02
-const companionTerracotta = landmarksBySlug['terracotta-army']! // FIG. 03
-const naturePair = [
+const companionLandmarks = [
+  landmarksBySlug['terracotta-army']!, // FIG. 03
   landmarksBySlug['zhangjiajie']!, // FIG. 04
   landmarksBySlug['li-river']!, // FIG. 05
-]
-const regionalTrio = [
   landmarksBySlug['chengdu-panda-base']!, // FIG. 06
   landmarksBySlug['suzhou-classical-gardens']!, // FIG. 07
   landmarksBySlug['great-wall-mutianyu']!, // FIG. 08
@@ -614,152 +612,130 @@ const corridorSummaryRows = [
           </div>
         </div>
 
-        <!-- Row 1 (7/5 Asymmetric Split): FIG. 02 Forbidden City + FIG. 03 Terracotta Army -->
-        <div class="grid gap-10 lg:grid-cols-12 lg:items-start">
-          <article class="space-y-3.5 lg:col-span-7">
-            <figure class="space-y-2">
-              <NuxtLink :to="leadForbiddenCity.path" class="editorial-plate-frame block aspect-[16/9]">
-                <img
-                  :src="leadForbiddenCity.plate.src"
-                  :alt="leadForbiddenCity.plate.alt"
-                  :width="leadForbiddenCity.plate.width"
-                  :height="leadForbiddenCity.plate.height"
-                  loading="lazy"
-                  decoding="async"
-                  class="editorial-plate-img h-full w-full object-cover"
-                >
-              </NuxtLink>
-              <figcaption class="editorial-figure-caption flex items-baseline justify-between gap-2">
-                <span>{{ leadForbiddenCity.plate.caption }}</span>
-                <span class="editorial-eyebrow shrink-0 text-[var(--ink-secondary)]">{{ leadForbiddenCity.plate.plateNumber }}</span>
-              </figcaption>
-            </figure>
-            <div class="space-y-2">
-              <p class="editorial-eyebrow text-[var(--accent-pine)]">{{ leadForbiddenCity.region }}</p>
-              <h3 class="font-serif text-2xl font-normal text-[var(--ink-primary)] sm:text-3xl">
+        <!-- Flagship Lead Spread (7-Col Photo + 5-Col Editorial Brief): FIG. 02 Forbidden City -->
+        <article class="grid gap-8 lg:grid-cols-12 lg:items-start">
+          <EditorialPhotoFigure
+            class="lg:col-span-7"
+            :to="leadForbiddenCity.path"
+            :media="{
+              src: leadForbiddenCity.plate.src,
+              width: leadForbiddenCity.plate.width,
+              height: leadForbiddenCity.plate.height,
+              alt: leadForbiddenCity.plate.alt,
+              caption: leadForbiddenCity.plate.caption,
+              badge: leadForbiddenCity.region,
+              credit: leadForbiddenCity.plate.credit,
+              license: leadForbiddenCity.plate.license,
+              sourceUrl: leadForbiddenCity.plate.sourceUrl,
+            }"
+          />
+
+          <div class="space-y-5 lg:col-span-5 lg:border-l lg:border-[var(--border-hairline)] lg:pl-8">
+            <div class="space-y-2.5">
+              <p class="editorial-eyebrow text-[var(--accent-seal)]">
+                LEAD DOSSIER · {{ leadForbiddenCity.region }}
+              </p>
+              <h3 class="font-serif text-3xl font-normal text-[var(--ink-primary)]">
                 <NuxtLink :to="leadForbiddenCity.path" class="transition-colors hover:text-[var(--accent-seal)]">
                   {{ leadForbiddenCity.name }}
                 </NuxtLink>
               </h3>
               <p class="text-sm leading-relaxed text-[var(--ink-secondary)]">
-                {{ leadForbiddenCity.seo.description }}
+                {{ leadForbiddenCity.heroLead }}
               </p>
-              <NuxtLink :to="leadForbiddenCity.path" class="editorial-link inline-block text-xs font-semibold text-[var(--accent-seal)]">
+            </div>
+
+            <dl class="grid grid-cols-2 gap-4 border-y border-[var(--border-hairline)] py-4">
+              <div
+                v-for="fact in leadForbiddenCity.quickFacts.slice(0, 2)"
+                :key="fact.label"
+                class="space-y-1"
+              >
+                <dt class="editorial-eyebrow text-[var(--accent-pine)]">
+                  {{ fact.label }}
+                </dt>
+                <dd class="font-serif text-base font-normal text-[var(--ink-primary)]">
+                  {{ fact.value }}
+                </dd>
+                <dd class="text-xs leading-relaxed text-[var(--ink-secondary)]">
+                  {{ fact.note }}
+                </dd>
+              </div>
+            </dl>
+
+            <div class="flex flex-wrap items-center gap-5 text-xs font-semibold">
+              <NuxtLink :to="leadForbiddenCity.path" class="editorial-link text-[var(--accent-seal)]">
                 Read Forbidden City Dossier →
               </NuxtLink>
-            </div>
-          </article>
-
-          <article class="space-y-3.5 lg:col-span-5">
-            <figure class="space-y-2">
-              <NuxtLink :to="companionTerracotta.path" class="editorial-plate-frame block aspect-[16/9]">
-                <img
-                  :src="companionTerracotta.plate.src"
-                  :alt="companionTerracotta.plate.alt"
-                  :width="companionTerracotta.plate.width"
-                  :height="companionTerracotta.plate.height"
-                  loading="lazy"
-                  decoding="async"
-                  class="editorial-plate-img h-full w-full object-cover"
-                >
-              </NuxtLink>
-              <figcaption class="editorial-figure-caption flex items-baseline justify-between gap-2">
-                <span>{{ companionTerracotta.region }}</span>
-                <span class="editorial-eyebrow shrink-0 text-[var(--ink-secondary)]">{{ companionTerracotta.plate.plateNumber }}</span>
-              </figcaption>
-            </figure>
-            <div class="space-y-2">
-              <p class="editorial-eyebrow text-[var(--accent-pine)]">{{ companionTerracotta.region }}</p>
-              <h3 class="font-serif text-2xl font-normal text-[var(--ink-primary)]">
-                <NuxtLink :to="companionTerracotta.path" class="transition-colors hover:text-[var(--accent-seal)]">
-                  {{ companionTerracotta.shortTitle }}
-                </NuxtLink>
-              </h3>
-              <p class="text-sm leading-relaxed text-[var(--ink-secondary)]">
-                {{ companionTerracotta.seo.description }}
-              </p>
-              <NuxtLink :to="companionTerracotta.path" class="editorial-link inline-block text-xs font-semibold text-[var(--accent-seal)]">
-                Read Terracotta Army Dossier →
+              <NuxtLink to="/exhibits/forbidden-city-axis/" class="editorial-link text-[var(--accent-pine)]">
+                Interactive Axis Plan →
               </NuxtLink>
             </div>
-          </article>
-        </div>
+          </div>
+        </article>
 
-        <!-- Row 2 (6/6 Landscape Split): FIG. 04 Zhangjiajie + FIG. 05 Li River -->
-        <div class="grid gap-10 border-t border-[var(--border-hairline)] pt-12 md:grid-cols-2">
+        <!-- Uniform 3×2 Landmark Grid (FIG. 03 → FIG. 08): Equal Framing & Aligned Baselines -->
+        <div class="grid gap-x-8 gap-y-12 border-t border-[var(--border-hairline)] pt-12 sm:grid-cols-2 lg:grid-cols-3">
           <article
-            v-for="item in naturePair"
+            v-for="item in companionLandmarks"
             :key="item.slug"
-            class="space-y-3.5"
+            class="flex flex-col justify-between gap-4"
           >
-            <figure class="space-y-2">
-              <NuxtLink :to="item.path" class="editorial-plate-frame block aspect-[16/10]">
-                <img
-                  :src="item.plate.src"
-                  :alt="item.plate.alt"
-                  :width="item.plate.width"
-                  :height="item.plate.height"
-                  loading="lazy"
-                  decoding="async"
-                  class="editorial-plate-img h-full w-full object-cover"
-                >
-              </NuxtLink>
-              <figcaption class="editorial-figure-caption flex items-baseline justify-between gap-2">
-                <span>{{ item.region }}</span>
-                <span class="editorial-eyebrow shrink-0 text-[var(--ink-secondary)]">{{ item.plate.plateNumber }}</span>
-              </figcaption>
-            </figure>
-            <div class="space-y-2">
-              <h3 class="font-serif text-2xl font-normal text-[var(--ink-primary)]">
-                <NuxtLink :to="item.path" class="transition-colors hover:text-[var(--accent-seal)]">
-                  {{ item.shortTitle }}
+            <div class="space-y-3.5">
+              <figure class="space-y-2">
+                <NuxtLink :to="item.path" class="editorial-plate-frame block aspect-[16/10]">
+                  <img
+                    :src="item.plate.src"
+                    :alt="item.plate.alt"
+                    :width="item.plate.width"
+                    :height="item.plate.height"
+                    loading="lazy"
+                    decoding="async"
+                    class="editorial-plate-img h-full w-full object-cover"
+                  >
                 </NuxtLink>
-              </h3>
-              <p class="text-sm leading-relaxed text-[var(--ink-secondary)]">
-                {{ item.seo.description }}
-              </p>
+                <figcaption class="editorial-figure-caption space-y-1">
+                  <div class="flex items-baseline justify-between gap-2">
+                    <span class="editorial-eyebrow text-[var(--accent-pine)]">{{ item.region }}</span>
+                    <span class="editorial-eyebrow shrink-0 text-[var(--ink-secondary)]">{{ item.plate.plateNumber }}</span>
+                  </div>
+                  <p
+                    v-if="item.plate.credit"
+                    class="font-mono text-[10px] tracking-[0.08em] text-[var(--ink-secondary)] uppercase"
+                  >
+                    <span>Photo: {{ item.plate.credit }}</span>
+                    <template v-if="item.plate.license">
+                      <span aria-hidden="true"> · </span>
+                      <a
+                        v-if="item.plate.sourceUrl"
+                        :href="item.plate.sourceUrl"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="underline decoration-[var(--border-hairline)] underline-offset-2 transition-colors hover:text-[var(--ink-primary)]"
+                      >
+                        {{ item.plate.license }}
+                      </a>
+                      <span v-else>{{ item.plate.license }}</span>
+                    </template>
+                  </p>
+                </figcaption>
+              </figure>
+
+              <div class="space-y-1.5">
+                <h3 class="font-serif text-xl font-normal text-[var(--ink-primary)]">
+                  <NuxtLink :to="item.path" class="transition-colors hover:text-[var(--accent-seal)]">
+                    {{ item.shortTitle }}
+                  </NuxtLink>
+                </h3>
+                <p class="text-sm leading-relaxed text-[var(--ink-secondary)]">
+                  {{ item.seo.description }}
+                </p>
+              </div>
+            </div>
+
+            <div class="pt-1">
               <NuxtLink :to="item.path" class="editorial-link inline-block text-xs font-semibold text-[var(--accent-seal)]">
                 Open Dossier →
-              </NuxtLink>
-            </div>
-          </article>
-        </div>
-
-        <!-- Row 3 (4/4/4 Regional Trio): FIG. 06 Chengdu Panda Base + FIG. 07 Suzhou Gardens + FIG. 08 Mutianyu Wall -->
-        <div class="grid gap-8 border-t border-[var(--border-hairline)] pt-12 md:grid-cols-3">
-          <article
-            v-for="item in regionalTrio"
-            :key="item.slug"
-            class="space-y-3"
-          >
-            <figure class="space-y-2">
-              <NuxtLink :to="item.path" class="editorial-plate-frame block aspect-[16/9]">
-                <img
-                  :src="item.plate.src"
-                  :alt="item.plate.alt"
-                  :width="item.plate.width"
-                  :height="item.plate.height"
-                  loading="lazy"
-                  decoding="async"
-                  class="editorial-plate-img h-full w-full object-cover"
-                >
-              </NuxtLink>
-              <figcaption class="editorial-figure-caption flex items-baseline justify-between gap-2">
-                <span>{{ item.region }}</span>
-                <span class="editorial-eyebrow shrink-0 text-[var(--ink-secondary)]">{{ item.plate.plateNumber }}</span>
-              </figcaption>
-            </figure>
-            <div class="space-y-1.5">
-              <h3 class="font-serif text-xl font-normal text-[var(--ink-primary)]">
-                <NuxtLink :to="item.path" class="transition-colors hover:text-[var(--accent-seal)]">
-                  {{ item.shortTitle }}
-                </NuxtLink>
-              </h3>
-              <p class="text-xs leading-relaxed text-[var(--ink-secondary)]">
-                {{ item.seo.description }}
-              </p>
-              <NuxtLink :to="item.path" class="editorial-link inline-block text-xs font-semibold text-[var(--accent-seal)]">
-                Open Guide →
               </NuxtLink>
             </div>
           </article>

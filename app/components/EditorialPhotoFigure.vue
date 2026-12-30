@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import { computed } from 'vue'
+
 export interface EditorialFigureMedia {
   src: string
   width: number
@@ -11,7 +13,7 @@ export interface EditorialFigureMedia {
   sourceUrl?: string
 }
 
-withDefaults(
+const props = withDefaults(
   defineProps<{
     media: EditorialFigureMedia
     priority?: boolean
@@ -26,6 +28,18 @@ withDefaults(
     compact: false,
   },
 )
+
+// Avoid printing "FIG. XX" twice when caption already begins with the same figure label
+const displayBadge = computed(() => {
+  const raw = props.media.badge?.trim()
+  if (!raw) return ''
+  const capMatch = props.media.caption.match(/^(FIG\.\s*\d+)/i)
+  if (!capMatch) return raw
+  const figPrefix = capMatch[1]!
+  if (raw.toUpperCase() === figPrefix.toUpperCase()) return ''
+  const stripped = raw.replace(new RegExp(`^${figPrefix.replace('.', '\\.')}\\s*[·—-]\\s*`, 'i'), '').trim()
+  return stripped
+})
 </script>
 
 <template>
@@ -69,10 +83,10 @@ withDefaults(
       <div class="flex flex-col gap-1 sm:flex-row sm:items-baseline sm:justify-between">
         <span>{{ media.caption }}</span>
         <span
-          v-if="media.badge"
+          v-if="displayBadge"
           class="editorial-eyebrow shrink-0 text-[var(--ink-secondary)]"
         >
-          {{ media.badge }}
+          {{ displayBadge }}
         </span>
       </div>
       <p
