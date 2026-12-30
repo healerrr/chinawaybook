@@ -13,6 +13,7 @@
       <slot />
     </main>
 
+    <BackToTopButton />
     <TripStackDrawer />
     <EditorialSearchModal />
 
