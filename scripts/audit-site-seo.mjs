@@ -254,7 +254,7 @@ const routes = rawRoutes.filter(r => !r.endsWith('.xml'))
 const routeSet = new Set(routes)
 
 // 1. Check required static infrastructure files
-for (const file of ['robots.txt', 'sitemap.xml', 'rss.xml', 'ads.txt', 'manifest.webmanifest', '404.html', 'favicon.svg', 'favicon.ico', '_headers']) {
+for (const file of ['robots.txt', 'sitemap.xml', 'rss.xml', 'ads.txt', 'manifest.webmanifest', '404.html', 'favicon.svg', 'favicon.ico', 'favicon-48x48.png', 'favicon-96x96.png', 'apple-touch-icon.png', 'icon-192.png', 'icon-512.png', '_headers']) {
   const abs = path.join(outDir, file)
   if (!fs.existsSync(abs) || fs.statSync(abs).size === 0) {
     fail(`Missing or empty static infrastructure file in .output/public/: ${file}`)
@@ -462,8 +462,10 @@ for (const route of routes) {
 
   const hasSvgFavicon = linkTags.some(l => l.rel === 'icon' && l.href === '/favicon.svg')
   const hasIcoFavicon = linkTags.some(l => l.rel === 'icon' && l.href === '/favicon.ico')
-  if (!hasSvgFavicon || !hasIcoFavicon) {
-    fail(`[${route}] Missing SVG or ICO favicon <link rel="icon">`)
+  const hasPngFavicon = linkTags.some(l => l.rel === 'icon' && l.href === '/favicon-96x96.png')
+  const hasAppleTouchIcon = linkTags.some(l => l.rel === 'apple-touch-icon' && l.href === '/apple-touch-icon.png')
+  if (!hasSvgFavicon || !hasIcoFavicon || !hasPngFavicon || !hasAppleTouchIcon) {
+    fail(`[${route}] Missing SVG, ICO, 96x96 PNG, or apple-touch-icon link tag`)
   }
 
   for (const link of linkTags) {
