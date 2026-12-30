@@ -4,6 +4,8 @@ export type EditorialEventName =
   | 'trip_stack_shared'
   | 'budget_snapshot_saved'
   | 'bilingual_card_opened'
+  | 'phrase_card_png_exported'
+  | 'preflight_checklist_toggled'
 
 export type EditorialEventParams = Record<string, string | number | boolean>
 

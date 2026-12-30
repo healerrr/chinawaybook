@@ -11,7 +11,10 @@ const props = defineProps<{
 const tripStackItem = computed(() => toGuideTripStackItem(props.guide))
 const bilingualCards = computed(() => getBilingualCardsForSlug(props.guide.slug))
 
+const isPreFlightChecklist = computed(() => props.guide.slug === 'china-travel-apps-checklist')
+
 const tocItems = computed<ArticleTocItem[]>(() => [
+  ...(isPreFlightChecklist.value ? [{ id: 'preflight-checklist', label: '10-Step Interactive Checklist' }] : []),
   { id: props.guide.primaryTable.id, label: props.guide.primaryTable.heading },
   { id: props.guide.secondaryTable.id, label: props.guide.secondaryTable.heading },
   { id: 'step-by-step', label: props.guide.walkthroughHeading },
@@ -109,6 +112,9 @@ const sidebarMeta = computed<ArticleSidebarMeta[]>(() => [
         </div>
       </div>
     </header>
+
+    <!-- Interactive 10-Step Before You Fly Checklist (Only on Travel Apps & Packing Guide) -->
+    <PreFlightChecklistWidget v-if="isPreFlightChecklist" />
 
     <!-- 720px Main Reading Column + 300px Sticky TOC & Ad-Ready Sidebar -->
     <EditorialArticleShell :toc="tocItems" :meta-items="sidebarMeta">

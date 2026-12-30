@@ -3,10 +3,24 @@ import type { TripStackItem } from '~/utils/trip-stack'
 export const EXHIBIT_TRIP_STACK_ITEMS: readonly TripStackItem[] = [
   {
     path: '/tools/240-hour-visa-free-checker/',
-    title: '240-Hour Visa-Free Transit Calculator',
+    title: '240-Hour Visa-Free Transit & 30-Day Entry Calculator',
     category: 'tool',
-    region: '57 Countries · 65 Ports',
-    summary: 'Confirm eligible nationalities, ports across 24 provinces, and exact next-day 00:00 CST departure cutoff.',
+    region: '57 Transit · 50 Unilateral',
+    summary: 'Check 240h third-country transit (65 ports) or 30-day unilateral visa-free entry with next-day 00:00 CST cutoffs.',
+  },
+  {
+    path: '/tools/chinese-phrase-cards/',
+    title: 'Offline Chinese Phrase & Hotel Address Card Generator (PNG)',
+    category: 'tool',
+    region: 'Custom Hotel · Taxi · Allergy',
+    summary: 'Create custom Chinese hotel driver cards and medically verified allergy/celiac cards and export offline PNGs to Photos.',
+  },
+  {
+    path: '/first-day/',
+    title: 'I’ve Just Landed — China Airport Arrival & First 24h Guide',
+    category: 'guide',
+    region: 'PEK · PVG · CAN · TFU · XIY · WKL',
+    summary: 'Airport express trains, late-night transfers, passport Wi-Fi kiosks, Alipay Metro QR, and emergency numbers (110 / 12367).',
   },
   {
     path: '/exhibits/china-trip-budget-estimator/',

@@ -140,6 +140,24 @@ const GUIDE_SYNONYMS: Record<string, string[]> = {
 
 const STATIC_EXHIBITS_AND_TOOLS: readonly EditorialSearchEntry[] = [
   {
+    path: '/first-day/',
+    title: 'I’ve Just Landed in China — Airport Arrival & First 24 Hours Guide',
+    kind: 'Field Guide',
+    region: 'PEK · PVG · CAN · TFU · XIY · WKL',
+    summary: 'Landing-day transit from Beijing, Shanghai, Guangzhou, Chengdu, Xi’an, and Hong Kong rail ports—plus airport Wi-Fi, Alipay Metro QR, and 12367 emergency numbers.',
+    keywords: ['landed', 'arrival', 'airport', 'first day', 'pek', 'pkx', 'pvg', 'sha', 'can', 'tfu', 'xiy', 'west kowloon', 'maglev', 'late night', 'midnight', 'wifi', 'emergency', '110', '12367'],
+    priorityBoost: 5,
+  },
+  {
+    path: '/tools/chinese-phrase-cards/',
+    title: 'Offline Chinese Phrase Cards & Custom Hotel Address PNG Generator',
+    kind: 'Tool',
+    region: 'Custom Hotel · Taxi · Allergy · PNG',
+    summary: 'Build custom Chinese hotel driver cards or pick airport, rail, peanut allergy, and celiac cards—export crisp 1080×1440 PNG images to your phone Photos offline.',
+    keywords: ['phrase', 'cards', 'chinese card', 'hotel address', 'png', 'offline', 'taxi card', 'driver', 'allergy card', 'celiac', 'peanut', 'hospital', 'pharmacy'],
+    priorityBoost: 5,
+  },
+  {
     path: '/tools/240-hour-visa-free-checker/',
     title: '240-Hour China Visa-Free Transit Calculator',
     kind: 'Tool',

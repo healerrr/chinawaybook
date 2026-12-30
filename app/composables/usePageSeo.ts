@@ -4,6 +4,11 @@ const DEFAULT_OG_IMAGE_PATH = '/posters/china-macro.webp'
 const DEFAULT_OG_IMAGE_ALT =
   'ChinaWaybook editorial topographic plate tracing the Beijing, Xi’an, Zhangjiajie, and Guilin rail corridor.'
 
+export interface PageAlternateLink {
+  hreflang: string
+  href: string
+}
+
 export interface PageSeoInput {
   title: string
   description: string
@@ -12,6 +17,7 @@ export interface PageSeoInput {
   ogType?: 'website' | 'article'
   ogImage?: string
   ogImageAlt?: string
+  alternates?: PageAlternateLink[]
   jsonLd?: JsonLdNode | JsonLdNode[]
 }
 
@@ -52,12 +58,19 @@ export function usePageSeo(input: PageSeoInput): void {
       }))
     : []
 
+  const alternateLinks = (input.alternates || []).map(alt => ({
+    rel: 'alternate' as const,
+    hreflang: alt.hreflang,
+    href: alt.href,
+  }))
+
   useHead({
     link: [
       {
         rel: 'canonical',
         href: canonicalUrl,
       },
+      ...alternateLinks,
     ],
     script: scripts,
   })

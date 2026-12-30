@@ -13,11 +13,11 @@ interface HeaderNavItem {
 }
 
 const navLinks: readonly HeaderNavItem[] = [
+  { label: 'Before You Fly', to: '/guides/china-travel-apps-checklist/', matchPrefixes: ['/guides/', '/first-day/'] },
+  { label: 'Travel Tools', to: '/exhibits/', matchPrefixes: ['/exhibits/', '/tools/'] },
   { label: 'Itineraries', to: '/itineraries/', matchPrefixes: ['/itineraries/'] },
-  { label: 'Cities', to: '/cities/', matchPrefixes: ['/cities/', '/stays/'] },
+  { label: 'Destinations', to: '/cities/', matchPrefixes: ['/cities/', '/stays/'] },
   { label: 'Culture', to: '/culture/', matchPrefixes: ['/culture/', '/landmarks/'] },
-  { label: 'Exhibits', to: '/exhibits/', matchPrefixes: ['/exhibits/', '/tools/'] },
-  { label: 'Field Guides', to: '/guides/', matchPrefixes: ['/guides/'] },
 ]
 
 function isSectionActive(item: HeaderNavItem): boolean {
@@ -83,22 +83,22 @@ function isSectionActive(item: HeaderNavItem): boolean {
           {{ config.public.siteName }}
         </span>
         <span class="editorial-eyebrow hidden text-[var(--ink-secondary)] sm:inline">
-          GEOGRAPHY, ARCHITECTURE &amp; FIELD LOGISTICS ACROSS CHINA
+          CHINA TRAVEL ASSISTANT · ROUTES, TOOLS &amp; FIELD GUIDES
         </span>
       </NuxtLink>
     </div>
 
-    <!-- Primary Editorial Navigation Bar (Single-Row Fit on 390px Mobile & Desktop) -->
+    <!-- Primary Task-First Navigation Bar (Zero Overflow on 390px Mobile & Desktop) -->
     <div class="border-y border-[var(--border-hairline)]">
       <nav
         aria-label="Primary navigation"
-        class="mx-auto flex max-w-6xl items-center justify-center gap-x-3.5 whitespace-nowrap px-3 py-2.5 sm:gap-x-10 sm:px-6 sm:py-3 lg:px-8"
+        class="mx-auto flex max-w-6xl flex-wrap items-center justify-center gap-x-4 gap-y-1.5 px-3 py-2.5 sm:flex-nowrap sm:gap-x-9 sm:px-6 sm:py-3 lg:px-8"
       >
         <NuxtLink
           v-for="link in navLinks"
           :key="link.label"
           :to="link.to"
-          class="border-b py-0.5 font-sans text-[11px] font-semibold tracking-[0.06em] uppercase transition-colors duration-200 sm:text-[13px] sm:tracking-[0.09em]"
+          class="whitespace-nowrap border-b py-0.5 font-sans text-[11px] font-semibold tracking-[0.06em] uppercase transition-colors duration-200 sm:text-[13px] sm:tracking-[0.09em]"
           :class="
             isSectionActive(link)
               ? 'border-[var(--accent-seal)] text-[var(--accent-seal)]'

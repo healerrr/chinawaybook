@@ -7,9 +7,9 @@ const siteUrl = config.public.siteUrl
 const siteName = config.public.siteName
 
 const path = '/exhibits/'
-const title = 'Interactive Exhibits & Travel Tools — ChinaWaybook'
+const title = 'China Travel Tools & Interactive Visual Exhibits'
 const description =
-  'Six interactive visual exhibits and transit calculators: Forbidden City Axis, Rail Profile, Terracotta Vaults, Climate Matrix, Budget Estimator, and Siheyuan.'
+  'Practical China travel calculators and interactive architectural diagrams: 240h & 30-day visa checker, trip cost estimator, offline PNG cards & arrival hub.'
 
 const palacePlate = getEditorialPlate('forbidden-city')
 const corridorPlate = getEditorialPlate('china-macro')
@@ -58,10 +58,76 @@ usePageSeo({
       </div>
       <div class="lg:col-span-4 lg:text-right">
         <p class="editorial-eyebrow text-[var(--accent-pine)]">
-          06 VISUAL EXHIBITS · 01 VISA CALCULATOR
+          04 TRAVEL TOOLS · 06 VISUAL EXHIBITS
         </p>
       </div>
     </header>
+
+    <!-- Practical Travel Assistant Tools Strip -->
+    <section aria-labelledby="practical-tools-heading" class="space-y-5">
+      <div class="space-y-1">
+        <p class="editorial-eyebrow text-[var(--accent-seal)]">
+          CORE PRACTICAL PLANNING &amp; ARRIVAL TOOLS
+        </p>
+        <h2 id="practical-tools-heading" class="font-serif text-2xl font-normal text-[var(--ink-primary)] sm:text-3xl">
+          Entry, Cost, Offline Cards &amp; Landing-Day Utilities
+        </h2>
+      </div>
+
+      <div class="grid gap-5 md:grid-cols-2">
+        <NuxtLink to="/tools/240-hour-visa-free-checker/" class="exhibition-card group flex flex-col justify-between gap-3 p-6 hover:border-[var(--accent-seal)]">
+          <div class="space-y-1.5">
+            <p class="editorial-eyebrow text-[var(--accent-seal)]">TOOL 01 · ENTRY COMPLIANCE</p>
+            <h3 class="font-serif text-2xl font-normal text-[var(--ink-primary)] group-hover:text-[var(--accent-seal)]">
+              240-Hour Transit &amp; 30-Day Visa-Free Calculator
+            </h3>
+            <p class="text-sm leading-relaxed text-[var(--ink-secondary)]">
+              Check 57 transit nationalities (65 ports), optional exit timestamps, and the 50-country 30-day unilateral policy with direct NIA citations.
+            </p>
+          </div>
+          <span class="font-mono text-xs tracking-[0.08em] text-[var(--accent-pine)] uppercase">Open Entry Checker →</span>
+        </NuxtLink>
+
+        <NuxtLink to="/tools/chinese-phrase-cards/" class="exhibition-card group flex flex-col justify-between gap-3 p-6 hover:border-[var(--accent-seal)]">
+          <div class="space-y-1.5">
+            <p class="editorial-eyebrow text-[var(--accent-seal)]">TOOL 02 · OFFLINE PNG EXPORT</p>
+            <h3 class="font-serif text-2xl font-normal text-[var(--ink-primary)] group-hover:text-[var(--accent-seal)]">
+              Offline Chinese Phrase &amp; Hotel Address Card Generator
+            </h3>
+            <p class="text-sm leading-relaxed text-[var(--ink-secondary)]">
+              Enter your hotel’s Chinese address or pick verified taxi, rail, peanut allergy, and celiac cards—export crisp 1080×1440 PNGs to phone Photos.
+            </p>
+          </div>
+          <span class="font-mono text-xs tracking-[0.08em] text-[var(--accent-pine)] uppercase">Create Offline PNG Cards →</span>
+        </NuxtLink>
+
+        <NuxtLink to="/exhibits/china-trip-budget-estimator/" class="exhibition-card group flex flex-col justify-between gap-3 p-6 hover:border-[var(--accent-seal)]">
+          <div class="space-y-1.5">
+            <p class="editorial-eyebrow text-[var(--accent-pine)]">TOOL 03 · CNY / USD LEDGER</p>
+            <h3 class="font-serif text-2xl font-normal text-[var(--ink-primary)] group-hover:text-[var(--accent-seal)]">
+              China Trip Cost &amp; High-Speed Rail Budget Calculator
+            </h3>
+            <p class="text-sm leading-relaxed text-[var(--ink-secondary)]">
+              Model 5–21 day budgets across 6 cities, 3 hotel tiers, and Fuxing seat classes, save exact snapshots, and compare live city hotel rates.
+            </p>
+          </div>
+          <span class="font-mono text-xs tracking-[0.08em] text-[var(--accent-pine)] uppercase">Model Trip Budget →</span>
+        </NuxtLink>
+
+        <NuxtLink to="/first-day/" class="exhibition-card group flex flex-col justify-between gap-3 p-6 hover:border-[var(--accent-seal)]">
+          <div class="space-y-1.5">
+            <p class="editorial-eyebrow text-[var(--accent-pine)]">TOOL 04 · LANDING DAY</p>
+            <h3 class="font-serif text-2xl font-normal text-[var(--ink-primary)] group-hover:text-[var(--accent-seal)]">
+              I’ve Just Landed — Airport Arrival &amp; First 24h Hub
+            </h3>
+            <p class="text-sm leading-relaxed text-[var(--ink-secondary)]">
+              Pick PEK/PKX, PVG/SHA, CAN, TFU, XIY, or HK West Kowloon for express rail fares, late-night cutoffs, Alipay Metro QR, and NIA 12367 help.
+            </p>
+          </div>
+          <span class="font-mono text-xs tracking-[0.08em] text-[var(--accent-pine)] uppercase">Open Arrival Hub →</span>
+        </NuxtLink>
+      </div>
+    </section>
 
     <!-- Band 1: Asymmetric 7/5 Lead Exhibit 01 + Exhibits 02 & 03 -->
     <section aria-labelledby="exhibit-catalog-heading" class="grid gap-10 lg:grid-cols-12">

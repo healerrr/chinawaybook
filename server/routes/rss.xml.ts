@@ -24,6 +24,22 @@ function escapeXml(value: string): string {
 
 const EXHIBIT_ITEMS: FeedItem[] = [
   {
+    title: 'I’ve Just Landed in China — Airport Arrival & First 24h Guide',
+    path: '/first-day/',
+    description:
+      'Step-by-step China landing guide for Beijing PEK/PKX, Shanghai PVG, Guangzhou CAN, Chengdu TFU, Xi’an XIY & HK rail: metro QR, taxis, Wi-Fi & 12367 help.',
+    category: 'Arrival Survival',
+    pubDate: 'Wed, 30 Dec 2026 03:00:00 +0000',
+  },
+  {
+    title: 'Offline Chinese Phrase Cards & Hotel Address PNG Generator',
+    path: '/tools/chinese-phrase-cards/',
+    description:
+      'Create custom Chinese hotel driver cards or pick verified airport, rail, peanut allergy & celiac cards—export crisp 1080×1440 PNGs for offline use in China.',
+    category: 'Travel Tools',
+    pubDate: 'Wed, 30 Dec 2026 02:30:00 +0000',
+  },
+  {
     title: 'Shaolin, Wudang & China’s Martial Arts Mountains — Guide',
     path: '/culture/shaolin-wudang-kung-fu-guide/',
     description:

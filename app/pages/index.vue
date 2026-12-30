@@ -107,27 +107,27 @@ const guides = getAllGuides()
 const stackedDispatches = [
   {
     index: '01',
-    kicker: 'ENTRY COMPLIANCE · 57 COUNTRIES · 65 PORTS',
-    title: '240-Hour China Visa-Free Transit Calculator',
-    summary: 'Verify eligible nationalities, approved ports across 24 provinces, and your exact next-day 00:00 CST departure cutoff.',
-    to: '/tools/240-hour-visa-free-checker/',
-    cta: 'Check Eligibility →',
+    kicker: 'PRE-FLIGHT TRACKER · 10 INTERACTIVE STEPS',
+    title: 'Before You Fly: Alipay, eSIM, 3C Power Banks & Offline Prep',
+    summary: 'Check off visa verification, dual foreign cards in Alipay, international-routed eSIMs, and CAAC battery rules with saved progress.',
+    to: '/guides/china-travel-apps-checklist/#preflight-checklist',
+    cta: 'Open Checklist →',
   },
   {
     index: '02',
-    kicker: 'INTERACTIVE LEDGER · CNY / USD · ZERO TIPPING',
-    title: 'China Daily Budget & High-Speed Rail Fare Estimator',
-    summary: 'Model solo vs. couple spend across 6 cities, 3 hotel tiers, 2nd/1st/Business rail cabins, and the 200 RMB Alipay threshold.',
-    to: '/exhibits/china-trip-budget-estimator/',
-    cta: 'Estimate Trip Cost →',
+    kicker: 'ENTRY COMPLIANCE · 57 TRANSIT · 50 UNILATERAL',
+    title: '240-Hour Transit & 30-Day Visa-Free Calculator',
+    summary: 'Triage 30-day round-trip visa-free eligibility vs. 240h third-country transit across 65 ports and optional exit timestamps.',
+    to: '/tools/240-hour-visa-free-checker/',
+    cta: 'Check Entry Rules →',
   },
   {
     index: '03',
-    kicker: 'DINING SURVIVAL · FULL-SCREEN CHINESE CARDS',
-    title: 'How to Order Food in China: QR Menus, Vegan & Allergies',
-    summary: 'Decode table-corner WeChat/Alipay QR menus with built-in translation plus offline show-to-server Chinese dietary cards.',
-    to: '/guides/china-food-dietary-qr-ordering/',
-    cta: 'Open Dining Guide →',
+    kicker: 'OFFLINE UTILITY · 1080×1440 PNG EXPORT',
+    title: 'Custom Chinese Hotel, Taxi & Severe Allergy Cards',
+    summary: 'Paste your hotel’s Chinese address or pick verified peanut/celiac cards and export crisp offline PNGs to phone Photos.',
+    to: '/tools/chinese-phrase-cards/',
+    cta: 'Make Offline Cards →',
   },
   {
     index: '04',
@@ -136,6 +136,85 @@ const stackedDispatches = [
     summary: 'Explore Jingdezhen kilns, Quanzhou alleys, Datong grottoes, Dali lakes, and Chongqing—with HSR times and 240h checks.',
     to: '/cities/underrated-china-cities/',
     cta: 'Explore 20-City Atlas →',
+  },
+] as const
+
+const quickToolDock = [
+  {
+    num: '01',
+    kicker: 'ENTRY & VISA',
+    title: '240h Transit & 30-Day Checker',
+    note: '57 transit + 50 unilateral countries',
+    to: '/tools/240-hour-visa-free-checker/',
+  },
+  {
+    num: '02',
+    kicker: 'COST & RAIL',
+    title: 'Trip Budget & Rail Calculator',
+    note: 'CNY/USD tiers + live city stays',
+    to: '/exhibits/china-trip-budget-estimator/',
+  },
+  {
+    num: '03',
+    kicker: 'OFFLINE PNG',
+    title: 'Chinese Phrase & Hotel Cards',
+    note: 'Export 1080×1440 PNG to Photos',
+    to: '/tools/chinese-phrase-cards/',
+  },
+  {
+    num: '04',
+    kicker: 'PAYMENTS & DATA',
+    title: 'Alipay, WeChat & eSIM Setup',
+    note: 'Foreign cards + 200 RMB rule',
+    to: '/guides/alipay-wechat-pay-setup/',
+  },
+] as const
+
+const airportQuickLinks = [
+  { codes: 'PEK / PKX', city: 'Beijing', note: 'Express ¥25–35', to: '/first-day/#pek' },
+  { codes: 'PVG / SHA', city: 'Shanghai', note: 'Maglev / Line 2', to: '/first-day/#pvg' },
+  { codes: 'CAN', city: 'Guangzhou', note: 'Metro Line 3', to: '/first-day/#can' },
+  { codes: 'TFU', city: 'Chengdu', note: 'Line 18 Express', to: '/first-day/#tfu' },
+  { codes: 'XIY', city: 'Xi’an', note: 'Line 14 → HSR', to: '/first-day/#xiy' },
+  { codes: 'WKL', city: 'HK Rail Port', note: 'Co-Located CIQ', to: '/first-day/#wkl' },
+] as const
+
+const needHelpSolvers = [
+  {
+    tag: 'CONNECTIVITY',
+    question: 'No Chinese Phone Number?',
+    answer: 'Use airport passport Wi-Fi kiosks + pre-installed international eSIM.',
+    to: '/first-day/#first-60-minutes',
+  },
+  {
+    tag: 'PAYMENTS',
+    question: 'Foreign Card Not Linking?',
+    answer: 'Verify passport at home, bind 2 cards, and watch the 200 RMB tier.',
+    to: '/guides/alipay-wechat-pay-setup/',
+  },
+  {
+    tag: 'LATE ARRIVAL',
+    question: 'Landing After Midnight?',
+    answer: 'Metro cutoffs, official metered taxi queues & DiDi via Alipay.',
+    to: '/first-day/#airport-picker',
+  },
+  {
+    tag: 'BULLET TRAINS',
+    question: 'How to Board High-Speed Rail?',
+    answer: '15-day release clocks and foreign-passport manual/e-ticket lanes.',
+    to: '/guides/china-high-speed-rail/',
+  },
+  {
+    tag: 'DINING SAFETY',
+    question: 'Severe Allergies or Celiac?',
+    answer: 'Save offline PNG peanut/nut cross-contact & strict gluten-free cards.',
+    to: '/tools/chinese-phrase-cards/',
+  },
+  {
+    tag: 'HOTLINES',
+    question: 'Emergency & NIA 12367 Help',
+    answer: 'Police 110, Ambulance 120, and 24/7 English NIA hotline 12367.',
+    to: '/first-day/#emergency-numbers',
   },
 ] as const
 
@@ -227,28 +306,28 @@ const corridorSummaryRows = [
             </p>
 
             <p class="editorial-prose text-[var(--ink-secondary)]">
-              Compare 7-, 10- and 14-day bullet-train routes, pre-check 240-hour visa-free transit rules, estimate
-              CNY/USD daily costs, and carry offline Chinese station and allergy cards.
+              Before you fly: check 240-hour transit or 30-day visa-free entry, set up Alipay and eSIMs, model CNY/USD
+              rail budgets, and save offline PNG hotel cards. Already landed? Jump straight to airport transit.
             </p>
 
-            <div class="flex flex-wrap items-center gap-3.5 pt-1">
+            <div class="flex flex-wrap items-center gap-3 pt-1">
               <NuxtLink
-                to="/itineraries/"
+                to="/guides/china-travel-apps-checklist/#preflight-checklist"
                 class="inline-flex items-center border border-[var(--accent-seal)] bg-[var(--accent-seal)] px-5 py-2.5 text-sm font-semibold text-[var(--bg-surface)] transition-colors hover:bg-[var(--accent-seal-hover)]"
               >
-                Compare 7-, 10- &amp; 14-Day Routes →
+                Before You Fly Checklist →
               </NuxtLink>
               <NuxtLink
-                to="/tools/240-hour-visa-free-checker/"
-                class="inline-flex items-center border border-[var(--ink-primary)] bg-[var(--bg-surface)] px-5 py-2.5 text-sm font-semibold text-[var(--ink-primary)] transition-colors hover:border-[var(--accent-seal)] hover:text-[var(--accent-seal)]"
+                to="/first-day/"
+                class="inline-flex items-center border border-[var(--ink-primary)] bg-[var(--ink-primary)] px-5 py-2.5 text-sm font-semibold text-[var(--bg-surface)] transition-colors hover:border-[var(--accent-pine)] hover:bg-[var(--accent-pine)]"
               >
-                Check Entry Options →
+                I’ve Just Landed →
               </NuxtLink>
               <NuxtLink
-                :to="classicItinerary.path"
-                class="editorial-link text-sm font-semibold text-[var(--ink-primary)]"
+                to="/itineraries/"
+                class="inline-flex items-center border border-[var(--border-strong)] bg-[var(--bg-surface)] px-4 py-2.5 text-sm font-semibold text-[var(--ink-primary)] transition-colors hover:border-[var(--accent-seal)] hover:text-[var(--accent-seal)]"
               >
-                10-Day Classic Route
+                Compare 7-, 10- &amp; 14-Day Routes
               </NuxtLink>
             </div>
           </div>
@@ -303,6 +382,108 @@ const corridorSummaryRows = [
             </div>
           </article>
         </aside>
+      </div>
+
+      <!-- High-Frequency 4-Tile Travel Tool Dock (Directly Below Hero) -->
+      <div class="mt-10 border border-[var(--border-hairline)] bg-[var(--bg-surface)]">
+        <div class="grid divide-y divide-[var(--border-hairline)] sm:grid-cols-2 sm:divide-y-0 lg:grid-cols-4 lg:divide-x">
+          <NuxtLink
+            v-for="tool in quickToolDock"
+            :key="tool.num"
+            :to="tool.to"
+            class="group flex flex-col justify-between gap-2.5 border-b border-[var(--border-hairline)] p-5 transition-colors hover:bg-[var(--bg-muted)]/60 sm:odd:border-r lg:border-b-0 lg:odd:border-r-0"
+          >
+            <div class="space-y-1.5">
+              <p class="editorial-eyebrow flex items-center justify-between text-[var(--accent-pine)]">
+                <span>{{ tool.num }} · {{ tool.kicker }}</span>
+                <span class="text-[var(--accent-seal)] transition-transform duration-200 group-hover:translate-x-0.5" aria-hidden="true">→</span>
+              </p>
+              <h2 class="font-serif text-lg font-normal text-[var(--ink-primary)] transition-colors group-hover:text-[var(--accent-seal)]">
+                {{ tool.title }}
+              </h2>
+            </div>
+            <p class="text-xs text-[var(--ink-secondary)]">
+              {{ tool.note }}
+            </p>
+          </NuxtLink>
+        </div>
+      </div>
+    </section>
+
+    <!-- Band 1.5: Just Landed Airport Strip + Need Help? Quick-Fix Desk -->
+    <section aria-labelledby="need-help-heading" class="space-y-10 border-t border-[var(--border-hairline)] py-16 lg:py-20">
+      <!-- Where Are You Landing? 6-Airport Quick Strip -->
+      <div class="space-y-4">
+        <div class="flex flex-wrap items-baseline justify-between gap-3">
+          <div class="space-y-1">
+            <p class="editorial-eyebrow text-[var(--accent-seal)]">
+              ALREADY LANDED OR PLANNING ARRIVAL?
+            </p>
+            <h2 class="font-serif text-2xl font-normal text-[var(--ink-primary)] sm:text-3xl">
+              Pick Your Landing Airport or Rail Port
+            </h2>
+          </div>
+          <NuxtLink to="/first-day/" class="editorial-link text-sm font-semibold text-[var(--accent-pine)]">
+            Open Full Arrival Hub →
+          </NuxtLink>
+        </div>
+
+        <div class="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6">
+          <NuxtLink
+            v-for="hub in airportQuickLinks"
+            :key="hub.codes"
+            :to="hub.to"
+            class="exhibition-card group flex flex-col justify-between gap-2 p-4 transition-colors hover:border-[var(--accent-seal)]"
+          >
+            <div>
+              <p class="font-mono text-[11px] font-medium tracking-[0.1em] text-[var(--accent-seal)] uppercase">
+                {{ hub.codes }}
+              </p>
+              <p class="mt-1 font-serif text-lg font-normal text-[var(--ink-primary)] group-hover:text-[var(--accent-seal)]">
+                {{ hub.city }}
+              </p>
+            </div>
+            <p class="font-mono text-[10px] tracking-[0.06em] text-[var(--ink-secondary)]">
+              {{ hub.note }} →
+            </p>
+          </NuxtLink>
+        </div>
+      </div>
+
+      <!-- Need Help? 6 Practical Anxiety Solvers -->
+      <div class="space-y-4 border-t border-[var(--border-hairline)] pt-10">
+        <div class="space-y-1">
+          <p class="editorial-eyebrow text-[var(--accent-pine)]">
+            NEED HELP? · INSTANT TROUBLESHOOTING
+          </p>
+          <h2 id="need-help-heading" class="font-serif text-2xl font-normal text-[var(--ink-primary)] sm:text-3xl">
+            Solve the Six Biggest First-Trip Friction Points
+          </h2>
+        </div>
+
+        <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          <NuxtLink
+            v-for="item in needHelpSolvers"
+            :key="item.question"
+            :to="item.to"
+            class="exhibition-card group flex flex-col justify-between gap-2.5 p-5 transition-colors hover:border-[var(--accent-pine)]"
+          >
+            <div class="space-y-1.5">
+              <p class="editorial-eyebrow text-[var(--accent-pine)]">
+                {{ item.tag }}
+              </p>
+              <h3 class="font-serif text-xl font-normal text-[var(--ink-primary)] group-hover:text-[var(--accent-seal)]">
+                {{ item.question }}
+              </h3>
+              <p class="text-xs leading-relaxed text-[var(--ink-secondary)]">
+                {{ item.answer }}
+              </p>
+            </div>
+            <span class="font-mono text-[11px] tracking-[0.08em] text-[var(--accent-seal)] uppercase">
+              Solve Now →
+            </span>
+          </NuxtLink>
+        </div>
       </div>
     </section>
 
