@@ -147,11 +147,10 @@ export const AFFILIATE_PLACEMENTS: Record<AffiliatePlacementId, AffiliatePlaceme
     category: 'hotels',
     sid: 'c3d_visa_step3_hotels',
     path: '/hotels/',
-    query: { city: 'beijing' },
-    title: 'Step 3: Book First-Night Arrival Hotels',
+    title: 'Step 3: Book First-Night Arrival Hotels in China',
     description:
       'Filter verified foreign-guest-friendly hotels near major arrival airports and metro interchanges with free cancellation.',
-    ctaLabel: 'Browse Arrival Hotels',
+    ctaLabel: 'Browse China Arrival Hotels',
     badge: 'Step 3 · First Night',
   },
   'itinerary-trains-trip': {
@@ -491,6 +490,164 @@ export const BUDGET_CITY_AFFILIATE_MAP: Record<BudgetCityAffiliateTarget['id'], 
     stayGuidePath: '/stays/shanghai-where-to-stay/',
     stayAreaSummary: 'Former French Concession, Jing’an & Bund along Metro Line 2 / 10',
   },
+}
+
+export interface CityHotelAffiliateTarget {
+  cityLabel: string | null
+  hotelPath: string
+  hotelQuery: Record<string, string>
+  title: string
+  description: string
+  ctaLabel: string
+  badge: string
+}
+
+const CANONICAL_TRIP_CITY_PATHS: Record<string, { label: string, path: string, query: Record<string, string>, areas: string }> = {
+  beijing: {
+    label: 'Beijing',
+    path: '/hotels/beijing-hotels-list-1/',
+    query: {},
+    areas: 'Dongcheng, Wangfujing, Qianmen, and PEK/PKX Airport Express corridors',
+  },
+  shanghai: {
+    label: 'Shanghai',
+    path: '/hotels/shanghai-hotels-list-2/',
+    query: {},
+    areas: 'Former French Concession, Jing’an, The Bund, and Metro Line 2 / PVG & Hongqiao hubs',
+  },
+  guangzhou: {
+    label: 'Guangzhou',
+    path: '/hotels/',
+    query: { city: 'guangzhou' },
+    areas: 'Tianhe, Zhujiang New Town, Yuexiu, and Metro Line 3 Baiyun (CAN) Airport access',
+  },
+  shenzhen: {
+    label: 'Shenzhen',
+    path: '/hotels/',
+    query: { city: 'shenzhen' },
+    areas: 'Futian CBD, Luohu, and Shenzhen North HSR hubs right past West Kowloon CIQ',
+  },
+  chengdu: {
+    label: 'Chengdu',
+    path: '/hotels/chengdu-hotels-list-28/',
+    query: {},
+    areas: 'Taikoo Li, Chunxi Road, Wenshu Monastery, and Line 18 Tianfu (TFU) Airport express',
+  },
+  xian: {
+    label: 'Xi’an',
+    path: '/hotels/xian-hotels-list-10/',
+    query: {},
+    areas: 'South Gate City Wall, Bell Tower, and Metro Line 2 / Xi’an North HSR connections',
+  },
+  zhangjiajie: {
+    label: 'Zhangjiajie',
+    path: '/hotels/',
+    query: { city: 'zhangjiajie' },
+    areas: 'Wulingyuan East Gate and Tianmen Mountain Cableway base',
+  },
+  guilin: {
+    label: 'Guilin & Yangshuo',
+    path: '/hotels/',
+    query: { city: 'guilin' },
+    areas: 'Guilin Two Rivers & Four Lakes and morning Zhujiang Pier shuttle zones',
+  },
+  suzhou: {
+    label: 'Suzhou',
+    path: '/hotels/',
+    query: { city: 'suzhou' },
+    areas: 'Pingjiang Road canals and Humble Administrator’s Garden heritage precinct',
+  },
+  hangzhou: {
+    label: 'Hangzhou',
+    path: '/hotels/',
+    query: { city: 'hangzhou' },
+    areas: 'West Lake East Shore, Hubin, and Hangzhou East HSR metro hubs',
+  },
+  chongqing: {
+    label: 'Chongqing',
+    path: '/hotels/',
+    query: { city: 'chongqing' },
+    areas: 'Jiefangbei, Hongyadong, and Metro Line 10 Jiangbei (CKG) Airport connections',
+  },
+}
+
+const AIRPORT_OR_PORT_ALIAS_TO_CITY: Record<string, string> = {
+  pek: 'beijing',
+  pkx: 'beijing',
+  pvg: 'shanghai',
+  sha: 'shanghai',
+  can: 'guangzhou',
+  tfu: 'chengdu',
+  ctu: 'chengdu',
+  xiy: 'xian',
+  wkl: 'shenzhen',
+  'wkln-rail': 'shenzhen',
+  szx: 'shenzhen',
+  kwl: 'guilin',
+  dyg: 'zhangjiajie',
+  hgh: 'hangzhou',
+  ckg: 'chongqing',
+}
+
+function normalizeCitySlug(raw: string): string {
+  return raw
+    .normalize('NFKD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .replace(/[’']/g, '')
+    .toLowerCase()
+    .trim()
+}
+
+/**
+ * Resolves a city-matched Trip.com hotel landing target from an airport ID, port code,
+ * or city name—falling back to generic China hotels (never hardcoded Beijing) when unset.
+ */
+export function resolveCityHotelAffiliate(
+  cityOrPortInput?: string | null,
+  options?: { stepPrefix?: string },
+): CityHotelAffiliateTarget {
+  const prefix = options?.stepPrefix ? `${options.stepPrefix} ` : ''
+  const raw = (cityOrPortInput || '').trim()
+  if (!raw) {
+    return {
+      cityLabel: null,
+      hotelPath: '/hotels/',
+      hotelQuery: {},
+      title: `${prefix}Book First-Night Arrival Hotels in China`,
+      description:
+        'Filter verified foreign-guest-friendly hotels near major China arrival airports and metro interchanges with free cancellation.',
+      ctaLabel: 'Browse China Arrival Hotels',
+      badge: prefix ? 'Step 3 · First Night' : 'First-Night Stays',
+    }
+  }
+
+  const normalized = normalizeCitySlug(raw)
+  const aliasKey = AIRPORT_OR_PORT_ALIAS_TO_CITY[normalized]
+    || (normalized.includes('hong kong') || normalized.includes('west kowloon') ? 'shenzhen' : normalized.replace(/[^a-z0-9]+/g, ''))
+
+  const canonical = CANONICAL_TRIP_CITY_PATHS[aliasKey]
+  if (canonical) {
+    return {
+      cityLabel: canonical.label,
+      hotelPath: canonical.path,
+      hotelQuery: { ...canonical.query },
+      title: `${prefix}Book First-Night Hotels in ${canonical.label}`,
+      description: `Compare verified foreign-guest-friendly ${canonical.label} hotels near ${canonical.areas} with free cancellation.`,
+      ctaLabel: `Browse ${canonical.label} Hotels`,
+      badge: `${canonical.label} · First Night`,
+    }
+  }
+
+  const querySlug = normalized.replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '')
+  return {
+    cityLabel: raw,
+    hotelPath: '/hotels/',
+    hotelQuery: querySlug ? { city: querySlug } : {},
+    title: `${prefix}Book First-Night Hotels in ${raw}`,
+    description: `Compare verified foreign-guest-friendly hotels in ${raw} near airport transit links and central metro hubs with free cancellation.`,
+    ctaLabel: `Browse ${raw} Hotels`,
+    badge: `${raw} · First Night`,
+  }
 }
 
 export function buildAffiliateUrl(

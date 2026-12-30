@@ -14,7 +14,10 @@ import {
 import {
   CURATED_PHRASE_CARDS,
   PHRASE_CARDS_FAQS,
+  SAMPLE_CUSTOM_HOTEL_INPUT,
   buildCustomHotelCard,
+  selectMainChineseFontSize,
+  wrapMeasuredText,
 } from '~/utils/exhibits/phrase-card-canvas'
 
 describe('Phase 12 one-stop China travel assistant modules', () => {
@@ -48,6 +51,23 @@ describe('Phase 12 one-stop China travel assistant modules', () => {
     expect(celiac?.chinesePhrase).not.toContain('最安全')
     expect(celiac?.chinesePhrase).toContain('单独清洁')
     expect(PHRASE_CARDS_FAQS.length).toBeGreaterThanOrEqual(4)
+    expect(PHRASE_CARDS_FAQS[0]?.answer).toContain('iPhone Safari')
+    expect(PHRASE_CARDS_FAQS[0]?.answer).toContain('Android Chrome')
+    expect(SAMPLE_CUSTOM_HOTEL_INPUT.hotelChineseAddress.length).toBeGreaterThan(5)
+  })
+
+  it('wraps long mixed Chinese/English hotel addresses cleanly and auto-scales font size', () => {
+    const longAddress = '上海市黄浦区南京东路街道外滩中山东一路18号和平饭店南楼大堂东门入口处 Room 1208'
+    const lines = wrapMeasuredText(longAddress, 18, text => Array.from(text).length)
+    expect(lines.length).toBeGreaterThanOrEqual(3)
+    expect(lines.join('').replace(/\s+/g, '')).toBe(longAddress.replace(/\s+/g, ''))
+    // Ensures ASCII word "Room" is kept intact rather than split mid-word
+    expect(lines.some(line => line.includes('Room'))).toBe(true)
+
+    expect(selectMainChineseFontSize('请送我去天安门').fontSize).toBe(62)
+    expect(selectMainChineseFontSize('北京市东城区东四北大街128号丽亭酒店正门大堂').fontSize).toBe(50)
+    expect(selectMainChineseFontSize(longAddress).fontSize).toBe(42)
+    expect(selectMainChineseFontSize(longAddress.repeat(2)).fontSize).toBe(36)
   })
 
   it('tracks exact pre-flight checklist progress across 3 phases with zero count mismatch', () => {

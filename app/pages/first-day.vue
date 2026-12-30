@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import type { ArticleSidebarMeta, ArticleTocItem } from '~/components/EditorialArticleShell.vue'
+import { resolveCityHotelAffiliate } from '~/data/affiliates'
 import {
   CHINA_EMERGENCY_NUMBERS,
   FIRST_60_MINUTES_STEPS,
@@ -68,6 +69,10 @@ const tripStackItem = getExhibitTripStackItem(path)
 
 const activeAirport = computed(
   () => FIRST_DAY_AIRPORT_HUBS.find(h => h.id === selectedAirportId.value) || FIRST_DAY_AIRPORT_HUBS[0]!,
+)
+
+const activeAirportHotelAffiliate = computed(() =>
+  resolveCityHotelAffiliate(activeAirport.value.id),
 )
 
 function syncFromLocation() {
@@ -157,8 +162,8 @@ const relatedLinks = [
 
 <template>
   <article class="space-y-16">
-    <!-- Arrival Masthead -->
-    <header class="space-y-6 border-b border-[var(--border-hairline)] pb-10">
+    <!-- Compact Arrival Masthead (Fast Time-to-Action) -->
+    <header class="space-y-5 border-b border-[var(--border-hairline)] pb-8">
       <nav aria-label="Breadcrumb" class="editorial-eyebrow flex flex-wrap items-center gap-2 text-[var(--ink-secondary)]">
         <NuxtLink to="/" class="transition-colors hover:text-[var(--ink-primary)]">
           Home
@@ -167,8 +172,8 @@ const relatedLinks = [
         <span class="text-[var(--accent-seal)]">I’ve Just Landed</span>
       </nav>
 
-      <div class="flex flex-col gap-6 lg:flex-row lg:items-start lg:justify-between">
-        <div class="max-w-3xl space-y-4">
+      <div class="flex flex-col gap-5 lg:flex-row lg:items-start lg:justify-between">
+        <div class="max-w-3xl space-y-3.5">
           <p class="editorial-eyebrow inline-flex flex-wrap items-center gap-2 text-[var(--accent-seal)]">
             <span class="inline-block h-1.5 w-1.5 rounded-full bg-[var(--accent-seal)]" aria-hidden="true" />
             <span>ARRIVAL DAY SURVIVAL DESK · PEK · PVG · CAN · TFU · XIY · WKL · VERIFIED DEC 2026</span>
@@ -179,23 +184,29 @@ const relatedLinks = [
           </h1>
 
           <p class="editorial-prose text-[var(--ink-secondary)]">
-            Pick your arrival airport or Hong Kong rail port below for the fastest train into town, late-night taxi rules,
+            Pick your arrival airport or Hong Kong rail port right below for the fastest train into town, late-night taxi rules,
             Alipay Metro QR setup, and an instant full-screen Chinese taxi card.
           </p>
 
-          <div class="flex flex-wrap items-center gap-3 pt-1">
+          <div class="flex flex-wrap items-center gap-2.5 pt-1">
+            <a
+              href="#airport-picker"
+              class="inline-flex items-center gap-2 border border-[var(--accent-seal)] bg-[var(--accent-seal)] px-4 py-2 font-mono text-xs tracking-[0.1em] text-[var(--bg-surface)] uppercase transition-colors hover:bg-[var(--accent-seal-hover)]"
+            >
+              <span>Select Landing Airport ↓</span>
+            </a>
             <NuxtLink
               to="/tools/chinese-phrase-cards/"
-              class="inline-flex items-center gap-2 border border-[var(--ink-primary)] bg-[var(--ink-primary)] px-4 py-2 font-mono text-xs tracking-[0.1em] text-[var(--bg-surface)] uppercase transition-colors hover:border-[var(--accent-seal)] hover:bg-[var(--accent-seal)]"
+              class="inline-flex items-center gap-2 border border-[var(--ink-primary)] bg-[var(--ink-primary)] px-4 py-2 font-mono text-xs tracking-[0.1em] text-[var(--bg-surface)] uppercase transition-colors hover:border-[var(--accent-pine)] hover:bg-[var(--accent-pine)]"
             >
-              <span>Make Offline Hotel Card (PNG)</span>
+              <span>Offline Hotel Card (PNG)</span>
               <span aria-hidden="true">→</span>
             </NuxtLink>
             <a
               href="#emergency-numbers"
               class="inline-flex items-center gap-2 border border-[var(--border-strong)] bg-[var(--bg-surface)] px-4 py-2 font-mono text-xs tracking-[0.1em] text-[var(--ink-primary)] uppercase transition-colors hover:border-[var(--accent-pine)] hover:text-[var(--accent-pine)]"
             >
-              <span>Emergency Numbers (110 / 12367)</span>
+              <span>Emergency (110 / 12367)</span>
             </a>
           </div>
         </div>
@@ -204,24 +215,9 @@ const relatedLinks = [
           <TripStackButton :item="tripStackItem" />
         </div>
       </div>
-
-      <EditorialPhotoFigure
-        :priority="true"
-        :media="{
-          src: airportPhoto.src,
-          width: airportPhoto.width,
-          height: airportPhoto.height,
-          alt: airportPhoto.alt,
-          caption: airportPhoto.caption,
-          badge: `${airportPhoto.figureNumber} · ${airportPhoto.location}`,
-          credit: airportPhoto.credit,
-          license: airportPhoto.license,
-          sourceUrl: airportPhoto.sourceUrl,
-        }"
-      />
     </header>
 
-    <!-- Full-Width Interactive Airport Selector Stage -->
+    <!-- Full-Width Interactive Airport Selector Stage (Immediate First-Screen Action) -->
     <section id="airport-picker" aria-labelledby="airport-picker-heading" class="exhibition-card scroll-mt-8 overflow-hidden bg-[var(--bg-surface)]">
       <div class="border-b border-[var(--border-hairline)] bg-[var(--bg-muted)] px-5 py-4 sm:px-7">
         <p class="editorial-eyebrow text-[var(--accent-pine)]">
@@ -378,6 +374,23 @@ const relatedLinks = [
       </div>
     </section>
 
+    <!-- Documentary Editorial Plate (Positioned Below Urgent Airport Transfer Selector) -->
+    <section aria-label="China international airport architecture plate">
+      <EditorialPhotoFigure
+        :media="{
+          src: airportPhoto.src,
+          width: airportPhoto.width,
+          height: airportPhoto.height,
+          alt: airportPhoto.alt,
+          caption: airportPhoto.caption,
+          badge: `${airportPhoto.figureNumber} · ${airportPhoto.location}`,
+          credit: airportPhoto.credit,
+          license: airportPhoto.license,
+          sourceUrl: airportPhoto.sourceUrl,
+        }"
+      />
+    </section>
+
     <!-- 720px Static Editorial Body + 300px Sticky TOC -->
     <EditorialArticleShell :toc="tocItems" :meta-items="sidebarMeta">
       <!-- First 60 Minutes Timeline -->
@@ -496,19 +509,29 @@ const relatedLinks = [
         </dl>
       </section>
 
-      <!-- Arrival-Day Decision Placements -->
+      <!-- Arrival-Day Decision Placements (City-Matched to Selected Airport) -->
       <section aria-labelledby="arrival-partners-heading" class="space-y-4 border-t border-[var(--border-hairline)] pt-12">
         <div class="space-y-1">
           <p class="editorial-eyebrow text-[var(--accent-pine)]">
-            STILL NEED DATA OR AN AIRPORT HOTEL?
+            STILL NEED DATA OR A {{ (activeAirportHotelAffiliate.cityLabel || 'CHINA').toUpperCase() }} HOTEL?
           </p>
           <h2 id="arrival-partners-heading" class="font-serif text-2xl font-normal text-[var(--ink-primary)]">
-            Instant eSIM Activation &amp; First-Night Stays
+            Instant eSIM Activation &amp; {{ activeAirportHotelAffiliate.cityLabel || 'China' }} First-Night Stays
           </h2>
         </div>
         <div class="grid gap-5 md:grid-cols-2">
           <AffiliateCard placement-id="visa-step1-airalo-esim" page-slug="first-day" compact />
-          <AffiliateCard placement-id="visa-step3-trip-hotels" page-slug="first-day" compact />
+          <AffiliateCard
+            placement-id="visa-step3-trip-hotels"
+            page-slug="first-day"
+            compact
+            :path-override="activeAirportHotelAffiliate.hotelPath"
+            :query-override="activeAirportHotelAffiliate.hotelQuery"
+            :title-override="activeAirportHotelAffiliate.title"
+            :description-override="activeAirportHotelAffiliate.description"
+            :cta-label-override="activeAirportHotelAffiliate.ctaLabel"
+            :badge-override="activeAirportHotelAffiliate.badge"
+          />
         </div>
       </section>
 

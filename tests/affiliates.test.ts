@@ -5,6 +5,7 @@ import {
   BUDGET_CITY_AFFILIATE_MAP,
   buildAffiliateUrl,
   getAffiliatePlacement,
+  resolveCityHotelAffiliate,
   trackAffiliateClick,
   type AffiliatePlacementId,
 } from '~/data/affiliates'
@@ -97,5 +98,40 @@ describe('affiliates registry and tracking', () => {
     })
     expect(shUrl).toContain('/hotels/shanghai-hotels-list-2/')
     expect(shUrl).not.toContain('city=beijing')
+  })
+
+  it('dynamically resolves arrival hotel links per airport/city without defaulting to city=beijing', () => {
+    const defaultVisaHotel = buildAffiliateUrl('visa-step3-trip-hotels')
+    expect(defaultVisaHotel).not.toContain('city=beijing')
+
+    const pvg = resolveCityHotelAffiliate('pvg')
+    const pvgUrl = buildAffiliateUrl('visa-step3-trip-hotels', {
+      pathOverride: pvg.hotelPath,
+      queryOverride: pvg.hotelQuery,
+    })
+    expect(pvgUrl).toContain('/hotels/shanghai-hotels-list-2/')
+    expect(pvgUrl).not.toContain('city=beijing')
+
+    const can = resolveCityHotelAffiliate('can')
+    const canUrl = buildAffiliateUrl('visa-step3-trip-hotels', {
+      pathOverride: can.hotelPath,
+      queryOverride: can.hotelQuery,
+    })
+    expect(canUrl).toContain('city=guangzhou')
+    expect(canUrl).not.toContain('city=beijing')
+
+    const wkl = resolveCityHotelAffiliate('wkl')
+    const wklUrl = buildAffiliateUrl('visa-step3-trip-hotels', {
+      pathOverride: wkl.hotelPath,
+      queryOverride: wkl.hotelQuery,
+    })
+    expect(wklUrl).toContain('city=shenzhen')
+
+    const hgh = resolveCityHotelAffiliate('Hangzhou')
+    expect(hgh.hotelQuery).toEqual({ city: 'hangzhou' })
+
+    const unset = resolveCityHotelAffiliate(null)
+    expect(unset.hotelPath).toBe('/hotels/')
+    expect(unset.hotelQuery).toEqual({})
   })
 })

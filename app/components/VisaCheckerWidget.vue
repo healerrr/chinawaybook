@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { computed, reactive, ref, watch } from 'vue'
+import { resolveCityHotelAffiliate } from '~/data/affiliates'
 import { trackEditorialEvent } from '~/utils/analytics'
 import {
   VISA_RULES,
@@ -103,6 +104,17 @@ const unilateralResult = computed(() => {
   }
   return check30DayUnilateralVisaFree(unilateralForm.passportCode, unilateralForm.arrivalDate || undefined)
 })
+
+const selectedEntryPort = computed(() =>
+  form.entryPortId ? VISA_RULES.ports.find(port => port.id === form.entryPortId) || null : null,
+)
+
+const arrivalHotelAffiliate = computed(() =>
+  resolveCityHotelAffiliate(
+    activeMode.value === 'transit-240h' ? (selectedEntryPort.value?.city || null) : null,
+    { stepPrefix: 'Step 3:' },
+  ),
+)
 
 const onwardRegionLabel = computed(() => {
   if (result.value?.routeSummary.onwardName) {
@@ -811,14 +823,21 @@ function switchTo30DayWithPassport(passportCode?: string): void {
 
               <!-- Automatic 30-Day Unilateral Visa-Free Triage Banner -->
               <div
-                v-if="result.unilateral30Day.eligible30Day"
+                v-if="result.unilateral30Day.policyStatus === 'eligible'"
                 class="border border-[var(--accent-pine)] bg-[var(--bg-surface)] p-3.5 text-xs leading-relaxed"
               >
                 <p class="editorial-eyebrow text-[var(--accent-pine)]">
-                  30-DAY UNILATERAL VISA-FREE ALSO AVAILABLE (NIA DEC 3, 2026)
+                  {{
+                    result.unilateral30Day.hasNoSpecifiedExpiry
+                      ? '30-DAY UNILATERAL VISA-FREE ALSO AVAILABLE (NO SPECIFIED END DATE)'
+                      : '30-DAY UNILATERAL VISA-FREE ALSO AVAILABLE (VALID THROUGH DEC 31, 2028)'
+                  }}
                 </p>
                 <p class="mt-1 text-[var(--ink-primary)]">
                   {{ result.unilateral30Day.summary }}
+                </p>
+                <p class="mt-1.5 text-[11px] text-[var(--ink-secondary)]">
+                  <strong class="text-[var(--ink-primary)]">Eligible purposes:</strong> {{ result.unilateral30Day.purposes }}
                 </p>
                 <div class="mt-2 flex flex-wrap items-center gap-3">
                   <button
@@ -827,6 +846,35 @@ function switchTo30DayWithPassport(passportCode?: string): void {
                     @click="switchTo30DayWithPassport(form.passportCode)"
                   >
                     Switch to 30-Day Calculator →
+                  </button>
+                  <a
+                    :href="result.unilateral30Day.authorityUrl"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="font-mono text-[11px] tracking-[0.08em] text-[var(--ink-secondary)] uppercase underline underline-offset-2 hover:text-[var(--ink-primary)]"
+                  >
+                    Official NIA Dec 3 Notice ↗
+                  </a>
+                </div>
+              </div>
+
+              <div
+                v-else-if="result.unilateral30Day.policyStatus === 'future_policy_unconfirmed'"
+                class="border border-[var(--accent-seal)]/60 bg-[var(--bg-surface)] p-3.5 text-xs leading-relaxed"
+              >
+                <p class="editorial-eyebrow text-[var(--accent-seal)]">
+                  30-DAY UNILATERAL POLICY UNCONFIRMED AFTER DEC 31, 2028
+                </p>
+                <p class="mt-1 text-[var(--ink-primary)]">
+                  {{ result.unilateral30Day.summary }}
+                </p>
+                <div class="mt-2 flex flex-wrap items-center gap-3">
+                  <button
+                    type="button"
+                    class="cursor-pointer font-mono text-[11px] tracking-[0.08em] text-[var(--accent-seal)] uppercase underline underline-offset-2"
+                    @click="switchTo30DayWithPassport(form.passportCode)"
+                  >
+                    Inspect 30-Day Expiry Notice →
                   </button>
                   <a
                     :href="result.unilateral30Day.authorityUrl"
@@ -1090,9 +1138,11 @@ function switchTo30DayWithPassport(passportCode?: string): void {
             :class="
               !unilateralResult
                 ? 'border-[var(--border-hairline)] bg-[var(--bg-canvas)]'
-                : unilateralResult.eligible30Day
+                : unilateralResult.policyStatus === 'eligible'
                   ? 'border-[var(--accent-pine)]/40 bg-[var(--accent-pine-soft)]/50'
-                  : 'border-[var(--accent-seal)]/40 bg-[var(--accent-seal-soft)]/60'
+                  : unilateralResult.policyStatus === 'future_policy_unconfirmed'
+                    ? 'border-[var(--border-strong)] bg-[var(--bg-muted)]'
+                    : 'border-[var(--accent-seal)]/40 bg-[var(--accent-seal-soft)]/60'
             "
             aria-live="polite"
           >
@@ -1101,13 +1151,24 @@ function switchTo30DayWithPassport(passportCode?: string): void {
                 Select Your Passport to Check 30-Day Eligibility
               </span>
               <p class="font-serif text-xl font-normal text-[var(--ink-primary)]">
-                50 countries qualify for 30-day unilateral visa-free entry
+                50 countries listed for 30-day unilateral visa-free entry
               </p>
               <p class="text-sm leading-relaxed text-[var(--ink-secondary)]">
-                Includes United Kingdom, Canada, France, Germany, Italy, Spain, Australia, New Zealand, Japan, South Korea,
+                Covers United Kingdom, Canada, France, Germany, Italy, Spain, Australia, New Zealand, Japan, South Korea,
                 Brazil, Argentina, Chile, Peru, Uruguay, Switzerland, Netherlands, Sweden, Norway, Russia, Saudi Arabia,
-                and 29 additional nations listed in NIA’s December 3, 2026 Q&amp;A notice.
+                Brunei, and 28 additional nations in NIA’s December 3, 2026 announcement.
               </p>
+              <div class="border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-3.5 text-xs leading-relaxed text-[var(--ink-secondary)]">
+                <p class="editorial-eyebrow text-[var(--accent-pine)]">
+                  VALIDITY WINDOW &amp; PERMITTED PURPOSES
+                </p>
+                <p class="mt-1.5 text-[var(--ink-primary)]">
+                  <strong>Policy expiry:</strong> Valid through <strong>December 31, 2028</strong> (24:00 Beijing Time) for the 49 countries outside Brunei; Brunei has no specified end date.
+                </p>
+                <p class="mt-1 text-[var(--ink-secondary)]">
+                  <strong class="text-[var(--ink-primary)]">Allowed purposes only:</strong> {{ VISA_RULES.unilateral30DayPolicy.purposes }}
+                </p>
+              </div>
             </div>
 
             <div v-else class="space-y-4">
@@ -1115,12 +1176,22 @@ function switchTo30DayWithPassport(passportCode?: string): void {
                 <span
                   class="inline-flex items-center gap-2 px-3 py-1 font-mono text-[11px] font-medium tracking-[0.12em] uppercase"
                   :class="
-                    unilateralResult.eligible30Day
+                    unilateralResult.policyStatus === 'eligible'
                       ? 'bg-[var(--accent-pine)] text-[var(--bg-surface)]'
-                      : 'bg-[var(--accent-seal)] text-[var(--bg-surface)]'
+                      : unilateralResult.policyStatus === 'future_policy_unconfirmed'
+                        ? 'bg-[var(--ink-primary)] text-[var(--bg-surface)]'
+                        : 'bg-[var(--accent-seal)] text-[var(--bg-surface)]'
                   "
                 >
-                  {{ unilateralResult.eligible30Day ? 'Listed · 30-Day Unilateral Visa-Free' : 'Not on 50-Country 30-Day Unilateral List' }}
+                  {{
+                    unilateralResult.policyStatus === 'eligible'
+                      ? (unilateralResult.hasNoSpecifiedExpiry
+                        ? 'Listed · 30-Day Visa-Free (No End Date)'
+                        : 'Listed · 30-Day Visa-Free (Through Dec 31, 2028)')
+                      : unilateralResult.policyStatus === 'future_policy_unconfirmed'
+                        ? 'Future Policy Unconfirmed (After Dec 31, 2028)'
+                        : 'Not on 50-Country 30-Day Unilateral List'
+                  }}
                 </span>
                 <span class="text-xs font-semibold text-muted">
                   {{ unilateralResult.passportName }}
@@ -1131,8 +1202,9 @@ function switchTo30DayWithPassport(passportCode?: string): void {
                 {{ unilateralResult.summary }}
               </p>
 
+              <!-- Estimated 30-Day Countdown ONLY when entry date is within confirmed policy validity -->
               <div
-                v-if="unilateralResult.eligible30Day && unilateralResult.deadlineLastMinuteDisplay"
+                v-if="unilateralResult.policyStatus === 'eligible' && unilateralResult.deadlineLastMinuteDisplay"
                 class="border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-4"
               >
                 <p class="editorial-eyebrow text-[var(--accent-pine)]">
@@ -1147,7 +1219,45 @@ function switchTo30DayWithPassport(passportCode?: string): void {
                 </p>
               </div>
 
-              <div v-if="!unilateralResult.eligible30Day" class="pt-1">
+              <!-- Explicit Future Policy Unconfirmed Notice (Never calculates 2029+ deadline) -->
+              <div
+                v-else-if="unilateralResult.policyStatus === 'future_policy_unconfirmed'"
+                class="border border-[var(--accent-seal)]/50 bg-[var(--bg-surface)] p-4 text-xs leading-relaxed"
+              >
+                <p class="editorial-eyebrow text-[var(--accent-seal)]">
+                  FUTURE POLICY UNCONFIRMED · NO 30-DAY STAY LIMIT CALCULATED
+                </p>
+                <p class="mt-1.5 text-[var(--ink-primary)]">
+                  {{ unilateralResult.policyNotice }}
+                </p>
+                <p class="mt-1.5 text-[var(--ink-secondary)]">
+                  Check the official NIA announcement closer to your trip for renewal updates, or confirm backup options
+                  (240-hour visa-free transit or a Chinese tourist L visa) before purchasing non-refundable tickets.
+                </p>
+              </div>
+
+              <!-- Permitted Travel Purposes & Validity Window Reminder -->
+              <div
+                v-if="unilateralResult.policyStatus !== 'not_listed'"
+                class="border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-3.5 text-xs leading-relaxed"
+              >
+                <p class="editorial-eyebrow text-[var(--accent-pine)]">
+                  PERMITTED TRAVEL PURPOSES &amp; POLICY WINDOW
+                </p>
+                <ul class="mt-1.5 space-y-1 text-[var(--ink-secondary)]">
+                  <li>
+                    <strong class="text-[var(--ink-primary)]">Covered purposes:</strong> {{ unilateralResult.purposes }}
+                  </li>
+                  <li>
+                    <strong class="text-[var(--ink-primary)]">Not covered:</strong> {{ unilateralResult.excludedPurposes }}
+                  </li>
+                  <li v-if="unilateralResult.policyNotice && unilateralResult.policyStatus === 'eligible'">
+                    <strong class="text-[var(--ink-primary)]">Validity period:</strong> {{ unilateralResult.policyNotice }}
+                  </li>
+                </ul>
+              </div>
+
+              <div v-if="unilateralResult.policyStatus !== 'eligible'" class="pt-1">
                 <button
                   type="button"
                   class="cursor-pointer border border-[var(--ink-primary)] bg-[var(--ink-primary)] px-4 py-2 font-mono text-[11px] tracking-[0.1em] text-[var(--bg-surface)] uppercase transition-colors hover:border-[var(--accent-seal)] hover:bg-[var(--accent-seal)]"
@@ -1239,6 +1349,12 @@ function switchTo30DayWithPassport(passportCode?: string): void {
           placement-id="visa-step3-trip-hotels"
           page-slug="240-hour-visa-free-checker"
           :compact="true"
+          :path-override="arrivalHotelAffiliate.hotelPath"
+          :query-override="arrivalHotelAffiliate.hotelQuery"
+          :title-override="arrivalHotelAffiliate.title"
+          :description-override="arrivalHotelAffiliate.description"
+          :cta-label-override="arrivalHotelAffiliate.ctaLabel"
+          :badge-override="arrivalHotelAffiliate.badge"
         />
       </div>
     </section>

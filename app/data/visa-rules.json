@@ -2265,9 +2265,14 @@
     "authority": "National Immigration Administration of China (NIA)",
     "authorityUrl": "https://en.nia.gov.cn/n147418/n147463/c243408/content.html",
     "maxDays": 30,
+    "defaultExpiryDate": "2028-12-31",
+    "noExpiryCountryCodes": [
+      "BN"
+    ],
     "lastVerifiedDate": "2026-12-03",
-    "purposes": "Tourism, business, visiting family or friends, exchange visits, and transit (no third-country exit required).",
-    "note": "Ordinary passport holders from these 50 countries may enter Mainland China visa-free for up to 30 calendar days per stay (counted from 00:00 CST the day following arrival) through any open port nationwide, including round-trip flights. Mutual visa-exemption agreements also exist separately for additional countries such as Singapore, Thailand, Malaysia, UAE, and Qatar.",
+    "purposes": "Business, tourism, visiting family or friends, exchange visits, and transit (no third-country exit required).",
+    "excludedPurposes": "Work/employment, academic study, journalism, or long-term settlement are NOT covered—apply for the appropriate Chinese visa prior to arrival.",
+    "note": "Under NIA’s December 3, 2026 announcement, ordinary passport holders from 49 listed countries may enter Mainland China visa-free for up to 30 calendar days through December 31, 2028 (24:00 Beijing Time), while Brunei is covered with no specified end date. Permitted purposes are strictly limited to business, tourism, visiting family or friends, exchange visits, and transit. Mutual visa-exemption agreements also exist separately for additional countries such as Singapore, Thailand, Malaysia, UAE, and Qatar.",
     "countries": [
       {
         "code": "AD",

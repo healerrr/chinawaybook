@@ -45,8 +45,11 @@ export interface Unilateral30DayPolicy {
   authority: string
   authorityUrl: string
   maxDays: number
+  defaultExpiryDate: string
+  noExpiryCountryCodes: string[]
   lastVerifiedDate: string
   purposes: string
+  excludedPurposes: string
   note: string
   countries: EligibleCountry[]
 }
@@ -140,13 +143,21 @@ export interface VisaTimeline {
   countedCalendarDays: number
 }
 
+export type Unilateral30DayStatus = 'eligible' | 'future_policy_unconfirmed' | 'not_listed'
+
 export interface Unilateral30DayCheckResult {
   eligible30Day: boolean
+  policyStatus: Unilateral30DayStatus
   passportCode: string
   passportName: string
   maxDays: number
   authorityUrl: string
   lastVerifiedDate: string
+  policyValidThrough: string | null
+  hasNoSpecifiedExpiry: boolean
+  purposes: string
+  excludedPurposes: string
+  policyNotice: string | null
   arrivalDisplay: string | null
   clockStartDisplay: string | null
   deadlineLastMinuteDate: string | null
@@ -204,6 +215,10 @@ const eligibleCountryMap = new Map<string, EligibleCountry>(
 
 const unilateral30DayMap = new Map<string, EligibleCountry>(
   VISA_RULES.unilateral30DayPolicy.countries.map((country) => [country.code.toUpperCase(), country]),
+)
+
+const unilateralNoExpiryCodes = new Set<string>(
+  VISA_RULES.unilateral30DayPolicy.noExpiryCountryCodes.map((code) => code.toUpperCase()),
 )
 
 const nonEligiblePassportMap = new Map<string, NonEligiblePassportOption>(
@@ -391,7 +406,8 @@ function resolvePassportName(code: string): string {
 
 /**
  * Checks eligibility under China's official 50-country 30-day unilateral visa-free policy
- * (NIA Dec 3, 2026 Q&A notice), which permits round-trip travel and nationwide stays up to 30 days.
+ * (NIA Dec 3, 2026 Q&A notice), enforcing the December 31, 2028 policy validity cutoff
+ * for the 49 countries outside Brunei and surfacing eligible travel purposes.
  */
 export function check30DayUnilateralVisaFree(
   passportCode: string,
@@ -400,8 +416,13 @@ export function check30DayUnilateralVisaFree(
   const normalized = passportCode.trim().toUpperCase()
   const match = unilateral30DayMap.get(normalized)
   const passportName = resolvePassportName(normalized)
-  const maxDays = VISA_RULES.unilateral30DayPolicy.maxDays
+  const policy = VISA_RULES.unilateral30DayPolicy
+  const maxDays = policy.maxDays
+  const defaultExpiryDate = policy.defaultExpiryDate
+  const hasNoSpecifiedExpiry = Boolean(match && unilateralNoExpiryCodes.has(normalized))
+  const policyValidThrough = match ? (hasNoSpecifiedExpiry ? null : defaultExpiryDate) : null
 
+  let normalizedArrivalDate: string | null = null
   let arrivalDisplay: string | null = null
   let clockStartDisplay: string | null = null
   let deadlineLastMinuteDate: string | null = null
@@ -411,6 +432,7 @@ export function check30DayUnilateralVisaFree(
   if (arrivalDate && arrivalDate.trim()) {
     const parsed = parseCstDateTime(arrivalDate, '12:00')
     if (parsed) {
+      normalizedArrivalDate = `${parsed.year}-${pad2(parsed.month)}-${pad2(parsed.day)}`
       const clockStartUtcMs = parsed.midnightUtcMs + ONE_DAY_MS
       const cutoffUtcMs = clockStartUtcMs + maxDays * ONE_DAY_MS
       const lastDayUtcMs = cutoffUtcMs - ONE_DAY_MS
@@ -423,34 +445,76 @@ export function check30DayUnilateralVisaFree(
   }
 
   if (match) {
+    // Enforce NIA Dec 3, 2026 policy expiry date (2028-12-31) for the 49 countries outside Brunei
+    if (!hasNoSpecifiedExpiry && normalizedArrivalDate && normalizedArrivalDate > defaultExpiryDate) {
+      return {
+        eligible30Day: false,
+        policyStatus: 'future_policy_unconfirmed',
+        passportCode: normalized,
+        passportName: match.name,
+        maxDays,
+        authorityUrl: policy.authorityUrl,
+        lastVerifiedDate: policy.lastVerifiedDate,
+        policyValidThrough,
+        hasNoSpecifiedExpiry: false,
+        purposes: policy.purposes,
+        excludedPurposes: policy.excludedPurposes,
+        policyNotice: `Under NIA’s December 3, 2026 announcement, the 30-day unilateral visa-free policy for ${match.name} (and 48 other countries outside Brunei) is currently valid through December 31, 2028 (24:00 Beijing Time). Entries on ${normalizedArrivalDate} fall outside the confirmed policy period.`,
+        arrivalDisplay,
+        clockStartDisplay: null,
+        deadlineLastMinuteDate: null,
+        deadlineLastMinuteDisplay: null,
+        deadlineExactCutoffDisplay: null,
+        summary: `Future policy unconfirmed for ${arrivalDisplay ?? normalizedArrivalDate}: ${match.name} is currently covered through December 31, 2028 only. Do not assume 30-day visa-free entry in 2029 until NIA announces an extension—check official notices closer to departure, or review 240-hour visa-free transit / standard visa options.`,
+      }
+    }
+
+    const policyNotice = hasNoSpecifiedExpiry
+      ? 'Brunei ordinary passport holders are covered under China’s unilateral 30-day visa-free policy with no specified expiry end date in NIA’s Dec 3, 2026 notice.'
+      : 'Valid for entries through December 31, 2028 (24:00 Beijing Time) per NIA’s Dec 3, 2026 announcement. Confirm official renewal notices if planning travel in 2029 or later.'
+
     return {
       eligible30Day: true,
+      policyStatus: 'eligible',
       passportCode: normalized,
       passportName: match.name,
       maxDays,
-      authorityUrl: VISA_RULES.unilateral30DayPolicy.authorityUrl,
-      lastVerifiedDate: VISA_RULES.unilateral30DayPolicy.lastVerifiedDate,
+      authorityUrl: policy.authorityUrl,
+      lastVerifiedDate: policy.lastVerifiedDate,
+      policyValidThrough,
+      hasNoSpecifiedExpiry,
+      purposes: policy.purposes,
+      excludedPurposes: policy.excludedPurposes,
+      policyNotice,
       arrivalDisplay,
       clockStartDisplay,
       deadlineLastMinuteDate,
       deadlineLastMinuteDisplay,
       deadlineExactCutoffDisplay,
-      summary: `${match.name} ordinary passports are listed under China’s 30-day unilateral visa-free policy (NIA Dec 3, 2026 notice). Round-trip itineraries and nationwide travel up to 30 days are permitted without 240-hour third-country transit restrictions.`,
+      summary: hasNoSpecifiedExpiry
+        ? `${match.name} ordinary passports are listed under China’s 30-day unilateral visa-free policy (no specified end date in NIA’s Dec 3, 2026 notice). Round-trip itineraries and nationwide stays up to 30 days are permitted for eligible purposes without 240-hour transit restrictions.`
+        : `${match.name} ordinary passports are listed under China’s 30-day unilateral visa-free policy through December 31, 2028 (NIA Dec 3, 2026 notice). Round-trip itineraries and nationwide stays up to 30 days are permitted for eligible travel purposes without 240-hour transit restrictions.`,
     }
   }
 
   return {
     eligible30Day: false,
+    policyStatus: 'not_listed',
     passportCode: normalized,
     passportName,
     maxDays,
-    authorityUrl: VISA_RULES.unilateral30DayPolicy.authorityUrl,
-    lastVerifiedDate: VISA_RULES.unilateral30DayPolicy.lastVerifiedDate,
+    authorityUrl: policy.authorityUrl,
+    lastVerifiedDate: policy.lastVerifiedDate,
+    policyValidThrough: null,
+    hasNoSpecifiedExpiry: false,
+    purposes: policy.purposes,
+    excludedPurposes: policy.excludedPurposes,
+    policyNotice: null,
     arrivalDisplay,
-    clockStartDisplay,
-    deadlineLastMinuteDate,
-    deadlineLastMinuteDisplay,
-    deadlineExactCutoffDisplay,
+    clockStartDisplay: null,
+    deadlineLastMinuteDate: null,
+    deadlineLastMinuteDisplay: null,
+    deadlineExactCutoffDisplay: null,
     summary: `${passportName} is not in the 50-country 30-day unilateral visa-free list. Check 240-hour visa-free transit (if visiting a third country/region), bilateral mutual visa-exemption agreements, or apply for a standard Chinese visa.`,
   }
 }
@@ -478,10 +542,16 @@ export function calculateVisaTransitEligibility(input: VisaCalculatorInput): Vis
   }
 
   if (!eligibleCountry) {
+    const unilateralHint = unilateral30Day.policyStatus === 'eligible'
+      ? 'However, your passport IS listed under China’s separate 30-day unilateral visa-free policy (see the 30-day notice below).'
+      : unilateral30Day.policyStatus === 'future_policy_unconfirmed'
+        ? 'Your passport is on the 30-day unilateral list through Dec 31, 2028, but future 2029+ extension is not yet confirmed by NIA.'
+        : 'Check whether you qualify for a separate bilateral/unilateral visa exemption or apply for a standard Chinese visa.'
+
     reasons.push({
       code: 'INELIGIBLE_NATIONALITY',
       title: 'Passport Not in the 57-Country 240-Hour Transit List',
-      detail: `${resolvePassportName(passportCode)} is not listed among the ${VISA_RULES.policy.summaryCounts.eligibleCountries} nationalities eligible for China’s 240-hour visa-free transit scheme. ${unilateral30Day.eligible30Day ? 'However, your passport IS listed under China’s separate 30-day unilateral visa-free policy (see the 30-day notice below).' : 'Check whether you qualify for a separate bilateral/unilateral visa exemption or apply for a standard Chinese visa.'}`,
+      detail: `${resolvePassportName(passportCode)} is not listed among the ${VISA_RULES.policy.summaryCounts.eligibleCountries} nationalities eligible for China’s 240-hour visa-free transit scheme. ${unilateralHint}`,
     })
   }
 

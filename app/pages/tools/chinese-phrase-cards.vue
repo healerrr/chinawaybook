@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, onMounted, ref } from 'vue'
+import { computed, nextTick, onBeforeUnmount, onMounted, ref } from 'vue'
 import type { ArticleSidebarMeta, ArticleTocItem } from '~/components/EditorialArticleShell.vue'
 import { trackEditorialEvent } from '~/utils/analytics'
 import { getExhibitTripStackItem } from '~/utils/content/exhibit-stack'
@@ -8,8 +8,9 @@ import {
   CURATED_PHRASE_CARDS,
   PHRASE_CARD_CATEGORIES,
   PHRASE_CARDS_FAQS,
+  SAMPLE_CUSTOM_HOTEL_INPUT,
   buildCustomHotelCard,
-  renderPhraseCardToPngDataUrl,
+  renderPhraseCardToPngResult,
   type PhraseCardCategoryId,
 } from '~/utils/exhibits/phrase-card-canvas'
 import {
@@ -67,22 +68,43 @@ usePageSeo({
 
 const tripStackItem = getExhibitTripStackItem(path)
 const activeCategory = ref<PhraseCardCategoryId>('custom-hotel')
-const hotelEnglishName = ref<string>('The Courtyard Hotel Dongcheng (Sample)')
-const hotelChineseAddress = ref<string>('北京市东城区东四北大街128号（请替换为您的酒店中文地址）')
+const hotelEnglishName = ref<string>('')
+const hotelChineseAddress = ref<string>('')
 const hotelExtraNote = ref<string>('')
+const isSampleMode = ref<boolean>(false)
+
+interface ExportedPngPreview {
+  cardId: string
+  title: string
+  filename: string
+  dataUrl: string
+  objectUrl: string | null
+  width: number
+  height: number
+  sizeKb: string
+  isSample: boolean
+}
 
 const activeModalCard = ref<BilingualCardItem | null>(null)
 const copiedId = ref<string>('')
 const exportedId = ref<string>('')
+const exportError = ref<string>('')
+const exportedPreview = ref<ExportedPngPreview | null>(null)
 const canSpeak = ref<boolean>(false)
+const canWebShareFile = ref<boolean>(false)
 
-const customHotelCard = computed<BilingualCardItem>(() =>
-  buildCustomHotelCard({
+const hasCustomAddress = computed(() => hotelChineseAddress.value.trim().length > 0)
+
+const customHotelCard = computed<BilingualCardItem>(() => {
+  if (!hasCustomAddress.value) {
+    return buildCustomHotelCard(SAMPLE_CUSTOM_HOTEL_INPUT)
+  }
+  return buildCustomHotelCard({
     hotelEnglishName: hotelEnglishName.value,
     hotelChineseAddress: hotelChineseAddress.value,
     extraNote: hotelExtraNote.value,
-  }),
-)
+  })
+})
 
 const filteredPresets = computed(() => {
   if (activeCategory.value === 'custom-hotel') {
@@ -93,31 +115,151 @@ const filteredPresets = computed(() => {
 
 onMounted(() => {
   canSpeak.value = typeof window !== 'undefined' && 'speechSynthesis' in window
+  if (typeof navigator !== 'undefined' && typeof navigator.canShare === 'function' && typeof File !== 'undefined') {
+    try {
+      const probe = new File([new Uint8Array([0])], 'probe.png', { type: 'image/png' })
+      canWebShareFile.value = navigator.canShare({ files: [probe] })
+    }
+    catch {
+      canWebShareFile.value = false
+    }
+  }
 })
 
-function downloadCardPng(card: BilingualCardItem) {
-  const dataUrl = renderPhraseCardToPngDataUrl(card)
-  if (!dataUrl || typeof document === 'undefined') {
+function revokePreviousObjectUrl() {
+  if (exportedPreview.value?.objectUrl && typeof URL !== 'undefined') {
+    URL.revokeObjectURL(exportedPreview.value.objectUrl)
+  }
+}
+
+onBeforeUnmount(() => {
+  revokePreviousObjectUrl()
+})
+
+function loadSampleHotel() {
+  hotelEnglishName.value = SAMPLE_CUSTOM_HOTEL_INPUT.hotelEnglishName
+  hotelChineseAddress.value = SAMPLE_CUSTOM_HOTEL_INPUT.hotelChineseAddress
+  hotelExtraNote.value = SAMPLE_CUSTOM_HOTEL_INPUT.extraNote || ''
+  isSampleMode.value = true
+}
+
+function clearCustomHotel() {
+  hotelEnglishName.value = ''
+  hotelChineseAddress.value = ''
+  hotelExtraNote.value = ''
+  isSampleMode.value = false
+}
+
+function handleCustomInputEdit() {
+  if (isSampleMode.value) {
+    isSampleMode.value = false
+  }
+}
+
+function dataUrlToBlob(dataUrl: string): Blob | null {
+  try {
+    const parts = dataUrl.split(',')
+    if (parts.length !== 2) return null
+    const binary = atob(parts[1]!)
+    const bytes = new Uint8Array(binary.length)
+    for (let i = 0; i < binary.length; i++) {
+      bytes[i] = binary.charCodeAt(i)
+    }
+    return new Blob([bytes], { type: 'image/png' })
+  }
+  catch {
+    return null
+  }
+}
+
+function downloadCardPng(card: BilingualCardItem, options?: { isCustomSample?: boolean }) {
+  exportError.value = ''
+  const rendered = renderPhraseCardToPngResult(card)
+  if (!rendered || typeof document === 'undefined') {
+    exportError.value = 'PNG export is unavailable in this browser session. Use “Full Screen” and take a screenshot instead.'
     return
   }
-  const link = document.createElement('a')
-  link.href = dataUrl
-  link.download = `chinawaybook-${card.id}.png`
-  document.body.appendChild(link)
-  link.click()
-  document.body.removeChild(link)
+
+  revokePreviousObjectUrl()
+
+  const filename = `chinawaybook-${card.id}.png`
+  const blob = dataUrlToBlob(rendered.dataUrl)
+  const objectUrl = blob && typeof URL !== 'undefined' && typeof URL.createObjectURL === 'function'
+    ? URL.createObjectURL(blob)
+    : null
+  const sizeKb = blob ? (blob.size / 1024).toFixed(1) : '—'
+
+  exportedPreview.value = {
+    cardId: card.id,
+    title: card.englishTitle,
+    filename,
+    dataUrl: rendered.dataUrl,
+    objectUrl,
+    width: rendered.width,
+    height: rendered.height,
+    sizeKb,
+    isSample: Boolean(options?.isCustomSample),
+  }
+
+  try {
+    const link = document.createElement('a')
+    link.href = objectUrl || rendered.dataUrl
+    link.download = filename
+    link.rel = 'noopener'
+    document.body.appendChild(link)
+    link.click()
+    document.body.removeChild(link)
+  }
+  catch {
+    // Fallback preview panel below remains available for direct long-press / Share save
+  }
 
   exportedId.value = card.id
   setTimeout(() => {
     if (exportedId.value === card.id) {
       exportedId.value = ''
     }
-  }, 2400)
+  }, 3200)
 
   trackEditorialEvent('phrase_card_png_exported', {
     card_id: card.id,
     card_badge: card.badge,
+    is_sample: Boolean(options?.isCustomSample),
   })
+
+  void nextTick(() => {
+    const el = document.querySelector('[data-export-feedback]')
+    if (el && typeof el.scrollIntoView === 'function') {
+      const rect = el.getBoundingClientRect()
+      if (rect.top < 0 || rect.top > window.innerHeight * 0.75) {
+        el.scrollIntoView({ behavior: 'smooth', block: 'nearest' })
+      }
+    }
+  })
+}
+
+async function shareExportedPng() {
+  const preview = exportedPreview.value
+  if (!preview || typeof navigator === 'undefined' || typeof navigator.share !== 'function' || typeof File === 'undefined') {
+    return
+  }
+  const blob = dataUrlToBlob(preview.dataUrl)
+  if (!blob) return
+  try {
+    const file = new File([blob], preview.filename, { type: 'image/png' })
+    await navigator.share({
+      files: [file],
+      title: preview.title,
+    })
+  }
+  catch {
+    // User cancelled share sheet
+  }
+}
+
+function dismissExportedPreview() {
+  revokePreviousObjectUrl()
+  exportedPreview.value = null
 }
 
 async function copyCardChinese(card: BilingualCardItem) {
@@ -222,9 +364,10 @@ const relatedLinks = [
           </h1>
 
           <p class="editorial-prose text-[var(--ink-secondary)]">
-            Type your hotel’s Chinese street address—or pick a verified airport, railway, severe allergy, or celiac
-            card—and save a crisp 1080×1440 high-contrast PNG straight to your phone’s Photos for zero-signal taxi rides
-            and restaurant kitchens.
+            Paste your hotel’s Chinese street address—or pick a verified airport, railway, severe allergy, or celiac
+            card—and export a crisp 1080×1440 high-contrast PNG for zero-signal taxi rides and restaurant kitchens.
+            On iPhone Safari, long-press the generated PNG preview (or tap Share) to save to Photos; on Android Chrome
+            and desktop, the image downloads directly.
           </p>
         </div>
 
@@ -239,7 +382,7 @@ const relatedLinks = [
       <!-- Category Tabs -->
       <div class="border-b border-[var(--border-hairline)] bg-[var(--bg-muted)] px-5 py-4 sm:px-7">
         <p class="editorial-eyebrow text-[var(--accent-pine)]">
-          SELECT CARD TYPE · TAP SAVE PNG TO KEEP IN PHONE PHOTOS
+          SELECT CARD TYPE · 100% LOCAL CANVAS PNG EXPORT
         </p>
         <h2 id="card-builder-heading" class="mt-0.5 font-serif text-xl font-normal text-[var(--ink-primary)] sm:text-2xl">
           Build Your Custom Hotel Card or Export Ready-Made Cards
@@ -271,9 +414,36 @@ const relatedLinks = [
         class="grid gap-7 border-b border-[var(--border-hairline)] p-5 sm:p-7 lg:grid-cols-12"
       >
         <form class="space-y-4 lg:col-span-6" @submit.prevent>
-          <p class="editorial-eyebrow text-[var(--accent-seal)]">
-            CUSTOM HOTEL / DESTINATION DRIVER CARD
-          </p>
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <p class="editorial-eyebrow text-[var(--accent-seal)]">
+              CUSTOM HOTEL / DESTINATION DRIVER CARD
+            </p>
+            <div class="flex items-center gap-2">
+              <button
+                type="button"
+                class="cursor-pointer border border-[var(--border-hairline)] bg-[var(--bg-canvas)] px-2.5 py-1 font-mono text-[10px] tracking-[0.1em] text-[var(--accent-pine)] uppercase transition-colors hover:border-[var(--accent-pine)]"
+                @click="loadSampleHotel"
+              >
+                Try Sample
+              </button>
+              <button
+                v-if="hasCustomAddress || hotelEnglishName || hotelExtraNote"
+                type="button"
+                class="cursor-pointer border border-[var(--border-hairline)] bg-[var(--bg-canvas)] px-2.5 py-1 font-mono text-[10px] tracking-[0.1em] text-[var(--accent-seal)] uppercase transition-colors hover:border-[var(--accent-seal)]"
+                @click="clearCustomHotel"
+              >
+                Clear
+              </button>
+            </div>
+          </div>
+
+          <div
+            v-if="isSampleMode"
+            class="border border-[var(--accent-seal)] bg-[var(--accent-seal-soft)]/50 px-3.5 py-2 text-xs text-[var(--accent-seal)]"
+          >
+            <strong class="font-mono uppercase">Sample Mode Active ·</strong> Replace the placeholder street address below
+            with your real hotel’s Chinese address before exporting.
+          </div>
 
           <div class="space-y-1.5">
             <label for="card-hotel-en" class="block text-xs font-semibold tracking-wide text-[var(--ink-primary)] uppercase">
@@ -283,23 +453,25 @@ const relatedLinks = [
               id="card-hotel-en"
               v-model="hotelEnglishName"
               type="text"
-              maxlength="90"
+              maxlength="110"
               placeholder="e.g., Park Plaza Beijing Wangfujing"
-              class="w-full border border-[var(--border-strong)] bg-[var(--bg-canvas)] px-3.5 py-2.5 text-sm text-[var(--ink-primary)] focus:border-[var(--accent-pine)] focus:outline-none"
+              class="w-full border border-[var(--border-strong)] bg-[var(--bg-canvas)] px-3.5 py-2.5 text-sm text-[var(--ink-primary)] placeholder:text-[var(--ink-secondary)]/80 focus:border-[var(--accent-pine)] focus:outline-none"
+              @input="handleCustomInputEdit"
             >
           </div>
 
           <div class="space-y-1.5">
             <label for="card-hotel-zh" class="block text-xs font-semibold tracking-wide text-[var(--ink-primary)] uppercase">
-              2. Exact Chinese Hotel Name &amp; Street Address (Copy from Booking Email)
+              2. Exact Chinese Hotel Name &amp; Street Address (Required to Export)
             </label>
             <textarea
               id="card-hotel-zh"
               v-model="hotelChineseAddress"
               rows="3"
-              maxlength="160"
-              placeholder="e.g., 北京市东城区金宝街97号 丽亭酒店"
-              class="w-full border border-[var(--border-strong)] bg-[var(--bg-canvas)] px-3.5 py-2.5 text-sm text-[var(--ink-primary)] focus:border-[var(--accent-pine)] focus:outline-none"
+              maxlength="200"
+              placeholder="Paste exact Chinese address from your booking email, e.g., 北京市东城区金宝街97号 丽亭酒店"
+              class="w-full border border-[var(--border-strong)] bg-[var(--bg-canvas)] px-3.5 py-2.5 text-sm text-[var(--ink-primary)] placeholder:text-[var(--ink-secondary)]/80 focus:border-[var(--accent-pine)] focus:outline-none"
+              @input="handleCustomInputEdit"
             />
           </div>
 
@@ -311,28 +483,38 @@ const relatedLinks = [
               id="card-hotel-note"
               v-model="hotelExtraNote"
               type="text"
-              maxlength="80"
+              maxlength="100"
               placeholder="e.g., 正门大堂下车 / Front lobby drop-off"
-              class="w-full border border-[var(--border-strong)] bg-[var(--bg-canvas)] px-3.5 py-2.5 text-sm text-[var(--ink-primary)] focus:border-[var(--accent-pine)] focus:outline-none"
+              class="w-full border border-[var(--border-strong)] bg-[var(--bg-canvas)] px-3.5 py-2.5 text-sm text-[var(--ink-primary)] placeholder:text-[var(--ink-secondary)]/80 focus:border-[var(--accent-pine)] focus:outline-none"
+              @input="handleCustomInputEdit"
             >
           </div>
 
           <p class="border-l-2 border-l-[var(--accent-pine)] bg-[var(--bg-canvas)] px-3.5 py-2.5 text-xs leading-relaxed text-[var(--ink-secondary)]">
-            <strong class="text-[var(--ink-primary)]">100% Private &amp; Offline-Ready:</strong>
-            Your hotel details never leave your browser. Click <strong>Save Offline PNG</strong> to generate a crisp
-            1080×1440 photo you can pin to your phone’s Favorites album before boarding.
+            <strong class="text-[var(--ink-primary)]">100% Private &amp; Long-Address Safe:</strong>
+            Your hotel details never leave your browser. Long addresses auto-wrap cleanly onto multiple lines without
+            cropping; after exporting, use the PNG preview below to confirm or long-press save on iPhone Safari.
           </p>
         </form>
 
         <!-- Live High-Contrast Archival Card Preview -->
         <div class="flex flex-col justify-between gap-4 border border-[var(--ink-primary)] bg-[var(--bg-canvas)] p-5 lg:col-span-6">
           <div class="space-y-3">
-            <div class="flex items-center justify-between gap-2 border-b border-[var(--border-hairline)] pb-2.5">
-              <span class="editorial-eyebrow text-[var(--accent-seal)]">
-                LIVE PREVIEW · {{ customHotelCard.badge }}
+            <div class="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--border-hairline)] pb-2.5">
+              <span
+                class="editorial-eyebrow"
+                :class="!hasCustomAddress || isSampleMode ? 'text-[var(--accent-seal)]' : 'text-[var(--accent-pine)]'"
+              >
+                {{
+                  !hasCustomAddress
+                    ? 'SAMPLE PREVIEW · PASTE YOUR ADDRESS TO EXPORT'
+                    : isSampleMode
+                      ? 'SAMPLE ADDRESS LOADED · NOT YOUR HOTEL'
+                      : `READY TO EXPORT · ${customHotelCard.badge}`
+                }}
               </span>
               <span class="font-mono text-[10px] tracking-[0.12em] text-[var(--accent-pine)] uppercase">
-                1080 × 1440 PNG
+                1080 × 1440+ PNG
               </span>
             </div>
 
@@ -340,41 +522,172 @@ const relatedLinks = [
               {{ customHotelCard.englishTitle }}
             </p>
 
-            <div class="space-y-2 border-y border-[var(--border-hairline)] bg-[var(--bg-surface)] px-4 py-4">
-              <p class="font-sans text-xl leading-snug font-semibold text-[var(--ink-primary)] sm:text-2xl">
+            <div
+              class="space-y-2 border-y border-[var(--border-hairline)] bg-[var(--bg-surface)] px-4 py-4"
+              :class="!hasCustomAddress ? 'opacity-75' : ''"
+            >
+              <p class="break-words font-sans text-xl leading-snug font-semibold text-[var(--ink-primary)] sm:text-2xl">
                 {{ customHotelCard.chineseMain }}
               </p>
               <p class="font-mono text-[11px] text-[var(--accent-pine)]">
                 {{ customHotelCard.pinyin }}
               </p>
-              <p class="border-t border-[var(--border-hairline)] pt-2 text-xs leading-relaxed text-[var(--ink-primary)]">
+              <p class="break-words border-t border-[var(--border-hairline)] pt-2 text-xs leading-relaxed text-[var(--ink-primary)]">
                 {{ customHotelCard.chinesePhrase }}
               </p>
             </div>
           </div>
 
-          <div class="flex flex-wrap items-center gap-2.5 pt-1">
-            <button
-              type="button"
-              class="cursor-pointer border border-[var(--accent-seal)] bg-[var(--accent-seal)] px-4 py-2 font-mono text-xs tracking-[0.1em] text-[var(--bg-surface)] uppercase transition-colors hover:bg-[var(--accent-seal-hover)]"
-              @click="downloadCardPng(customHotelCard)"
-            >
-              {{ exportedId === customHotelCard.id ? 'Saved PNG ✓' : 'Save Offline PNG ↓' }}
-            </button>
-            <button
-              type="button"
-              class="cursor-pointer border border-[var(--ink-primary)] bg-[var(--ink-primary)] px-3.5 py-2 font-mono text-xs tracking-[0.1em] text-[var(--bg-surface)] uppercase transition-colors hover:border-[var(--accent-pine)] hover:bg-[var(--accent-pine)]"
-              @click="activeModalCard = customHotelCard"
-            >
-              Show Full Screen →
-            </button>
-            <button
-              type="button"
-              class="cursor-pointer border border-[var(--border-hairline)] bg-[var(--bg-surface)] px-3 py-2 font-mono text-xs tracking-[0.1em] text-[var(--ink-primary)] uppercase hover:border-[var(--accent-pine)]"
-              @click="copyCardChinese(customHotelCard)"
-            >
-              {{ copiedId === customHotelCard.id ? 'Copied ✓' : 'Copy' }}
-            </button>
+          <div class="space-y-2 pt-1">
+            <div class="flex flex-wrap items-center gap-2.5">
+              <button
+                type="button"
+                :disabled="!hasCustomAddress"
+                class="border px-4 py-2 font-mono text-xs tracking-[0.1em] uppercase transition-colors"
+                :class="
+                  hasCustomAddress
+                    ? 'cursor-pointer border-[var(--accent-seal)] bg-[var(--accent-seal)] text-[var(--bg-surface)] hover:bg-[var(--accent-seal-hover)]'
+                    : 'cursor-not-allowed border-[var(--border-hairline)] bg-[var(--bg-muted)] text-[var(--ink-secondary)]'
+                "
+                @click="downloadCardPng(customHotelCard, { isCustomSample: isSampleMode })"
+              >
+                {{
+                  !hasCustomAddress
+                    ? 'Enter Chinese Address to Export'
+                    : exportedId === customHotelCard.id
+                      ? 'PNG Ready Below ✓'
+                      : isSampleMode
+                        ? 'Export Sample PNG ↓'
+                        : 'Export Offline PNG ↓'
+                }}
+              </button>
+              <button
+                type="button"
+                :disabled="!hasCustomAddress"
+                class="border px-3.5 py-2 font-mono text-xs tracking-[0.1em] uppercase transition-colors"
+                :class="
+                  hasCustomAddress
+                    ? 'cursor-pointer border-[var(--ink-primary)] bg-[var(--ink-primary)] text-[var(--bg-surface)] hover:border-[var(--accent-pine)] hover:bg-[var(--accent-pine)]'
+                    : 'cursor-not-allowed border-[var(--border-hairline)] bg-[var(--bg-muted)] text-[var(--ink-secondary)]'
+                "
+                @click="activeModalCard = customHotelCard"
+              >
+                Show Full Screen →
+              </button>
+              <button
+                type="button"
+                :disabled="!hasCustomAddress"
+                class="border px-3 py-2 font-mono text-xs tracking-[0.1em] uppercase transition-colors"
+                :class="
+                  hasCustomAddress
+                    ? 'cursor-pointer border-[var(--border-hairline)] bg-[var(--bg-surface)] text-[var(--ink-primary)] hover:border-[var(--accent-pine)]'
+                    : 'cursor-not-allowed border-[var(--border-hairline)] bg-[var(--bg-muted)] text-[var(--ink-secondary)]'
+                "
+                @click="copyCardChinese(customHotelCard)"
+              >
+                {{ copiedId === customHotelCard.id ? 'Copied ✓' : 'Copy' }}
+              </button>
+            </div>
+            <p v-if="!hasCustomAddress" class="text-[11px] text-[var(--ink-secondary)]">
+              Paste your hotel’s Chinese address in Step 2 above (or click <strong>Try Sample</strong>) to unlock PNG export and full-screen view.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Explicit Export Confirmation & iPhone Safari / Android Chrome Save Sheet -->
+      <div
+        v-if="exportError"
+        role="alert"
+        class="border-b border-[var(--border-hairline)] bg-[var(--accent-seal-soft)]/70 px-5 py-3.5 text-xs font-medium text-[var(--accent-seal)] sm:px-7"
+      >
+        {{ exportError }}
+      </div>
+
+      <div
+        v-if="exportedPreview"
+        role="status"
+        aria-live="polite"
+        data-export-feedback
+        class="border-b border-[var(--border-hairline)] bg-[var(--accent-pine-soft)]/60 p-5 sm:p-7"
+      >
+        <div class="grid gap-5 md:grid-cols-12 md:items-center">
+          <div class="space-y-3 md:col-span-8">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <p class="editorial-eyebrow text-[var(--accent-pine)]">
+                PNG GENERATED · {{ exportedPreview.width }} × {{ exportedPreview.height }} PX · {{ exportedPreview.sizeKb }} KB
+              </p>
+              <button
+                type="button"
+                class="cursor-pointer font-mono text-[10px] tracking-[0.1em] text-[var(--ink-secondary)] uppercase underline hover:text-[var(--ink-primary)]"
+                @click="dismissExportedPreview"
+              >
+                Dismiss
+              </button>
+            </div>
+
+            <h3 class="font-serif text-xl font-normal text-[var(--ink-primary)]">
+              {{ exportedPreview.title }} — Ready for Offline Use
+            </h3>
+
+            <p v-if="exportedPreview.isSample" class="border-l-2 border-l-[var(--accent-seal)] bg-[var(--bg-surface)] px-3 py-2 text-xs text-[var(--accent-seal)]">
+              <strong>Reminder:</strong> This exported image uses the sample hotel address. Replace Step 2 with your real booking address before boarding.
+            </p>
+
+            <p class="text-xs leading-relaxed text-[var(--ink-primary)]">
+              A download for <code>{{ exportedPreview.filename }}</code> has been triggered. Because mobile browsers handle
+              image downloads differently:
+            </p>
+
+            <ul class="space-y-1 text-xs leading-relaxed text-[var(--ink-secondary)]">
+              <li>
+                · <strong class="text-[var(--ink-primary)]">iPhone / iPad Safari:</strong> Tap Download if prompted, or
+                <strong>long-press the preview image</strong> on the right and choose <strong>Save to Photos</strong> (or tap Share below).
+              </li>
+              <li>
+                · <strong class="text-[var(--ink-primary)]">Android Chrome &amp; Desktop:</strong> Check your browser’s
+                <strong>Downloads</strong> folder or notification bar, or tap <strong>Download Again</strong> below.
+              </li>
+            </ul>
+
+            <div class="flex flex-wrap items-center gap-2.5 pt-1">
+              <a
+                :href="exportedPreview.objectUrl || exportedPreview.dataUrl"
+                :download="exportedPreview.filename"
+                class="inline-flex items-center border border-[var(--accent-pine)] bg-[var(--accent-pine)] px-3.5 py-2 font-mono text-[11px] tracking-[0.08em] text-[var(--bg-surface)] uppercase transition-colors hover:bg-[var(--accent-pine-hover)]"
+              >
+                Download Again ↓
+              </a>
+              <button
+                v-if="canWebShareFile"
+                type="button"
+                class="cursor-pointer border border-[var(--ink-primary)] bg-[var(--ink-primary)] px-3.5 py-2 font-mono text-[11px] tracking-[0.08em] text-[var(--bg-surface)] uppercase transition-colors hover:border-[var(--accent-seal)] hover:bg-[var(--accent-seal)]"
+                @click="shareExportedPng"
+              >
+                Share / Save Image →
+              </button>
+              <a
+                :href="exportedPreview.objectUrl || exportedPreview.dataUrl"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-flex items-center border border-[var(--border-strong)] bg-[var(--bg-surface)] px-3.5 py-2 font-mono text-[11px] tracking-[0.08em] text-[var(--ink-primary)] uppercase transition-colors hover:border-[var(--accent-pine)] hover:text-[var(--accent-pine)]"
+              >
+                Open Image in New Tab ↗
+              </a>
+            </div>
+          </div>
+
+          <div class="md:col-span-4">
+            <div class="border border-[var(--ink-primary)] bg-[var(--bg-surface)] p-2">
+              <img
+                :src="exportedPreview.dataUrl"
+                :alt="`Generated offline Chinese card PNG for ${exportedPreview.title}`"
+                class="mx-auto max-h-64 w-auto object-contain"
+              >
+              <p class="mt-1.5 text-center font-mono text-[10px] tracking-[0.08em] text-[var(--ink-secondary)] uppercase">
+                LONG-PRESS IMAGE TO SAVE ON MOBILE
+              </p>
+            </div>
           </div>
         </div>
       </div>
@@ -433,7 +746,7 @@ const relatedLinks = [
                 class="cursor-pointer border border-[var(--accent-seal)] bg-[var(--accent-seal)] px-3 py-1.5 font-mono text-[11px] tracking-[0.08em] text-[var(--bg-surface)] uppercase transition-colors hover:bg-[var(--accent-seal-hover)]"
                 @click="downloadCardPng(card)"
               >
-                {{ exportedId === card.id ? 'Saved PNG ✓' : 'Save PNG ↓' }}
+                {{ exportedId === card.id ? 'PNG Ready ↑' : 'Export PNG ↓' }}
               </button>
               <button
                 type="button"

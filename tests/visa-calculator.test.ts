@@ -351,10 +351,40 @@ describe('calculateVisaTransitEligibility (routing, nationality, and port rules)
 
     const ukCheck = check30DayUnilateralVisaFree('GB', '2026-05-15')
     expect(ukCheck.eligible30Day).toBe(true)
+    expect(ukCheck.policyStatus).toBe('eligible')
+    expect(ukCheck.policyValidThrough).toBe('2028-12-31')
     expect(ukCheck.deadlineLastMinuteDate).toBe('2026-06-14')
+    expect(ukCheck.purposes.toLowerCase()).toContain('business')
+    expect(ukCheck.purposes.toLowerCase()).toContain('tourism')
+    expect(ukCheck.excludedPurposes.toLowerCase()).toContain('study')
     expect(ukCheck.authorityUrl).toContain('en.nia.gov.cn/n147418/n147463/c243408/content.html')
+
+    // Exact last valid entry day (2028-12-31) for the 49 countries outside Brunei remains eligible
+    const ukLastValidDay = check30DayUnilateralVisaFree('GB', '2028-12-31')
+    expect(ukLastValidDay.eligible30Day).toBe(true)
+    expect(ukLastValidDay.policyStatus).toBe('eligible')
+    expect(ukLastValidDay.deadlineLastMinuteDate).toBe('2029-01-30')
+
+    // Post-expiry entry (2029-01-10) for UK returns future_policy_unconfirmed and NEVER computes a stay cutoff
+    const ukPostExpiry = check30DayUnilateralVisaFree('GB', '2029-01-10')
+    expect(ukPostExpiry.eligible30Day).toBe(false)
+    expect(ukPostExpiry.policyStatus).toBe('future_policy_unconfirmed')
+    expect(ukPostExpiry.policyValidThrough).toBe('2028-12-31')
+    expect(ukPostExpiry.deadlineLastMinuteDate).toBeNull()
+    expect(ukPostExpiry.deadlineLastMinuteDisplay).toBeNull()
+    expect(ukPostExpiry.deadlineExactCutoffDisplay).toBeNull()
+    expect(ukPostExpiry.summary).toContain('December 31, 2028')
+
+    // Brunei has no specified end date in NIA's Dec 3, 2026 framework
+    const brunei2029 = check30DayUnilateralVisaFree('BN', '2029-01-10')
+    expect(brunei2029.eligible30Day).toBe(true)
+    expect(brunei2029.policyStatus).toBe('eligible')
+    expect(brunei2029.hasNoSpecifiedExpiry).toBe(true)
+    expect(brunei2029.policyValidThrough).toBeNull()
+    expect(brunei2029.deadlineLastMinuteDate).toBe('2029-02-09')
 
     const usCheck = check30DayUnilateralVisaFree('US', '2026-05-15')
     expect(usCheck.eligible30Day).toBe(false)
+    expect(usCheck.policyStatus).toBe('not_listed')
   })
 })
