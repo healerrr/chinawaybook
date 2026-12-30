@@ -1,6 +1,8 @@
 <script setup lang="ts">
-import { computed, nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue'
-import { searchEditorialIndex } from '~/utils/content/search-index'
+import { computed, nextTick, onBeforeUnmount, onMounted, ref, shallowRef, watch } from 'vue'
+import type { EditorialSearchEntry } from '~/utils/content/search-index'
+
+type SearchFn = (query: string, limit?: number) => EditorialSearchEntry[]
 
 const isOpen = useState<boolean>('editorial-search-open', () => false)
 const query = ref<string>('')
@@ -8,7 +10,29 @@ const highlightedIndex = ref<number>(0)
 const inputRef = ref<HTMLInputElement | null>(null)
 const router = useRouter()
 
-const results = computed(() => searchEditorialIndex(query.value, 10))
+const searchFn = shallowRef<SearchFn | null>(null)
+const isLoadingIndex = ref<boolean>(false)
+
+async function ensureSearchIndexLoaded(): Promise<void> {
+  if (searchFn.value || isLoadingIndex.value) {
+    return
+  }
+  isLoadingIndex.value = true
+  try {
+    const mod = await import('~/utils/content/search-index')
+    searchFn.value = mod.searchEditorialIndex
+  }
+  finally {
+    isLoadingIndex.value = false
+  }
+}
+
+const results = computed<EditorialSearchEntry[]>(() => {
+  if (!searchFn.value) {
+    return []
+  }
+  return searchFn.value(query.value, 10)
+})
 
 const quickTopics = [
   { label: '240h Visa', q: 'visa' },
@@ -32,6 +56,7 @@ async function selectResult(path: string) {
 watch(isOpen, async (open) => {
   if (open) {
     highlightedIndex.value = 0
+    void ensureSearchIndexLoaded()
     await nextTick()
     inputRef.value?.focus()
   }
@@ -131,7 +156,13 @@ onBeforeUnmount(() => {
 
       <!-- Results List -->
       <div class="max-h-[60vh] overflow-y-auto divide-y divide-[var(--border-hairline)]">
-        <div v-if="results.length === 0" class="px-5 py-10 text-center">
+        <div v-if="isLoadingIndex && results.length === 0" class="px-5 py-10 text-center">
+          <p class="editorial-eyebrow text-[var(--accent-pine)]">
+            LOADING EDITORIAL INDEX…
+          </p>
+        </div>
+
+        <div v-else-if="results.length === 0" class="px-5 py-10 text-center">
           <p class="font-serif text-lg text-[var(--ink-primary)]">
             No dispatches matched “{{ query }}”
           </p>

@@ -56,6 +56,8 @@ export type AffiliatePlacementId =
   | 'guide-esim-holafly'
   | 'guide-trains-trip'
   | 'guide-payments-esim'
+  | 'budget-result-trains-trip'
+  | 'budget-result-hotels-trip'
   | 'stay-beijing-trip'
   | 'stay-xian-trip'
   | 'stay-zhangjiajie-trip'
@@ -321,6 +323,31 @@ export const AFFILIATE_PLACEMENTS: Record<AffiliatePlacementId, AffiliatePlaceme
       'QR code payments require a reliable mobile connection at cafes, metro turnstiles, and taxis—land connected from minute one.',
     ctaLabel: 'Get a China eSIM First',
     badge: 'Payment Prerequisite',
+  },
+  'budget-result-trains-trip': {
+    id: 'budget-result-trains-trip',
+    partner: 'trip_com',
+    category: 'trains',
+    sid: 'c3d_budget_result_trains',
+    path: '/trains/china/',
+    title: 'Check Live High-Speed Rail Fares for Your Selected Route',
+    description:
+      'Compare exact 2nd, 1st, and Business Class Fuxing bullet-train prices in English and book passport-linked e-tickets 15 days ahead.',
+    ctaLabel: 'Check Live Rail Fares',
+    badge: 'Decision Step · Rail',
+  },
+  'budget-result-hotels-trip': {
+    id: 'budget-result-hotels-trip',
+    partner: 'trip_com',
+    category: 'hotels',
+    sid: 'c3d_budget_result_hotels',
+    path: '/hotels/',
+    query: { city: 'beijing' },
+    title: 'Compare Verified Foreign-Friendly Hotels in Your Tier',
+    description:
+      'Benchmark actual nightly rates against this estimate with refundable foreign-guest-friendly hotels near major metro interchanges.',
+    ctaLabel: 'Compare Live Hotel Rates',
+    badge: 'Decision Step · Stays',
   },
   'stay-beijing-trip': {
     id: 'stay-beijing-trip',

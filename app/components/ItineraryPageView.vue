@@ -125,25 +125,37 @@ const sidebarMeta = computed<ArticleSidebarMeta[]>(() => [
       </figure>
 
       <!-- Quick Facts Strip -->
-      <dl class="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-        <div
-          v-for="fact in itinerary.quickFacts"
-          :key="fact.label"
-          class="exhibition-card flex flex-col justify-between p-5"
-        >
-          <dt class="editorial-eyebrow text-[var(--accent-pine)]">
-            {{ fact.label }}
-          </dt>
-          <dd class="mt-2.5 space-y-1">
-            <p class="font-serif text-xl font-normal text-[var(--ink-primary)]">
-              {{ fact.value }}
-            </p>
-            <p class="text-xs leading-relaxed text-[var(--ink-secondary)]">
-              {{ fact.note }}
-            </p>
-          </dd>
+      <div class="space-y-2.5">
+        <dl class="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          <div
+            v-for="fact in itinerary.quickFacts"
+            :key="fact.label"
+            class="exhibition-card flex flex-col justify-between p-5"
+          >
+            <dt class="editorial-eyebrow text-[var(--accent-pine)]">
+              {{ fact.label }}
+            </dt>
+            <dd class="mt-2.5 space-y-1">
+              <p class="font-serif text-xl font-normal text-[var(--ink-primary)]">
+                {{ fact.value }}
+              </p>
+              <p class="text-xs leading-relaxed text-[var(--ink-secondary)]">
+                {{ fact.note }}
+              </p>
+            </dd>
+          </div>
+        </dl>
+
+        <div class="flex flex-wrap items-center justify-between gap-2 border-t border-[var(--border-hairline)] pt-2.5 font-mono text-[11px] tracking-[0.06em] text-[var(--ink-secondary)]">
+          <span>
+            <strong class="font-medium text-[var(--accent-pine)] uppercase">Timetable &amp; Entry Source:</strong>
+            China Railway 12306 &amp; National Immigration Administration (NIA) · Verified Dec 2026
+          </span>
+          <NuxtLink to="/contact/" class="editorial-link text-[var(--ink-primary)]">
+            Report a schedule change →
+          </NuxtLink>
         </div>
-      </dl>
+      </div>
     </header>
 
     <!-- 720px Main Reading Column + 300px Sticky TOC & Ad-Ready Sidebar -->

@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { computed, onMounted, ref, watch } from 'vue'
 import { useTripStack } from '~/composables/useTripStack'
+import { trackEditorialEvent } from '~/utils/analytics'
 import {
   BUDGET_CITIES,
   BUDGET_FX_CNY_PER_USD,
@@ -80,6 +81,14 @@ watch(
 
 function saveCurrentEstimate() {
   saveTripItem(liveBudgetTripStackItem.value)
+  trackEditorialEvent('budget_snapshot_saved', {
+    days: days.value,
+    travelers: travelers.value,
+    tier: selectedTier.value,
+    rail_class: selectedRailClass.value,
+    cities_count: selectedCities.value.length,
+    per_person_usd: estimate.value.perPersonUsd,
+  })
   savedFlash.value = true
   setTimeout(() => {
     savedFlash.value = false
@@ -409,6 +418,14 @@ function formatUsd(amount: number): string {
               </dt>
               <dd class="font-mono text-xs text-[var(--ink-secondary)]">
                 1 USD = {{ BUDGET_FX_CNY_PER_USD.toFixed(1) }} CNY
+              </dd>
+            </div>
+            <div class="flex items-baseline justify-between py-2.5">
+              <dt class="text-[var(--ink-secondary)]">
+                Source &amp; Verification
+              </dt>
+              <dd class="font-mono text-[11px] text-[var(--accent-pine)]">
+                12306 &amp; 2026 Tariffs · Verified Dec 2026
               </dd>
             </div>
           </dl>

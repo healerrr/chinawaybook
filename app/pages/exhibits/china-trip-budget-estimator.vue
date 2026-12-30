@@ -2,7 +2,7 @@
 import { ref } from 'vue'
 import type { ArticleSidebarMeta, ArticleTocItem } from '~/components/EditorialArticleShell.vue'
 import { getEditorialPlate } from '~/utils/content/plates'
-import { getExhibitTripStackItem } from '~/utils/content/search-index'
+import { getExhibitTripStackItem } from '~/utils/content/exhibit-stack'
 import type { TripStackItem } from '~/utils/trip-stack'
 import {
   BUDGET_BENCHMARK_ROWS,
@@ -152,6 +152,36 @@ usePageSeo({
     <!-- Full-Width SVG Budget Ledger Exhibit -->
     <ChinaTripBudgetExhibit @update:trip-stack-item="liveBudgetItem = $event" />
 
+    <!-- Decision-Point Partner Strip Directly Below Live Budget Result -->
+    <section aria-labelledby="budget-rail-partner-heading" class="space-y-4">
+      <div class="flex flex-wrap items-baseline justify-between gap-2">
+        <div class="space-y-1">
+          <p class="editorial-eyebrow text-[var(--accent-pine)]">
+            READY TO PRICE YOUR ACTUAL DATES?
+          </p>
+          <h2 id="budget-rail-partner-heading" class="font-serif text-xl font-normal text-[var(--ink-primary)] sm:text-2xl">
+            Check Live Bullet-Train Fares &amp; Foreign-Friendly Hotel Rates
+          </h2>
+        </div>
+        <p class="font-mono text-[10px] tracking-[0.12em] text-[var(--ink-secondary)] uppercase">
+          BENCHMARKED DEC 2026 · 12306 + MAJOR CORRIDOR HUBS
+        </p>
+      </div>
+
+      <div class="grid gap-5 md:grid-cols-2">
+        <AffiliateCard
+          placement-id="budget-result-trains-trip"
+          page-slug="china-trip-budget-estimator"
+          compact
+        />
+        <AffiliateCard
+          placement-id="budget-result-hotels-trip"
+          page-slug="china-trip-budget-estimator"
+          compact
+        />
+      </div>
+    </section>
+
     <!-- 720px Static Editorial Context (650+ Words) + 300px Sticky Sidebar -->
     <EditorialArticleShell :toc="tocItems" :meta-items="sidebarMeta">
       <section
@@ -253,23 +283,6 @@ usePageSeo({
           </p>
         </div>
       </aside>
-
-      <!-- Partner Placement -->
-      <section aria-labelledby="budget-rail-partner-heading" class="space-y-4 border-t border-[var(--border-hairline)] pt-12">
-        <div class="space-y-1.5">
-          <p class="editorial-eyebrow text-[var(--accent-pine)]">
-            LOCK IN RAIL &amp; STAYS EARLY
-          </p>
-          <h2 id="budget-rail-partner-heading" class="font-serif text-2xl font-normal text-[var(--ink-primary)]">
-            Check Live Foreign-Passport High-Speed Rail Fares
-          </h2>
-        </div>
-
-        <AffiliateCard
-          placement-id="guide-trains-trip"
-          page-slug="china-trip-budget-estimator"
-        />
-      </section>
 
       <!-- Native <details> FAQ -->
       <section id="budget-faq" aria-labelledby="budget-faq-heading" class="scroll-mt-8 space-y-5 border-t border-[var(--border-hairline)] pt-12">

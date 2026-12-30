@@ -1,9 +1,11 @@
 <script setup lang="ts">
 import { onBeforeUnmount, onMounted, ref } from 'vue'
 import { useTripStack } from '~/composables/useTripStack'
+import { trackEditorialEvent } from '~/utils/analytics'
 
 const config = useRuntimeConfig()
 const {
+  items,
   count,
   groupedItems,
   isOpen,
@@ -31,6 +33,11 @@ async function copyShareLink() {
   try {
     await navigator.clipboard.writeText(buildShareUrl())
     setFeedback('Shareable link copied ✓')
+    trackEditorialEvent('trip_stack_shared', {
+      method: 'share_link',
+      total_saved: count.value,
+      has_budget_snapshot: items.value.some(item => Boolean(item.query)),
+    })
   }
   catch {
     setFeedback('Copy unavailable')
@@ -42,6 +49,11 @@ async function copyMarkdown() {
   try {
     await navigator.clipboard.writeText(buildMarkdownExport(config.public.siteUrl))
     setFeedback('Markdown checklist copied ✓')
+    trackEditorialEvent('trip_stack_shared', {
+      method: 'markdown',
+      total_saved: count.value,
+      has_budget_snapshot: items.value.some(item => Boolean(item.query)),
+    })
   }
   catch {
     setFeedback('Copy unavailable')
@@ -50,6 +62,11 @@ async function copyMarkdown() {
 
 function printStack() {
   if (typeof window !== 'undefined') {
+    trackEditorialEvent('trip_stack_shared', {
+      method: 'print',
+      total_saved: count.value,
+      has_budget_snapshot: items.value.some(item => Boolean(item.query)),
+    })
     window.print()
   }
 }
@@ -61,7 +78,7 @@ function handleKeydown(event: KeyboardEvent): void {
 }
 
 onMounted(() => {
-  hydrateFromStorage()
+  void hydrateFromStorage()
   window.addEventListener('keydown', handleKeydown)
 })
 

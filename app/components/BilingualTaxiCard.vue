@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { onBeforeUnmount, onMounted, ref } from 'vue'
+import { trackEditorialEvent } from '~/utils/analytics'
 import type { BilingualCardItem } from '~/utils/content/taxi-cards'
 
 const props = withDefaults(
@@ -22,6 +23,10 @@ const canSpeak = ref<boolean>(false)
 
 function openCard(card: BilingualCardItem) {
   activeCard.value = card
+  trackEditorialEvent('bilingual_card_opened', {
+    card_id: card.id,
+    card_badge: card.badge,
+  })
 }
 
 function closeCard() {

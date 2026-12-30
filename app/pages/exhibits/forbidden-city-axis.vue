@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import type { ArticleSidebarMeta, ArticleTocItem } from '~/components/EditorialArticleShell.vue'
 import { getEditorialPlate } from '~/utils/content/plates'
-import { getExhibitTripStackItem } from '~/utils/content/search-index'
+import { getExhibitTripStackItem } from '~/utils/content/exhibit-stack'
 import {
   FORBIDDEN_CITY_AXIS_WAYPOINTS,
   FORBIDDEN_CITY_EXHIBIT_ESSAY,

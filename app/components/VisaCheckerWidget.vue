@@ -1,5 +1,6 @@
 <script setup lang="ts">
-import { computed, reactive, ref } from 'vue'
+import { computed, reactive, ref, watch } from 'vue'
+import { trackEditorialEvent } from '~/utils/analytics'
 import {
   VISA_RULES,
   calculateVisaTransitEligibility,
@@ -158,6 +159,38 @@ const presets: ScenarioPreset[] = [
   },
 ]
 
+const lastTrackedKey = ref<string>('')
+
+watch(
+  result,
+  (res) => {
+    if (!res || typeof window === 'undefined') {
+      return
+    }
+    const isDemo = Boolean(activeExampleLabel.value)
+    const key = [
+      form.passportCode,
+      form.entryPortId,
+      form.originRegionCode,
+      form.onwardRegionCode,
+      form.arrivalDate,
+      res.eligible ? '1' : '0',
+      isDemo ? 'demo' : 'user',
+    ].join('|')
+    if (key === lastTrackedKey.value) {
+      return
+    }
+    lastTrackedKey.value = key
+    trackEditorialEvent('visa_check_completed', {
+      eligible: res.eligible,
+      is_demo: isDemo,
+      passport_code: form.passportCode,
+      entry_port: form.entryPortId,
+      onward_region: form.onwardRegionCode,
+    })
+  },
+)
+
 function clearExampleBadge(): void {
   if (activeExampleLabel.value) {
     activeExampleLabel.value = ''
@@ -201,7 +234,7 @@ function scrollToResult(): void {
           <div class="flex flex-wrap items-baseline justify-between gap-2">
             <div class="space-y-0.5">
               <p class="editorial-eyebrow text-[var(--accent-pine)]">
-                240-HOUR TRANSIT PRE-CHECK &amp; STAY LIMIT ESTIMATOR
+                240-HOUR TRANSIT PRE-CHECK · SOURCE: NIA · VERIFIED {{ VISA_RULES.policy.lastVerifiedDate }}
               </p>
               <h2 id="calculator-heading" class="font-serif text-xl font-normal text-[var(--ink-primary)] sm:text-2xl">
                 Check Your 240-Hour Transit Pre-Check &amp; Estimated Stay Limit

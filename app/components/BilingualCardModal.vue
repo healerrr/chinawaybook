@@ -1,5 +1,6 @@
 <script setup lang="ts">
-import { onBeforeUnmount, onMounted, ref } from 'vue'
+import { onBeforeUnmount, onMounted, ref, watch } from 'vue'
+import { trackEditorialEvent } from '~/utils/analytics'
 import type { BilingualCardItem } from '~/utils/content/taxi-cards'
 
 const props = defineProps<{
@@ -12,6 +13,18 @@ const emit = defineEmits<{
 
 const copied = ref(false)
 const canSpeak = ref(false)
+
+watch(
+  () => props.card,
+  (nextCard) => {
+    if (nextCard && typeof window !== 'undefined') {
+      trackEditorialEvent('bilingual_card_opened', {
+        card_id: nextCard.id,
+        card_badge: nextCard.badge,
+      })
+    }
+  },
+)
 
 function closeModal() {
   copied.value = false

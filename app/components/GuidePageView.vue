@@ -77,25 +77,37 @@ const sidebarMeta = computed<ArticleSidebarMeta[]>(() => [
       </div>
 
       <!-- Key Operational Metrics -->
-      <dl class="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-        <div
-          v-for="metric in guide.metrics"
-          :key="metric.label"
-          class="exhibition-card flex flex-col justify-between gap-2 border-t-2 border-t-[var(--accent-seal)] p-5"
-        >
-          <div class="space-y-1.5">
-            <dt class="editorial-eyebrow text-[var(--ink-secondary)]">
-              {{ metric.label }}
-            </dt>
-            <dd class="font-serif text-xl font-normal text-[var(--ink-primary)]">
-              {{ metric.value }}
-            </dd>
+      <div class="space-y-2.5">
+        <dl class="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          <div
+            v-for="metric in guide.metrics"
+            :key="metric.label"
+            class="exhibition-card flex flex-col justify-between gap-2 border-t-2 border-t-[var(--accent-seal)] p-5"
+          >
+            <div class="space-y-1.5">
+              <dt class="editorial-eyebrow text-[var(--ink-secondary)]">
+                {{ metric.label }}
+              </dt>
+              <dd class="font-serif text-xl font-normal text-[var(--ink-primary)]">
+                {{ metric.value }}
+              </dd>
+            </div>
+            <p class="text-xs leading-relaxed text-[var(--ink-secondary)]">
+              {{ metric.note }}
+            </p>
           </div>
-          <p class="text-xs leading-relaxed text-[var(--ink-secondary)]">
-            {{ metric.note }}
-          </p>
+        </dl>
+
+        <div class="flex flex-wrap items-center justify-between gap-2 border-t border-[var(--border-hairline)] pt-2.5 font-mono text-[11px] tracking-[0.06em] text-[var(--ink-secondary)]">
+          <span>
+            <strong class="font-medium text-[var(--accent-pine)] uppercase">Rules &amp; Rates Source:</strong>
+            {{ guide.disclaimer.authorityLabel }} · Last Verified {{ guide.disclaimer.lastReviewed }}
+          </span>
+          <NuxtLink to="/contact/" class="editorial-link text-[var(--ink-primary)]">
+            Report a rule or fee change →
+          </NuxtLink>
         </div>
-      </dl>
+      </div>
     </header>
 
     <!-- 720px Main Reading Column + 300px Sticky TOC & Ad-Ready Sidebar -->
