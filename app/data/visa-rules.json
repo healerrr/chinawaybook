@@ -2,14 +2,14 @@
   "policy": {
     "name": "China 240-Hour Visa-Free Transit (TWOV)",
     "authority": "National Immigration Administration of China (NIA)",
-    "authorityUrl": "https://en.nia.gov.cn/",
+    "authorityUrl": "https://en.nia.gov.cn/n147418/n147463/c183412/content.html",
     "maxHours": 240,
     "countedCalendarDays": 10,
     "timezone": "Asia/Shanghai",
     "utcOffset": "+08:00",
     "clockStartRule": "240 hours counted starting from 00:00 China Standard Time (UTC+8) on the calendar day following arrival.",
     "minPassportValidityMonths": 3,
-    "lastVerifiedDate": "2026-12-01",
+    "lastVerifiedDate": "2026-12-03",
     "summaryCounts": {
       "eligibleCountries": 57,
       "approvedPorts": 65,
@@ -17,125 +17,1568 @@
     }
   },
   "eligibleCountries": [
-    { "code": "AL", "name": "Albania", "region": "Europe" },
-    { "code": "AT", "name": "Austria", "region": "Europe" },
-    { "code": "BY", "name": "Belarus", "region": "Europe" },
-    { "code": "BE", "name": "Belgium", "region": "Europe" },
-    { "code": "BA", "name": "Bosnia and Herzegovina", "region": "Europe" },
-    { "code": "BG", "name": "Bulgaria", "region": "Europe" },
-    { "code": "HR", "name": "Croatia", "region": "Europe" },
-    { "code": "CY", "name": "Cyprus", "region": "Europe" },
-    { "code": "CZ", "name": "Czech Republic", "region": "Europe" },
-    { "code": "DK", "name": "Denmark", "region": "Europe" },
-    { "code": "EE", "name": "Estonia", "region": "Europe" },
-    { "code": "FI", "name": "Finland", "region": "Europe" },
-    { "code": "FR", "name": "France", "region": "Europe" },
-    { "code": "DE", "name": "Germany", "region": "Europe" },
-    { "code": "GR", "name": "Greece", "region": "Europe" },
-    { "code": "HU", "name": "Hungary", "region": "Europe" },
-    { "code": "IS", "name": "Iceland", "region": "Europe" },
-    { "code": "IE", "name": "Ireland", "region": "Europe" },
-    { "code": "IT", "name": "Italy", "region": "Europe" },
-    { "code": "LV", "name": "Latvia", "region": "Europe" },
-    { "code": "LT", "name": "Lithuania", "region": "Europe" },
-    { "code": "LU", "name": "Luxembourg", "region": "Europe" },
-    { "code": "MT", "name": "Malta", "region": "Europe" },
-    { "code": "MC", "name": "Monaco", "region": "Europe" },
-    { "code": "ME", "name": "Montenegro", "region": "Europe" },
-    { "code": "NL", "name": "Netherlands", "region": "Europe" },
-    { "code": "MK", "name": "North Macedonia", "region": "Europe" },
-    { "code": "NO", "name": "Norway", "region": "Europe" },
-    { "code": "PL", "name": "Poland", "region": "Europe" },
-    { "code": "PT", "name": "Portugal", "region": "Europe" },
-    { "code": "RO", "name": "Romania", "region": "Europe" },
-    { "code": "RU", "name": "Russia", "region": "Europe" },
-    { "code": "RS", "name": "Serbia", "region": "Europe" },
-    { "code": "SK", "name": "Slovakia", "region": "Europe" },
-    { "code": "SI", "name": "Slovenia", "region": "Europe" },
-    { "code": "ES", "name": "Spain", "region": "Europe" },
-    { "code": "SE", "name": "Sweden", "region": "Europe" },
-    { "code": "CH", "name": "Switzerland", "region": "Europe" },
-    { "code": "UA", "name": "Ukraine", "region": "Europe" },
-    { "code": "GB", "name": "United Kingdom", "region": "Europe" },
-    { "code": "AR", "name": "Argentina", "region": "Americas" },
-    { "code": "BR", "name": "Brazil", "region": "Americas" },
-    { "code": "CA", "name": "Canada", "region": "Americas" },
-    { "code": "CL", "name": "Chile", "region": "Americas" },
-    { "code": "MX", "name": "Mexico", "region": "Americas" },
-    { "code": "US", "name": "United States", "region": "Americas" },
-    { "code": "AU", "name": "Australia", "region": "Oceania" },
-    { "code": "NZ", "name": "New Zealand", "region": "Oceania" },
-    { "code": "BN", "name": "Brunei", "region": "Asia" },
-    { "code": "ID", "name": "Indonesia", "region": "Asia", "note": "Added June 2025" },
-    { "code": "JP", "name": "Japan", "region": "Asia" },
-    { "code": "KG", "name": "Kyrgyzstan", "region": "Asia", "note": "Added August 2026" },
-    { "code": "QA", "name": "Qatar", "region": "Asia" },
-    { "code": "SG", "name": "Singapore", "region": "Asia" },
-    { "code": "KR", "name": "South Korea", "region": "Asia" },
-    { "code": "AE", "name": "United Arab Emirates", "region": "Asia" },
-    { "code": "VN", "name": "Vietnam", "region": "Asia", "note": "Added August 2026" }
+    {
+      "code": "AL",
+      "name": "Albania",
+      "region": "Europe"
+    },
+    {
+      "code": "AT",
+      "name": "Austria",
+      "region": "Europe"
+    },
+    {
+      "code": "BY",
+      "name": "Belarus",
+      "region": "Europe"
+    },
+    {
+      "code": "BE",
+      "name": "Belgium",
+      "region": "Europe"
+    },
+    {
+      "code": "BA",
+      "name": "Bosnia and Herzegovina",
+      "region": "Europe"
+    },
+    {
+      "code": "BG",
+      "name": "Bulgaria",
+      "region": "Europe"
+    },
+    {
+      "code": "HR",
+      "name": "Croatia",
+      "region": "Europe"
+    },
+    {
+      "code": "CY",
+      "name": "Cyprus",
+      "region": "Europe"
+    },
+    {
+      "code": "CZ",
+      "name": "Czech Republic",
+      "region": "Europe"
+    },
+    {
+      "code": "DK",
+      "name": "Denmark",
+      "region": "Europe"
+    },
+    {
+      "code": "EE",
+      "name": "Estonia",
+      "region": "Europe"
+    },
+    {
+      "code": "FI",
+      "name": "Finland",
+      "region": "Europe"
+    },
+    {
+      "code": "FR",
+      "name": "France",
+      "region": "Europe"
+    },
+    {
+      "code": "DE",
+      "name": "Germany",
+      "region": "Europe"
+    },
+    {
+      "code": "GR",
+      "name": "Greece",
+      "region": "Europe"
+    },
+    {
+      "code": "HU",
+      "name": "Hungary",
+      "region": "Europe"
+    },
+    {
+      "code": "IS",
+      "name": "Iceland",
+      "region": "Europe"
+    },
+    {
+      "code": "IE",
+      "name": "Ireland",
+      "region": "Europe"
+    },
+    {
+      "code": "IT",
+      "name": "Italy",
+      "region": "Europe"
+    },
+    {
+      "code": "LV",
+      "name": "Latvia",
+      "region": "Europe"
+    },
+    {
+      "code": "LT",
+      "name": "Lithuania",
+      "region": "Europe"
+    },
+    {
+      "code": "LU",
+      "name": "Luxembourg",
+      "region": "Europe"
+    },
+    {
+      "code": "MT",
+      "name": "Malta",
+      "region": "Europe"
+    },
+    {
+      "code": "MC",
+      "name": "Monaco",
+      "region": "Europe"
+    },
+    {
+      "code": "ME",
+      "name": "Montenegro",
+      "region": "Europe"
+    },
+    {
+      "code": "NL",
+      "name": "Netherlands",
+      "region": "Europe"
+    },
+    {
+      "code": "MK",
+      "name": "North Macedonia",
+      "region": "Europe"
+    },
+    {
+      "code": "NO",
+      "name": "Norway",
+      "region": "Europe"
+    },
+    {
+      "code": "PL",
+      "name": "Poland",
+      "region": "Europe"
+    },
+    {
+      "code": "PT",
+      "name": "Portugal",
+      "region": "Europe"
+    },
+    {
+      "code": "RO",
+      "name": "Romania",
+      "region": "Europe"
+    },
+    {
+      "code": "RU",
+      "name": "Russia",
+      "region": "Europe"
+    },
+    {
+      "code": "RS",
+      "name": "Serbia",
+      "region": "Europe"
+    },
+    {
+      "code": "SK",
+      "name": "Slovakia",
+      "region": "Europe"
+    },
+    {
+      "code": "SI",
+      "name": "Slovenia",
+      "region": "Europe"
+    },
+    {
+      "code": "ES",
+      "name": "Spain",
+      "region": "Europe"
+    },
+    {
+      "code": "SE",
+      "name": "Sweden",
+      "region": "Europe"
+    },
+    {
+      "code": "CH",
+      "name": "Switzerland",
+      "region": "Europe"
+    },
+    {
+      "code": "UA",
+      "name": "Ukraine",
+      "region": "Europe"
+    },
+    {
+      "code": "GB",
+      "name": "United Kingdom",
+      "region": "Europe"
+    },
+    {
+      "code": "AR",
+      "name": "Argentina",
+      "region": "Americas"
+    },
+    {
+      "code": "BR",
+      "name": "Brazil",
+      "region": "Americas"
+    },
+    {
+      "code": "CA",
+      "name": "Canada",
+      "region": "Americas"
+    },
+    {
+      "code": "CL",
+      "name": "Chile",
+      "region": "Americas"
+    },
+    {
+      "code": "MX",
+      "name": "Mexico",
+      "region": "Americas"
+    },
+    {
+      "code": "US",
+      "name": "United States",
+      "region": "Americas"
+    },
+    {
+      "code": "AU",
+      "name": "Australia",
+      "region": "Oceania"
+    },
+    {
+      "code": "NZ",
+      "name": "New Zealand",
+      "region": "Oceania"
+    },
+    {
+      "code": "BN",
+      "name": "Brunei",
+      "region": "Asia"
+    },
+    {
+      "code": "ID",
+      "name": "Indonesia",
+      "region": "Asia",
+      "note": "Added June 2025"
+    },
+    {
+      "code": "JP",
+      "name": "Japan",
+      "region": "Asia"
+    },
+    {
+      "code": "KG",
+      "name": "Kyrgyzstan",
+      "region": "Asia",
+      "note": "Added August 2026"
+    },
+    {
+      "code": "QA",
+      "name": "Qatar",
+      "region": "Asia"
+    },
+    {
+      "code": "SG",
+      "name": "Singapore",
+      "region": "Asia"
+    },
+    {
+      "code": "KR",
+      "name": "South Korea",
+      "region": "Asia"
+    },
+    {
+      "code": "AE",
+      "name": "United Arab Emirates",
+      "region": "Asia"
+    },
+    {
+      "code": "VN",
+      "name": "Vietnam",
+      "region": "Asia",
+      "note": "Added August 2026"
+    }
   ],
   "nonEligiblePassportOptions": [
-    { "code": "IN", "name": "India" },
-    { "code": "PH", "name": "Philippines" },
-    { "code": "MY", "name": "Malaysia" },
-    { "code": "TH", "name": "Thailand" },
-    { "code": "ZA", "name": "South Africa" },
-    { "code": "NG", "name": "Nigeria" },
-    { "code": "TR", "name": "Turkey" },
-    { "code": "EG", "name": "Egypt" },
-    { "code": "CO", "name": "Colombia" },
-    { "code": "PE", "name": "Peru" },
-    { "code": "PK", "name": "Pakistan" },
-    { "code": "SA", "name": "Saudi Arabia" },
-    { "code": "OTHER", "name": "Other / Non-Listed Passport" }
+    {
+      "code": "AD",
+      "name": "Andorra (30-Day Unilateral Visa-Free)"
+    },
+    {
+      "code": "BH",
+      "name": "Bahrain (30-Day Unilateral Visa-Free)"
+    },
+    {
+      "code": "CO",
+      "name": "Colombia"
+    },
+    {
+      "code": "EG",
+      "name": "Egypt"
+    },
+    {
+      "code": "IN",
+      "name": "India"
+    },
+    {
+      "code": "KW",
+      "name": "Kuwait (30-Day Unilateral Visa-Free)"
+    },
+    {
+      "code": "LI",
+      "name": "Liechtenstein (30-Day Unilateral Visa-Free)"
+    },
+    {
+      "code": "MY",
+      "name": "Malaysia"
+    },
+    {
+      "code": "NG",
+      "name": "Nigeria"
+    },
+    {
+      "code": "OM",
+      "name": "Oman (30-Day Unilateral Visa-Free)"
+    },
+    {
+      "code": "PK",
+      "name": "Pakistan"
+    },
+    {
+      "code": "PE",
+      "name": "Peru (30-Day Unilateral Visa-Free)"
+    },
+    {
+      "code": "PH",
+      "name": "Philippines"
+    },
+    {
+      "code": "SA",
+      "name": "Saudi Arabia (30-Day Unilateral Visa-Free)"
+    },
+    {
+      "code": "ZA",
+      "name": "South Africa"
+    },
+    {
+      "code": "TH",
+      "name": "Thailand"
+    },
+    {
+      "code": "TR",
+      "name": "Turkey"
+    },
+    {
+      "code": "UY",
+      "name": "Uruguay (30-Day Unilateral Visa-Free)"
+    },
+    {
+      "code": "OTHER",
+      "name": "Other / Non-Listed Passport"
+    }
   ],
   "transitRegions": [
-    { "code": "HK", "name": "Hong Kong SAR", "group": "Special Third Regions (Qualify)", "isSpecialThirdRegion": true },
-    { "code": "MO", "name": "Macao SAR", "group": "Special Third Regions (Qualify)", "isSpecialThirdRegion": true },
-    { "code": "TW", "name": "Taiwan, China", "group": "Special Third Regions (Qualify)", "isSpecialThirdRegion": true },
-    { "code": "US", "name": "United States", "group": "Popular International Hubs", "isSpecialThirdRegion": false },
-    { "code": "GB", "name": "United Kingdom", "group": "Popular International Hubs", "isSpecialThirdRegion": false },
-    { "code": "CA", "name": "Canada", "group": "Popular International Hubs", "isSpecialThirdRegion": false },
-    { "code": "AU", "name": "Australia", "group": "Popular International Hubs", "isSpecialThirdRegion": false },
-    { "code": "NZ", "name": "New Zealand", "group": "Popular International Hubs", "isSpecialThirdRegion": false },
-    { "code": "JP", "name": "Japan", "group": "Popular International Hubs", "isSpecialThirdRegion": false },
-    { "code": "KR", "name": "South Korea", "group": "Popular International Hubs", "isSpecialThirdRegion": false },
-    { "code": "SG", "name": "Singapore", "group": "Popular International Hubs", "isSpecialThirdRegion": false },
-    { "code": "TH", "name": "Thailand", "group": "Popular International Hubs", "isSpecialThirdRegion": false },
-    { "code": "MY", "name": "Malaysia", "group": "Popular International Hubs", "isSpecialThirdRegion": false },
-    { "code": "VN", "name": "Vietnam", "group": "Popular International Hubs", "isSpecialThirdRegion": false },
-    { "code": "ID", "name": "Indonesia", "group": "Popular International Hubs", "isSpecialThirdRegion": false },
-    { "code": "PH", "name": "Philippines", "group": "Popular International Hubs", "isSpecialThirdRegion": false },
-    { "code": "LA", "name": "Laos", "group": "Popular International Hubs", "isSpecialThirdRegion": false },
-    { "code": "AE", "name": "United Arab Emirates", "group": "Popular International Hubs", "isSpecialThirdRegion": false },
-    { "code": "QA", "name": "Qatar", "group": "Popular International Hubs", "isSpecialThirdRegion": false },
-    { "code": "TR", "name": "Turkey", "group": "Popular International Hubs", "isSpecialThirdRegion": false },
-    { "code": "DE", "name": "Germany", "group": "Europe & Americas", "isSpecialThirdRegion": false },
-    { "code": "FR", "name": "France", "group": "Europe & Americas", "isSpecialThirdRegion": false },
-    { "code": "NL", "name": "Netherlands", "group": "Europe & Americas", "isSpecialThirdRegion": false },
-    { "code": "IT", "name": "Italy", "group": "Europe & Americas", "isSpecialThirdRegion": false },
-    { "code": "ES", "name": "Spain", "group": "Europe & Americas", "isSpecialThirdRegion": false },
-    { "code": "CH", "name": "Switzerland", "group": "Europe & Americas", "isSpecialThirdRegion": false },
-    { "code": "SE", "name": "Sweden", "group": "Europe & Americas", "isSpecialThirdRegion": false },
-    { "code": "NO", "name": "Norway", "group": "Europe & Americas", "isSpecialThirdRegion": false },
-    { "code": "DK", "name": "Denmark", "group": "Europe & Americas", "isSpecialThirdRegion": false },
-    { "code": "FI", "name": "Finland", "group": "Europe & Americas", "isSpecialThirdRegion": false },
-    { "code": "IE", "name": "Ireland", "group": "Europe & Americas", "isSpecialThirdRegion": false },
-    { "code": "AT", "name": "Austria", "group": "Europe & Americas", "isSpecialThirdRegion": false },
-    { "code": "BE", "name": "Belgium", "group": "Europe & Americas", "isSpecialThirdRegion": false },
-    { "code": "PL", "name": "Poland", "group": "Europe & Americas", "isSpecialThirdRegion": false },
-    { "code": "PT", "name": "Portugal", "group": "Europe & Americas", "isSpecialThirdRegion": false },
-    { "code": "GR", "name": "Greece", "group": "Europe & Americas", "isSpecialThirdRegion": false },
-    { "code": "RU", "name": "Russia", "group": "Europe & Americas", "isSpecialThirdRegion": false },
-    { "code": "MX", "name": "Mexico", "group": "Europe & Americas", "isSpecialThirdRegion": false },
-    { "code": "BR", "name": "Brazil", "group": "Europe & Americas", "isSpecialThirdRegion": false },
-    { "code": "AR", "name": "Argentina", "group": "Europe & Americas", "isSpecialThirdRegion": false },
-    { "code": "CL", "name": "Chile", "group": "Europe & Americas", "isSpecialThirdRegion": false },
-    { "code": "IN", "name": "India", "group": "Other Countries", "isSpecialThirdRegion": false },
-    { "code": "ZA", "name": "South Africa", "group": "Other Countries", "isSpecialThirdRegion": false },
-    { "code": "OTHER_A", "name": "Other Origin Country", "group": "Other Countries", "isSpecialThirdRegion": false },
-    { "code": "OTHER_B", "name": "Other Onward Country", "group": "Other Countries", "isSpecialThirdRegion": false }
+    {
+      "code": "HK",
+      "name": "Hong Kong SAR",
+      "group": "Special Third Regions (Qualify)",
+      "isSpecialThirdRegion": true
+    },
+    {
+      "code": "MO",
+      "name": "Macao SAR",
+      "group": "Special Third Regions (Qualify)",
+      "isSpecialThirdRegion": true
+    },
+    {
+      "code": "TW",
+      "name": "Taiwan, China",
+      "group": "Special Third Regions (Qualify)",
+      "isSpecialThirdRegion": true
+    },
+    {
+      "code": "US",
+      "name": "United States",
+      "group": "Popular International Hubs",
+      "isSpecialThirdRegion": false
+    },
+    {
+      "code": "GB",
+      "name": "United Kingdom",
+      "group": "Popular International Hubs",
+      "isSpecialThirdRegion": false
+    },
+    {
+      "code": "CA",
+      "name": "Canada",
+      "group": "Popular International Hubs",
+      "isSpecialThirdRegion": false
+    },
+    {
+      "code": "AU",
+      "name": "Australia",
+      "group": "Popular International Hubs",
+      "isSpecialThirdRegion": false
+    },
+    {
+      "code": "NZ",
+      "name": "New Zealand",
+      "group": "Popular International Hubs",
+      "isSpecialThirdRegion": false
+    },
+    {
+      "code": "JP",
+      "name": "Japan",
+      "group": "Popular International Hubs",
+      "isSpecialThirdRegion": false
+    },
+    {
+      "code": "KR",
+      "name": "South Korea",
+      "group": "Popular International Hubs",
+      "isSpecialThirdRegion": false
+    },
+    {
+      "code": "SG",
+      "name": "Singapore",
+      "group": "Popular International Hubs",
+      "isSpecialThirdRegion": false
+    },
+    {
+      "code": "TH",
+      "name": "Thailand",
+      "group": "Popular International Hubs",
+      "isSpecialThirdRegion": false
+    },
+    {
+      "code": "MY",
+      "name": "Malaysia",
+      "group": "Popular International Hubs",
+      "isSpecialThirdRegion": false
+    },
+    {
+      "code": "VN",
+      "name": "Vietnam",
+      "group": "Popular International Hubs",
+      "isSpecialThirdRegion": false
+    },
+    {
+      "code": "ID",
+      "name": "Indonesia",
+      "group": "Popular International Hubs",
+      "isSpecialThirdRegion": false
+    },
+    {
+      "code": "PH",
+      "name": "Philippines",
+      "group": "Popular International Hubs",
+      "isSpecialThirdRegion": false
+    },
+    {
+      "code": "LA",
+      "name": "Laos",
+      "group": "Popular International Hubs",
+      "isSpecialThirdRegion": false
+    },
+    {
+      "code": "AE",
+      "name": "United Arab Emirates",
+      "group": "Popular International Hubs",
+      "isSpecialThirdRegion": false
+    },
+    {
+      "code": "QA",
+      "name": "Qatar",
+      "group": "Popular International Hubs",
+      "isSpecialThirdRegion": false
+    },
+    {
+      "code": "TR",
+      "name": "Turkey",
+      "group": "Popular International Hubs",
+      "isSpecialThirdRegion": false
+    },
+    {
+      "code": "DE",
+      "name": "Germany",
+      "group": "Popular International Hubs",
+      "isSpecialThirdRegion": false
+    },
+    {
+      "code": "FR",
+      "name": "France",
+      "group": "Popular International Hubs",
+      "isSpecialThirdRegion": false
+    },
+    {
+      "code": "NL",
+      "name": "Netherlands",
+      "group": "Popular International Hubs",
+      "isSpecialThirdRegion": false
+    },
+    {
+      "code": "AF",
+      "name": "Afghanistan",
+      "group": "All Other Countries & Territories (ISO A–Z)",
+      "isSpecialThirdRegion": false
+    },
+    {
+      "code": "AL",
+      "name": "Albania",
+      "group": "All Other Countries & Territories (ISO A–Z)",
+      "isSpecialThirdRegion": false
+    },
+    {
+      "code": "DZ",
+      "name": "Algeria",
+      "group": "All Other Countries & Territories (ISO A–Z)",
+      "isSpecialThirdRegion": false
+    },
+    {
+      "code": "AD",
+      "name": "Andorra",
+      "group": "All Other Countries & Territories (ISO A–Z)",
+      "isSpecialThirdRegion": false
+    },
+    {
+      "code": "AO",
+      "name": "Angola",
+      "group": "All Other Countries & Territories (ISO A–Z)",
+      "isSpecialThirdRegion": false
+    },
+    {
+      "code": "AG",
+      "name": "Antigua and Barbuda",
+      "group": "All Other Countries & Territories (ISO A–Z)",
+      "isSpecialThirdRegion": false
+    },
+    {
+      "code": "AR",
+      "name": "Argentina",
+      "group": "All Other Countries & Territories (ISO A–Z)",
+      "isSpecialThirdRegion": false
+    },
+    {
+      "code": "AM",
+      "name": "Armenia",
+      "group": "All Other Countries & Territories (ISO A–Z)",
+      "isSpecialThirdRegion": false
+    },
+    {
+      "code": "AT",
+      "name": "Austria",
+      "group": "All Other Countries & Territories (ISO A–Z)",
+      "isSpecialThirdRegion": false
+    },
+    {
+      "code": "AZ",
+      "name": "Azerbaijan",
+      "group": "All Other Countries & Territories (ISO A–Z)",
+      "isSpecialThirdRegion": false
+    },
+    {
+      "code": "BS",
+      "name": "Bahamas",
+      "group": "All Other Countries & Territories (ISO A–Z)",
+      "isSpecialThirdRegion": false
+    },
+    {
+      "code": "BH",
+      "name": "Bahrain",
+      "group": "All Other Countries & Territories (ISO A–Z)",
+      "isSpecialThirdRegion": false
+    },
+    {
+      "code": "BD",
+      "name": "Bangladesh",
+      "group": "All Other Countries & Territories (ISO A–Z)",
+      "isSpecialThirdRegion": false
+    },
+    {
+      "code": "BB",
+      "name": "Barbados",
+      "group": "All Other Countries & Territories (ISO A–Z)",
+      "isSpecialThirdRegion": false
+    },
+    {
+      "code": "BY",
+      "name": "Belarus",
+      "group": "All Other Countries & Territories (ISO A–Z)",
+      "isSpecialThirdRegion": false
+    },
+    {
+      "code": "BE",
+      "name": "Belgium",
+      "group": "All Other Countries & Territories (ISO A–Z)",
+      "isSpecialThirdRegion": false
+    },
+    {
+      "code": "BZ",
+      "name": "Belize",
+      "group": "All Other Countries & Territories (ISO A–Z)",
+      "isSpecialThirdRegion": false
+    },
+    {
+      "code": "BJ",
+      "name": "Benin",
+      "group": "All Other Countries & Territories (ISO A–Z)",
+      "isSpecialThirdRegion": false
+    },
+    {
+      "code": "BT",
+      "name": "Bhutan",
+      "group": "All Other Countries & Territories (ISO A–Z)",
+      "isSpecialThirdRegion": false
+    },
+    {
+      "code": "BO",
+      "name": "Bolivia",
+      "group": "All Other Countries & Territories (ISO A–Z)",
+      "isSpecialThirdRegion": false
+    },
+    {
+      "code": "BA",
+      "name": "Bosnia and Herzegovina",
+      "group": "All Other Countries & Territories (ISO A–Z)",
+      "isSpecialThirdRegion": false
+    },
+    {
+      "code": "BW",
+      "name": "Botswana",
+      "group": "All Other Countries & Territories (ISO A–Z)",
+      "isSpecialThirdRegion": false
+    },
+    {
+      "code": "BR",
+      "name": "Brazil",
+      "group": "All Other Countries & Territories (ISO A–Z)",
+      "isSpecialThirdRegion": false
+    },
+    {
+      "code": "BN",
+      "name": "Brunei",
+      "group": "All Other Countries & Territories (ISO A–Z)",
+      "isSpecialThirdRegion": false
+    },
+    {
+      "code": "BG",
+      "name": "Bulgaria",
+      "group": "All Other Countries & Territories (ISO A–Z)",
+      "isSpecialThirdRegion": false
+    },
+    {
+      "code": "BF",
+      "name": "Burkina Faso",
+      "group": "All Other Countries & Territories (ISO A–Z)",
+      "isSpecialThirdRegion": false
+    },
+    {
+      "code": "BI",
+      "name": "Burundi",
+      "group": "All Other Countries & Territories (ISO A–Z)",
+      "isSpecialThirdRegion": false
+    },
+    {
+      "code": "CV",
+      "name": "Cabo Verde",
+      "group": "All Other Countries & Territories (ISO A–Z)",
+      "isSpecialThirdRegion": false
+    },
+    {
+      "code": "KH",
+      "name": "Cambodia",
+      "group": "All Other Countries & Territories (ISO A–Z)",
+      "isSpecialThirdRegion": false
+    },
+    {
+      "code": "CM",
+      "name": "Cameroon",
+      "group": "All Other Countries & Territories (ISO A–Z)",
+      "isSpecialThirdRegion": false
+    },
+    {
+      "code": "CF",
+      "name": "Central African Republic",
+      "group": "All Other Countries & Territories (ISO A–Z)",
+      "isSpecialThirdRegion": false
+    },
+    {
+      "code": "TD",
+      "name": "Chad",
+      "group": "All Other Countries & Territories (ISO A–Z)",
+      "isSpecialThirdRegion": false
+    },
+    {
+      "code": "CL",
+      "name": "Chile",
+      "group": "All Other Countries & Territories (ISO A–Z)",
+      "isSpecialThirdRegion": false
+    },
+    {
+      "code": "CO",
+      "name": "Colombia",
+      "group": "All Other Countries & Territories (ISO A–Z)",
+      "isSpecialThirdRegion": false
+    },
+    {
+      "code": "KM",
+      "name": "Comoros",
+      "group": "All Other Countries & Territories (ISO A–Z)",
+      "isSpecialThirdRegion": false
+    },
+    {
+      "code": "CG",
+      "name": "Congo",
+      "group": "All Other Countries & Territories (ISO A–Z)",
+      "isSpecialThirdRegion": false
+    },
+    {
+      "code": "CD",
+      "name": "Congo (DRC)",
+      "group": "All Other Countries & Territories (ISO A–Z)",
+      "isSpecialThirdRegion": false
+    },
+    {
+      "code": "CR",
+      "name": "Costa Rica",
+      "group": "All Other Countries & Territories (ISO A–Z)",
+      "isSpecialThirdRegion": false
+    },
+    {
+      "code": "CI",
+      "name": "Côte d’Ivoire",
+      "group": "All Other Countries & Territories (ISO A–Z)",
+      "isSpecialThirdRegion": false
+    },
+    {
+      "code": "HR",
+      "name": "Croatia",
+      "group": "All Other Countries & Territories (ISO A–Z)",
+      "isSpecialThirdRegion": false
+    },
+    {
+      "code": "CU",
+      "name": "Cuba",
+      "group": "All Other Countries & Territories (ISO A–Z)",
+      "isSpecialThirdRegion": false
+    },
+    {
+      "code": "CY",
+      "name": "Cyprus",
+      "group": "All Other Countries & Territories (ISO A–Z)",
+      "isSpecialThirdRegion": false
+    },
+    {
+      "code": "CZ",
+      "name": "Czechia",
+      "group": "All Other Countries & Territories (ISO A–Z)",
+      "isSpecialThirdRegion": false
+    },
+    {
+      "code": "DK",
+      "name": "Denmark",
+      "group": "All Other Countries & Territories (ISO A–Z)",
+      "isSpecialThirdRegion": false
+    },
+    {
+      "code": "DJ",
+      "name": "Djibouti",
+      "group": "All Other Countries & Territories (ISO A–Z)",
+      "isSpecialThirdRegion": false
+    },
+    {
+      "code": "DM",
+      "name": "Dominica",
+      "group": "All Other Countries & Territories (ISO A–Z)",
+      "isSpecialThirdRegion": false
+    },
+    {
+      "code": "DO",
+      "name": "Dominican Republic",
+      "group": "All Other Countries & Territories (ISO A–Z)",
+      "isSpecialThirdRegion": false
+    },
+    {
+      "code": "EC",
+      "name": "Ecuador",
+      "group": "All Other Countries & Territories (ISO A–Z)",
+      "isSpecialThirdRegion": false
+    },
+    {
+      "code": "EG",
+      "name": "Egypt",
+      "group": "All Other Countries & Territories (ISO A–Z)",
+      "isSpecialThirdRegion": false
+    },
+    {
+      "code": "SV",
+      "name": "El Salvador",
+      "group": "All Other Countries & Territories (ISO A–Z)",
+      "isSpecialThirdRegion": false
+    },
+    {
+      "code": "GQ",
+      "name": "Equatorial Guinea",
+      "group": "All Other Countries & Territories (ISO A–Z)",
+      "isSpecialThirdRegion": false
+    },
+    {
+      "code": "ER",
+      "name": "Eritrea",
+      "group": "All Other Countries & Territories (ISO A–Z)",
+      "isSpecialThirdRegion": false
+    },
+    {
+      "code": "EE",
+      "name": "Estonia",
+      "group": "All Other Countries & Territories (ISO A–Z)",
+      "isSpecialThirdRegion": false
+    },
+    {
+      "code": "SZ",
+      "name": "Eswatini",
+      "group": "All Other Countries & Territories (ISO A–Z)",
+      "isSpecialThirdRegion": false
+    },
+    {
+      "code": "ET",
+      "name": "Ethiopia",
+      "group": "All Other Countries & Territories (ISO A–Z)",
+      "isSpecialThirdRegion": false
+    },
+    {
+      "code": "FJ",
+      "name": "Fiji",
+      "group": "All Other Countries & Territories (ISO A–Z)",
+      "isSpecialThirdRegion": false
+    },
+    {
+      "code": "FI",
+      "name": "Finland",
+      "group": "All Other Countries & Territories (ISO A–Z)",
+      "isSpecialThirdRegion": false
+    },
+    {
+      "code": "GA",
+      "name": "Gabon",
+      "group": "All Other Countries & Territories (ISO A–Z)",
+      "isSpecialThirdRegion": false
+    },
+    {
+      "code": "GM",
+      "name": "Gambia",
+      "group": "All Other Countries & Territories (ISO A–Z)",
+      "isSpecialThirdRegion": false
+    },
+    {
+      "code": "GE",
+      "name": "Georgia",
+      "group": "All Other Countries & Territories (ISO A–Z)",
+      "isSpecialThirdRegion": false
+    },
+    {
+      "code": "GH",
+      "name": "Ghana",
+      "group": "All Other Countries & Territories (ISO A–Z)",
+      "isSpecialThirdRegion": false
+    },
+    {
+      "code": "GR",
+      "name": "Greece",
+      "group": "All Other Countries & Territories (ISO A–Z)",
+      "isSpecialThirdRegion": false
+    },
+    {
+      "code": "GD",
+      "name": "Grenada",
+      "group": "All Other Countries & Territories (ISO A–Z)",
+      "isSpecialThirdRegion": false
+    },
+    {
+      "code": "GT",
+      "name": "Guatemala",
+      "group": "All Other Countries & Territories (ISO A–Z)",
+      "isSpecialThirdRegion": false
+    },
+    {
+      "code": "GN",
+      "name": "Guinea",
+      "group": "All Other Countries & Territories (ISO A–Z)",
+      "isSpecialThirdRegion": false
+    },
+    {
+      "code": "GW",
+      "name": "Guinea-Bissau",
+      "group": "All Other Countries & Territories (ISO A–Z)",
+      "isSpecialThirdRegion": false
+    },
+    {
+      "code": "GY",
+      "name": "Guyana",
+      "group": "All Other Countries & Territories (ISO A–Z)",
+      "isSpecialThirdRegion": false
+    },
+    {
+      "code": "HT",
+      "name": "Haiti",
+      "group": "All Other Countries & Territories (ISO A–Z)",
+      "isSpecialThirdRegion": false
+    },
+    {
+      "code": "HN",
+      "name": "Honduras",
+      "group": "All Other Countries & Territories (ISO A–Z)",
+      "isSpecialThirdRegion": false
+    },
+    {
+      "code": "HU",
+      "name": "Hungary",
+      "group": "All Other Countries & Territories (ISO A–Z)",
+      "isSpecialThirdRegion": false
+    },
+    {
+      "code": "IS",
+      "name": "Iceland",
+      "group": "All Other Countries & Territories (ISO A–Z)",
+      "isSpecialThirdRegion": false
+    },
+    {
+      "code": "IN",
+      "name": "India",
+      "group": "All Other Countries & Territories (ISO A–Z)",
+      "isSpecialThirdRegion": false
+    },
+    {
+      "code": "IR",
+      "name": "Iran",
+      "group": "All Other Countries & Territories (ISO A–Z)",
+      "isSpecialThirdRegion": false
+    },
+    {
+      "code": "IQ",
+      "name": "Iraq",
+      "group": "All Other Countries & Territories (ISO A–Z)",
+      "isSpecialThirdRegion": false
+    },
+    {
+      "code": "IE",
+      "name": "Ireland",
+      "group": "All Other Countries & Territories (ISO A–Z)",
+      "isSpecialThirdRegion": false
+    },
+    {
+      "code": "IL",
+      "name": "Israel",
+      "group": "All Other Countries & Territories (ISO A–Z)",
+      "isSpecialThirdRegion": false
+    },
+    {
+      "code": "IT",
+      "name": "Italy",
+      "group": "All Other Countries & Territories (ISO A–Z)",
+      "isSpecialThirdRegion": false
+    },
+    {
+      "code": "JM",
+      "name": "Jamaica",
+      "group": "All Other Countries & Territories (ISO A–Z)",
+      "isSpecialThirdRegion": false
+    },
+    {
+      "code": "JO",
+      "name": "Jordan",
+      "group": "All Other Countries & Territories (ISO A–Z)",
+      "isSpecialThirdRegion": false
+    },
+    {
+      "code": "KZ",
+      "name": "Kazakhstan",
+      "group": "All Other Countries & Territories (ISO A–Z)",
+      "isSpecialThirdRegion": false
+    },
+    {
+      "code": "KE",
+      "name": "Kenya",
+      "group": "All Other Countries & Territories (ISO A–Z)",
+      "isSpecialThirdRegion": false
+    },
+    {
+      "code": "KI",
+      "name": "Kiribati",
+      "group": "All Other Countries & Territories (ISO A–Z)",
+      "isSpecialThirdRegion": false
+    },
+    {
+      "code": "KW",
+      "name": "Kuwait",
+      "group": "All Other Countries & Territories (ISO A–Z)",
+      "isSpecialThirdRegion": false
+    },
+    {
+      "code": "KG",
+      "name": "Kyrgyzstan",
+      "group": "All Other Countries & Territories (ISO A–Z)",
+      "isSpecialThirdRegion": false
+    },
+    {
+      "code": "LV",
+      "name": "Latvia",
+      "group": "All Other Countries & Territories (ISO A–Z)",
+      "isSpecialThirdRegion": false
+    },
+    {
+      "code": "LB",
+      "name": "Lebanon",
+      "group": "All Other Countries & Territories (ISO A–Z)",
+      "isSpecialThirdRegion": false
+    },
+    {
+      "code": "LS",
+      "name": "Lesotho",
+      "group": "All Other Countries & Territories (ISO A–Z)",
+      "isSpecialThirdRegion": false
+    },
+    {
+      "code": "LR",
+      "name": "Liberia",
+      "group": "All Other Countries & Territories (ISO A–Z)",
+      "isSpecialThirdRegion": false
+    },
+    {
+      "code": "LY",
+      "name": "Libya",
+      "group": "All Other Countries & Territories (ISO A–Z)",
+      "isSpecialThirdRegion": false
+    },
+    {
+      "code": "LI",
+      "name": "Liechtenstein",
+      "group": "All Other Countries & Territories (ISO A–Z)",
+      "isSpecialThirdRegion": false
+    },
+    {
+      "code": "LT",
+      "name": "Lithuania",
+      "group": "All Other Countries & Territories (ISO A–Z)",
+      "isSpecialThirdRegion": false
+    },
+    {
+      "code": "LU",
+      "name": "Luxembourg",
+      "group": "All Other Countries & Territories (ISO A–Z)",
+      "isSpecialThirdRegion": false
+    },
+    {
+      "code": "MG",
+      "name": "Madagascar",
+      "group": "All Other Countries & Territories (ISO A–Z)",
+      "isSpecialThirdRegion": false
+    },
+    {
+      "code": "MW",
+      "name": "Malawi",
+      "group": "All Other Countries & Territories (ISO A–Z)",
+      "isSpecialThirdRegion": false
+    },
+    {
+      "code": "MV",
+      "name": "Maldives",
+      "group": "All Other Countries & Territories (ISO A–Z)",
+      "isSpecialThirdRegion": false
+    },
+    {
+      "code": "ML",
+      "name": "Mali",
+      "group": "All Other Countries & Territories (ISO A–Z)",
+      "isSpecialThirdRegion": false
+    },
+    {
+      "code": "MT",
+      "name": "Malta",
+      "group": "All Other Countries & Territories (ISO A–Z)",
+      "isSpecialThirdRegion": false
+    },
+    {
+      "code": "MH",
+      "name": "Marshall Islands",
+      "group": "All Other Countries & Territories (ISO A–Z)",
+      "isSpecialThirdRegion": false
+    },
+    {
+      "code": "MR",
+      "name": "Mauritania",
+      "group": "All Other Countries & Territories (ISO A–Z)",
+      "isSpecialThirdRegion": false
+    },
+    {
+      "code": "MU",
+      "name": "Mauritius",
+      "group": "All Other Countries & Territories (ISO A–Z)",
+      "isSpecialThirdRegion": false
+    },
+    {
+      "code": "MX",
+      "name": "Mexico",
+      "group": "All Other Countries & Territories (ISO A–Z)",
+      "isSpecialThirdRegion": false
+    },
+    {
+      "code": "FM",
+      "name": "Micronesia",
+      "group": "All Other Countries & Territories (ISO A–Z)",
+      "isSpecialThirdRegion": false
+    },
+    {
+      "code": "MD",
+      "name": "Moldova",
+      "group": "All Other Countries & Territories (ISO A–Z)",
+      "isSpecialThirdRegion": false
+    },
+    {
+      "code": "MC",
+      "name": "Monaco",
+      "group": "All Other Countries & Territories (ISO A–Z)",
+      "isSpecialThirdRegion": false
+    },
+    {
+      "code": "MN",
+      "name": "Mongolia",
+      "group": "All Other Countries & Territories (ISO A–Z)",
+      "isSpecialThirdRegion": false
+    },
+    {
+      "code": "ME",
+      "name": "Montenegro",
+      "group": "All Other Countries & Territories (ISO A–Z)",
+      "isSpecialThirdRegion": false
+    },
+    {
+      "code": "MA",
+      "name": "Morocco",
+      "group": "All Other Countries & Territories (ISO A–Z)",
+      "isSpecialThirdRegion": false
+    },
+    {
+      "code": "MZ",
+      "name": "Mozambique",
+      "group": "All Other Countries & Territories (ISO A–Z)",
+      "isSpecialThirdRegion": false
+    },
+    {
+      "code": "MM",
+      "name": "Myanmar",
+      "group": "All Other Countries & Territories (ISO A–Z)",
+      "isSpecialThirdRegion": false
+    },
+    {
+      "code": "NA",
+      "name": "Namibia",
+      "group": "All Other Countries & Territories (ISO A–Z)",
+      "isSpecialThirdRegion": false
+    },
+    {
+      "code": "NR",
+      "name": "Nauru",
+      "group": "All Other Countries & Territories (ISO A–Z)",
+      "isSpecialThirdRegion": false
+    },
+    {
+      "code": "NP",
+      "name": "Nepal",
+      "group": "All Other Countries & Territories (ISO A–Z)",
+      "isSpecialThirdRegion": false
+    },
+    {
+      "code": "NI",
+      "name": "Nicaragua",
+      "group": "All Other Countries & Territories (ISO A–Z)",
+      "isSpecialThirdRegion": false
+    },
+    {
+      "code": "NE",
+      "name": "Niger",
+      "group": "All Other Countries & Territories (ISO A–Z)",
+      "isSpecialThirdRegion": false
+    },
+    {
+      "code": "NG",
+      "name": "Nigeria",
+      "group": "All Other Countries & Territories (ISO A–Z)",
+      "isSpecialThirdRegion": false
+    },
+    {
+      "code": "KP",
+      "name": "North Korea",
+      "group": "All Other Countries & Territories (ISO A–Z)",
+      "isSpecialThirdRegion": false
+    },
+    {
+      "code": "MK",
+      "name": "North Macedonia",
+      "group": "All Other Countries & Territories (ISO A–Z)",
+      "isSpecialThirdRegion": false
+    },
+    {
+      "code": "NO",
+      "name": "Norway",
+      "group": "All Other Countries & Territories (ISO A–Z)",
+      "isSpecialThirdRegion": false
+    },
+    {
+      "code": "OM",
+      "name": "Oman",
+      "group": "All Other Countries & Territories (ISO A–Z)",
+      "isSpecialThirdRegion": false
+    },
+    {
+      "code": "PK",
+      "name": "Pakistan",
+      "group": "All Other Countries & Territories (ISO A–Z)",
+      "isSpecialThirdRegion": false
+    },
+    {
+      "code": "PW",
+      "name": "Palau",
+      "group": "All Other Countries & Territories (ISO A–Z)",
+      "isSpecialThirdRegion": false
+    },
+    {
+      "code": "PS",
+      "name": "Palestine",
+      "group": "All Other Countries & Territories (ISO A–Z)",
+      "isSpecialThirdRegion": false
+    },
+    {
+      "code": "PA",
+      "name": "Panama",
+      "group": "All Other Countries & Territories (ISO A–Z)",
+      "isSpecialThirdRegion": false
+    },
+    {
+      "code": "PG",
+      "name": "Papua New Guinea",
+      "group": "All Other Countries & Territories (ISO A–Z)",
+      "isSpecialThirdRegion": false
+    },
+    {
+      "code": "PY",
+      "name": "Paraguay",
+      "group": "All Other Countries & Territories (ISO A–Z)",
+      "isSpecialThirdRegion": false
+    },
+    {
+      "code": "PE",
+      "name": "Peru",
+      "group": "All Other Countries & Territories (ISO A–Z)",
+      "isSpecialThirdRegion": false
+    },
+    {
+      "code": "PL",
+      "name": "Poland",
+      "group": "All Other Countries & Territories (ISO A–Z)",
+      "isSpecialThirdRegion": false
+    },
+    {
+      "code": "PT",
+      "name": "Portugal",
+      "group": "All Other Countries & Territories (ISO A–Z)",
+      "isSpecialThirdRegion": false
+    },
+    {
+      "code": "PR",
+      "name": "Puerto Rico",
+      "group": "All Other Countries & Territories (ISO A–Z)",
+      "isSpecialThirdRegion": false
+    },
+    {
+      "code": "RO",
+      "name": "Romania",
+      "group": "All Other Countries & Territories (ISO A–Z)",
+      "isSpecialThirdRegion": false
+    },
+    {
+      "code": "RU",
+      "name": "Russia",
+      "group": "All Other Countries & Territories (ISO A–Z)",
+      "isSpecialThirdRegion": false
+    },
+    {
+      "code": "RW",
+      "name": "Rwanda",
+      "group": "All Other Countries & Territories (ISO A–Z)",
+      "isSpecialThirdRegion": false
+    },
+    {
+      "code": "KN",
+      "name": "Saint Kitts and Nevis",
+      "group": "All Other Countries & Territories (ISO A–Z)",
+      "isSpecialThirdRegion": false
+    },
+    {
+      "code": "LC",
+      "name": "Saint Lucia",
+      "group": "All Other Countries & Territories (ISO A–Z)",
+      "isSpecialThirdRegion": false
+    },
+    {
+      "code": "VC",
+      "name": "Saint Vincent and the Grenadines",
+      "group": "All Other Countries & Territories (ISO A–Z)",
+      "isSpecialThirdRegion": false
+    },
+    {
+      "code": "WS",
+      "name": "Samoa",
+      "group": "All Other Countries & Territories (ISO A–Z)",
+      "isSpecialThirdRegion": false
+    },
+    {
+      "code": "SM",
+      "name": "San Marino",
+      "group": "All Other Countries & Territories (ISO A–Z)",
+      "isSpecialThirdRegion": false
+    },
+    {
+      "code": "ST",
+      "name": "São Tomé and Príncipe",
+      "group": "All Other Countries & Territories (ISO A–Z)",
+      "isSpecialThirdRegion": false
+    },
+    {
+      "code": "SA",
+      "name": "Saudi Arabia",
+      "group": "All Other Countries & Territories (ISO A–Z)",
+      "isSpecialThirdRegion": false
+    },
+    {
+      "code": "SN",
+      "name": "Senegal",
+      "group": "All Other Countries & Territories (ISO A–Z)",
+      "isSpecialThirdRegion": false
+    },
+    {
+      "code": "RS",
+      "name": "Serbia",
+      "group": "All Other Countries & Territories (ISO A–Z)",
+      "isSpecialThirdRegion": false
+    },
+    {
+      "code": "SC",
+      "name": "Seychelles",
+      "group": "All Other Countries & Territories (ISO A–Z)",
+      "isSpecialThirdRegion": false
+    },
+    {
+      "code": "SL",
+      "name": "Sierra Leone",
+      "group": "All Other Countries & Territories (ISO A–Z)",
+      "isSpecialThirdRegion": false
+    },
+    {
+      "code": "SK",
+      "name": "Slovakia",
+      "group": "All Other Countries & Territories (ISO A–Z)",
+      "isSpecialThirdRegion": false
+    },
+    {
+      "code": "SI",
+      "name": "Slovenia",
+      "group": "All Other Countries & Territories (ISO A–Z)",
+      "isSpecialThirdRegion": false
+    },
+    {
+      "code": "SB",
+      "name": "Solomon Islands",
+      "group": "All Other Countries & Territories (ISO A–Z)",
+      "isSpecialThirdRegion": false
+    },
+    {
+      "code": "SO",
+      "name": "Somalia",
+      "group": "All Other Countries & Territories (ISO A–Z)",
+      "isSpecialThirdRegion": false
+    },
+    {
+      "code": "ZA",
+      "name": "South Africa",
+      "group": "All Other Countries & Territories (ISO A–Z)",
+      "isSpecialThirdRegion": false
+    },
+    {
+      "code": "SS",
+      "name": "South Sudan",
+      "group": "All Other Countries & Territories (ISO A–Z)",
+      "isSpecialThirdRegion": false
+    },
+    {
+      "code": "ES",
+      "name": "Spain",
+      "group": "All Other Countries & Territories (ISO A–Z)",
+      "isSpecialThirdRegion": false
+    },
+    {
+      "code": "LK",
+      "name": "Sri Lanka",
+      "group": "All Other Countries & Territories (ISO A–Z)",
+      "isSpecialThirdRegion": false
+    },
+    {
+      "code": "SD",
+      "name": "Sudan",
+      "group": "All Other Countries & Territories (ISO A–Z)",
+      "isSpecialThirdRegion": false
+    },
+    {
+      "code": "SR",
+      "name": "Suriname",
+      "group": "All Other Countries & Territories (ISO A–Z)",
+      "isSpecialThirdRegion": false
+    },
+    {
+      "code": "SE",
+      "name": "Sweden",
+      "group": "All Other Countries & Territories (ISO A–Z)",
+      "isSpecialThirdRegion": false
+    },
+    {
+      "code": "CH",
+      "name": "Switzerland",
+      "group": "All Other Countries & Territories (ISO A–Z)",
+      "isSpecialThirdRegion": false
+    },
+    {
+      "code": "SY",
+      "name": "Syria",
+      "group": "All Other Countries & Territories (ISO A–Z)",
+      "isSpecialThirdRegion": false
+    },
+    {
+      "code": "TJ",
+      "name": "Tajikistan",
+      "group": "All Other Countries & Territories (ISO A–Z)",
+      "isSpecialThirdRegion": false
+    },
+    {
+      "code": "TZ",
+      "name": "Tanzania",
+      "group": "All Other Countries & Territories (ISO A–Z)",
+      "isSpecialThirdRegion": false
+    },
+    {
+      "code": "TL",
+      "name": "Timor-Leste",
+      "group": "All Other Countries & Territories (ISO A–Z)",
+      "isSpecialThirdRegion": false
+    },
+    {
+      "code": "TG",
+      "name": "Togo",
+      "group": "All Other Countries & Territories (ISO A–Z)",
+      "isSpecialThirdRegion": false
+    },
+    {
+      "code": "TO",
+      "name": "Tonga",
+      "group": "All Other Countries & Territories (ISO A–Z)",
+      "isSpecialThirdRegion": false
+    },
+    {
+      "code": "TT",
+      "name": "Trinidad and Tobago",
+      "group": "All Other Countries & Territories (ISO A–Z)",
+      "isSpecialThirdRegion": false
+    },
+    {
+      "code": "TN",
+      "name": "Tunisia",
+      "group": "All Other Countries & Territories (ISO A–Z)",
+      "isSpecialThirdRegion": false
+    },
+    {
+      "code": "TM",
+      "name": "Turkmenistan",
+      "group": "All Other Countries & Territories (ISO A–Z)",
+      "isSpecialThirdRegion": false
+    },
+    {
+      "code": "TV",
+      "name": "Tuvalu",
+      "group": "All Other Countries & Territories (ISO A–Z)",
+      "isSpecialThirdRegion": false
+    },
+    {
+      "code": "UG",
+      "name": "Uganda",
+      "group": "All Other Countries & Territories (ISO A–Z)",
+      "isSpecialThirdRegion": false
+    },
+    {
+      "code": "UA",
+      "name": "Ukraine",
+      "group": "All Other Countries & Territories (ISO A–Z)",
+      "isSpecialThirdRegion": false
+    },
+    {
+      "code": "UY",
+      "name": "Uruguay",
+      "group": "All Other Countries & Territories (ISO A–Z)",
+      "isSpecialThirdRegion": false
+    },
+    {
+      "code": "UZ",
+      "name": "Uzbekistan",
+      "group": "All Other Countries & Territories (ISO A–Z)",
+      "isSpecialThirdRegion": false
+    },
+    {
+      "code": "VU",
+      "name": "Vanuatu",
+      "group": "All Other Countries & Territories (ISO A–Z)",
+      "isSpecialThirdRegion": false
+    },
+    {
+      "code": "VA",
+      "name": "Vatican City",
+      "group": "All Other Countries & Territories (ISO A–Z)",
+      "isSpecialThirdRegion": false
+    },
+    {
+      "code": "VE",
+      "name": "Venezuela",
+      "group": "All Other Countries & Territories (ISO A–Z)",
+      "isSpecialThirdRegion": false
+    },
+    {
+      "code": "YE",
+      "name": "Yemen",
+      "group": "All Other Countries & Territories (ISO A–Z)",
+      "isSpecialThirdRegion": false
+    },
+    {
+      "code": "ZM",
+      "name": "Zambia",
+      "group": "All Other Countries & Territories (ISO A–Z)",
+      "isSpecialThirdRegion": false
+    },
+    {
+      "code": "ZW",
+      "name": "Zimbabwe",
+      "group": "All Other Countries & Territories (ISO A–Z)",
+      "isSpecialThirdRegion": false
+    },
+    {
+      "code": "UNKNOWN",
+      "name": "Other / Unlisted Territory (Cannot Verify Automatically)",
+      "group": "Unlisted",
+      "isSpecialThirdRegion": false
+    }
   ],
   "provinces": [
     {
@@ -284,70 +1727,798 @@
     }
   ],
   "ports": [
-    { "id": "pek", "code": "PEK", "name": "Beijing Capital International Airport", "city": "Beijing", "provinceId": "beijing", "transportMode": "air", "popular": true },
-    { "id": "pkx", "code": "PKX", "name": "Beijing Daxing International Airport", "city": "Beijing", "provinceId": "beijing", "transportMode": "air", "popular": true },
-    { "id": "tsn", "code": "TSN", "name": "Tianjin Binhai International Airport", "city": "Tianjin", "provinceId": "tianjin", "transportMode": "air" },
-    { "id": "tsn-sea", "code": "TSN-SEA", "name": "Tianjin Seaport (Passenger)", "city": "Tianjin", "provinceId": "tianjin", "transportMode": "sea" },
-    { "id": "sjw", "code": "SJW", "name": "Shijiazhuang Zhengding International Airport", "city": "Shijiazhuang", "provinceId": "hebei", "transportMode": "air" },
-    { "id": "shp-sea", "code": "SHP-SEA", "name": "Qinhuangdao Seaport (Passenger)", "city": "Qinhuangdao", "provinceId": "hebei", "transportMode": "sea" },
-    { "id": "tyn", "code": "TYN", "name": "Taiyuan Wusu International Airport", "city": "Taiyuan", "provinceId": "shanxi", "transportMode": "air" },
-    { "id": "she", "code": "SHE", "name": "Shenyang Taoxian International Airport", "city": "Shenyang", "provinceId": "liaoning", "transportMode": "air" },
-    { "id": "dlc", "code": "DLC", "name": "Dalian Zhoushuizi International Airport", "city": "Dalian", "provinceId": "liaoning", "transportMode": "air" },
-    { "id": "dlc-sea", "code": "DLC-SEA", "name": "Dalian Seaport (Passenger)", "city": "Dalian", "provinceId": "liaoning", "transportMode": "sea" },
-    { "id": "hrb", "code": "HRB", "name": "Harbin Taiping International Airport", "city": "Harbin", "provinceId": "heilongjiang", "transportMode": "air" },
-    { "id": "pvg", "code": "PVG", "name": "Shanghai Pudong International Airport", "city": "Shanghai", "provinceId": "shanghai", "transportMode": "air", "popular": true },
-    { "id": "sha", "code": "SHA", "name": "Shanghai Hongqiao International Airport", "city": "Shanghai", "provinceId": "shanghai", "transportMode": "air", "popular": true },
-    { "id": "sha-sea", "code": "SHA-SEA", "name": "Shanghai Seaport (Passenger)", "city": "Shanghai", "provinceId": "shanghai", "transportMode": "sea" },
-    { "id": "nkg", "code": "NKG", "name": "Nanjing Lukou International Airport", "city": "Nanjing", "provinceId": "jiangsu", "transportMode": "air" },
-    { "id": "wux", "code": "WUX", "name": "Sunan Shuofang International Airport", "city": "Wuxi", "provinceId": "jiangsu", "transportMode": "air" },
-    { "id": "yty", "code": "YTY", "name": "Yangzhou Taizhou International Airport", "city": "Yangzhou", "provinceId": "jiangsu", "transportMode": "air" },
-    { "id": "lyg-sea", "code": "LYG-SEA", "name": "Lianyungang Seaport (Passenger)", "city": "Lianyungang", "provinceId": "jiangsu", "transportMode": "sea" },
-    { "id": "hgh", "code": "HGH", "name": "Hangzhou Xiaoshan International Airport", "city": "Hangzhou", "provinceId": "zhejiang", "transportMode": "air", "popular": true },
-    { "id": "ngb", "code": "NGB", "name": "Ningbo Lishe International Airport", "city": "Ningbo", "provinceId": "zhejiang", "transportMode": "air" },
-    { "id": "wnz", "code": "WNZ", "name": "Wenzhou Longwan International Airport", "city": "Wenzhou", "provinceId": "zhejiang", "transportMode": "air" },
-    { "id": "yiw", "code": "YIW", "name": "Yiwu Airport", "city": "Yiwu", "provinceId": "zhejiang", "transportMode": "air" },
-    { "id": "wnz-sea", "code": "WNZ-SEA", "name": "Wenzhou Seaport (Passenger)", "city": "Wenzhou", "provinceId": "zhejiang", "transportMode": "sea" },
-    { "id": "zsn-sea", "code": "ZSN-SEA", "name": "Zhoushan Seaport (Passenger)", "city": "Zhoushan", "provinceId": "zhejiang", "transportMode": "sea" },
-    { "id": "hfe", "code": "HFE", "name": "Hefei Xinqiao International Airport", "city": "Hefei", "provinceId": "anhui", "transportMode": "air" },
-    { "id": "txn", "code": "TXN", "name": "Huangshan Tunxi International Airport", "city": "Huangshan", "provinceId": "anhui", "transportMode": "air" },
-    { "id": "foc", "code": "FOC", "name": "Fuzhou Changle International Airport", "city": "Fuzhou", "provinceId": "fujian", "transportMode": "air" },
-    { "id": "xmn", "code": "XMN", "name": "Xiamen Gaoqi International Airport", "city": "Xiamen", "provinceId": "fujian", "transportMode": "air" },
-    { "id": "jjn", "code": "JJN", "name": "Quanzhou Jinjiang International Airport", "city": "Quanzhou", "provinceId": "fujian", "transportMode": "air" },
-    { "id": "wus", "code": "WUS", "name": "Wuyishan Airport", "city": "Wuyishan", "provinceId": "fujian", "transportMode": "air" },
-    { "id": "xmn-sea", "code": "XMN-SEA", "name": "Xiamen Seaport (Passenger)", "city": "Xiamen", "provinceId": "fujian", "transportMode": "sea" },
-    { "id": "khn", "code": "KHN", "name": "Nanchang Changbei International Airport", "city": "Nanchang", "provinceId": "jiangxi", "transportMode": "air" },
-    { "id": "tna", "code": "TNA", "name": "Jinan Yaoqiang International Airport", "city": "Jinan", "provinceId": "shandong", "transportMode": "air" },
-    { "id": "tao", "code": "TAO", "name": "Qingdao Jiaodong International Airport", "city": "Qingdao", "provinceId": "shandong", "transportMode": "air" },
-    { "id": "ynt", "code": "YNT", "name": "Yantai Penglai International Airport", "city": "Yantai", "provinceId": "shandong", "transportMode": "air" },
-    { "id": "weh", "code": "WEH", "name": "Weihai Dashuipo International Airport", "city": "Weihai", "provinceId": "shandong", "transportMode": "air" },
-    { "id": "tao-sea", "code": "TAO-SEA", "name": "Qingdao Seaport (Passenger)", "city": "Qingdao", "provinceId": "shandong", "transportMode": "sea" },
-    { "id": "cgo", "code": "CGO", "name": "Zhengzhou Xinzheng International Airport", "city": "Zhengzhou", "provinceId": "henan", "transportMode": "air" },
-    { "id": "wuh", "code": "WUH", "name": "Wuhan Tianhe International Airport", "city": "Wuhan", "provinceId": "hubei", "transportMode": "air" },
-    { "id": "csx", "code": "CSX", "name": "Changsha Huanghua International Airport", "city": "Changsha", "provinceId": "hunan", "transportMode": "air" },
-    { "id": "dyg", "code": "DYG", "name": "Zhangjiajie Hehua International Airport", "city": "Zhangjiajie", "provinceId": "hunan", "transportMode": "air", "popular": true },
-    { "id": "can", "code": "CAN", "name": "Guangzhou Baiyun International Airport", "city": "Guangzhou", "provinceId": "guangdong", "transportMode": "air", "popular": true },
-    { "id": "szx", "code": "SZX", "name": "Shenzhen Bao'an International Airport", "city": "Shenzhen", "provinceId": "guangdong", "transportMode": "air", "popular": true },
-    { "id": "swa", "code": "SWA", "name": "Jieyang Chaoshan International Airport", "city": "Jieyang", "provinceId": "guangdong", "transportMode": "air" },
-    { "id": "can-nansha", "code": "NSA-SEA", "name": "Nansha Port (Passenger)", "city": "Guangzhou", "provinceId": "guangdong", "transportMode": "sea" },
-    { "id": "szx-shekou", "code": "SHK-SEA", "name": "Shekou Port (Passenger)", "city": "Shenzhen", "provinceId": "guangdong", "transportMode": "sea" },
-    { "id": "can-pazhou", "code": "PZH-SEA", "name": "Guangzhou Pazhou Ferry Terminal", "city": "Guangzhou", "provinceId": "guangdong", "transportMode": "sea" },
-    { "id": "zh-hengqin", "code": "HQT-LND", "name": "Hengqin Port", "city": "Zhuhai", "provinceId": "guangdong", "transportMode": "land" },
-    { "id": "hzmb", "code": "HZMB-LND", "name": "Hong Kong–Zhuhai–Macao Bridge Port", "city": "Zhuhai", "provinceId": "guangdong", "transportMode": "land" },
-    { "id": "zs-port", "code": "ZSP-SEA", "name": "Zhongshan Port (Passenger)", "city": "Zhongshan", "provinceId": "guangdong", "transportMode": "sea" },
-    { "id": "wkln-rail", "code": "WKL-RAIL", "name": "West Kowloon Station Port (Express Rail Link)", "city": "Shenzhen / Hong Kong", "provinceId": "guangdong", "transportMode": "rail", "popular": true },
-    { "id": "nng", "code": "NNG", "name": "Nanning Wuxu International Airport", "city": "Nanning", "provinceId": "guangxi", "transportMode": "air" },
-    { "id": "kwl", "code": "KWL", "name": "Guilin Liangjiang International Airport", "city": "Guilin", "provinceId": "guangxi", "transportMode": "air", "popular": true },
-    { "id": "bhy", "code": "BHY", "name": "Beihai Fucheng Airport", "city": "Beihai", "provinceId": "guangxi", "transportMode": "air" },
-    { "id": "bhy-sea", "code": "BHY-SEA", "name": "Beihai Seaport (Passenger)", "city": "Beihai", "provinceId": "guangxi", "transportMode": "sea" },
-    { "id": "hak", "code": "HAK", "name": "Haikou Meilan International Airport", "city": "Haikou", "provinceId": "hainan", "transportMode": "air" },
-    { "id": "syx", "code": "SYX", "name": "Sanya Phoenix International Airport", "city": "Sanya", "provinceId": "hainan", "transportMode": "air" },
-    { "id": "ckg", "code": "CKG", "name": "Chongqing Jiangbei International Airport", "city": "Chongqing", "provinceId": "chongqing", "transportMode": "air" },
-    { "id": "ctu", "code": "CTU", "name": "Chengdu Shuangliu International Airport", "city": "Chengdu", "provinceId": "sichuan", "transportMode": "air" },
-    { "id": "tfu", "code": "TFU", "name": "Chengdu Tianfu International Airport", "city": "Chengdu", "provinceId": "sichuan", "transportMode": "air", "popular": true },
-    { "id": "kwe", "code": "KWE", "name": "Guiyang Longdongbao International Airport", "city": "Guiyang", "provinceId": "guizhou", "transportMode": "air" },
-    { "id": "kmg", "code": "KMG", "name": "Kunming Changshui International Airport", "city": "Kunming", "provinceId": "yunnan", "transportMode": "air" },
-    { "id": "ljg", "code": "LJG", "name": "Lijiang Sanyi International Airport", "city": "Lijiang", "provinceId": "yunnan", "transportMode": "air" },
-    { "id": "mohan-rail", "code": "MHN-RAIL", "name": "Mohan Railway Port (China–Laos Railway)", "city": "Xishuangbanna", "provinceId": "yunnan", "transportMode": "rail" },
-    { "id": "xiy", "code": "XIY", "name": "Xi'an Xianyang International Airport", "city": "Xi'an", "provinceId": "shaanxi", "transportMode": "air", "popular": true }
-  ]
+    {
+      "id": "pek",
+      "code": "PEK",
+      "name": "Beijing Capital International Airport",
+      "city": "Beijing",
+      "provinceId": "beijing",
+      "transportMode": "air",
+      "popular": true
+    },
+    {
+      "id": "pkx",
+      "code": "PKX",
+      "name": "Beijing Daxing International Airport",
+      "city": "Beijing",
+      "provinceId": "beijing",
+      "transportMode": "air",
+      "popular": true
+    },
+    {
+      "id": "tsn",
+      "code": "TSN",
+      "name": "Tianjin Binhai International Airport",
+      "city": "Tianjin",
+      "provinceId": "tianjin",
+      "transportMode": "air"
+    },
+    {
+      "id": "tsn-sea",
+      "code": "TSN-SEA",
+      "name": "Tianjin Seaport (Passenger)",
+      "city": "Tianjin",
+      "provinceId": "tianjin",
+      "transportMode": "sea"
+    },
+    {
+      "id": "sjw",
+      "code": "SJW",
+      "name": "Shijiazhuang Zhengding International Airport",
+      "city": "Shijiazhuang",
+      "provinceId": "hebei",
+      "transportMode": "air"
+    },
+    {
+      "id": "shp-sea",
+      "code": "SHP-SEA",
+      "name": "Qinhuangdao Seaport (Passenger)",
+      "city": "Qinhuangdao",
+      "provinceId": "hebei",
+      "transportMode": "sea"
+    },
+    {
+      "id": "tyn",
+      "code": "TYN",
+      "name": "Taiyuan Wusu International Airport",
+      "city": "Taiyuan",
+      "provinceId": "shanxi",
+      "transportMode": "air"
+    },
+    {
+      "id": "she",
+      "code": "SHE",
+      "name": "Shenyang Taoxian International Airport",
+      "city": "Shenyang",
+      "provinceId": "liaoning",
+      "transportMode": "air"
+    },
+    {
+      "id": "dlc",
+      "code": "DLC",
+      "name": "Dalian Zhoushuizi International Airport",
+      "city": "Dalian",
+      "provinceId": "liaoning",
+      "transportMode": "air"
+    },
+    {
+      "id": "dlc-sea",
+      "code": "DLC-SEA",
+      "name": "Dalian Seaport (Passenger)",
+      "city": "Dalian",
+      "provinceId": "liaoning",
+      "transportMode": "sea"
+    },
+    {
+      "id": "hrb",
+      "code": "HRB",
+      "name": "Harbin Taiping International Airport",
+      "city": "Harbin",
+      "provinceId": "heilongjiang",
+      "transportMode": "air"
+    },
+    {
+      "id": "pvg",
+      "code": "PVG",
+      "name": "Shanghai Pudong International Airport",
+      "city": "Shanghai",
+      "provinceId": "shanghai",
+      "transportMode": "air",
+      "popular": true
+    },
+    {
+      "id": "sha",
+      "code": "SHA",
+      "name": "Shanghai Hongqiao International Airport",
+      "city": "Shanghai",
+      "provinceId": "shanghai",
+      "transportMode": "air",
+      "popular": true
+    },
+    {
+      "id": "sha-sea",
+      "code": "SHA-SEA",
+      "name": "Shanghai Seaport (Passenger)",
+      "city": "Shanghai",
+      "provinceId": "shanghai",
+      "transportMode": "sea"
+    },
+    {
+      "id": "nkg",
+      "code": "NKG",
+      "name": "Nanjing Lukou International Airport",
+      "city": "Nanjing",
+      "provinceId": "jiangsu",
+      "transportMode": "air"
+    },
+    {
+      "id": "wux",
+      "code": "WUX",
+      "name": "Sunan Shuofang International Airport",
+      "city": "Wuxi",
+      "provinceId": "jiangsu",
+      "transportMode": "air"
+    },
+    {
+      "id": "yty",
+      "code": "YTY",
+      "name": "Yangzhou Taizhou International Airport",
+      "city": "Yangzhou",
+      "provinceId": "jiangsu",
+      "transportMode": "air"
+    },
+    {
+      "id": "lyg-sea",
+      "code": "LYG-SEA",
+      "name": "Lianyungang Seaport (Passenger)",
+      "city": "Lianyungang",
+      "provinceId": "jiangsu",
+      "transportMode": "sea"
+    },
+    {
+      "id": "hgh",
+      "code": "HGH",
+      "name": "Hangzhou Xiaoshan International Airport",
+      "city": "Hangzhou",
+      "provinceId": "zhejiang",
+      "transportMode": "air",
+      "popular": true
+    },
+    {
+      "id": "ngb",
+      "code": "NGB",
+      "name": "Ningbo Lishe International Airport",
+      "city": "Ningbo",
+      "provinceId": "zhejiang",
+      "transportMode": "air"
+    },
+    {
+      "id": "wnz",
+      "code": "WNZ",
+      "name": "Wenzhou Longwan International Airport",
+      "city": "Wenzhou",
+      "provinceId": "zhejiang",
+      "transportMode": "air"
+    },
+    {
+      "id": "yiw",
+      "code": "YIW",
+      "name": "Yiwu Airport",
+      "city": "Yiwu",
+      "provinceId": "zhejiang",
+      "transportMode": "air"
+    },
+    {
+      "id": "wnz-sea",
+      "code": "WNZ-SEA",
+      "name": "Wenzhou Seaport (Passenger)",
+      "city": "Wenzhou",
+      "provinceId": "zhejiang",
+      "transportMode": "sea"
+    },
+    {
+      "id": "zsn-sea",
+      "code": "ZSN-SEA",
+      "name": "Zhoushan Seaport (Passenger)",
+      "city": "Zhoushan",
+      "provinceId": "zhejiang",
+      "transportMode": "sea"
+    },
+    {
+      "id": "hfe",
+      "code": "HFE",
+      "name": "Hefei Xinqiao International Airport",
+      "city": "Hefei",
+      "provinceId": "anhui",
+      "transportMode": "air"
+    },
+    {
+      "id": "txn",
+      "code": "TXN",
+      "name": "Huangshan Tunxi International Airport",
+      "city": "Huangshan",
+      "provinceId": "anhui",
+      "transportMode": "air"
+    },
+    {
+      "id": "foc",
+      "code": "FOC",
+      "name": "Fuzhou Changle International Airport",
+      "city": "Fuzhou",
+      "provinceId": "fujian",
+      "transportMode": "air"
+    },
+    {
+      "id": "xmn",
+      "code": "XMN",
+      "name": "Xiamen Gaoqi International Airport",
+      "city": "Xiamen",
+      "provinceId": "fujian",
+      "transportMode": "air"
+    },
+    {
+      "id": "jjn",
+      "code": "JJN",
+      "name": "Quanzhou Jinjiang International Airport",
+      "city": "Quanzhou",
+      "provinceId": "fujian",
+      "transportMode": "air"
+    },
+    {
+      "id": "wus",
+      "code": "WUS",
+      "name": "Wuyishan Airport",
+      "city": "Wuyishan",
+      "provinceId": "fujian",
+      "transportMode": "air"
+    },
+    {
+      "id": "xmn-sea",
+      "code": "XMN-SEA",
+      "name": "Xiamen Seaport (Passenger)",
+      "city": "Xiamen",
+      "provinceId": "fujian",
+      "transportMode": "sea"
+    },
+    {
+      "id": "khn",
+      "code": "KHN",
+      "name": "Nanchang Changbei International Airport",
+      "city": "Nanchang",
+      "provinceId": "jiangxi",
+      "transportMode": "air"
+    },
+    {
+      "id": "tna",
+      "code": "TNA",
+      "name": "Jinan Yaoqiang International Airport",
+      "city": "Jinan",
+      "provinceId": "shandong",
+      "transportMode": "air"
+    },
+    {
+      "id": "tao",
+      "code": "TAO",
+      "name": "Qingdao Jiaodong International Airport",
+      "city": "Qingdao",
+      "provinceId": "shandong",
+      "transportMode": "air"
+    },
+    {
+      "id": "ynt",
+      "code": "YNT",
+      "name": "Yantai Penglai International Airport",
+      "city": "Yantai",
+      "provinceId": "shandong",
+      "transportMode": "air"
+    },
+    {
+      "id": "weh",
+      "code": "WEH",
+      "name": "Weihai Dashuipo International Airport",
+      "city": "Weihai",
+      "provinceId": "shandong",
+      "transportMode": "air"
+    },
+    {
+      "id": "tao-sea",
+      "code": "TAO-SEA",
+      "name": "Qingdao Seaport (Passenger)",
+      "city": "Qingdao",
+      "provinceId": "shandong",
+      "transportMode": "sea"
+    },
+    {
+      "id": "cgo",
+      "code": "CGO",
+      "name": "Zhengzhou Xinzheng International Airport",
+      "city": "Zhengzhou",
+      "provinceId": "henan",
+      "transportMode": "air"
+    },
+    {
+      "id": "wuh",
+      "code": "WUH",
+      "name": "Wuhan Tianhe International Airport",
+      "city": "Wuhan",
+      "provinceId": "hubei",
+      "transportMode": "air"
+    },
+    {
+      "id": "csx",
+      "code": "CSX",
+      "name": "Changsha Huanghua International Airport",
+      "city": "Changsha",
+      "provinceId": "hunan",
+      "transportMode": "air"
+    },
+    {
+      "id": "dyg",
+      "code": "DYG",
+      "name": "Zhangjiajie Hehua International Airport",
+      "city": "Zhangjiajie",
+      "provinceId": "hunan",
+      "transportMode": "air",
+      "popular": true
+    },
+    {
+      "id": "can",
+      "code": "CAN",
+      "name": "Guangzhou Baiyun International Airport",
+      "city": "Guangzhou",
+      "provinceId": "guangdong",
+      "transportMode": "air",
+      "popular": true
+    },
+    {
+      "id": "szx",
+      "code": "SZX",
+      "name": "Shenzhen Bao'an International Airport",
+      "city": "Shenzhen",
+      "provinceId": "guangdong",
+      "transportMode": "air",
+      "popular": true
+    },
+    {
+      "id": "swa",
+      "code": "SWA",
+      "name": "Jieyang Chaoshan International Airport",
+      "city": "Jieyang",
+      "provinceId": "guangdong",
+      "transportMode": "air"
+    },
+    {
+      "id": "can-nansha",
+      "code": "NSA-SEA",
+      "name": "Nansha Port (Passenger)",
+      "city": "Guangzhou",
+      "provinceId": "guangdong",
+      "transportMode": "sea"
+    },
+    {
+      "id": "szx-shekou",
+      "code": "SHK-SEA",
+      "name": "Shekou Port (Passenger)",
+      "city": "Shenzhen",
+      "provinceId": "guangdong",
+      "transportMode": "sea"
+    },
+    {
+      "id": "can-pazhou",
+      "code": "PZH-SEA",
+      "name": "Guangzhou Pazhou Ferry Terminal",
+      "city": "Guangzhou",
+      "provinceId": "guangdong",
+      "transportMode": "sea"
+    },
+    {
+      "id": "zh-hengqin",
+      "code": "HQT-LND",
+      "name": "Hengqin Port",
+      "city": "Zhuhai",
+      "provinceId": "guangdong",
+      "transportMode": "land"
+    },
+    {
+      "id": "hzmb",
+      "code": "HZMB-LND",
+      "name": "Hong Kong–Zhuhai–Macao Bridge Port",
+      "city": "Zhuhai",
+      "provinceId": "guangdong",
+      "transportMode": "land"
+    },
+    {
+      "id": "zs-port",
+      "code": "ZSP-SEA",
+      "name": "Zhongshan Port (Passenger)",
+      "city": "Zhongshan",
+      "provinceId": "guangdong",
+      "transportMode": "sea"
+    },
+    {
+      "id": "wkln-rail",
+      "code": "WKL-RAIL",
+      "name": "West Kowloon Station Port (Express Rail Link)",
+      "city": "Shenzhen / Hong Kong",
+      "provinceId": "guangdong",
+      "transportMode": "rail",
+      "popular": true
+    },
+    {
+      "id": "nng",
+      "code": "NNG",
+      "name": "Nanning Wuxu International Airport",
+      "city": "Nanning",
+      "provinceId": "guangxi",
+      "transportMode": "air"
+    },
+    {
+      "id": "kwl",
+      "code": "KWL",
+      "name": "Guilin Liangjiang International Airport",
+      "city": "Guilin",
+      "provinceId": "guangxi",
+      "transportMode": "air",
+      "popular": true
+    },
+    {
+      "id": "bhy",
+      "code": "BHY",
+      "name": "Beihai Fucheng Airport",
+      "city": "Beihai",
+      "provinceId": "guangxi",
+      "transportMode": "air"
+    },
+    {
+      "id": "bhy-sea",
+      "code": "BHY-SEA",
+      "name": "Beihai Seaport (Passenger)",
+      "city": "Beihai",
+      "provinceId": "guangxi",
+      "transportMode": "sea"
+    },
+    {
+      "id": "hak",
+      "code": "HAK",
+      "name": "Haikou Meilan International Airport",
+      "city": "Haikou",
+      "provinceId": "hainan",
+      "transportMode": "air"
+    },
+    {
+      "id": "syx",
+      "code": "SYX",
+      "name": "Sanya Phoenix International Airport",
+      "city": "Sanya",
+      "provinceId": "hainan",
+      "transportMode": "air"
+    },
+    {
+      "id": "ckg",
+      "code": "CKG",
+      "name": "Chongqing Jiangbei International Airport",
+      "city": "Chongqing",
+      "provinceId": "chongqing",
+      "transportMode": "air"
+    },
+    {
+      "id": "ctu",
+      "code": "CTU",
+      "name": "Chengdu Shuangliu International Airport",
+      "city": "Chengdu",
+      "provinceId": "sichuan",
+      "transportMode": "air"
+    },
+    {
+      "id": "tfu",
+      "code": "TFU",
+      "name": "Chengdu Tianfu International Airport",
+      "city": "Chengdu",
+      "provinceId": "sichuan",
+      "transportMode": "air",
+      "popular": true
+    },
+    {
+      "id": "kwe",
+      "code": "KWE",
+      "name": "Guiyang Longdongbao International Airport",
+      "city": "Guiyang",
+      "provinceId": "guizhou",
+      "transportMode": "air"
+    },
+    {
+      "id": "kmg",
+      "code": "KMG",
+      "name": "Kunming Changshui International Airport",
+      "city": "Kunming",
+      "provinceId": "yunnan",
+      "transportMode": "air"
+    },
+    {
+      "id": "ljg",
+      "code": "LJG",
+      "name": "Lijiang Sanyi International Airport",
+      "city": "Lijiang",
+      "provinceId": "yunnan",
+      "transportMode": "air"
+    },
+    {
+      "id": "mohan-rail",
+      "code": "MHN-RAIL",
+      "name": "Mohan Railway Port (China–Laos Railway)",
+      "city": "Xishuangbanna",
+      "provinceId": "yunnan",
+      "transportMode": "rail"
+    },
+    {
+      "id": "xiy",
+      "code": "XIY",
+      "name": "Xi'an Xianyang International Airport",
+      "city": "Xi'an",
+      "provinceId": "shaanxi",
+      "transportMode": "air",
+      "popular": true
+    }
+  ],
+  "unilateral30DayPolicy": {
+    "name": "China 30-Day Unilateral Visa-Free Policy",
+    "authority": "National Immigration Administration of China (NIA)",
+    "authorityUrl": "https://en.nia.gov.cn/n147418/n147463/c243408/content.html",
+    "maxDays": 30,
+    "lastVerifiedDate": "2026-12-03",
+    "purposes": "Tourism, business, visiting family or friends, exchange visits, and transit (no third-country exit required).",
+    "note": "Ordinary passport holders from these 50 countries may enter Mainland China visa-free for up to 30 calendar days per stay (counted from 00:00 CST the day following arrival) through any open port nationwide, including round-trip flights. Mutual visa-exemption agreements also exist separately for additional countries such as Singapore, Thailand, Malaysia, UAE, and Qatar.",
+    "countries": [
+      {
+        "code": "AD",
+        "name": "Andorra",
+        "region": "Europe"
+      },
+      {
+        "code": "AT",
+        "name": "Austria",
+        "region": "Europe"
+      },
+      {
+        "code": "BE",
+        "name": "Belgium",
+        "region": "Europe"
+      },
+      {
+        "code": "BG",
+        "name": "Bulgaria",
+        "region": "Europe"
+      },
+      {
+        "code": "HR",
+        "name": "Croatia",
+        "region": "Europe"
+      },
+      {
+        "code": "CY",
+        "name": "Cyprus",
+        "region": "Europe"
+      },
+      {
+        "code": "DK",
+        "name": "Denmark",
+        "region": "Europe"
+      },
+      {
+        "code": "EE",
+        "name": "Estonia",
+        "region": "Europe"
+      },
+      {
+        "code": "FI",
+        "name": "Finland",
+        "region": "Europe"
+      },
+      {
+        "code": "FR",
+        "name": "France",
+        "region": "Europe"
+      },
+      {
+        "code": "DE",
+        "name": "Germany",
+        "region": "Europe"
+      },
+      {
+        "code": "GR",
+        "name": "Greece",
+        "region": "Europe"
+      },
+      {
+        "code": "HU",
+        "name": "Hungary",
+        "region": "Europe"
+      },
+      {
+        "code": "IS",
+        "name": "Iceland",
+        "region": "Europe"
+      },
+      {
+        "code": "IE",
+        "name": "Ireland",
+        "region": "Europe"
+      },
+      {
+        "code": "IT",
+        "name": "Italy",
+        "region": "Europe"
+      },
+      {
+        "code": "LV",
+        "name": "Latvia",
+        "region": "Europe"
+      },
+      {
+        "code": "LI",
+        "name": "Liechtenstein",
+        "region": "Europe"
+      },
+      {
+        "code": "LU",
+        "name": "Luxembourg",
+        "region": "Europe"
+      },
+      {
+        "code": "MT",
+        "name": "Malta",
+        "region": "Europe"
+      },
+      {
+        "code": "MC",
+        "name": "Monaco",
+        "region": "Europe"
+      },
+      {
+        "code": "ME",
+        "name": "Montenegro",
+        "region": "Europe"
+      },
+      {
+        "code": "NL",
+        "name": "Netherlands",
+        "region": "Europe"
+      },
+      {
+        "code": "MK",
+        "name": "North Macedonia",
+        "region": "Europe"
+      },
+      {
+        "code": "NO",
+        "name": "Norway",
+        "region": "Europe"
+      },
+      {
+        "code": "PL",
+        "name": "Poland",
+        "region": "Europe"
+      },
+      {
+        "code": "PT",
+        "name": "Portugal",
+        "region": "Europe"
+      },
+      {
+        "code": "RO",
+        "name": "Romania",
+        "region": "Europe"
+      },
+      {
+        "code": "RU",
+        "name": "Russia",
+        "region": "Europe"
+      },
+      {
+        "code": "SK",
+        "name": "Slovakia",
+        "region": "Europe"
+      },
+      {
+        "code": "SI",
+        "name": "Slovenia",
+        "region": "Europe"
+      },
+      {
+        "code": "ES",
+        "name": "Spain",
+        "region": "Europe"
+      },
+      {
+        "code": "SE",
+        "name": "Sweden",
+        "region": "Europe"
+      },
+      {
+        "code": "CH",
+        "name": "Switzerland",
+        "region": "Europe"
+      },
+      {
+        "code": "GB",
+        "name": "United Kingdom",
+        "region": "Europe"
+      },
+      {
+        "code": "BH",
+        "name": "Bahrain",
+        "region": "Asia"
+      },
+      {
+        "code": "BN",
+        "name": "Brunei",
+        "region": "Asia"
+      },
+      {
+        "code": "JP",
+        "name": "Japan",
+        "region": "Asia"
+      },
+      {
+        "code": "KW",
+        "name": "Kuwait",
+        "region": "Asia"
+      },
+      {
+        "code": "OM",
+        "name": "Oman",
+        "region": "Asia"
+      },
+      {
+        "code": "KR",
+        "name": "South Korea",
+        "region": "Asia"
+      },
+      {
+        "code": "SA",
+        "name": "Saudi Arabia",
+        "region": "Asia"
+      },
+      {
+        "code": "AR",
+        "name": "Argentina",
+        "region": "Americas"
+      },
+      {
+        "code": "BR",
+        "name": "Brazil",
+        "region": "Americas"
+      },
+      {
+        "code": "CA",
+        "name": "Canada",
+        "region": "Americas"
+      },
+      {
+        "code": "CL",
+        "name": "Chile",
+        "region": "Americas"
+      },
+      {
+        "code": "PE",
+        "name": "Peru",
+        "region": "Americas"
+      },
+      {
+        "code": "UY",
+        "name": "Uruguay",
+        "region": "Americas"
+      },
+      {
+        "code": "AU",
+        "name": "Australia",
+        "region": "Oceania"
+      },
+      {
+        "code": "NZ",
+        "name": "New Zealand",
+        "region": "Oceania"
+      }
+    ]
+  }
 }

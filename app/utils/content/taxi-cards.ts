@@ -314,9 +314,9 @@ export const BILINGUAL_CARDS_BY_SLUG: Record<string, readonly BilingualCardItem[
       englishTitle: 'Celiac Disease — Strict Gluten-Free (No Wheat, Barley, Rye, Soy Sauce or Cross-Contact)',
       chineseMain: '我有乳糜泻，必须严格无麸质（不能吃麦类、普通酱油及共用锅/煮面水）',
       pinyin: 'Wǒ yǒu rǔmíxiè, bìxū yángé wúfūzhì (bùnéng chī màilèi, pǔtōng jiàngyóu)',
-      chinesePhrase: '您好，我患有乳糜泻，必须严格避免麸质（小麦、大麦、黑麦），完全不能吃面粉、面条、饺子、啤酒、普通酱油、蚝油和黑醋。请确认配料、调味料，以及是否与面食共用锅、炸油、煮面水或器具；如不能确认，请直接告诉我。仅用盐、蒜和清油现炒米饭、青菜和纯肉最安全，谢谢！',
-      englishPhrase: 'I have celiac disease and must strictly avoid gluten (wheat, barley, rye)—zero flour, noodles, dumplings, beer, standard soy sauce, oyster sauce, or black vinegar. Please confirm ingredients, sauces, and whether woks, frying oil, noodle water, or utensils are shared with wheat foods; if you cannot be sure, please tell me directly.',
-      caution: 'Celiac disease is an autoimmune reaction to gluten, distinct from wheat allergy. Standard Chinese soy sauce, oyster sauce, and dark vinegar nearly always contain wheat.',
+      chinesePhrase: '您好，我患有乳糜泻（非普通挑食），必须严格避免所有麸质（小麦、大麦、黑麦），完全不能吃面粉、面条、饺子、啤酒、普通酱油、蚝油和黑醋。请务必确认所有配料、调味料，以及是否使用单独清洁的锅具、炸油、煮面水和器具；如不能确认配料和单独清洁器具，请直接告诉我，我不会食用，谢谢！',
+      englishPhrase: 'I have celiac disease and must strictly avoid all gluten (wheat, barley, rye)—zero flour, noodles, dumplings, beer, standard soy sauce, oyster sauce, or black vinegar. Please confirm every ingredient, sauce, and whether separately cleaned cookware, oil, water, and utensils are used; if you cannot confirm ingredients and separately cleaned utensils, please tell me directly and I will not eat it.',
+      caution: 'Celiac disease is an autoimmune reaction to gluten (not a food allergy). Standard Chinese soy sauce, oyster sauce, dark vinegar, and shared woks/noodle boilers carry high gluten cross-contact risk—decline any dish where ingredients and separately cleaned cookware cannot be confirmed.',
     },
     {
       id: 'food-wheat-allergy',

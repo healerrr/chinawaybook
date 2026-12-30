@@ -11,9 +11,21 @@ const props = withDefaults(
     placementId: AffiliatePlacementId
     pageSlug: string
     compact?: boolean
+    pathOverride?: string
+    queryOverride?: Record<string, string>
+    titleOverride?: string
+    descriptionOverride?: string
+    ctaLabelOverride?: string
+    badgeOverride?: string
   }>(),
   {
     compact: false,
+    pathOverride: undefined,
+    queryOverride: undefined,
+    titleOverride: undefined,
+    descriptionOverride: undefined,
+    ctaLabelOverride: undefined,
+    badgeOverride: undefined,
   },
 )
 
@@ -21,6 +33,12 @@ const config = useRuntimeConfig()
 const resolved = computed(() =>
   getAffiliatePlacement(props.placementId, {
     tripAllianceId: config.public.tripAllianceId,
+    pathOverride: props.pathOverride,
+    queryOverride: props.queryOverride,
+    titleOverride: props.titleOverride,
+    descriptionOverride: props.descriptionOverride,
+    ctaLabelOverride: props.ctaLabelOverride,
+    badgeOverride: props.badgeOverride,
   }),
 )
 

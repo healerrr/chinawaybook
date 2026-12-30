@@ -1522,12 +1522,12 @@
           ]
         },
         {
-          "label": "Gluten-Free / Celiac",
-          "badge": "Check Soy Sauce",
+          "label": "Celiac Disease (Strict Gluten-Free)",
+          "badge": "Autoimmune · Cross-Contact",
           "cells": [
-            "Standard Chinese soy sauce (brewed with wheat), black vinegar, dumplings, mantou buns, and thickened sauces.",
-            "Rice-noodle bowls (Guilin mifen / Yunnan crossing-the-bridge rice noodles), plain steamed fish, white rice + salt/garlic greens.",
-            "Ask for '只放盐和蒜清炒' (stir-fried strictly with salt and garlic, zero soy sauce) or carry travel-size tamari packets."
+            "Standard Chinese soy sauce (brewed with wheat), oyster sauce, black vinegar, dumplings, mantou, beer, and shared woks or noodle-boiling water.",
+            "Only plain steamed rice, unseasoned dishes, or certified gluten-free hotel kitchens where ingredients and dedicated clean cookware are confirmed.",
+            "Show our Celiac card and require confirmation of every ingredient plus separately cleaned cookware and utensils; if the kitchen cannot confirm, decline the dish."
           ]
         }
       ],
@@ -1656,7 +1656,7 @@
     "disclaimer": {
       "title": "Official Food Safety, Allergy & Digital Menu Verification Notice",
       "authorityLabel": "ChinaWaybook Editorial Desk & Individual Restaurants",
-      "body": "Ingredient lists, cooking oils, cross-contamination practices, and mini-program ordering interfaces vary strictly by individual restaurant kitchen. Travelers with life-threatening allergies (such as peanuts, tree nuts, shellfish, or celiac disease) must always verify ingredients directly with restaurant management before consuming any dish and carry prescribed emergency medication.",
+      "body": "Ingredient lists, cooking oils, cross-contact practices, and mini-program ordering interfaces vary strictly by individual restaurant kitchen. Travelers with severe food allergies (such as peanuts, tree nuts, or shellfish) or celiac disease (an autoimmune reaction to gluten, distinct from food allergy) must always confirm ingredients and separately cleaned cookware/utensils directly with restaurant management—decline any dish that cannot be confirmed and carry prescribed emergency medication.",
       "lastReviewed": "December 2026"
     },
     "affiliateSectionEyebrow": "Stay Connected at the Table",

@@ -22,9 +22,9 @@ const siteUrl = config.public.siteUrl
 const siteName = config.public.siteName
 
 const path = '/tools/240-hour-visa-free-checker/'
-const title = '240-Hour China Visa-Free Transit Calculator'
+const title = 'China Visa-Free Transit & 30-Day Entry Calculator'
 const description =
-  'Calculate your exact China 240-hour visa-free transit departure deadline across 57 countries, 65 ports, and 24 provinces using the 00:00 next-day CST rule.'
+  'Check China 240-hour visa-free transit (57 countries, 65 ports) and 30-day unilateral visa-free entry (50 countries) with exact next-day 00:00 CST limits.'
 
 const faqItems: FaqSchemaItem[] = [
   {

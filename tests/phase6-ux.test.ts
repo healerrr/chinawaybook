@@ -65,6 +65,10 @@ describe('Phase 6 international traveler UX modules', () => {
     expect(peanutCard?.chinesePhrase).toContain('如不能确认')
     expect(dietaryCards.some(c => c.id === 'food-celiac-gluten-free')).toBe(true)
     expect(dietaryCards.some(c => c.id === 'food-wheat-allergy')).toBe(true)
+    const celiacCard = dietaryCards.find(c => c.id === 'food-celiac-gluten-free')
+    expect(celiacCard?.chinesePhrase).not.toContain('最安全')
+    expect(celiacCard?.chinesePhrase).toContain('单独清洁')
+    expect(celiacCard?.chinesePhrase).toContain('不会食用')
   })
 
   it('encodes, decodes, and formats Trip Stack sharing URLs and Markdown checklists cleanly', () => {

@@ -109,7 +109,22 @@ usePageSeo({
 
     <section class="exhibition-card space-y-4 p-6 sm:p-8">
       <p class="editorial-eyebrow text-[var(--accent-pine)]">
-        02 · COMMERCIAL SEPARATION
+        02 · VISUALS &amp; AI-ASSISTED ILLUSTRATIONS
+      </p>
+      <h2 class="font-serif text-2xl font-normal text-[var(--ink-primary)]">
+        Disclosure on Digital Plates &amp; Diagrams
+      </h2>
+      <p class="text-base leading-relaxed text-[var(--ink-secondary)]">
+        Cover plates and atmospheric header illustrations on ChinaWaybook are digitally generated editorial visuals
+        (including AI-assisted compositions and custom vector SVG schematics) designed for visual orientation and fast
+        page performance. They are illustrative artwork rather than documentary field photographs. All policy rules,
+        ticket prices, and transit timelines are verified independently against primary institutional notices.
+      </p>
+    </section>
+
+    <section class="exhibition-card space-y-4 p-6 sm:p-8">
+      <p class="editorial-eyebrow text-[var(--accent-pine)]">
+        03 · COMMERCIAL SEPARATION
       </p>
       <h2 class="font-serif text-2xl font-normal text-[var(--ink-primary)]">
         Advertising, Affiliates &amp; Editorial Independence
@@ -130,7 +145,7 @@ usePageSeo({
 
     <section class="exhibition-card space-y-4 p-6 sm:p-8">
       <p class="editorial-eyebrow text-[var(--accent-pine)]">
-        03 · CORRECTIONS DESK
+        04 · CORRECTIONS DESK
       </p>
       <h2 class="font-serif text-2xl font-normal text-[var(--ink-primary)]">
         Reporting Outdated Information

@@ -2,6 +2,7 @@ import { afterEach, describe, expect, it, vi } from 'vitest'
 import {
   AFFILIATE_PARTNERS,
   AFFILIATE_PLACEMENTS,
+  BUDGET_CITY_AFFILIATE_MAP,
   buildAffiliateUrl,
   getAffiliatePlacement,
   trackAffiliateClick,
@@ -78,5 +79,23 @@ describe('affiliates registry and tracking', () => {
 
     vi.unstubAllGlobals()
     expect(() => trackAffiliateClick('holafly', 'esim-guide', 'c3d_guide_esim_holafly')).not.toThrow()
+  })
+
+  it('supports city-aware path and query overrides so budget hotel links never stay stuck on Beijing', () => {
+    const zjj = BUDGET_CITY_AFFILIATE_MAP.zhangjiajie
+    const zjjUrl = buildAffiliateUrl('budget-result-hotels-trip', {
+      pathOverride: zjj.hotelPath,
+      queryOverride: zjj.hotelQuery || {},
+    })
+    expect(zjjUrl).toContain('city=zhangjiajie')
+    expect(zjjUrl).not.toContain('city=beijing')
+
+    const sh = BUDGET_CITY_AFFILIATE_MAP.shanghai
+    const shUrl = buildAffiliateUrl('budget-result-hotels-trip', {
+      pathOverride: sh.hotelPath,
+      queryOverride: sh.hotelQuery || {},
+    })
+    expect(shUrl).toContain('/hotels/shanghai-hotels-list-2/')
+    expect(shUrl).not.toContain('city=beijing')
   })
 })

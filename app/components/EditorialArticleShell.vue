@@ -75,29 +75,33 @@ function formatIndex(idx: number): string {
     <div class="min-w-0 space-y-14">
       <slot />
 
-      <!-- E-E-A-T Editorial Desk Attribution & Fact-Check Colophon -->
+      <!-- E-E-A-T Research Desk Attribution & Visuals Disclosure Colophon -->
       <footer
         aria-label="Editorial attribution and verification"
         class="border-t border-[var(--border-hairline)] bg-[var(--bg-muted)] px-5 py-4 text-xs leading-relaxed text-[var(--ink-secondary)]"
       >
         <div class="flex flex-wrap items-center justify-between gap-2">
           <p class="editorial-eyebrow text-[var(--accent-pine)]">
-            CHINAWAYBOOK EDITORIAL DESK · FACT-CHECKED DEC 2026
+            CHINAWAYBOOK RESEARCH DESK · LAST AUDITED DEC 2026
           </p>
           <div class="flex items-center gap-3 font-mono text-[11px]">
             <NuxtLink to="/about/" class="editorial-link text-[var(--ink-primary)]">
-              Editorial Masthead
+              About &amp; Disclosures
             </NuxtLink>
             <span aria-hidden="true">·</span>
             <NuxtLink to="/editorial-policy/" class="editorial-link text-[var(--ink-primary)]">
               Verification Standards
             </NuxtLink>
+            <span aria-hidden="true">·</span>
+            <NuxtLink to="/contact/" class="editorial-link text-[var(--ink-primary)]">
+              Report a Change
+            </NuxtLink>
           </div>
         </div>
         <p class="mt-1.5">
-          Reported and audited by Managing Editor <strong class="font-semibold text-[var(--ink-primary)]">Linnea Vance</strong>
-          (Architecture &amp; Urbanism), Senior Logistics Editor <strong class="font-semibold text-[var(--ink-primary)]">Owen Liang</strong>
-          (12306 Rail &amp; NIA Transit Rules), and Field Correspondent <strong class="font-semibold text-[var(--ink-primary)]">Maya Zhou</strong>.
+          Operational rules, fares, and access hours are compiled from primary official Chinese portals (NIA, China
+          Railway 12306, and municipal monument notices). Editorial cover plates are digitally illustrated aids, not
+          unedited field photographs.
         </p>
       </footer>
     </div>

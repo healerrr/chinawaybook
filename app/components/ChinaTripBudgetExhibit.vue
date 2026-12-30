@@ -22,6 +22,7 @@ import type { TripStackItem } from '~/utils/trip-stack'
 
 const emit = defineEmits<{
   'update:tripStackItem': [item: TripStackItem]
+  'update:selectedCities': [cities: BudgetCityId[]]
 }>()
 
 const { items: savedItems, addItem: saveTripItem, openDrawer } = useTripStack()
@@ -75,6 +76,14 @@ watch(
   liveBudgetTripStackItem,
   (item) => {
     emit('update:tripStackItem', item)
+  },
+  { immediate: true },
+)
+
+watch(
+  selectedCities,
+  (cities) => {
+    emit('update:selectedCities', [...cities])
   },
   { immediate: true },
 )

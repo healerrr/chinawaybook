@@ -1,6 +1,7 @@
 <script setup lang="ts">
-import { ref } from 'vue'
+import { computed, ref, watch } from 'vue'
 import type { ArticleSidebarMeta, ArticleTocItem } from '~/components/EditorialArticleShell.vue'
+import { BUDGET_CITY_AFFILIATE_MAP } from '~/data/affiliates'
 import { getEditorialPlate } from '~/utils/content/plates'
 import { getExhibitTripStackItem } from '~/utils/content/exhibit-stack'
 import type { TripStackItem } from '~/utils/trip-stack'
@@ -8,6 +9,8 @@ import {
   BUDGET_BENCHMARK_ROWS,
   BUDGET_EXHIBIT_ESSAY,
   BUDGET_EXHIBIT_FAQS,
+  DEFAULT_BUDGET_CITIES,
+  type BudgetCityId,
 } from '~/utils/exhibits/china-trip-budget'
 import {
   buildArticleSchema,
@@ -22,7 +25,41 @@ const siteName = config.public.siteName
 
 const path = '/exhibits/china-trip-budget-estimator/'
 const liveBudgetItem = ref<TripStackItem>(getExhibitTripStackItem(path))
-const title = 'China Travel Budget & Rail Fare Estimator — Exhibit'
+const selectedCities = ref<BudgetCityId[]>([...DEFAULT_BUDGET_CITIES])
+const activeHotelCityId = ref<BudgetCityId>(DEFAULT_BUDGET_CITIES[0]!)
+
+watch(
+  selectedCities,
+  (cities) => {
+    if (cities.length > 0 && !cities.includes(activeHotelCityId.value)) {
+      activeHotelCityId.value = cities[0]!
+    }
+  },
+  { immediate: true },
+)
+
+const activeHotelCity = computed(() => BUDGET_CITY_AFFILIATE_MAP[activeHotelCityId.value] || BUDGET_CITY_AFFILIATE_MAP.beijing)
+
+const railLegTargets = computed<{ query: Record<string, string>; title: string; ctaLabel: string }>(() => {
+  const first = BUDGET_CITY_AFFILIATE_MAP[selectedCities.value[0] || 'beijing']
+  const second = selectedCities.value[1] ? BUDGET_CITY_AFFILIATE_MAP[selectedCities.value[1]] : null
+  if (second && second.id !== first.id) {
+    const query: Record<string, string> = { departure: first.railSlug, arrival: second.railSlug }
+    return {
+      query,
+      title: `Check Live ${first.name} → ${second.name} High-Speed Rail Fares`,
+      ctaLabel: `Check ${first.name}–${second.name} Trains`,
+    }
+  }
+  const emptyQuery: Record<string, string> = {}
+  return {
+    query: emptyQuery,
+    title: `Check Live High-Speed Rail Fares for ${first.name}`,
+    ctaLabel: 'Check Live Rail Fares',
+  }
+})
+
+const title = 'China Trip Cost & High-Speed Rail Budget Calculator'
 const description =
   'Estimate daily China travel costs in CNY and USD across mid-range, boutique, and luxury tiers—comparing bullet train classes, room sharing, and museum fees.'
 const plate = getEditorialPlate('china-macro')
@@ -150,36 +187,71 @@ usePageSeo({
     </header>
 
     <!-- Full-Width SVG Budget Ledger Exhibit -->
-    <ChinaTripBudgetExhibit @update:trip-stack-item="liveBudgetItem = $event" />
+    <ChinaTripBudgetExhibit
+      @update:trip-stack-item="liveBudgetItem = $event"
+      @update:selected-cities="selectedCities = $event"
+    />
 
-    <!-- Decision-Point Partner Strip Directly Below Live Budget Result -->
+    <!-- Decision-Point Partner Strip Directly Below Live Budget Result (Synced to Selected Cities) -->
     <section aria-labelledby="budget-rail-partner-heading" class="space-y-4">
-      <div class="flex flex-wrap items-baseline justify-between gap-2">
+      <div class="flex flex-wrap items-baseline justify-between gap-3">
         <div class="space-y-1">
           <p class="editorial-eyebrow text-[var(--accent-pine)]">
             READY TO PRICE YOUR ACTUAL DATES?
           </p>
           <h2 id="budget-rail-partner-heading" class="font-serif text-xl font-normal text-[var(--ink-primary)] sm:text-2xl">
-            Check Live Bullet-Train Fares &amp; Foreign-Friendly Hotel Rates
+            Check Live Bullet-Train Fares &amp; {{ activeHotelCity.name }} Hotel Rates
           </h2>
         </div>
-        <p class="font-mono text-[10px] tracking-[0.12em] text-[var(--ink-secondary)] uppercase">
-          BENCHMARKED DEC 2026 · 12306 + MAJOR CORRIDOR HUBS
-        </p>
+        <div class="flex flex-wrap items-center gap-1.5" role="group" aria-label="Choose city for live hotel rate lookup">
+          <span class="mr-1 font-mono text-[10px] tracking-[0.12em] text-[var(--ink-secondary)] uppercase">
+            Hotel City:
+          </span>
+          <button
+            v-for="cityId in selectedCities"
+            :key="`partner-city-${cityId}`"
+            type="button"
+            class="cursor-pointer border px-2.5 py-1 font-mono text-[10px] tracking-[0.08em] uppercase transition-colors"
+            :class="
+              activeHotelCityId === cityId
+                ? 'border-[var(--accent-seal)] bg-[var(--accent-seal)] text-[var(--bg-surface)]'
+                : 'border-[var(--border-hairline)] bg-[var(--bg-surface)] text-[var(--ink-primary)] hover:border-[var(--ink-primary)]'
+            "
+            @click="activeHotelCityId = cityId"
+          >
+            {{ BUDGET_CITY_AFFILIATE_MAP[cityId].name }}
+          </button>
+        </div>
       </div>
 
       <div class="grid gap-5 md:grid-cols-2">
         <AffiliateCard
           placement-id="budget-result-trains-trip"
           page-slug="china-trip-budget-estimator"
+          :query-override="railLegTargets.query"
+          :title-override="railLegTargets.title"
+          :cta-label-override="railLegTargets.ctaLabel"
           compact
         />
         <AffiliateCard
           placement-id="budget-result-hotels-trip"
           page-slug="china-trip-budget-estimator"
+          :path-override="activeHotelCity.hotelPath"
+          :query-override="activeHotelCity.hotelQuery || {}"
+          :badge-override="`Decision Step · ${activeHotelCity.name} Stays`"
+          :title-override="`Compare Verified Foreign-Friendly Hotels in ${activeHotelCity.name}`"
+          :description-override="`Benchmark actual nightly rates in ${activeHotelCity.name} (${activeHotelCity.stayAreaSummary}) against your modeled daily budget.`"
+          :cta-label-override="`Check ${activeHotelCity.name} Hotel Rates`"
           compact
         />
       </div>
+
+      <p class="text-xs text-[var(--ink-secondary)]">
+        Need neighborhood advice before booking {{ activeHotelCity.name }}?
+        <NuxtLink :to="activeHotelCity.stayGuidePath" class="editorial-link font-semibold text-[var(--accent-pine)]">
+          Read our {{ activeHotelCity.name }} Where to Stay Guide →
+        </NuxtLink>
+      </p>
     </section>
 
     <!-- 720px Static Editorial Context (650+ Words) + 300px Sticky Sidebar -->

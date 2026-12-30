@@ -3,8 +3,10 @@ import {
   VISA_RULES,
   calculate240HourTimeline,
   calculateVisaTransitEligibility,
+  check30DayUnilateralVisaFree,
   getEligibleCountriesByRegion,
   getPortsGroupedByProvince,
+  getUnilateral30DayCountriesByRegion,
   parseCstDateTime,
 } from '~/utils/visa-calculator'
 
@@ -277,5 +279,82 @@ describe('calculateVisaTransitEligibility (routing, nationality, and port rules)
     ])
     // Guangxi is a designated-cities province (12 cities incl. Guilin) -> emits regional boundary warning
     expect(missingDocs.warnings.some((w) => w.includes('Guangxi'))).toBe(true)
+  })
+
+  it('returns cannot_verify (never eligible) when UNKNOWN / OTHER_A / OTHER_B endpoints are selected', () => {
+    for (const [origin, onward] of [
+      ['OTHER_A', 'OTHER_B'],
+      ['UNKNOWN', 'UNKNOWN'],
+      ['US', 'UNKNOWN'],
+      ['UNKNOWN', 'JP'],
+    ]) {
+      const res = calculateVisaTransitEligibility({
+        passportCode: 'US',
+        entryPortId: 'pek',
+        originRegionCode: origin!,
+        onwardRegionCode: onward!,
+        arrivalDate: '2026-06-01',
+        arrivalTime: '14:00',
+        hasConfirmedOnwardTicket: true,
+        hasValidPassport: true,
+      })
+      expect(res.eligible).toBe(false)
+      expect(res.status).toBe('cannot_verify')
+      expect(res.reasons.map((r) => r.code)).toContain('UNVERIFIABLE_TRANSIT_ENDPOINT')
+    }
+  })
+
+  it('validates optional exit port and planned departure timestamp against the 240h cutoff', () => {
+    const validExit = calculateVisaTransitEligibility({
+      passportCode: 'US',
+      entryPortId: 'pek',
+      exitPortId: 'pvg',
+      originRegionCode: 'US',
+      onwardRegionCode: 'JP',
+      arrivalDate: '2026-05-10',
+      arrivalTime: '14:00',
+      departureDate: '2026-05-20',
+      departureTime: '22:30',
+      hasConfirmedOnwardTicket: true,
+      hasValidPassport: true,
+    })
+    expect(validExit.eligible).toBe(true)
+    expect(validExit.exitCheck.exitPortChecked).toBe(true)
+    expect(validExit.exitCheck.exitTimeChecked).toBe(true)
+    expect(validExit.exitCheck.within240hWindow).toBe(true)
+
+    const overstay = calculateVisaTransitEligibility({
+      passportCode: 'US',
+      entryPortId: 'pek',
+      exitPortId: 'pvg',
+      originRegionCode: 'US',
+      onwardRegionCode: 'JP',
+      arrivalDate: '2026-05-10',
+      arrivalTime: '14:00',
+      departureDate: '2026-05-21',
+      departureTime: '00:05',
+      hasConfirmedOnwardTicket: true,
+      hasValidPassport: true,
+    })
+    expect(overstay.eligible).toBe(false)
+    expect(overstay.exitCheck.within240hWindow).toBe(false)
+    expect(overstay.reasons.map((r) => r.code)).toContain('EXCEEDS_240H_WINDOW')
+  })
+
+  it('triages all 50 NIA Dec 3, 2026 30-day unilateral visa-free passports accurately', () => {
+    expect(VISA_RULES.unilateral30DayPolicy.countries).toHaveLength(50)
+    const grouped30 = getUnilateral30DayCountriesByRegion()
+    expect(grouped30.Europe).toHaveLength(35)
+    expect(grouped30.Asia).toHaveLength(7)
+    expect(grouped30.Americas).toHaveLength(6)
+    expect(grouped30.Oceania).toHaveLength(2)
+
+    const ukCheck = check30DayUnilateralVisaFree('GB', '2026-05-15')
+    expect(ukCheck.eligible30Day).toBe(true)
+    expect(ukCheck.deadlineLastMinuteDate).toBe('2026-06-14')
+    expect(ukCheck.authorityUrl).toContain('en.nia.gov.cn/n147418/n147463/c243408/content.html')
+
+    const usCheck = check30DayUnilateralVisaFree('US', '2026-05-15')
+    expect(usCheck.eligible30Day).toBe(false)
   })
 })

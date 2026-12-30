@@ -419,13 +419,88 @@ export const AFFILIATE_PLACEMENTS: Record<AffiliatePlacementId, AffiliatePlaceme
   },
 }
 
+export interface AffiliatePlacementOverrides {
+  sid?: string
+  tripAllianceId?: string
+  pathOverride?: string
+  queryOverride?: Record<string, string>
+  titleOverride?: string
+  descriptionOverride?: string
+  ctaLabelOverride?: string
+  badgeOverride?: string
+}
+
+export interface BudgetCityAffiliateTarget {
+  id: 'beijing' | 'xian' | 'zhangjiajie' | 'guilin' | 'chengdu' | 'shanghai'
+  name: string
+  railSlug: string
+  hotelPath: string
+  hotelQuery?: Record<string, string>
+  stayGuidePath: string
+  stayAreaSummary: string
+}
+
+export const BUDGET_CITY_AFFILIATE_MAP: Record<BudgetCityAffiliateTarget['id'], BudgetCityAffiliateTarget> = {
+  beijing: {
+    id: 'beijing',
+    name: 'Beijing',
+    railSlug: 'beijing',
+    hotelPath: '/hotels/beijing-hotels-list-1/',
+    stayGuidePath: '/stays/beijing-where-to-stay/',
+    stayAreaSummary: 'Dongcheng, Wangfujing & Qianmen near Forbidden City metro hubs',
+  },
+  xian: {
+    id: 'xian',
+    name: 'Xi’an',
+    railSlug: 'xian',
+    hotelPath: '/hotels/xian-hotels-list-10/',
+    stayGuidePath: '/stays/xian-where-to-stay/',
+    stayAreaSummary: 'South Gate City Wall & Metro Line 2 for Xi’an North HSR access',
+  },
+  zhangjiajie: {
+    id: 'zhangjiajie',
+    name: 'Zhangjiajie',
+    railSlug: 'zhangjiajie',
+    hotelPath: '/hotels/',
+    hotelQuery: { city: 'zhangjiajie' },
+    stayGuidePath: '/stays/zhangjiajie-where-to-stay/',
+    stayAreaSummary: 'Wulingyuan East Gate (10 min to Bailong lift) & Tianmen Cableway base',
+  },
+  guilin: {
+    id: 'guilin',
+    name: 'Guilin & Yangshuo',
+    railSlug: 'guilin',
+    hotelPath: '/hotels/',
+    hotelQuery: { city: 'yangshuo' },
+    stayGuidePath: '/stays/guilin-yangshuo-where-to-stay/',
+    stayAreaSummary: 'Guilin pier night + Yangshuo Yulong River karst valley stays',
+  },
+  chengdu: {
+    id: 'chengdu',
+    name: 'Chengdu',
+    railSlug: 'chengdu',
+    hotelPath: '/hotels/chengdu-hotels-list-28/',
+    stayGuidePath: '/stays/chengdu-where-to-stay/',
+    stayAreaSummary: 'Taikoo Li, Wenshu Monastery & Metro Line 3 for Panda Base + HSR',
+  },
+  shanghai: {
+    id: 'shanghai',
+    name: 'Shanghai',
+    railSlug: 'shanghai',
+    hotelPath: '/hotels/shanghai-hotels-list-2/',
+    stayGuidePath: '/stays/shanghai-where-to-stay/',
+    stayAreaSummary: 'Former French Concession, Jing’an & Bund along Metro Line 2 / 10',
+  },
+}
+
 export function buildAffiliateUrl(
   placementId: AffiliatePlacementId,
-  overrides?: { sid?: string; tripAllianceId?: string },
+  overrides?: AffiliatePlacementOverrides,
 ): string {
   const placement = AFFILIATE_PLACEMENTS[placementId]
   const partner = AFFILIATE_PARTNERS[placement.partner]
-  const url = new URL(placement.path, partner.baseUrl)
+  const targetPath = overrides?.pathOverride || placement.path
+  const url = new URL(targetPath, partner.baseUrl)
 
   for (const [key, value] of Object.entries(partner.defaultParams)) {
     url.searchParams.set(key, value)
@@ -436,8 +511,9 @@ export function buildAffiliateUrl(
     url.searchParams.set('Allianceid', allianceId)
   }
 
-  if (placement.query) {
-    for (const [key, value] of Object.entries(placement.query)) {
+  const effectiveQuery = overrides?.queryOverride !== undefined ? overrides.queryOverride : placement.query
+  if (effectiveQuery) {
+    for (const [key, value] of Object.entries(effectiveQuery)) {
       url.searchParams.set(key, value)
     }
   }
@@ -448,13 +524,19 @@ export function buildAffiliateUrl(
 
 export function getAffiliatePlacement(
   placementId: AffiliatePlacementId,
-  overrides?: { sid?: string; tripAllianceId?: string },
+  overrides?: AffiliatePlacementOverrides,
 ): ResolvedAffiliatePlacement {
   const placement = AFFILIATE_PLACEMENTS[placementId]
   const partnerInfo = AFFILIATE_PARTNERS[placement.partner]
 
   return {
     ...placement,
+    path: overrides?.pathOverride || placement.path,
+    query: overrides?.queryOverride !== undefined ? overrides.queryOverride : placement.query,
+    title: overrides?.titleOverride || placement.title,
+    description: overrides?.descriptionOverride || placement.description,
+    ctaLabel: overrides?.ctaLabelOverride || placement.ctaLabel,
+    badge: overrides?.badgeOverride || placement.badge,
     partnerInfo,
     url: buildAffiliateUrl(placementId, overrides),
   }

@@ -16,7 +16,7 @@ const config = useRuntimeConfig()
 const siteUrl = config.public.siteUrl
 const siteName = config.public.siteName
 
-const title = 'ChinaWaybook — Editorial China Travel, Geography & Field Guides'
+const title = 'China Travel Guide: Itineraries, Trains & Visa Rules | ChinaWaybook'
 const description =
   'ChinaWaybook is an English digital magazine and field guide to China travel: high-speed rail corridors, 240h visa tools, interactive diagrams, and city stays.'
 
