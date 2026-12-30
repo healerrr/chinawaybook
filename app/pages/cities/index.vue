@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { getAllLandmarks } from '~/utils/content/landmarks'
+import { getEditorialPhotoForStay } from '~/utils/content/photos'
 import { getEditorialPlate } from '~/utils/content/plates'
 import { getAllStays } from '~/utils/content/stays'
 import { buildBreadcrumbSchema, buildWebPageSchema } from '~/utils/seo'
@@ -13,7 +14,10 @@ const title = 'Chinese Cities & Neighborhood Stays — 6-Hub Basecamp Index'
 const description =
   'Neighborhood basecamp guides for Beijing, Xi’an, Zhangjiajie, Guilin, Shanghai, and Chengdu—comparing metro lines, HSR transfers, and foreign-ready hotels.'
 
-const stays = getAllStays()
+const stays = getAllStays().map(stay => ({
+  ...stay,
+  photo: getEditorialPhotoForStay(stay.slug),
+}))
 const landmarks = getAllLandmarks().map(item => ({
   ...item,
   plate: getEditorialPlate(item.plateId),
@@ -124,23 +128,33 @@ usePageSeo({
         <article
           v-for="(stay, idx) in stays"
           :key="stay.slug"
-          class="grid gap-6 py-8 sm:grid-cols-12"
+          class="grid gap-6 py-8 sm:grid-cols-12 sm:items-start"
         >
-          <div class="space-y-2 sm:col-span-4">
-            <p class="editorial-eyebrow text-[var(--accent-seal)]">
-              CITY {{ String(idx + 1).padStart(2, '0') }} · {{ stay.city }}
-            </p>
-            <h3 class="font-serif text-2xl font-normal text-[var(--ink-primary)]">
-              <NuxtLink :to="stay.path" class="transition-colors hover:text-[var(--accent-seal)]">
-                {{ stay.breadcrumbLabel }}
-              </NuxtLink>
-            </h3>
-            <p class="editorial-eyebrow text-[var(--ink-secondary)]">
-              {{ stay.neighborhoods.length }} DISTRICTS AUDITED
-            </p>
+          <div class="space-y-3 sm:col-span-5">
+            <NuxtLink :to="stay.path" class="editorial-plate-frame block aspect-[16/9]">
+              <img
+                :src="stay.photo.src"
+                :alt="stay.photo.alt"
+                :width="stay.photo.width"
+                :height="stay.photo.height"
+                loading="lazy"
+                decoding="async"
+                class="editorial-plate-img h-full w-full object-cover"
+              >
+            </NuxtLink>
+            <div class="space-y-1">
+              <p class="editorial-eyebrow text-[var(--accent-seal)]">
+                CITY {{ String(idx + 1).padStart(2, '0') }} · {{ stay.city }} · {{ stay.neighborhoods.length }} DISTRICTS
+              </p>
+              <h3 class="font-serif text-2xl font-normal text-[var(--ink-primary)]">
+                <NuxtLink :to="stay.path" class="transition-colors hover:text-[var(--accent-seal)]">
+                  {{ stay.breadcrumbLabel }}
+                </NuxtLink>
+              </h3>
+            </div>
           </div>
 
-          <div class="space-y-4 sm:col-span-8">
+          <div class="space-y-4 sm:col-span-7">
             <p class="text-sm leading-relaxed text-[var(--ink-secondary)]">
               {{ stay.heroSummary }}
             </p>

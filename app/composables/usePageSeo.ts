@@ -2,7 +2,7 @@ import { normalizeCanonicalUrl, resolveAbsoluteAssetUrl, type JsonLdNode } from 
 
 const DEFAULT_OG_IMAGE_PATH = '/posters/china-macro.webp'
 const DEFAULT_OG_IMAGE_ALT =
-  'ChinaWaybook editorial topographic plate tracing the Beijing, Xi’an, Zhangjiajie, and Guilin rail corridor.'
+  'Aerial documentary photograph of Yangshuo’s turquoise river valley and limestone karst mountains in southern China.'
 
 export interface PageAlternateLink {
   hreflang: string

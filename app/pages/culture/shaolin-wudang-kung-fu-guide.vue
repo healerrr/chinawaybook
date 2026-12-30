@@ -8,6 +8,7 @@ import {
   MARTIAL_ARTS_TRIP_STACK,
   SHAOLIN_VS_WUDANG_COMPARISON,
 } from '~/utils/content/martial-arts'
+import { getEditorialPhoto } from '~/utils/content/photos'
 import {
   buildArticleSchema,
   buildBreadcrumbSchema,
@@ -24,11 +25,16 @@ const title = 'Shaolin, Wudang & China’s Martial Arts Mountains — Guide'
 const description =
   'Independent rail guide to Shaolin Temple, Wudang Mountain, Mount Emei, and Foshan—with Ming architecture, 240h visa rules, show times, and Chinese cards.'
 
+const shaolinPhoto = getEditorialPhoto('shaolin-pagoda-forest')
+const wudangPhoto = getEditorialPhoto('wudang-purple-cloud')
+
 usePageSeo({
   title,
   description,
   path,
   ogType: 'article',
+  ogImage: shaolinPhoto.src,
+  ogImageAlt: shaolinPhoto.alt,
   jsonLd: [
     buildArticleSchema({
       siteUrl,
@@ -36,8 +42,9 @@ usePageSeo({
       path,
       headline: title,
       description,
+      imagePath: shaolinPhoto.src,
       datePublished: '2026-12-29',
-      dateModified: '2026-12-29',
+      dateModified: '2026-12-30',
       section: 'Culture & Martial Arts Heritage',
     }),
     buildWebPageSchema({
@@ -116,6 +123,22 @@ const sidebarMeta: ArticleSidebarMeta[] = [
         </div>
       </div>
 
+      <!-- Documentary Hero Plate: Shaolin Pagoda Forest -->
+      <EditorialPhotoFigure
+        :priority="true"
+        :media="{
+          src: shaolinPhoto.src,
+          width: shaolinPhoto.width,
+          height: shaolinPhoto.height,
+          alt: shaolinPhoto.alt,
+          caption: shaolinPhoto.caption,
+          badge: `${shaolinPhoto.figureNumber} · ${shaolinPhoto.location}`,
+          credit: shaolinPhoto.credit,
+          license: shaolinPhoto.license,
+          sourceUrl: shaolinPhoto.sourceUrl,
+        }"
+      />
+
       <!-- 4-Column Quick Spec Bar -->
       <dl class="grid gap-px border border-[var(--border-hairline)] bg-[var(--border-hairline)] sm:grid-cols-2 lg:grid-cols-4">
         <div class="bg-[var(--bg-surface)] px-5 py-4">
@@ -177,6 +200,21 @@ const sidebarMeta: ArticleSidebarMeta[] = [
           city circuit into a coherent study of how Buddhist meditation, Taoist cosmology, and Cantonese urban guilds
           shaped distinct physical disciplines across China’s geography.
         </p>
+
+        <EditorialPhotoFigure
+          class="pt-2"
+          :media="{
+            src: wudangPhoto.src,
+            width: wudangPhoto.width,
+            height: wudangPhoto.height,
+            alt: wudangPhoto.alt,
+            caption: wudangPhoto.caption,
+            badge: `${wudangPhoto.figureNumber} · ${wudangPhoto.location}`,
+            credit: wudangPhoto.credit,
+            license: wudangPhoto.license,
+            sourceUrl: wudangPhoto.sourceUrl,
+          }"
+        />
       </section>
 
       <!-- Section 02: Four Site Field Dossiers -->

@@ -144,8 +144,9 @@ describe('Structured editorial content, plates & SEO invariants', () => {
       const stat = fs.statSync(absPath)
       expect(stat.size).toBeGreaterThan(0)
       expect(stat.size).toBeLessThanOrEqual(PLATE_BUDGETS.maxPlateBytes)
-      expect(plate.width).toBe(1280)
-      expect(plate.height).toBe(720)
+      expect(plate.width).toBeGreaterThanOrEqual(960)
+      expect(plate.height).toBeGreaterThanOrEqual(540)
+      expect(plate.width / plate.height).toBeCloseTo(16 / 9, 2)
       expect(plate.notes.length).toBeGreaterThanOrEqual(4)
       if (plate.diagramSrc) {
         const diagramAbs = path.join(publicDir, plate.diagramSrc.replace(/^\/+/, ''))

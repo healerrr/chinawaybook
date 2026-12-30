@@ -9,6 +9,7 @@ import {
   type ArrivalAirportId,
 } from '~/utils/content/first-day-arrival'
 import { getExhibitTripStackItem } from '~/utils/content/exhibit-stack'
+import { getEditorialPhoto } from '~/utils/content/photos'
 import type { BilingualCardItem } from '~/utils/content/taxi-cards'
 import {
   buildBreadcrumbSchema,
@@ -25,11 +26,15 @@ const title = 'I’ve Just Landed in China — Airport Arrival & First 24h Guide
 const description =
   'Step-by-step China landing guide for Beijing PEK/PKX, Shanghai PVG, Guangzhou CAN, Chengdu TFU, Xi’an XIY & HK rail: metro QR, taxis, Wi-Fi & 12367 help.'
 
+const airportPhoto = getEditorialPhoto('beijing-daxing-airport')
+
 usePageSeo({
   title,
   description,
   path,
   ogType: 'article',
+  ogImage: airportPhoto.src,
+  ogImageAlt: airportPhoto.alt,
   jsonLd: [
     buildWebPageSchema({
       siteUrl,
@@ -199,6 +204,21 @@ const relatedLinks = [
           <TripStackButton :item="tripStackItem" />
         </div>
       </div>
+
+      <EditorialPhotoFigure
+        :priority="true"
+        :media="{
+          src: airportPhoto.src,
+          width: airportPhoto.width,
+          height: airportPhoto.height,
+          alt: airportPhoto.alt,
+          caption: airportPhoto.caption,
+          badge: `${airportPhoto.figureNumber} · ${airportPhoto.location}`,
+          credit: airportPhoto.credit,
+          license: airportPhoto.license,
+          sourceUrl: airportPhoto.sourceUrl,
+        }"
+      />
     </header>
 
     <!-- Full-Width Interactive Airport Selector Stage -->

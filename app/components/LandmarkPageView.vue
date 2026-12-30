@@ -74,25 +74,20 @@ const sidebarMeta = computed<ArticleSidebarMeta[]>(() => [
       </div>
 
       <!-- Archival Visual Plate -->
-      <figure class="space-y-3">
-        <div class="editorial-plate-frame aspect-[16/9]">
-          <img
-            :src="plate.src"
-            :alt="plate.alt"
-            :width="plate.width"
-            :height="plate.height"
-            fetchpriority="high"
-            decoding="async"
-            class="editorial-plate-img h-full w-full object-cover"
-          >
-        </div>
-        <figcaption class="editorial-figure-caption flex flex-col gap-1 sm:flex-row sm:items-baseline sm:justify-between">
-          <span>{{ plate.caption }}</span>
-          <span class="editorial-eyebrow shrink-0 text-[var(--ink-secondary)]">
-            {{ plate.plateNumber }} · {{ landmark.region }}
-          </span>
-        </figcaption>
-      </figure>
+      <EditorialPhotoFigure
+        :media="{
+          src: plate.src,
+          width: plate.width,
+          height: plate.height,
+          alt: plate.alt,
+          caption: plate.caption,
+          badge: `${plate.plateNumber} · ${landmark.region}`,
+          credit: plate.credit,
+          license: plate.license,
+          sourceUrl: plate.sourceUrl,
+        }"
+        :priority="true"
+      />
 
       <!-- Quick Facts Strip -->
       <div class="space-y-2.5">

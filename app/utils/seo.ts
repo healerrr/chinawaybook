@@ -187,6 +187,7 @@ export function buildArticleSchema(options: {
   path: string
   headline: string
   description: string
+  imagePath?: string
   datePublished: string
   dateModified: string
   section: string
@@ -201,6 +202,7 @@ export function buildArticleSchema(options: {
     mainEntityOfPage: url,
     inLanguage: 'en',
     articleSection: options.section,
+    ...(options.imagePath ? { image: resolveAbsoluteAssetUrl(options.siteUrl, options.imagePath) } : {}),
     datePublished: options.datePublished,
     dateModified: options.dateModified,
     author: {

@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { getItineraryBySlug } from '~/utils/content/itineraries'
+import { getEditorialPhotoForItinerary } from '~/utils/content/photos'
 import { getEditorialPlate } from '~/utils/content/plates'
 import {
   buildBreadcrumbSchema,
@@ -14,13 +15,14 @@ const siteName = config.public.siteName
 
 const itinerary = getItineraryBySlug('14-day-grand-china')
 const plate = getEditorialPlate(itinerary.plateId)
+const heroPhoto = getEditorialPhotoForItinerary(itinerary.slug)
 
 usePageSeo({
   title: itinerary.seo.title,
   description: itinerary.seo.description,
   path: itinerary.path,
-  ogImage: plate.src,
-  ogImageAlt: plate.alt,
+  ogImage: heroPhoto?.src || plate.src,
+  ogImageAlt: heroPhoto?.alt || plate.alt,
   jsonLd: [
     buildTouristTripSchema({
       siteUrl,

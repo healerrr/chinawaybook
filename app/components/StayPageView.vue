@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { computed } from 'vue'
 import type { ArticleSidebarMeta, ArticleTocItem } from '~/components/EditorialArticleShell.vue'
+import { getEditorialPhotoForStay } from '~/utils/content/photos'
 import { toStayTripStackItem, type StayPageContent } from '~/utils/content/stays'
 import { getBilingualCardsForSlug } from '~/utils/content/taxi-cards'
 
@@ -10,6 +11,7 @@ const props = defineProps<{
 
 const tripStackItem = computed(() => toStayTripStackItem(props.stay))
 const taxiCards = computed(() => getBilingualCardsForSlug(props.stay.slug))
+const heroPhoto = computed(() => getEditorialPhotoForStay(props.stay.slug))
 
 const tocItems = computed<ArticleTocItem[]>(() => [
   { id: 'neighborhood-comparison', label: `${props.stay.city} Neighborhood Matrix` },
@@ -67,6 +69,22 @@ const sidebarMeta = computed<ArticleSidebarMeta[]>(() => [
           <TripStackButton :item="tripStackItem" />
         </div>
       </div>
+
+      <!-- Documentary City Photograph -->
+      <EditorialPhotoFigure
+        :media="{
+          src: heroPhoto.src,
+          width: heroPhoto.width,
+          height: heroPhoto.height,
+          alt: heroPhoto.alt,
+          caption: heroPhoto.caption,
+          badge: `${heroPhoto.figureNumber} · ${heroPhoto.location}`,
+          credit: heroPhoto.credit,
+          license: heroPhoto.license,
+          sourceUrl: heroPhoto.sourceUrl,
+        }"
+        :priority="true"
+      />
 
       <!-- Quick Verdict Strip -->
       <dl class="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">

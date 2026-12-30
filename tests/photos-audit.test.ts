@@ -1,0 +1,64 @@
+import fs from 'node:fs'
+import path from 'node:path'
+import { describe, expect, it } from 'vitest'
+import { getAllGuides } from '~/utils/content/guides'
+import {
+  getAllEditorialPhotos,
+  getEditorialPhotoForGuide,
+  getEditorialPhotoForStay,
+  PHOTO_BUDGETS,
+} from '~/utils/content/photos'
+import { getAllEditorialPlates, PLATE_BUDGETS } from '~/utils/content/plates'
+import { getAllStays } from '~/utils/content/stays'
+
+const publicDir = path.resolve(process.cwd(), 'public')
+
+describe('Documentary photography & open-license attribution invariants', () => {
+  it('all 8 core editorial plates carry real photographer credits, open licenses, and <= 150 KB assets', () => {
+    const plates = getAllEditorialPlates()
+    expect(plates).toHaveLength(8)
+
+    for (const plate of plates) {
+      expect(plate.credit?.trim().length).toBeGreaterThan(1)
+      expect(plate.license).toMatch(/^(CC0|CC BY|Public domain)/i)
+      expect(plate.sourceUrl).toMatch(/^https:\/\/commons\.wikimedia\.org\//)
+
+      const abs = path.join(publicDir, plate.src.replace(/^\/+/, ''))
+      expect(fs.existsSync(abs), `Missing plate file: ${plate.src}`).toBe(true)
+      expect(fs.statSync(abs).size).toBeLessThanOrEqual(PLATE_BUDGETS.maxPlateBytes)
+    }
+
+    // Confirm all 5 architectural schematic diagrams remain available inline as diagramSrc
+    const platesWithDiagrams = plates.filter(p => Boolean(p.diagramSrc))
+    expect(platesWithDiagrams).toHaveLength(5)
+  })
+
+  it('all 14 documentary feature photos exist on disk, stay under 150 KB, and carry attribution metadata', () => {
+    const photos = getAllEditorialPhotos()
+    expect(photos.length).toBeGreaterThanOrEqual(14)
+
+    for (const photo of photos) {
+      expect(photo.alt.trim().length).toBeGreaterThan(20)
+      expect(photo.caption).toContain('FIG.')
+      expect(photo.credit.trim().length).toBeGreaterThan(1)
+      expect(photo.license).toMatch(/^(CC0|CC BY|Public domain)/i)
+      expect(photo.sourceUrl).toMatch(/^https:\/\/commons\.wikimedia\.org\//)
+      expect(photo.width).toBeGreaterThanOrEqual(960)
+      expect(photo.height).toBeGreaterThanOrEqual(540)
+
+      const abs = path.join(publicDir, photo.src.replace(/^\/+/, ''))
+      expect(fs.existsSync(abs), `Missing photo file: ${photo.src}`).toBe(true)
+      expect(fs.statSync(abs).size).toBeLessThanOrEqual(PHOTO_BUDGETS.maxPhotoBytes)
+    }
+  })
+
+  it('maps every city stay and field guide to a valid documentary photograph', () => {
+    const stayPhotoIds = new Set(getAllStays().map(stay => getEditorialPhotoForStay(stay.slug).id))
+    expect(stayPhotoIds.size).toBe(6)
+
+    for (const guide of getAllGuides()) {
+      const photo = getEditorialPhotoForGuide(guide.slug)
+      expect(photo.src.startsWith('/photos/')).toBe(true)
+    }
+  })
+})

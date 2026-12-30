@@ -109,16 +109,16 @@ usePageSeo({
 
     <section class="exhibition-card space-y-4 p-6 sm:p-8">
       <p class="editorial-eyebrow text-[var(--accent-pine)]">
-        02 · VISUALS &amp; AI-ASSISTED ILLUSTRATIONS
+        02 · PHOTOGRAPHY &amp; ORIGINAL DIAGRAMS
       </p>
       <h2 class="font-serif text-2xl font-normal text-[var(--ink-primary)]">
-        Disclosure on Digital Plates &amp; Diagrams
+        Licensing, Attribution &amp; Spatial Schematics
       </h2>
       <p class="text-base leading-relaxed text-[var(--ink-secondary)]">
-        Cover plates and atmospheric header illustrations on ChinaWaybook are digitally generated editorial visuals
-        (including AI-assisted compositions and custom vector SVG schematics) designed for visual orientation and fast
-        page performance. They are illustrative artwork rather than documentary field photographs. All policy rules,
-        ticket prices, and transit timelines are verified independently against primary institutional notices.
+        ChinaWaybook illustrates destinations, cities, and transport hubs using real documentary photography released
+        under open commercial licenses (CC0, CC BY, and CC BY-SA via Wikimedia Commons), compressed locally to WebP for
+        fast mobile loading with explicit photographer credit and license links beneath each plate. Companion elevation
+        charts, museum vault maps, and gate topologies are original editorial schematics.
       </p>
     </section>
 

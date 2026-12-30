@@ -2,6 +2,7 @@
 import { computed } from 'vue'
 import type { ArticleSidebarMeta, ArticleTocItem } from '~/components/EditorialArticleShell.vue'
 import type { ItineraryEntry } from '~/utils/content/itineraries'
+import { getEditorialPhotoForItinerary } from '~/utils/content/photos'
 import type { EditorialPlate } from '~/utils/content/plates'
 
 const props = defineProps<{
@@ -10,15 +11,33 @@ const props = defineProps<{
 }>()
 
 const is240hCompatible = computed(() => props.itinerary.slug !== '14-day-grand-china')
+const dedicatedPhoto = computed(() => getEditorialPhotoForItinerary(props.itinerary.slug))
 
-const heroCaption = computed(() => {
-  if (props.itinerary.slug === '14-day-grand-china') {
-    return 'FIG. 01 — China’s 350 km/h high-speed rail spine linking Beijing, Xi’an, Chengdu, Guilin, Shanghai, and Suzhou across 14 days.'
+const heroMedia = computed(() => {
+  if (dedicatedPhoto.value) {
+    return {
+      src: dedicatedPhoto.value.src,
+      width: dedicatedPhoto.value.width,
+      height: dedicatedPhoto.value.height,
+      alt: dedicatedPhoto.value.alt,
+      caption: dedicatedPhoto.value.caption,
+      badge: `${dedicatedPhoto.value.figureNumber} · ${props.itinerary.region}`,
+      credit: dedicatedPhoto.value.credit,
+      license: dedicatedPhoto.value.license,
+      sourceUrl: dedicatedPhoto.value.sourceUrl,
+    }
   }
-  if (props.itinerary.slug === '7-day-beijing-xian-shanghai') {
-    return 'FIG. 02 — Imperial Beijing central axis, starting point of the 7-day Beijing → Xi’an → Shanghai Fuxing rail triangle.'
+  return {
+    src: props.plate.src,
+    width: props.plate.width,
+    height: props.plate.height,
+    alt: props.plate.alt,
+    caption: props.plate.caption,
+    badge: `${props.plate.plateNumber} · ${props.itinerary.region}`,
+    credit: props.plate.credit,
+    license: props.plate.license,
+    sourceUrl: props.plate.sourceUrl,
   }
-  return props.plate.caption
 })
 
 const tocItems = computed<ArticleTocItem[]>(() => [
@@ -104,25 +123,10 @@ const sidebarMeta = computed<ArticleSidebarMeta[]>(() => [
       </div>
 
       <!-- Archival Lead Plate -->
-      <figure class="space-y-3">
-        <div class="editorial-plate-frame aspect-[16/9]">
-          <img
-            :src="plate.src"
-            :alt="plate.alt"
-            :width="plate.width"
-            :height="plate.height"
-            fetchpriority="high"
-            decoding="async"
-            class="editorial-plate-img h-full w-full object-cover"
-          >
-        </div>
-        <figcaption class="editorial-figure-caption flex flex-col gap-1 sm:flex-row sm:items-baseline sm:justify-between">
-          <span>{{ heroCaption }}</span>
-          <span class="editorial-eyebrow shrink-0 text-[var(--ink-secondary)]">
-            {{ plate.plateNumber }} · {{ itinerary.region }}
-          </span>
-        </figcaption>
-      </figure>
+      <EditorialPhotoFigure
+        :media="heroMedia"
+        :priority="true"
+      />
 
       <!-- Quick Facts Strip -->
       <div class="space-y-2.5">

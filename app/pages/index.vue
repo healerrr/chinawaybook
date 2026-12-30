@@ -332,25 +332,22 @@ const corridorSummaryRows = [
             </div>
           </div>
 
-          <figure class="space-y-2.5 pt-2">
-            <NuxtLink :to="classicItinerary.path" class="editorial-plate-frame block aspect-[16/9]">
-              <img
-                :src="corridorPlate.src"
-                :alt="corridorPlate.alt"
-                :width="corridorPlate.width"
-                :height="corridorPlate.height"
-                fetchpriority="high"
-                decoding="async"
-                class="editorial-plate-img h-full w-full object-cover"
-              >
-            </NuxtLink>
-            <figcaption class="editorial-figure-caption flex flex-col gap-1 sm:flex-row sm:items-baseline sm:justify-between">
-              <span>{{ corridorPlate.caption }}</span>
-              <span class="editorial-eyebrow shrink-0 text-[var(--ink-secondary)]">
-                {{ corridorPlate.plateNumber }} · 2,100 KM
-              </span>
-            </figcaption>
-          </figure>
+          <EditorialPhotoFigure
+            class="pt-2"
+            :to="classicItinerary.path"
+            :priority="true"
+            :media="{
+              src: corridorPlate.src,
+              width: corridorPlate.width,
+              height: corridorPlate.height,
+              alt: corridorPlate.alt,
+              caption: corridorPlate.caption,
+              badge: `${corridorPlate.plateNumber} · 2,100 KM`,
+              credit: corridorPlate.credit,
+              license: corridorPlate.license,
+              sourceUrl: corridorPlate.sourceUrl,
+            }"
+          />
         </article>
 
         <!-- 5-Col Stacked Planning Tools & Dispatches -->

@@ -30,6 +30,9 @@ export interface EditorialPlate {
   width: number
   height: number
   alt: string
+  credit?: string
+  license?: string
+  sourceUrl?: string
   diagramSrc?: string
   diagramAlt?: string
   diagramCaption?: string

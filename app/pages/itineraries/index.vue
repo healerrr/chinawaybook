@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { getItineraryBySlug } from '~/utils/content/itineraries'
+import { getEditorialPhoto } from '~/utils/content/photos'
 import { getEditorialPlate } from '~/utils/content/plates'
 import { buildBreadcrumbSchema, buildWebPageSchema } from '~/utils/seo'
 
@@ -16,8 +17,8 @@ const classic = getItineraryBySlug('10-day-classic-china')
 const express = getItineraryBySlug('7-day-beijing-xian-shanghai')
 const grand = getItineraryBySlug('14-day-grand-china')
 const corridorPlate = getEditorialPlate(classic.plateId)
-const expressPlate = getEditorialPlate(express.plateId)
-const suzhouPlate = getEditorialPlate('suzhou-gardens')
+const expressPhoto = getEditorialPhoto('shanghai-bund')
+const grandPhoto = getEditorialPhoto('fuxing-high-speed-rail')
 
 const routeMatrix = [
   {
@@ -213,42 +214,40 @@ usePageSeo({
         </div>
       </div>
 
-      <figure class="space-y-3 lg:col-span-7">
-        <NuxtLink :to="express.path" class="editorial-plate-frame block aspect-[16/9]">
-          <img
-            :src="expressPlate.src"
-            :alt="expressPlate.alt"
-            :width="expressPlate.width"
-            :height="expressPlate.height"
-            loading="lazy"
-            decoding="async"
-            class="editorial-plate-img h-full w-full object-cover"
-          >
-        </NuxtLink>
-        <figcaption class="editorial-figure-caption">
-          {{ expressPlate.caption }}
-        </figcaption>
-      </figure>
+      <EditorialPhotoFigure
+        class="lg:col-span-7"
+        :to="express.path"
+        :media="{
+          src: expressPhoto.src,
+          width: expressPhoto.width,
+          height: expressPhoto.height,
+          alt: expressPhoto.alt,
+          caption: expressPhoto.caption,
+          badge: expressPhoto.figureNumber,
+          credit: expressPhoto.credit,
+          license: expressPhoto.license,
+          sourceUrl: expressPhoto.sourceUrl,
+        }"
+      />
     </section>
 
     <!-- Route 03: Asymmetric 7/5 Grand 14-Day Loop -->
     <section aria-labelledby="grand-route-heading" class="grid gap-10 border-t border-[var(--border-hairline)] pt-16 lg:grid-cols-12 lg:items-start">
-      <figure class="space-y-3 lg:col-span-7">
-        <NuxtLink :to="grand.path" class="editorial-plate-frame block aspect-[16/9]">
-          <img
-            :src="suzhouPlate.src"
-            :alt="suzhouPlate.alt"
-            :width="suzhouPlate.width"
-            :height="suzhouPlate.height"
-            loading="lazy"
-            decoding="async"
-            class="editorial-plate-img h-full w-full object-cover"
-          >
-        </NuxtLink>
-        <figcaption class="editorial-figure-caption">
-          {{ suzhouPlate.caption }}
-        </figcaption>
-      </figure>
+      <EditorialPhotoFigure
+        class="lg:col-span-7"
+        :to="grand.path"
+        :media="{
+          src: grandPhoto.src,
+          width: grandPhoto.width,
+          height: grandPhoto.height,
+          alt: grandPhoto.alt,
+          caption: grandPhoto.caption,
+          badge: grandPhoto.figureNumber,
+          credit: grandPhoto.credit,
+          license: grandPhoto.license,
+          sourceUrl: grandPhoto.sourceUrl,
+        }"
+      />
 
       <div class="space-y-6 lg:col-span-5 lg:border-l lg:border-[var(--border-hairline)] lg:pl-8">
         <div class="space-y-3">

@@ -7,7 +7,7 @@ const siteName = config.public.siteName
 
 const title = 'About Us'
 const description =
-  'Learn how ChinaWaybook researches primary Chinese institutional notices, builds travel calculators, and discloses digital illustrations and affiliate links.'
+  'Learn how ChinaWaybook verifies primary Chinese institutional notices, builds travel calculators, credits licensed documentary photography, and discloses links.'
 
 usePageSeo({
   title,
@@ -85,20 +85,19 @@ usePageSeo({
 
     <section class="exhibition-card space-y-4 border-l-2 border-l-[var(--accent-pine)] p-6 sm:p-8">
       <p class="editorial-eyebrow text-[var(--accent-pine)]">
-        03 · VISUALS &amp; ILLUSTRATION DISCLOSURE
+        03 · PHOTOGRAPHY &amp; ARCHITECTURAL DIAGRAMS
       </p>
       <h2 class="font-serif text-2xl font-normal text-[var(--ink-primary)]">
-        Digital Plates &amp; AI-Assisted Editorial Artwork
+        Licensed Documentary Photography &amp; Original Schematics
       </h2>
       <p class="leading-relaxed text-[var(--ink-primary)]">
-        In the interest of full reader transparency: the cover plates, architectural diagrams, and atmospheric header
-        artwork displayed across ChinaWaybook are digitally produced visual illustrations—including AI-assisted
-        editorial compositions and custom SVG schematics—created to convey spatial orientation and magazine art
-        direction rather than presented as unedited on-location news photography.
+        Cover plates and city photographs across ChinaWaybook are real documentary photographs sourced under verified
+        open commercial licenses (CC0, CC BY, and CC BY-SA via Wikimedia Commons). Every plate displays its photographer
+        attribution, license terms, and original archival source link beneath the caption.
       </p>
       <p class="leading-relaxed text-[var(--ink-secondary)]">
-        All factual claims, visa-free port lists, rail travel times, ticket windows, and dietary safety wording are
-        checked separately against primary institutional documentation rather than inferred from illustrations.
+        Companion spatial elevations, rail corridor profiles, and gate topology charts are original ChinaWaybook vector
+        and canvas schematics built to clarify walking sequences, elevations, and transfers alongside real site photos.
       </p>
     </section>
 

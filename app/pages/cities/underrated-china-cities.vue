@@ -12,6 +12,7 @@ import {
   type DailyCityEntry,
   type DailyCityRegion,
 } from '~/utils/content/daily-cities'
+import { getEditorialPhoto } from '~/utils/content/photos'
 import type { BilingualCardItem } from '~/utils/content/taxi-cards'
 import {
   buildArticleSchema,
@@ -29,11 +30,15 @@ const title = '20 Underrated Chinese Cities by High-Speed Rail — Atlas'
 const description =
   'Explore 20 underrated Chinese cities reachable by rail—from Jingdezhen and Quanzhou to Datong, Dali, and Chongqing—with HSR times and 240h visa rules.'
 
+const huangshanPhoto = getEditorialPhoto('huangshan-mist')
+
 usePageSeo({
   title,
   description,
   path,
   ogType: 'article',
+  ogImage: huangshanPhoto.src,
+  ogImageAlt: huangshanPhoto.alt,
   jsonLd: [
     buildWebPageSchema({
       type: 'CollectionPage',
@@ -49,8 +54,9 @@ usePageSeo({
       path,
       headline: title,
       description,
+      imagePath: huangshanPhoto.src,
       datePublished: '2026-12-29',
-      dateModified: '2026-12-29',
+      dateModified: '2026-12-30',
       section: 'Cities & Rail Atlas',
     }),
     buildFaqPageSchema(DAILY_CITIES_FAQS),
@@ -162,6 +168,21 @@ const pairingClusters = [
           </p>
         </div>
       </div>
+
+      <EditorialPhotoFigure
+        :priority="true"
+        :media="{
+          src: huangshanPhoto.src,
+          width: huangshanPhoto.width,
+          height: huangshanPhoto.height,
+          alt: huangshanPhoto.alt,
+          caption: huangshanPhoto.caption,
+          badge: `${huangshanPhoto.figureNumber} · ${huangshanPhoto.location}`,
+          credit: huangshanPhoto.credit,
+          license: huangshanPhoto.license,
+          sourceUrl: huangshanPhoto.sourceUrl,
+        }"
+      />
     </header>
 
     <!-- Band 1: Interactive Daily Rotating City Dispatch -->

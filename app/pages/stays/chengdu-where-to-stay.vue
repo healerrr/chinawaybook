@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { getEditorialPhotoForStay } from '~/utils/content/photos'
 import { getStayBySlug } from '~/utils/content/stays'
 import {
   buildBreadcrumbSchema,
@@ -11,11 +12,14 @@ const siteUrl = config.public.siteUrl
 const siteName = config.public.siteName
 
 const stay = getStayBySlug('chengdu-where-to-stay')
+const photo = getEditorialPhotoForStay(stay.slug)
 
 usePageSeo({
   title: stay.title,
   description: stay.description,
   path: stay.path,
+  ogImage: photo.src,
+  ogImageAlt: photo.alt,
   jsonLd: [
     buildWebPageSchema({
       siteUrl,

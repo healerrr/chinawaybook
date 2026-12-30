@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { getAllLandmarks } from '~/utils/content/landmarks'
+import { getEditorialPhoto } from '~/utils/content/photos'
 import { getEditorialPlate } from '~/utils/content/plates'
 import { buildBreadcrumbSchema, buildWebPageSchema } from '~/utils/seo'
 
@@ -12,6 +13,7 @@ const title = 'Chinese Architecture, Heritage & Landscape Dossiers'
 const description =
   'Architectural and heritage field dossiers covering the Forbidden City, Mutianyu Great Wall, Terracotta Army, Zhangjiajie, Li River, Chengdu, and Suzhou.'
 
+const shaolinPhoto = getEditorialPhoto('shaolin-pagoda-forest')
 const landmarks = getAllLandmarks().map(item => ({
   ...item,
   plate: getEditorialPlate(item.plateId),
@@ -113,7 +115,22 @@ usePageSeo({
 
       <div class="space-y-14 lg:col-span-8">
         <!-- Featured Thematic Cultural Dossier: Shaolin, Wudang, Emei & Foshan -->
-        <article class="border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-6 sm:p-8">
+        <article class="space-y-5 border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-6 sm:p-8">
+          <EditorialPhotoFigure
+            to="/culture/shaolin-wudang-kung-fu-guide/"
+            :priority="true"
+            :media="{
+              src: shaolinPhoto.src,
+              width: shaolinPhoto.width,
+              height: shaolinPhoto.height,
+              alt: shaolinPhoto.alt,
+              caption: shaolinPhoto.caption,
+              badge: shaolinPhoto.figureNumber,
+              credit: shaolinPhoto.credit,
+              license: shaolinPhoto.license,
+              sourceUrl: shaolinPhoto.sourceUrl,
+            }"
+          />
           <div class="space-y-4">
             <div class="flex flex-wrap items-center justify-between gap-2">
               <p class="editorial-eyebrow text-[var(--accent-seal)]">

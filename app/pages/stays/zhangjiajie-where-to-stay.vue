@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { getEditorialPlate } from '~/utils/content/plates'
+import { getEditorialPhotoForStay } from '~/utils/content/photos'
 import { getStayBySlug } from '~/utils/content/stays'
 import {
   buildBreadcrumbSchema,
@@ -12,14 +12,14 @@ const siteUrl = config.public.siteUrl
 const siteName = config.public.siteName
 
 const stay = getStayBySlug('zhangjiajie-where-to-stay')
-const plate = getEditorialPlate('zhangjiajie')
+const photo = getEditorialPhotoForStay(stay.slug)
 
 usePageSeo({
   title: stay.title,
   description: stay.description,
   path: stay.path,
-  ogImage: plate.src,
-  ogImageAlt: plate.alt,
+  ogImage: photo.src,
+  ogImageAlt: photo.alt,
   jsonLd: [
     buildWebPageSchema({
       siteUrl,

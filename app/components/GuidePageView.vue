@@ -2,6 +2,7 @@
 import { computed } from 'vue'
 import type { ArticleSidebarMeta, ArticleTocItem } from '~/components/EditorialArticleShell.vue'
 import { toGuideTripStackItem, type GuidePageContent } from '~/utils/content/guides'
+import { getEditorialPhotoForGuide } from '~/utils/content/photos'
 import { getBilingualCardsForSlug } from '~/utils/content/taxi-cards'
 
 const props = defineProps<{
@@ -10,6 +11,7 @@ const props = defineProps<{
 
 const tripStackItem = computed(() => toGuideTripStackItem(props.guide))
 const bilingualCards = computed(() => getBilingualCardsForSlug(props.guide.slug))
+const heroPhoto = computed(() => getEditorialPhotoForGuide(props.guide.slug))
 
 const isPreFlightChecklist = computed(() => props.guide.slug === 'china-travel-apps-checklist')
 
@@ -78,6 +80,22 @@ const sidebarMeta = computed<ArticleSidebarMeta[]>(() => [
           <TripStackButton :item="tripStackItem" />
         </div>
       </div>
+
+      <!-- Documentary Field Photograph -->
+      <EditorialPhotoFigure
+        :media="{
+          src: heroPhoto.src,
+          width: heroPhoto.width,
+          height: heroPhoto.height,
+          alt: heroPhoto.alt,
+          caption: heroPhoto.caption,
+          badge: `${heroPhoto.figureNumber} · ${heroPhoto.location}`,
+          credit: heroPhoto.credit,
+          license: heroPhoto.license,
+          sourceUrl: heroPhoto.sourceUrl,
+        }"
+        :priority="true"
+      />
 
       <!-- Key Operational Metrics -->
       <div class="space-y-2.5">

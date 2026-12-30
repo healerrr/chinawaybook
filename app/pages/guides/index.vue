@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { getAllGuides } from '~/utils/content/guides'
+import { getEditorialPhotoForGuide } from '~/utils/content/photos'
 import { buildBreadcrumbSchema, buildWebPageSchema } from '~/utils/seo'
 
 const config = useRuntimeConfig()
@@ -11,7 +12,10 @@ const title = 'China Travel Field Guides — Rail, eSIMs & Payments'
 const description =
   'Practical English field guides for China travel: high-speed rail, eSIMs, Alipay & WeChat Pay, climate, travel apps, and restaurant QR ordering & allergies.'
 
-const guides = getAllGuides()
+const guides = getAllGuides().map(guide => ({
+  ...guide,
+  photo: getEditorialPhotoForGuide(guide.slug),
+}))
 
 const preDepartureMilestones = [
   { timing: '30–60 Days Prior', task: 'Verify visa or 240-hour transit window & reserve refundable hotels', route: '/tools/240-hour-visa-free-checker/', linkLabel: 'Visa Checker' },
@@ -85,21 +89,30 @@ usePageSeo({
         <article
           v-for="(guide, idx) in guides"
           :key="guide.slug"
-          class="grid gap-6 py-8 sm:grid-cols-12"
+          class="grid gap-6 py-8 sm:grid-cols-12 sm:items-start"
         >
-          <div class="space-y-2 sm:col-span-3">
-            <p class="editorial-eyebrow text-[var(--accent-seal)]">
-              GUIDE {{ String(idx + 1).padStart(2, '0') }}
-            </p>
-            <p class="editorial-eyebrow text-[var(--accent-pine)]">
-              {{ guide.articleSection }}
-            </p>
-            <p class="font-mono text-[11px] text-[var(--ink-secondary)]">
-              {{ guide.readTimeLabel }}
+          <div class="space-y-3 sm:col-span-5">
+            <NuxtLink :to="guide.path" class="editorial-plate-frame block aspect-[16/9]">
+              <img
+                :src="guide.photo.src"
+                :alt="guide.photo.alt"
+                :width="guide.photo.width"
+                :height="guide.photo.height"
+                loading="lazy"
+                decoding="async"
+                class="editorial-plate-img h-full w-full object-cover"
+              >
+            </NuxtLink>
+            <p class="editorial-eyebrow flex flex-wrap items-center gap-2 text-[var(--accent-seal)]">
+              <span>GUIDE {{ String(idx + 1).padStart(2, '0') }}</span>
+              <span aria-hidden="true">·</span>
+              <span class="text-[var(--accent-pine)]">{{ guide.articleSection }}</span>
+              <span aria-hidden="true">·</span>
+              <span class="text-[var(--ink-secondary)]">{{ guide.readTimeLabel }}</span>
             </p>
           </div>
 
-          <div class="space-y-3 sm:col-span-9">
+          <div class="space-y-3 sm:col-span-7">
             <h3 class="font-serif text-2xl font-normal text-[var(--ink-primary)]">
               <NuxtLink :to="guide.path" class="transition-colors hover:text-[var(--accent-seal)]">
                 {{ guide.heroTitle }}

@@ -314,15 +314,16 @@ if (fs.existsSync(sitemapPath)) {
   }
 }
 
-// 4. Check poster image LCP budgets (< 150 KB each)
+// 4. Check poster & documentary photo LCP budgets (< 150 KB each)
 const postersDir = path.join(outDir, 'posters')
+const photosDir = path.join(outDir, 'photos')
 const posterBudgetBytes = 150 * 1024
 
 const posterStats = []
 if (fs.existsSync(postersDir)) {
   for (const name of fs.readdirSync(postersDir).filter(f => /\.(webp|avif)$/i.test(f))) {
     const bytes = fs.statSync(path.join(postersDir, name)).size
-    posterStats.push({ name, kb: +(bytes / 1024).toFixed(1) })
+    posterStats.push({ name: `posters/${name}`, kb: +(bytes / 1024).toFixed(1) })
     if (bytes > posterBudgetBytes) {
       fail(`Poster asset exceeds 150 KB LCP budget: posters/${name} (${(bytes / 1024).toFixed(1)} KB)`)
     }
@@ -330,6 +331,20 @@ if (fs.existsSync(postersDir)) {
 }
 if (posterStats.length < 10) {
   fail(`Expected at least 10 poster images in .output/public/posters/, found ${posterStats.length}`)
+}
+
+const photoStats = []
+if (fs.existsSync(photosDir)) {
+  for (const name of fs.readdirSync(photosDir).filter(f => /\.(webp|avif)$/i.test(f))) {
+    const bytes = fs.statSync(path.join(photosDir, name)).size
+    photoStats.push({ name: `photos/${name}`, kb: +(bytes / 1024).toFixed(1) })
+    if (bytes > posterBudgetBytes) {
+      fail(`Photo asset exceeds 150 KB LCP budget: photos/${name} (${(bytes / 1024).toFixed(1)} KB)`)
+    }
+  }
+}
+if (photoStats.length < 14) {
+  fail(`Expected at least 14 documentary photos in .output/public/photos/, found ${photoStats.length}`)
 }
 
 // 5. Audit all 17 prerendered HTML routes
@@ -629,8 +644,8 @@ if (fs.existsSync(nuxtAssetsDir)) {
 console.log('\n=== ChinaWaybook — Static Editorial SEO & CWV Asset Audit ===\n')
 console.table(routeRows)
 
-console.log('--- Archival Plate Images (< 150 KB budget) ---')
-console.table(posterStats)
+console.log('--- Archival Plate & Documentary Photo Assets (< 150 KB budget) ---')
+console.table([...posterStats, ...photoStats])
 
 console.log(
   `Summary: ${routes.length} HTML routes audited | ${rssItemsCount} RSS items verified | ${internalLinksVerified} internal links verified | ${affiliateLinksVerified} affiliate links verified`,

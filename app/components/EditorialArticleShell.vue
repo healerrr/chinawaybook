@@ -100,8 +100,8 @@ function formatIndex(idx: number): string {
         </div>
         <p class="mt-1.5">
           Operational rules, fares, and access hours are compiled from primary official Chinese portals (NIA, China
-          Railway 12306, and municipal monument notices). Editorial cover plates are digitally illustrated aids, not
-          unedited field photographs.
+          Railway 12306, and municipal monument notices). Documentary photography credits and open-license attributions
+          appear beneath each plate; companion spatial schematics are original ChinaWaybook diagrams.
         </p>
       </footer>
     </div>
