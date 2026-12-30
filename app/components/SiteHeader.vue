@@ -57,7 +57,7 @@ function isSectionActive(item: HeaderNavItem): boolean {
           <button
             type="button"
             class="editorial-eyebrow inline-flex cursor-pointer items-center gap-1.5 text-[var(--ink-primary)] transition-colors hover:text-[var(--accent-seal)]"
-            aria-label="Open Your Trip Stack drawer"
+            aria-label="Open Saved Trip drawer"
             @click="toggleDrawer"
           >
             <span
@@ -65,8 +65,8 @@ function isSectionActive(item: HeaderNavItem): boolean {
               :class="tripStackCount > 0 ? 'bg-[var(--accent-seal)]' : 'bg-[var(--border-strong)]'"
               aria-hidden="true"
             />
-            <span class="sm:hidden">STACK</span>
-            <span class="hidden sm:inline">TRIP STACK</span>
+            <span class="sm:hidden">SAVED</span>
+            <span class="hidden sm:inline">SAVED TRIP</span>
             <span class="text-[var(--ink-secondary)]">({{ tripStackCount }})</span>
           </button>
         </div>

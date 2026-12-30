@@ -230,7 +230,7 @@ const sidebarMeta = computed<ArticleSidebarMeta[]>(() => [
           <table class="w-full min-w-[780px] border-collapse text-left text-sm">
             <thead>
               <tr class="border-b border-[var(--border-hairline)] bg-[var(--bg-muted)] font-mono text-[11px] tracking-[0.12em] text-[var(--ink-secondary)] uppercase">
-                <th scope="col" class="w-20 px-4 py-3.5 font-medium">Day</th>
+                <th scope="col" class="sticky left-0 z-10 w-20 border-r border-[var(--border-hairline)] bg-[var(--bg-muted)] px-4 py-3.5 font-medium">Day</th>
                 <th scope="col" class="w-40 px-4 py-3.5 font-medium">Overnight Base</th>
                 <th scope="col" class="min-w-[210px] px-4 py-3.5 font-medium">Morning Focus</th>
                 <th scope="col" class="min-w-[210px] px-4 py-3.5 font-medium">Afternoon &amp; Evening</th>
@@ -243,7 +243,7 @@ const sidebarMeta = computed<ArticleSidebarMeta[]>(() => [
                 :key="row.day"
                 class="bg-[var(--bg-surface)] align-top"
               >
-                <th scope="row" class="bg-[var(--bg-surface)] px-4 py-3.5 font-mono text-xs font-medium text-[var(--accent-seal)]">
+                <th scope="row" class="sticky left-0 z-10 border-r border-[var(--border-hairline)] bg-[var(--bg-surface)] px-4 py-3.5 font-mono text-xs font-medium whitespace-nowrap text-[var(--accent-seal)]">
                   {{ row.day }}
                 </th>
                 <td class="px-4 py-3.5 font-semibold text-[var(--ink-primary)]">{{ row.base }}</td>

@@ -58,7 +58,13 @@ describe('Phase 6 international traveler UX modules', () => {
     }
 
     const dietaryCards = getBilingualCardsForSlug('china-food-dietary-qr-ordering')
-    expect(dietaryCards).toHaveLength(4)
+    expect(dietaryCards).toHaveLength(5)
+    const peanutCard = dietaryCards.find(c => c.id === 'food-peanut-allergy')
+    expect(peanutCard?.chineseMain).toContain('花生油')
+    expect(peanutCard?.chinesePhrase).toContain('共用锅')
+    expect(peanutCard?.chinesePhrase).toContain('如不能确认')
+    expect(dietaryCards.some(c => c.id === 'food-celiac-gluten-free')).toBe(true)
+    expect(dietaryCards.some(c => c.id === 'food-wheat-allergy')).toBe(true)
   })
 
   it('encodes, decodes, and formats Trip Stack sharing URLs and Markdown checklists cleanly', () => {
@@ -70,8 +76,17 @@ describe('Phase 6 international traveler UX modules', () => {
     expect(decoded).toHaveLength(3)
     expect(decoded[0]).toBe(sample[0]!.path)
 
-    const md = formatTripStackMarkdown(sample, 'https://chinawaybook.com')
+    const budgetSnapshot = {
+      path: '/exhibits/china-trip-budget-estimator/',
+      title: 'China Trip Budget Estimate',
+      category: 'tool' as const,
+      region: '7d · 2 travelers · Mid-Range',
+      summary: 'Est. ¥5,372 ($746)/person · 3 cities · 1st Class rail',
+      query: 'days=7&travelers=2&tier=mid-range&rail=first&cities=beijing,xian,shanghai',
+    }
+    const md = formatTripStackMarkdown([budgetSnapshot, ...sample], 'https://chinawaybook.com')
     expect(md).toContain('# ChinaWaybook — Saved Trip Stack')
+    expect(md).toContain('days=7&travelers=2&tier=mid-range&rail=first&cities=beijing,xian,shanghai')
     expect(md).toContain(`https://chinawaybook.com${sample[0]!.path}`)
   })
 

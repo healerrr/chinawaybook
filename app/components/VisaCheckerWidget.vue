@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, reactive } from 'vue'
+import { computed, reactive, ref } from 'vue'
 import {
   VISA_RULES,
   calculateVisaTransitEligibility,
@@ -9,15 +9,17 @@ import {
 } from '~/utils/visa-calculator'
 
 const form = reactive({
-  passportCode: 'US',
-  originRegionCode: 'US',
-  entryPortId: 'pek',
-  onwardRegionCode: 'JP',
-  arrivalDate: '2026-05-15',
+  passportCode: '',
+  originRegionCode: '',
+  entryPortId: '',
+  onwardRegionCode: '',
+  arrivalDate: '',
   arrivalTime: '14:30',
-  hasConfirmedOnwardTicket: true,
-  hasValidPassport: true,
+  hasConfirmedOnwardTicket: false,
+  hasValidPassport: false,
 })
+
+const activeExampleLabel = ref<string>('')
 
 const regionOrder: CountryRegion[] = ['Americas', 'Europe', 'Oceania', 'Asia']
 const eligibleByRegion = getEligibleCountriesByRegion()
@@ -36,18 +38,51 @@ const transitRegionGroups = computed(() => {
   return Array.from(groups.entries()).map(([label, items]) => ({ label, items }))
 })
 
-const result = computed(() =>
-  calculateVisaTransitEligibility({
+const hasAnyInput = computed(() =>
+  Boolean(
+    form.passportCode
+    || form.originRegionCode
+    || form.entryPortId
+    || form.onwardRegionCode
+    || form.arrivalDate
+    || form.hasConfirmedOnwardTicket
+    || form.hasValidPassport,
+  ),
+)
+
+const isFormReady = computed(() =>
+  Boolean(
+    form.passportCode
+    && form.originRegionCode
+    && form.entryPortId
+    && form.onwardRegionCode
+    && form.arrivalDate,
+  ),
+)
+
+const result = computed(() => {
+  if (!isFormReady.value) {
+    return null
+  }
+  return calculateVisaTransitEligibility({
     passportCode: form.passportCode,
     entryPortId: form.entryPortId,
     originRegionCode: form.originRegionCode,
     onwardRegionCode: form.onwardRegionCode,
     arrivalDate: form.arrivalDate,
-    arrivalTime: form.arrivalTime,
+    arrivalTime: form.arrivalTime || '14:30',
     hasConfirmedOnwardTicket: form.hasConfirmedOnwardTicket,
     hasValidPassport: form.hasValidPassport,
-  }),
-)
+  })
+})
+
+const onwardRegionLabel = computed(() => {
+  if (result.value?.routeSummary.onwardName) {
+    return result.value.routeSummary.onwardName
+  }
+  const found = VISA_RULES.transitRegions.find(r => r.code === form.onwardRegionCode)
+  return found ? found.name : 'your onward third country or region'
+})
 
 interface ScenarioPreset {
   id: string
@@ -59,8 +94,8 @@ interface ScenarioPreset {
 const presets: ScenarioPreset[] = [
   {
     id: 'us-pek-jp',
-    label: 'US → Beijing → Japan',
-    note: 'Classic 10-day eligible transit',
+    label: 'Example: US → Beijing → Japan',
+    note: 'Load sample 10-day eligible transit',
     apply: () => {
       form.passportCode = 'US'
       form.originRegionCode = 'US'
@@ -70,12 +105,13 @@ const presets: ScenarioPreset[] = [
       form.arrivalTime = '14:30'
       form.hasConfirmedOnwardTicket = true
       form.hasValidPassport = true
+      activeExampleLabel.value = 'Example: US → Beijing (PEK) → Japan'
     },
   },
   {
     id: 'uk-pvg-hk',
-    label: 'UK → Shanghai → Hong Kong',
-    note: 'Valid third-region exit',
+    label: 'Example: UK → Shanghai → HK',
+    note: 'Load sample Hong Kong third-region exit',
     apply: () => {
       form.passportCode = 'GB'
       form.originRegionCode = 'GB'
@@ -85,12 +121,13 @@ const presets: ScenarioPreset[] = [
       form.arrivalTime = '06:20'
       form.hasConfirmedOnwardTicket = true
       form.hasValidPassport = true
+      activeExampleLabel.value = 'Example: UK → Shanghai (PVG) → Hong Kong'
     },
   },
   {
     id: 'au-wkl-sg',
-    label: 'HK → West Kowloon Rail → Singapore',
-    note: 'GBA high-speed rail port',
+    label: 'Example: HK → West Kowloon → SG',
+    note: 'Load sample high-speed rail port entry',
     apply: () => {
       form.passportCode = 'AU'
       form.originRegionCode = 'HK'
@@ -100,12 +137,13 @@ const presets: ScenarioPreset[] = [
       form.arrivalTime = '19:40'
       form.hasConfirmedOnwardTicket = true
       form.hasValidPassport = true
+      activeExampleLabel.value = 'Example: Hong Kong → West Kowloon Rail → Singapore'
     },
   },
   {
     id: 'round-trip-fail',
-    label: 'US → Beijing → US (Invalid)',
-    note: 'See round-trip rejection',
+    label: 'Example: US → Beijing → US (Invalid)',
+    note: 'See why round-trip routes fail 240h TWOV',
     apply: () => {
       form.passportCode = 'US'
       form.originRegionCode = 'US'
@@ -115,14 +153,40 @@ const presets: ScenarioPreset[] = [
       form.arrivalTime = '14:30'
       form.hasConfirmedOnwardTicket = true
       form.hasValidPassport = true
+      activeExampleLabel.value = 'Example: US → Beijing → US (Round-Trip Invalid)'
     },
   },
 ]
+
+function clearExampleBadge(): void {
+  if (activeExampleLabel.value) {
+    activeExampleLabel.value = ''
+  }
+}
+
+function resetForm(): void {
+  form.passportCode = ''
+  form.originRegionCode = ''
+  form.entryPortId = ''
+  form.onwardRegionCode = ''
+  form.arrivalDate = ''
+  form.arrivalTime = '14:30'
+  form.hasConfirmedOnwardTicket = false
+  form.hasValidPassport = false
+  activeExampleLabel.value = ''
+}
 
 function swapEndpoints(): void {
   const previousOrigin = form.originRegionCode
   form.originRegionCode = form.onwardRegionCode
   form.onwardRegionCode = previousOrigin
+  clearExampleBadge()
+}
+
+function scrollToResult(): void {
+  if (typeof document === 'undefined') return
+  const el = document.getElementById('visa-result-panel')
+  el?.scrollIntoView({ behavior: 'smooth', block: 'start' })
 }
 </script>
 
@@ -133,22 +197,36 @@ function swapEndpoints(): void {
       class="exhibition-card overflow-hidden"
     >
       <div class="border-b border-[var(--border-hairline)] bg-[var(--bg-muted)] px-5 py-4 sm:px-6">
-        <div class="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-          <div class="space-y-0.5">
-            <p class="editorial-eyebrow text-[var(--accent-pine)]">
-              INTERACTIVE TRANSIT ELIGIBILITY &amp; DEADLINE CALCULATOR
-            </p>
-            <h2 id="calculator-heading" class="font-serif text-xl font-normal text-[var(--ink-primary)] sm:text-2xl">
-              Check Your 240-Hour Transit Window
-            </h2>
+        <div class="flex flex-col gap-3">
+          <div class="flex flex-wrap items-baseline justify-between gap-2">
+            <div class="space-y-0.5">
+              <p class="editorial-eyebrow text-[var(--accent-pine)]">
+                240-HOUR TRANSIT PRE-CHECK &amp; STAY LIMIT ESTIMATOR
+              </p>
+              <h2 id="calculator-heading" class="font-serif text-xl font-normal text-[var(--ink-primary)] sm:text-2xl">
+                Check Your 240-Hour Transit Pre-Check &amp; Estimated Stay Limit
+              </h2>
+            </div>
+
+            <button
+              v-if="hasAnyInput"
+              type="button"
+              class="cursor-pointer border border-[var(--border-hairline)] bg-[var(--bg-surface)] px-2.5 py-1 font-mono text-[11px] tracking-[0.08em] text-[var(--accent-seal)] uppercase transition-colors hover:border-[var(--accent-seal)]"
+              @click="resetForm"
+            >
+              Clear Form
+            </button>
           </div>
 
-          <div class="flex flex-wrap gap-2" role="group" aria-label="Example transit scenarios">
+          <div class="flex flex-wrap items-center gap-2" role="group" aria-label="Demo example transit scenarios">
+            <span class="font-mono text-[10px] tracking-[0.12em] text-[var(--ink-secondary)] uppercase">
+              Load Demo:
+            </span>
             <button
               v-for="preset in presets"
               :key="preset.id"
               type="button"
-              class="border border-[var(--border-hairline)] bg-[var(--bg-surface)] px-2.5 py-1.5 text-xs font-semibold text-[var(--ink-primary)] transition-colors hover:border-[var(--accent-pine)] hover:text-[var(--accent-pine)]"
+              class="cursor-pointer border border-[var(--border-hairline)] bg-[var(--bg-surface)] px-2.5 py-1.5 text-xs font-semibold text-[var(--ink-primary)] transition-colors hover:border-[var(--accent-pine)] hover:text-[var(--accent-pine)]"
               :title="preset.note"
               @click="preset.apply()"
             >
@@ -159,7 +237,7 @@ function swapEndpoints(): void {
       </div>
 
       <div class="grid gap-8 p-5 sm:p-6 md:grid-cols-12">
-        <!-- Input Form (Compact 2-Column Pairings so Form & Result Fit Side-by-Side from 768px+) -->
+        <!-- Input Form (Starts Empty by Default; No False Positive Before User Input) -->
         <form class="space-y-4 md:col-span-6" @submit.prevent>
           <div class="grid gap-4 sm:grid-cols-2">
             <div class="space-y-1.5">
@@ -170,7 +248,11 @@ function swapEndpoints(): void {
                 id="visa-passport"
                 v-model="form.passportCode"
                 class="w-full border border-[var(--border-strong)] bg-[var(--bg-surface)] px-3 py-2 text-sm text-[var(--ink-primary)] focus:border-[var(--accent-pine)] focus:outline-none"
+                @change="clearExampleBadge"
               >
+                <option value="">
+                  Select your passport...
+                </option>
                 <optgroup
                   v-for="region in regionOrder"
                   :key="region"
@@ -204,7 +286,11 @@ function swapEndpoints(): void {
                 id="visa-port"
                 v-model="form.entryPortId"
                 class="w-full border border-[var(--border-strong)] bg-[var(--bg-surface)] px-3 py-2 text-sm text-[var(--ink-primary)] focus:border-[var(--accent-pine)] focus:outline-none"
+                @change="clearExampleBadge"
               >
+                <option value="">
+                  Select entry airport / rail / sea port...
+                </option>
                 <optgroup
                   v-for="group in portGroups"
                   :key="group.province.id"
@@ -231,7 +317,11 @@ function swapEndpoints(): void {
                 id="visa-origin"
                 v-model="form.originRegionCode"
                 class="w-full border border-[var(--border-strong)] bg-[var(--bg-surface)] px-3 py-2.5 text-sm text-[var(--ink-primary)] focus:border-[var(--accent-pine)] focus:outline-none"
+                @change="clearExampleBadge"
               >
+                <option value="">
+                  Select departure country/region...
+                </option>
                 <optgroup
                   v-for="group in transitRegionGroups"
                   :key="`origin-${group.label}`"
@@ -255,7 +345,7 @@ function swapEndpoints(): void {
                 </label>
                 <button
                   type="button"
-                  class="text-xs font-semibold text-teal underline decoration-border-strong underline-offset-2 hover:text-teal-hover"
+                  class="cursor-pointer text-xs font-semibold text-teal underline decoration-border-strong underline-offset-2 hover:text-teal-hover"
                   @click="swapEndpoints"
                 >
                   Swap A ↔ B
@@ -265,7 +355,11 @@ function swapEndpoints(): void {
                 id="visa-onward"
                 v-model="form.onwardRegionCode"
                 class="w-full border border-[var(--border-strong)] bg-[var(--bg-surface)] px-3 py-2.5 text-sm text-[var(--ink-primary)] focus:border-[var(--accent-pine)] focus:outline-none"
+                @change="clearExampleBadge"
               >
+                <option value="">
+                  Select onward country/region...
+                </option>
                 <optgroup
                   v-for="group in transitRegionGroups"
                   :key="`onward-${group.label}`"
@@ -295,6 +389,7 @@ function swapEndpoints(): void {
                 min="2025-01-01"
                 max="2035-12-31"
                 class="w-full border border-[var(--border-strong)] bg-[var(--bg-surface)] px-3 py-2.5 text-sm text-[var(--ink-primary)] focus:border-[var(--accent-pine)] focus:outline-none"
+                @input="clearExampleBadge"
               >
             </div>
 
@@ -307,49 +402,151 @@ function swapEndpoints(): void {
                 v-model="form.arrivalTime"
                 type="time"
                 class="w-full border border-[var(--border-strong)] bg-[var(--bg-surface)] px-3 py-2.5 text-sm text-[var(--ink-primary)] focus:border-[var(--accent-pine)] focus:outline-none"
+                @input="clearExampleBadge"
               >
             </div>
           </div>
 
           <fieldset class="space-y-2.5 border border-[var(--border-hairline)] bg-[var(--bg-canvas)] p-4">
             <legend class="px-1 text-xs font-bold tracking-wider text-muted uppercase">
-              Mandatory Border Inspection Conditions
+              Mandatory Boarding &amp; Border Conditions (Confirm Manually)
             </legend>
-            <label class="flex items-start gap-2.5 text-sm text-ink">
+            <label class="flex cursor-pointer items-start gap-2.5 text-sm text-ink">
               <input
                 v-model="form.hasConfirmedOnwardTicket"
                 type="checkbox"
                 class="mt-0.5 h-4 w-4 border-border-strong accent-teal"
+                @change="clearExampleBadge"
               >
               <span>
-                I hold (or will book before boarding) a confirmed air, rail, or ferry ticket with a fixed date &amp; seat to
-                <strong>{{ result.routeSummary.onwardName }}</strong>.
+                I hold (or will book before check-in) a confirmed air, rail, or ferry ticket with a fixed date &amp; seat to
+                <strong>{{ onwardRegionLabel }}</strong>.
               </span>
             </label>
-            <label class="flex items-start gap-2.5 text-sm text-ink">
+            <label class="flex cursor-pointer items-start gap-2.5 text-sm text-ink">
               <input
                 v-model="form.hasValidPassport"
                 type="checkbox"
                 class="mt-0.5 h-4 w-4 border-border-strong accent-teal"
+                @change="clearExampleBadge"
               >
               <span>
                 My passport has at least <strong>3 months</strong> remaining validity (6+ months recommended for airline check-in).
               </span>
             </label>
           </fieldset>
+
+          <!-- Mobile Quick-Jump Bar to Result Panel -->
+          <div class="pt-1 md:hidden">
+            <button
+              type="button"
+              class="w-full cursor-pointer border border-[var(--ink-primary)] bg-[var(--ink-primary)] px-4 py-2.5 font-mono text-xs tracking-[0.1em] text-[var(--bg-surface)] uppercase transition-colors hover:border-[var(--accent-seal)] hover:bg-[var(--accent-seal)]"
+              @click="scrollToResult"
+            >
+              {{ result ? (result.eligible ? 'View Pre-Check Result & Stay Limit ↓' : 'View Blocking Reasons ↓') : 'View Pre-Check Panel ↓' }}
+            </button>
+          </div>
         </form>
 
         <!-- Result Panel -->
         <div
-          class="flex flex-col justify-between gap-5 border p-5 sm:p-6 md:col-span-6"
+          id="visa-result-panel"
+          class="flex scroll-mt-6 flex-col justify-between gap-5 border p-5 sm:p-6 md:col-span-6"
           :class="
-            result.eligible
-              ? 'border-[var(--accent-pine)]/40 bg-[var(--accent-pine-soft)]/50'
-              : 'border-[var(--accent-seal)]/40 bg-[var(--accent-seal-soft)]/60'
+            !result
+              ? 'border-[var(--border-hairline)] bg-[var(--bg-canvas)]'
+              : result.eligible
+                ? 'border-[var(--accent-pine)]/40 bg-[var(--accent-pine-soft)]/50'
+                : 'border-[var(--accent-seal)]/40 bg-[var(--accent-seal-soft)]/60'
           "
           aria-live="polite"
         >
-          <div class="space-y-5">
+          <!-- Empty Default State (Before User Input or Example Click) -->
+          <div v-if="!result" class="space-y-5">
+            <div class="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--border-hairline)] pb-4">
+              <span class="inline-flex items-center gap-2 border border-[var(--border-strong)] bg-[var(--bg-surface)] px-3 py-1 font-mono text-[11px] font-medium tracking-[0.12em] text-[var(--ink-primary)] uppercase">
+                Awaiting Your Trip Details
+              </span>
+              <span class="font-mono text-[11px] text-[var(--ink-secondary)]">
+                57 COUNTRIES · 65 PORTS
+              </span>
+            </div>
+
+            <div class="space-y-3 text-sm leading-relaxed text-[var(--ink-secondary)]">
+              <p class="font-serif text-xl font-normal text-[var(--ink-primary)]">
+                Complete steps 1–5 to estimate your 240-hour stay limit
+              </p>
+              <p>
+                To avoid giving a misleading default approval, this form starts blank. Select your passport, China entry
+                port, departure region, onward third region, and arrival date—or load one of the clearly marked
+                <strong>Example</strong> scenarios above.
+              </p>
+            </div>
+
+            <div class="grid gap-3 sm:grid-cols-2">
+              <div class="border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-3.5 text-xs leading-relaxed">
+                <p class="editorial-eyebrow text-[var(--accent-pine)]">
+                  CHECKED BY THIS TOOL
+                </p>
+                <ul class="mt-2 space-y-1 text-[var(--ink-secondary)]">
+                  <li>· 57 eligible passport nationalities</li>
+                  <li>· 65 approved NIA entry ports</li>
+                  <li>· Third-region A → China → B rule</li>
+                  <li>· Next-day 00:00 CST + 240h estimate</li>
+                </ul>
+              </div>
+
+              <div class="border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-3.5 text-xs leading-relaxed">
+                <p class="editorial-eyebrow text-[var(--accent-seal)]">
+                  CONFIRM SEPARATELY
+                </p>
+                <ul class="mt-2 space-y-1 text-[var(--ink-secondary)]">
+                  <li>· Your specific exit port &amp; departure time</li>
+                  <li>· Confirmed onward ticket before boarding</li>
+                  <li>· Staying inside permitted provincial areas</li>
+                  <li>· Airline Timatic &amp; border officer clearance</li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-3 pt-1">
+              <button
+                type="button"
+                class="cursor-pointer border border-[var(--ink-primary)] bg-[var(--ink-primary)] px-4 py-2 font-mono text-[11px] tracking-[0.1em] text-[var(--bg-surface)] uppercase transition-colors hover:border-[var(--accent-seal)] hover:bg-[var(--accent-seal)]"
+                @click="presets[0]?.apply()"
+              >
+                Load Example Scenario →
+              </button>
+              <a
+                :href="VISA_RULES.policy.authorityUrl"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="editorial-link text-xs font-semibold text-[var(--accent-pine)]"
+              >
+                Official NIA Policy Notice ↗
+              </a>
+            </div>
+          </div>
+
+          <!-- Active Calculation Output -->
+          <div v-else class="space-y-5">
+            <!-- Prominent Demo Indicator When Using a Preset -->
+            <div
+              v-if="activeExampleLabel"
+              class="flex flex-wrap items-center justify-between gap-2 border border-[var(--accent-seal)] bg-[var(--bg-surface)] px-3.5 py-2 text-xs"
+            >
+              <p class="font-medium text-[var(--accent-seal)]">
+                <strong class="font-mono uppercase">Demo Only ·</strong> {{ activeExampleLabel }} — replace with your own trip details.
+              </p>
+              <button
+                type="button"
+                class="cursor-pointer font-mono text-[10px] tracking-[0.1em] text-[var(--ink-primary)] uppercase underline"
+                @click="resetForm"
+              >
+                Clear
+              </button>
+            </div>
+
             <!-- Status Header -->
             <div class="flex flex-wrap items-center justify-between gap-2 border-b border-border pb-4">
               <span
@@ -361,7 +558,7 @@ function swapEndpoints(): void {
                 "
               >
                 <span class="inline-block h-2 w-2 rounded-full bg-white" aria-hidden="true" />
-                {{ result.eligible ? 'Eligible · 240-Hour Transit' : 'Does Not Qualify' }}
+                {{ result.eligible ? 'Pre-Check Passed · Confirm Exit & Zone' : 'Does Not Qualify (240h TWOV)' }}
               </span>
               <span class="text-xs font-semibold text-muted">
                 Passport: {{ result.routeSummary.passportName }}
@@ -393,19 +590,20 @@ function swapEndpoints(): void {
               </div>
             </div>
 
-            <!-- Exact Deadline Calculation -->
+            <!-- Estimated Stay Limit (Explicitly Not Official Border Clearance) -->
             <div
               v-if="result.timeline"
               class="border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-4"
             >
               <p class="text-xs font-bold tracking-wider uppercase" :class="result.eligible ? 'text-teal' : 'text-muted'">
-                {{ result.eligible ? 'Official Latest Departure Deadline (CST · UTC+8)' : 'Reference 240-Hour Window (If Route & Passport Qualified)' }}
+                {{ result.eligible ? 'Estimated Stay Limit (240h Rule · CST / UTC+8)' : 'Reference 240-Hour Stay Limit (If Route & Passport Qualified)' }}
               </p>
               <p class="mt-1 font-serif text-2xl font-normal tracking-tight text-ink sm:text-3xl">
                 {{ result.timeline.deadlineLastMinuteDisplay }}
               </p>
               <p class="mt-1 text-xs text-muted">
-                You must clear Mainland China exit immigration <strong>before {{ result.timeline.deadlineExactCutoffDisplay }}</strong>.
+                Under the next-day 00:00 CST counting rule, you must clear Mainland China exit inspection
+                <strong>before {{ result.timeline.deadlineExactCutoffDisplay }}</strong> (not verified against your departure ticket).
               </p>
 
               <dl class="mt-4 grid gap-3 border-t border-border pt-3 text-xs sm:grid-cols-2">
@@ -435,7 +633,7 @@ function swapEndpoints(): void {
                 </div>
                 <div>
                   <dt class="font-semibold text-muted uppercase">
-                    Total Possible Stay
+                    Max Policy Stay Window
                   </dt>
                   <dd class="mt-0.5 font-semibold text-ink">
                     {{ result.timeline.totalMaxStayFormatted }} (Arrival day + 10 full days)
@@ -447,7 +645,7 @@ function swapEndpoints(): void {
             <!-- Failure Reasons -->
             <div v-if="result.reasons.length > 0" class="space-y-2.5">
               <p class="text-xs font-bold tracking-wider text-cinnabar uppercase">
-                Issues Blocking 240-Hour Eligibility ({{ result.reasons.length }})
+                Issues Blocking 240-Hour Pre-Check ({{ result.reasons.length }})
               </p>
               <ul class="space-y-2">
                 <li
@@ -465,13 +663,17 @@ function swapEndpoints(): void {
               </ul>
             </div>
 
-            <!-- Stay Area & Policy Warnings -->
-            <div class="space-y-2">
-              <div class="border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-3 text-xs leading-relaxed text-[var(--ink-secondary)]">
-                <strong class="text-ink">Permitted Travel Zone:</strong>
-                Cross-provincial travel is permitted across all {{ result.allowedProvincesCount }} approved provincial-level regions.
-                Entry region scope ({{ result.routeSummary.entryProvinceName }}):
-                <span class="font-semibold text-ink">{{ result.routeSummary.entryProvinceAllowedAreas }}</span>.
+            <!-- Explicit Separation: Checked vs. Pending Traveler Confirmation -->
+            <div class="space-y-2.5">
+              <div class="border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-3.5 text-xs leading-relaxed text-[var(--ink-secondary)]">
+                <p class="editorial-eyebrow text-[var(--accent-seal)]">
+                  STILL TO CONFIRM BEFORE BOARDING (NOT COLLECTED IN THIS FORM)
+                </p>
+                <ul class="mt-1.5 space-y-1 text-[var(--ink-primary)]">
+                  <li>· <strong>Exit Port &amp; Time:</strong> Your departure must exit via an approved 240h port before the cutoff timestamp.</li>
+                  <li>· <strong>Confirmed Interline Ticket:</strong> Carry printed/digital fixed-date seat proof to {{ result.routeSummary.onwardName }}.</li>
+                  <li>· <strong>Permitted Stay Zone ({{ result.routeSummary.entryProvinceName }}):</strong> {{ result.routeSummary.entryProvinceAllowedAreas }} (plus cross-province travel across all {{ result.allowedProvincesCount }} approved regions).</li>
+                </ul>
               </div>
 
               <div
@@ -479,15 +681,25 @@ function swapEndpoints(): void {
                 :key="idx"
                 class="border border-[var(--accent-pine)]/35 bg-[var(--bg-surface)] p-3 text-xs leading-relaxed text-[var(--ink-primary)]"
               >
-                <span class="font-bold text-teal">Note:</span> {{ warning }}
+                <span class="font-bold text-teal">Policy note:</span> {{ warning }}
               </div>
             </div>
           </div>
 
-          <p class="border-t border-border pt-3 text-xs text-muted">
-            Dataset verified {{ VISA_RULES.policy.lastVerifiedDate }} · {{ VISA_RULES.policy.summaryCounts.eligibleCountries }} countries ·
-            {{ VISA_RULES.policy.summaryCounts.approvedPorts }} ports · {{ VISA_RULES.policy.summaryCounts.permittedProvinces }} provinces.
-          </p>
+          <div class="flex flex-wrap items-center justify-between gap-2 border-t border-border pt-3 text-xs text-muted">
+            <span>
+              Verified {{ VISA_RULES.policy.lastVerifiedDate }} · {{ VISA_RULES.policy.summaryCounts.eligibleCountries }} countries ·
+              {{ VISA_RULES.policy.summaryCounts.approvedPorts }} ports
+            </span>
+            <a
+              :href="VISA_RULES.policy.authorityUrl"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="font-semibold text-teal underline underline-offset-2 hover:text-teal-hover"
+            >
+              Verify on Official NIA Portal ↗
+            </a>
+          </div>
         </div>
       </div>
     </section>
@@ -501,10 +713,11 @@ function swapEndpoints(): void {
         Official Verification Disclaimer
       </p>
       <p class="mt-2 text-sm leading-relaxed text-ink">
-        This calculator is an independent planning aid based on published National Immigration Administration (NIA) 240-hour
-        visa-free transit policies and does <strong>not</strong> constitute legal or immigration advice. Final boarding
-        clearance and entry approval remain strictly at the discretion of your operating airline (Timatic check) and Chinese
-        border inspection officers. Always confirm your exact route, passport eligibility, and port status directly with
+        This pre-check estimator is an independent planning aid based on published National Immigration Administration (NIA)
+        240-hour visa-free transit rules and does <strong>not</strong> constitute official border clearance or legal advice.
+        Final boarding clearance and entry approval remain strictly at the discretion of your operating airline (Timatic check)
+        and Chinese border inspection officers. Always confirm your exact route, exit port, passport eligibility, and port
+        status directly with
         <a
           :href="VISA_RULES.policy.authorityUrl"
           target="_blank"
@@ -527,8 +740,9 @@ function swapEndpoints(): void {
           Lock In Connectivity, Intercity Rail &amp; Your Arrival Night
         </h2>
         <p class="max-w-3xl text-sm leading-relaxed text-muted">
-          Once your transit window is confirmed, prepare these three essentials before boarding so immigration proof of lodging,
-          cross-province high-speed rail tickets, and Alipay/WeChat Pay data work smoothly from minute one.
+          Once you verify your transit eligibility against official NIA rules, prepare these three essentials before boarding so
+          immigration proof of lodging, cross-province high-speed rail tickets, and Alipay/WeChat Pay data work smoothly from
+          minute one.
         </p>
       </div>
 

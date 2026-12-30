@@ -33,7 +33,7 @@ async function copyChinese(card: BilingualCardItem) {
     return
   }
   try {
-    await navigator.clipboard.writeText(`${card.chineseMain}\n${card.chinesePhrase}`)
+    await navigator.clipboard.writeText(card.chinesePhrase)
     copiedId.value = card.id
     setTimeout(() => {
       if (copiedId.value === card.id) {
@@ -119,12 +119,15 @@ onBeforeUnmount(() => {
             {{ card.englishTitle }}
           </h3>
 
-          <div class="border-y border-[var(--border-hairline)] bg-[var(--bg-canvas)] px-3.5 py-3">
-            <p class="font-sans text-xl font-semibold tracking-tight text-[var(--ink-primary)]">
+          <div class="space-y-1.5 border-y border-[var(--border-hairline)] bg-[var(--bg-canvas)] px-3.5 py-3">
+            <p class="font-sans text-lg font-semibold tracking-tight text-[var(--ink-primary)] sm:text-xl">
               {{ card.chineseMain }}
             </p>
-            <p class="mt-0.5 font-mono text-[11px] text-[var(--ink-secondary)]">
+            <p class="font-mono text-[11px] text-[var(--ink-secondary)]">
               {{ card.pinyin }}
+            </p>
+            <p class="border-t border-[var(--border-hairline)] pt-2 font-sans text-xs leading-relaxed text-[var(--ink-primary)]">
+              {{ card.chinesePhrase }}
             </p>
           </div>
 
@@ -153,17 +156,17 @@ onBeforeUnmount(() => {
       </article>
     </div>
 
-    <!-- High-Contrast Full-Screen "Show to Driver / Server" Modal -->
+    <!-- High-Contrast Full-Screen "Show to Driver / Server" Modal (Mobile-Safe Sticky Header & Footer) -->
     <div
       v-if="activeCard"
       role="dialog"
       aria-modal="true"
       :aria-label="`Chinese display card for ${activeCard.englishTitle}`"
-      class="fixed inset-0 z-50 flex items-center justify-center bg-[var(--ink-primary)]/70 p-4 sm:p-6"
+      class="fixed inset-0 z-50 flex items-center justify-center bg-[var(--ink-primary)]/70 p-3 sm:p-6"
       @click.self="closeCard"
     >
-      <div class="w-full max-w-2xl border border-[var(--ink-primary)] bg-[var(--bg-surface)] p-6 sm:p-10">
-        <div class="flex items-start justify-between gap-4 border-b border-[var(--border-hairline)] pb-4">
+      <div class="flex max-h-[90vh] w-full max-w-2xl flex-col overflow-hidden border border-[var(--ink-primary)] bg-[var(--bg-surface)]">
+        <div class="flex shrink-0 items-start justify-between gap-4 border-b border-[var(--border-hairline)] px-5 py-4 sm:px-8 sm:py-5">
           <div class="space-y-1">
             <p class="editorial-eyebrow text-[var(--accent-seal)]">
               SHOW THIS SCREEN · {{ activeCard.badge }}
@@ -182,28 +185,31 @@ onBeforeUnmount(() => {
           </button>
         </div>
 
-        <div class="space-y-5 py-8 text-center">
-          <p class="font-sans text-3xl leading-snug font-semibold tracking-tight text-[var(--ink-primary)] sm:text-5xl">
+        <div class="min-h-0 flex-1 space-y-5 overflow-y-auto px-5 py-6 text-center sm:px-8 sm:py-7">
+          <p class="font-sans text-2xl leading-snug font-semibold tracking-tight text-[var(--ink-primary)] sm:text-4xl">
             {{ activeCard.chineseMain }}
           </p>
-          <p class="font-mono text-sm tracking-[0.06em] text-[var(--accent-pine)]">
+          <p class="font-mono text-xs tracking-[0.06em] text-[var(--accent-pine)] sm:text-sm">
             {{ activeCard.pinyin }}
           </p>
-          <div class="border-y border-[var(--border-hairline)] bg-[var(--bg-canvas)] px-5 py-5 text-left">
-            <p class="font-sans text-lg leading-relaxed font-medium text-[var(--ink-primary)] sm:text-xl">
+          <div class="border-y border-[var(--border-hairline)] bg-[var(--bg-canvas)] px-4 py-4 text-left sm:px-5 sm:py-5">
+            <p class="font-sans text-base leading-relaxed font-medium text-[var(--ink-primary)] sm:text-xl">
               {{ activeCard.chinesePhrase }}
             </p>
-            <p class="mt-2 text-xs leading-relaxed text-[var(--ink-secondary)]">
+            <p class="mt-2.5 text-xs leading-relaxed text-[var(--ink-secondary)]">
               English meaning: {{ activeCard.englishPhrase }}
             </p>
           </div>
+          <p v-if="activeCard.caution" class="text-left text-xs leading-relaxed text-[var(--accent-seal)]">
+            <strong class="font-semibold">Important:</strong> {{ activeCard.caution }}
+          </p>
         </div>
 
-        <div class="flex flex-wrap items-center justify-between gap-3 border-t border-[var(--border-hairline)] pt-5">
-          <div class="flex flex-wrap items-center gap-2.5">
+        <div class="flex shrink-0 flex-wrap items-center justify-between gap-2.5 border-t border-[var(--border-hairline)] bg-[var(--bg-surface)] px-5 py-4 sm:px-8">
+          <div class="flex flex-wrap items-center gap-2">
             <button
               type="button"
-              class="cursor-pointer border border-[var(--border-hairline)] bg-[var(--bg-canvas)] px-4 py-2 font-mono text-xs tracking-[0.1em] text-[var(--ink-primary)] uppercase hover:border-[var(--accent-pine)] hover:text-[var(--accent-pine)]"
+              class="cursor-pointer border border-[var(--border-hairline)] bg-[var(--bg-canvas)] px-3.5 py-2 font-mono text-xs tracking-[0.1em] text-[var(--ink-primary)] uppercase hover:border-[var(--accent-pine)] hover:text-[var(--accent-pine)]"
               @click="copyChinese(activeCard)"
             >
               {{ copiedId === activeCard.id ? 'Copied ✓' : 'Copy Text' }}
@@ -212,7 +218,7 @@ onBeforeUnmount(() => {
             <button
               v-if="canSpeak"
               type="button"
-              class="cursor-pointer border border-[var(--border-hairline)] bg-[var(--bg-canvas)] px-4 py-2 font-mono text-xs tracking-[0.1em] text-[var(--accent-pine)] uppercase hover:border-[var(--accent-pine)]"
+              class="cursor-pointer border border-[var(--border-hairline)] bg-[var(--bg-canvas)] px-3.5 py-2 font-mono text-xs tracking-[0.1em] text-[var(--accent-pine)] uppercase hover:border-[var(--accent-pine)]"
               @click="speakChinese(activeCard.chinesePhrase)"
             >
               Play Mandarin Audio

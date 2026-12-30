@@ -8,6 +8,7 @@ export interface TripStackItem {
   category: TripStackCategory
   region?: string
   summary: string
+  query?: string
 }
 
 export interface TripStackGroup {
@@ -37,12 +38,14 @@ export const TRIP_STACK_CATEGORY_LABELS: Record<TripStackCategory, string> = {
 const VALID_CATEGORIES = new Set<string>(TRIP_STACK_CATEGORY_ORDER)
 
 export function normalizeTripStackItem(item: TripStackItem): TripStackItem {
+  const cleanQuery = item.query?.replace(/^\?+/, '').trim()
   return {
     path: normalizeCanonicalPath(item.path),
     title: item.title.trim(),
     category: item.category,
     ...(item.region ? { region: item.region.trim() } : {}),
     summary: item.summary.trim(),
+    ...(cleanQuery ? { query: cleanQuery } : {}),
   }
 }
 
@@ -135,6 +138,7 @@ export function parseTripStack(raw: string | null | undefined): TripStackItem[] 
         category: record.category as TripStackCategory,
         region: typeof record.region === 'string' ? record.region : undefined,
         summary: record.summary,
+        query: typeof record.query === 'string' ? record.query : undefined,
       })
 
       if (!normalized.title || seen.has(normalized.path)) continue
@@ -183,8 +187,9 @@ export function formatTripStackMarkdown(items: readonly TripStackItem[], siteUrl
     lines.push(`## ${group.label}`)
     for (const item of group.items) {
       const regionSuffix = item.region ? ` (${item.region})` : ''
+      const querySuffix = item.query ? `?${item.query}` : ''
       lines.push(`- [ ] **${item.title}**${regionSuffix} — ${item.summary}`)
-      lines.push(`  ${base}${item.path}`)
+      lines.push(`  ${base}${item.path}${querySuffix}`)
     }
     lines.push('')
   }

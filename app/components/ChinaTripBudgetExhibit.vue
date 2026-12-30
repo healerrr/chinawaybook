@@ -1,5 +1,6 @@
 <script setup lang="ts">
-import { computed, ref } from 'vue'
+import { computed, onMounted, ref, watch } from 'vue'
+import { useTripStack } from '~/composables/useTripStack'
 import {
   BUDGET_CITIES,
   BUDGET_FX_CNY_PER_USD,
@@ -16,6 +17,14 @@ import {
   type BudgetTierId,
   type RailClassId,
 } from '~/utils/exhibits/china-trip-budget'
+import type { TripStackItem } from '~/utils/trip-stack'
+
+const emit = defineEmits<{
+  'update:tripStackItem': [item: TripStackItem]
+}>()
+
+const { items: savedItems, addItem: saveTripItem, openDrawer } = useTripStack()
+const route = useRoute()
 
 const selectedTier = ref<BudgetTierId>('mid-range')
 const days = ref<number>(10)
@@ -23,6 +32,11 @@ const travelers = ref<number>(2)
 const selectedCities = ref<BudgetCityId[]>([...DEFAULT_BUDGET_CITIES])
 const selectedRailClass = ref<RailClassId>('second')
 const activeCategoryId = ref<string>('lodging')
+const savedFlash = ref<boolean>(false)
+
+const VALID_TIERS = new Set<string>(BUDGET_TIERS.map(t => t.id))
+const VALID_RAILS = new Set<string>(RAIL_CLASSES.map(r => r.id))
+const VALID_CITIES = new Set<string>(BUDGET_CITIES.map(c => c.id))
 
 const estimate = computed(() =>
   calculateChinaTripBudget({
@@ -33,6 +47,68 @@ const estimate = computed(() =>
     railClass: selectedRailClass.value,
   }),
 )
+
+const liveBudgetTripStackItem = computed<TripStackItem>(() => {
+  const tierLabel = BUDGET_TIERS.find(t => t.id === selectedTier.value)?.label || 'Mid-Range'
+  const railLabel = RAIL_CLASSES.find(r => r.id === selectedRailClass.value)?.label || '2nd Class'
+  const query = `days=${days.value}&travelers=${travelers.value}&tier=${selectedTier.value}&rail=${selectedRailClass.value}&cities=${selectedCities.value.join(',')}`
+  return {
+    path: '/exhibits/china-trip-budget-estimator/',
+    title: 'China Trip Budget Estimate',
+    category: 'tool',
+    region: `${days.value}d · ${travelers.value} ${travelers.value === 1 ? 'traveler' : 'travelers'} · ${tierLabel}`,
+    summary: `Est. ${formatCny(estimate.value.perPersonCny)} (${formatUsd(estimate.value.perPersonUsd)})/person · ${selectedCities.value.length} cities · ${railLabel} rail`,
+    query,
+  }
+})
+
+const existingSavedBudget = computed(() =>
+  savedItems.value.find(item => item.path === '/exhibits/china-trip-budget-estimator/'),
+)
+
+const isCurrentSnapshotSaved = computed(
+  () => Boolean(existingSavedBudget.value && existingSavedBudget.value.query === liveBudgetTripStackItem.value.query),
+)
+
+watch(
+  liveBudgetTripStackItem,
+  (item) => {
+    emit('update:tripStackItem', item)
+  },
+  { immediate: true },
+)
+
+function saveCurrentEstimate() {
+  saveTripItem(liveBudgetTripStackItem.value)
+  savedFlash.value = true
+  setTimeout(() => {
+    savedFlash.value = false
+  }, 2400)
+}
+
+onMounted(() => {
+  const q = route.query
+  const daysNum = Number(q.days)
+  if (Number.isFinite(daysNum) && daysNum >= BUDGET_MIN_DAYS && daysNum <= BUDGET_MAX_DAYS) {
+    days.value = Math.round(daysNum)
+  }
+  const travelersNum = Number(q.travelers)
+  if (Number.isFinite(travelersNum) && travelersNum >= BUDGET_MIN_TRAVELERS && travelersNum <= BUDGET_MAX_TRAVELERS) {
+    travelers.value = Math.round(travelersNum)
+  }
+  if (typeof q.tier === 'string' && VALID_TIERS.has(q.tier)) {
+    selectedTier.value = q.tier as BudgetTierId
+  }
+  if (typeof q.rail === 'string' && VALID_RAILS.has(q.rail)) {
+    selectedRailClass.value = q.rail as RailClassId
+  }
+  if (typeof q.cities === 'string' && q.cities.trim()) {
+    const parsedCities = q.cities.split(',').filter(c => VALID_CITIES.has(c)) as BudgetCityId[]
+    if (parsedCities.length > 0) {
+      selectedCities.value = parsedCities
+    }
+  }
+})
 
 const activeCategory = computed(
   () => estimate.value.categories.find(cat => cat.id === activeCategoryId.value) || estimate.value.categories[0]!,
@@ -486,8 +562,8 @@ function formatUsd(amount: number): string {
         </button>
       </div>
 
-      <!-- Active Category Detail Callout -->
-      <div class="flex flex-wrap items-baseline justify-between gap-4 border-t border-[var(--border-hairline)] pt-4 text-sm">
+      <!-- Active Category Detail Callout + Live Snapshot Save Action -->
+      <div class="flex flex-wrap items-center justify-between gap-4 border-t border-[var(--border-hairline)] pt-4 text-sm">
         <p class="text-[var(--ink-primary)]">
           <strong class="font-semibold">{{ activeCategory.label }}:</strong>
           <span class="text-[var(--ink-secondary)]"> {{ activeCategory.detail }}</span>
@@ -495,6 +571,39 @@ function formatUsd(amount: number): string {
         <p class="font-mono text-xs text-[var(--accent-pine)]">
           PER PERSON: {{ formatUsd(activeCategory.perPersonUsd) }} ({{ formatCny(activeCategory.perPersonCny) }})
         </p>
+      </div>
+
+      <div class="flex flex-wrap items-center justify-between gap-3 border-t border-[var(--border-hairline)] bg-[var(--bg-canvas)] px-4 py-3.5">
+        <div class="space-y-0.5 text-xs">
+          <p class="editorial-eyebrow text-[var(--accent-pine)]">
+            SNAPSHOT READY TO SAVE &amp; SHARE
+          </p>
+          <p class="text-[var(--ink-secondary)]">
+            {{ liveBudgetTripStackItem.region }} · {{ liveBudgetTripStackItem.summary }}
+          </p>
+        </div>
+        <div class="flex flex-wrap items-center gap-2">
+          <button
+            type="button"
+            class="cursor-pointer border px-3.5 py-2 font-mono text-[11px] tracking-[0.1em] uppercase transition-colors"
+            :class="
+              isCurrentSnapshotSaved
+                ? 'border-[var(--accent-pine)] bg-[var(--accent-pine-soft)] text-[var(--accent-pine)]'
+                : 'border-[var(--ink-primary)] bg-[var(--ink-primary)] text-[var(--bg-surface)] hover:border-[var(--accent-seal)] hover:bg-[var(--accent-seal)]'
+            "
+            @click="saveCurrentEstimate"
+          >
+            {{ savedFlash ? 'Estimate Saved ✓' : existingSavedBudget ? (isCurrentSnapshotSaved ? 'Saved in Trip ✓' : 'Update Saved Estimate') : '+ Save This Estimate' }}
+          </button>
+          <button
+            v-if="existingSavedBudget"
+            type="button"
+            class="cursor-pointer border border-[var(--border-hairline)] bg-[var(--bg-surface)] px-3 py-2 font-mono text-[11px] tracking-[0.1em] text-[var(--ink-secondary)] uppercase transition-colors hover:border-[var(--accent-seal)] hover:text-[var(--accent-seal)]"
+            @click="openDrawer"
+          >
+            Open Saved Trip
+          </button>
+        </div>
       </div>
     </div>
   </section>

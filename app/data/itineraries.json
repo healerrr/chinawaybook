@@ -18,7 +18,7 @@
         {
           "label": "Total Duration",
           "value": "10 Days / 9 Nights",
-          "note": "Fits 240-hour (10-day) transit counted from 00:00 next day"
+          "note": "Planned Day 10 exit; 240h policy stay limit is calculated separately from 00:00 CST the day after arrival"
         },
         {
           "label": "Corridor Spine",
@@ -155,7 +155,7 @@
           "base": "Onward Third Country / Region",
           "morning": "Silent hand-poled bamboo raft on the Yulong River or morning Xingping shoreline viewpoint walk.",
           "afternoonEvening": "Transfer to Yangshuo Station (Xingping) or Guilin West for direct G-train to Hong Kong West Kowloon (~3h 10m) or Guangzhou South / KWL flight.",
-          "logisticsNote": "Must clear Mainland China exit control before 23:59 CST on Day 10 if using 240-hour transit."
+          "logisticsNote": "Planned itinerary exit is Day 10. If using 240-hour visa-free transit, calculate your actual policy stay limit separately from 00:00 CST the day after your arrival date (do not confuse itinerary Day 10 with border policy hours)."
         }
       ],
       "railCorridorLegs": [

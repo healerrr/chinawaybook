@@ -1,7 +1,9 @@
 <script setup lang="ts">
+import { ref } from 'vue'
 import type { ArticleSidebarMeta, ArticleTocItem } from '~/components/EditorialArticleShell.vue'
 import { getEditorialPlate } from '~/utils/content/plates'
 import { getExhibitTripStackItem } from '~/utils/content/search-index'
+import type { TripStackItem } from '~/utils/trip-stack'
 import {
   BUDGET_BENCHMARK_ROWS,
   BUDGET_EXHIBIT_ESSAY,
@@ -19,6 +21,7 @@ const siteUrl = config.public.siteUrl
 const siteName = config.public.siteName
 
 const path = '/exhibits/china-trip-budget-estimator/'
+const liveBudgetItem = ref<TripStackItem>(getExhibitTripStackItem(path))
 const title = 'China Travel Budget & Rail Fare Estimator — Exhibit'
 const description =
   'Estimate daily China travel costs in CNY and USD across mid-range, boutique, and luxury tiers—comparing bullet train classes, room sharing, and museum fees.'
@@ -141,13 +144,13 @@ usePageSeo({
         </div>
 
         <div class="shrink-0 lg:pt-6">
-          <TripStackButton :item="getExhibitTripStackItem(path)" />
+          <TripStackButton :item="liveBudgetItem" />
         </div>
       </div>
     </header>
 
     <!-- Full-Width SVG Budget Ledger Exhibit -->
-    <ChinaTripBudgetExhibit />
+    <ChinaTripBudgetExhibit @update:trip-stack-item="liveBudgetItem = $event" />
 
     <!-- 720px Static Editorial Context (650+ Words) + 300px Sticky Sidebar -->
     <EditorialArticleShell :toc="tocItems" :meta-items="sidebarMeta">

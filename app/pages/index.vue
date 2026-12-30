@@ -42,9 +42,9 @@ const faqItems: FaqSchemaItem[] = [
       'First, verify your visa or 240-hour transit eligibility and book an onward third-country/region ticket if using transit. Second, install a China eSIM with international routing so maps, menu translation, and messaging work on landing. Third, bind two foreign Visa/Mastercards inside Alipay and WeChat Pay.',
   },
   {
-    question: 'How does Your Trip Stack work across ChinaWaybook?',
+    question: 'How does Saved Trip work across ChinaWaybook?',
     answer:
-      'Select + Save to Trip Stack on any itinerary, landmark dossier, interactive exhibit, stay guide, or field manual to pin it into your reading drawer. You can copy a shareable Trip Stack link for travel companions, export a Markdown checklist, or print an offline travel sheet.',
+      'Select + Save to Trip on any itinerary, landmark dossier, budget estimate, stay guide, or field manual to pin it into your Saved Trip drawer. Open Saved Trip anytime to copy a shareable link for travel companions, export a Markdown checklist, or print an offline travel sheet.',
   },
 ]
 
@@ -215,36 +215,40 @@ const corridorSummaryRows = [
         <article class="space-y-6 lg:col-span-7">
           <div class="space-y-4">
             <p class="editorial-eyebrow text-[var(--accent-seal)]">
-              LEAD DISPATCH · ISSUE 01 · VERIFIED DEC 2026
+              INDEPENDENT CHINA FIELD GUIDE · ISSUE 01 · VERIFIED DEC 2026
             </p>
 
             <h1 id="lead-dispatch-heading" class="font-serif text-4xl font-normal tracking-[-0.025em] text-[var(--ink-primary)] sm:text-5xl">
-              Reading China by Rail, Courtyard &amp; Terrain
+              Plan Your First Trip to China
             </h1>
 
-            <p class="editorial-prose text-[var(--ink-secondary)]">
-              An independent English field guide to China’s 350 km/h bullet-train corridors, 240-hour visa-free transit
-              rules, historic landmarks, offline Chinese taxi cards, and cashless QR dining.
+            <p class="font-serif text-xl italic text-[var(--ink-primary)]">
+              Reading China by Rail, Courtyard &amp; Terrain.
             </p>
 
-            <div class="flex flex-wrap items-center gap-4 pt-1">
-              <NuxtLink
-                :to="classicItinerary.path"
-                class="inline-flex items-center border border-[var(--accent-seal)] bg-[var(--accent-seal)] px-5 py-2.5 text-sm font-semibold text-[var(--bg-surface)] transition-colors hover:bg-[var(--accent-seal-hover)]"
-              >
-                10-Day Classic Route →
-              </NuxtLink>
-              <NuxtLink
-                :to="grandItinerary.path"
-                class="inline-flex items-center border border-[var(--ink-primary)] bg-[var(--bg-surface)] px-5 py-2.5 text-sm font-semibold text-[var(--ink-primary)] transition-colors hover:border-[var(--accent-seal)] hover:text-[var(--accent-seal)]"
-              >
-                14-Day Grand Loop →
-              </NuxtLink>
+            <p class="editorial-prose text-[var(--ink-secondary)]">
+              Compare 7-, 10- and 14-day bullet-train routes, pre-check 240-hour visa-free transit rules, estimate
+              CNY/USD daily costs, and carry offline Chinese station and allergy cards.
+            </p>
+
+            <div class="flex flex-wrap items-center gap-3.5 pt-1">
               <NuxtLink
                 to="/itineraries/"
+                class="inline-flex items-center border border-[var(--accent-seal)] bg-[var(--accent-seal)] px-5 py-2.5 text-sm font-semibold text-[var(--bg-surface)] transition-colors hover:bg-[var(--accent-seal-hover)]"
+              >
+                Compare 7-, 10- &amp; 14-Day Routes →
+              </NuxtLink>
+              <NuxtLink
+                to="/tools/240-hour-visa-free-checker/"
+                class="inline-flex items-center border border-[var(--ink-primary)] bg-[var(--bg-surface)] px-5 py-2.5 text-sm font-semibold text-[var(--ink-primary)] transition-colors hover:border-[var(--accent-seal)] hover:text-[var(--accent-seal)]"
+              >
+                Check Entry Options →
+              </NuxtLink>
+              <NuxtLink
+                :to="classicItinerary.path"
                 class="editorial-link text-sm font-semibold text-[var(--ink-primary)]"
               >
-                Compare 7 / 10 / 14 Days
+                10-Day Classic Route
               </NuxtLink>
             </div>
           </div>

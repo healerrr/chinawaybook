@@ -89,11 +89,11 @@ onBeforeUnmount(() => {
       <header class="flex items-start justify-between gap-3 border-b border-[var(--border-hairline)] bg-[var(--bg-surface)] px-5 py-4">
         <div class="space-y-1">
           <p class="editorial-eyebrow text-[var(--accent-pine)]">
-            SAVED READING DOSSIER
+            SAVED TRIP SHORTLIST
           </p>
           <div class="flex flex-wrap items-baseline gap-2.5">
             <h2 id="trip-stack-title" class="font-serif text-xl font-normal text-[var(--ink-primary)]">
-              Your Trip Stack
+              Saved Trip
             </h2>
             <span class="editorial-eyebrow text-[var(--ink-secondary)]">
               {{ count }} {{ count === 1 ? 'ITEM' : 'ITEMS' }}
@@ -122,9 +122,9 @@ onBeforeUnmount(() => {
               Build your personal China reading shortlist
             </h3>
             <p class="text-sm leading-relaxed text-[var(--ink-secondary)]">
-              Pin itineraries, landmark dossiers, neighborhood stays, visa tools, and field logistics guides using the
-              <span class="font-semibold text-[var(--ink-primary)]">+ Save to Trip Stack</span> button on any page.
-              Your shortlist stays stored locally in this browser.
+              Pin routes, budget estimates, landmark guides, neighborhood stays, and visa tools using the
+              <span class="font-semibold text-[var(--ink-primary)]">+ Save to Trip</span> button on any page.
+              Your shortlist stays stored locally and can be shared via link or printed.
             </p>
           </div>
 
@@ -180,7 +180,7 @@ onBeforeUnmount(() => {
                         {{ item.region }}
                       </p>
                       <NuxtLink
-                        :to="item.path"
+                        :to="item.query ? `${item.path}?${item.query}` : item.path"
                         class="block font-serif text-base font-normal leading-snug text-[var(--ink-primary)] transition-colors hover:text-[var(--accent-seal)]"
                         @click="closeDrawer"
                       >
