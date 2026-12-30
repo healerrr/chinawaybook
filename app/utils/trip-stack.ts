@@ -179,7 +179,7 @@ export function formatTripStackMarkdown(items: readonly TripStackItem[], siteUrl
   const base = siteUrl.replace(/\/+$/, '')
   const groups = groupTripStackByCategory(items)
   const lines: string[] = [
-    '# ChinaWaybook — Saved Trip Stack',
+    '# ChinaWaybook — Saved Trip',
     '',
   ]
 

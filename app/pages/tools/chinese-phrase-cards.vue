@@ -329,7 +329,7 @@ const relatedLinks = [
   {
     title: '240-Hour Transit & 30-Day Visa-Free Calculator',
     category: 'Entry Compliance',
-    description: 'Confirm your entry pathway and exact next-day 00:00 CST stay cutoff before flying.',
+    description: 'Confirm your entry pathway and exact next-day 00:00 China Standard Time (UTC+8) stay cutoff before flying.',
     to: '/tools/240-hour-visa-free-checker/',
     meta: 'NIA Verified',
   },
@@ -491,9 +491,9 @@ const relatedLinks = [
           </div>
 
           <p class="border-l-2 border-l-[var(--accent-pine)] bg-[var(--bg-canvas)] px-3.5 py-2.5 text-xs leading-relaxed text-[var(--ink-secondary)]">
-            <strong class="text-[var(--ink-primary)]">100% Private &amp; Long-Address Safe:</strong>
-            Your hotel details never leave your browser. Long addresses auto-wrap cleanly onto multiple lines without
-            cropping; after exporting, use the PNG preview below to confirm or long-press save on iPhone Safari.
+            <strong class="text-[var(--ink-primary)]">Processed Locally in Your Browser:</strong>
+            Your hotel details are rendered on your device and never uploaded to a server. Long addresses wrap onto
+            multiple lines without cropping; after exporting, use the PNG preview below to confirm or long-press save on iPhone Safari.
           </p>
         </form>
 

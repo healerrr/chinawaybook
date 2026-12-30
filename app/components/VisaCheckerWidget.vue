@@ -538,7 +538,7 @@ function switchTo30DayWithPassport(passportCode?: string): void {
             <div class="grid gap-4 sm:grid-cols-2">
               <div class="space-y-1.5">
                 <label for="visa-arrival-date" class="block text-sm font-semibold text-ink">
-                  5. Local Arrival Date (China CST)
+                  5. Local Arrival Date (China Time · UTC+8)
                 </label>
                 <input
                   id="visa-arrival-date"
@@ -603,7 +603,7 @@ function switchTo30DayWithPassport(passportCode?: string): void {
               <div class="grid gap-3 sm:grid-cols-2">
                 <div class="space-y-1">
                   <label for="visa-departure-date" class="block text-xs font-semibold text-ink">
-                    8. Planned Exit Date (CST · Optional)
+                    8. Planned Exit Date (UTC+8 · Optional)
                   </label>
                   <input
                     id="visa-departure-date"
@@ -738,7 +738,7 @@ function switchTo30DayWithPassport(passportCode?: string): void {
                     <li>· 57 eligible passport nationalities</li>
                     <li>· 65 approved NIA entry &amp; exit ports</li>
                     <li>· Exact ISO A → China → B verification</li>
-                    <li>· Next-day 00:00 CST + 240h cutoff check</li>
+                    <li>· Next-day 00:00 UTC+8 + 240h cutoff check</li>
                   </ul>
                 </div>
 
@@ -924,13 +924,13 @@ function switchTo30DayWithPassport(passportCode?: string): void {
                 class="border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-4"
               >
                 <p class="text-xs font-bold tracking-wider uppercase" :class="result.eligible ? 'text-teal' : 'text-muted'">
-                  {{ result.eligible ? 'Estimated Stay Limit (240h Rule · CST / UTC+8)' : 'Reference 240-Hour Stay Limit (If Route & Passport Qualified)' }}
+                  {{ result.eligible ? 'Estimated Stay Limit (240h Rule · China Standard Time, UTC+8)' : 'Reference 240-Hour Stay Limit (If Route & Passport Qualified)' }}
                 </p>
                 <p class="mt-1 font-serif text-2xl font-normal tracking-tight text-ink sm:text-3xl">
                   {{ result.timeline.deadlineLastMinuteDisplay }}
                 </p>
                 <p class="mt-1 text-xs text-muted">
-                  Under the next-day 00:00 CST counting rule, you must clear Mainland China exit inspection
+                  Under the next-day 00:00 China Standard Time (UTC+8) counting rule, you must clear Mainland China exit inspection
                   <strong>before {{ result.timeline.deadlineExactCutoffDisplay }}</strong>.
                 </p>
 
@@ -1115,7 +1115,7 @@ function switchTo30DayWithPassport(passportCode?: string): void {
 
             <div class="space-y-1.5">
               <label for="unilateral-arrival-date" class="block text-xs font-semibold tracking-wide text-ink uppercase">
-                2. Planned Arrival Date (Optional · China CST)
+                2. Planned Arrival Date (Optional · China Time, UTC+8)
               </label>
               <input
                 id="unilateral-arrival-date"
@@ -1208,7 +1208,7 @@ function switchTo30DayWithPassport(passportCode?: string): void {
                 class="border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-4"
               >
                 <p class="editorial-eyebrow text-[var(--accent-pine)]">
-                  ESTIMATED 30-DAY STAY LIMIT (COUNTED FROM NEXT DAY 00:00 CST)
+                  ESTIMATED 30-DAY STAY LIMIT (COUNTED FROM NEXT DAY 00:00 UTC+8)
                 </p>
                 <p class="mt-1 font-serif text-2xl font-normal text-[var(--ink-primary)]">
                   {{ unilateralResult.deadlineLastMinuteDisplay }}

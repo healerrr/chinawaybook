@@ -95,7 +95,7 @@ usePageSeo({
               Offline Chinese Phrase &amp; Hotel Address Card Generator
             </h3>
             <p class="text-sm leading-relaxed text-[var(--ink-secondary)]">
-              Enter your hotel’s Chinese address or pick verified taxi, rail, peanut allergy, and celiac cards—export crisp 1080×1440 PNGs to phone Photos.
+              Enter your hotel’s Chinese address or choose taxi, rail, peanut allergy, and celiac cards—save 1080×1440 PNG images for offline use.
             </p>
           </div>
           <span class="font-mono text-xs tracking-[0.08em] text-[var(--accent-pine)] uppercase">Create Offline PNG Cards →</span>
@@ -389,8 +389,8 @@ usePageSeo({
               </NuxtLink>
             </h3>
             <p class="text-sm leading-relaxed text-[var(--ink-secondary)]">
-              Validate 57 eligible nationalities, 65 open ports across 24 provinces, and your exact departure cutoff
-              counted from 00:00 CST the morning after arrival.
+              Check 57 eligible nationalities, 65 open ports across 24 provinces, and your estimated departure cutoff
+              counted from 00:00 China Standard Time (UTC+8) the morning after arrival.
             </p>
           </div>
           <NuxtLink

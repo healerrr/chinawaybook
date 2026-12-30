@@ -6,14 +6,14 @@ export const EXHIBIT_TRIP_STACK_ITEMS: readonly TripStackItem[] = [
     title: '240-Hour Visa-Free Transit & 30-Day Entry Calculator',
     category: 'tool',
     region: '57 Transit · 50 Unilateral',
-    summary: 'Check 240h third-country transit (65 ports) or 30-day unilateral visa-free entry with next-day 00:00 CST cutoffs.',
+    summary: 'Check 240h third-country transit (65 ports) or 30-day unilateral visa-free entry with next-day 00:00 China Standard Time (UTC+8) cutoffs.',
   },
   {
     path: '/tools/chinese-phrase-cards/',
     title: 'Offline Chinese Phrase & Hotel Address Card Generator (PNG)',
     category: 'tool',
     region: 'Custom Hotel · Taxi · Allergy',
-    summary: 'Create custom Chinese hotel driver cards and medically verified allergy/celiac cards and export offline PNGs to Photos.',
+    summary: 'Create custom Chinese hotel driver cards or peanut allergy and celiac cards, and save images for offline use.',
   },
   {
     path: '/first-day/',

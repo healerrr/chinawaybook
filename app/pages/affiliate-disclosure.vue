@@ -87,10 +87,10 @@ const partners = Object.values(AFFILIATE_PARTNERS)
         Our Editorial Promise
       </h2>
       <p class="leading-relaxed text-[var(--ink-secondary)]">
-        We only link to services that solve concrete friction points for international visitors in China—such as
-        booking mainland high-speed trains with a foreign passport, securing verified foreign-guest-friendly hotels, or
-        landing with working mobile data. Partners never pay for placement in our editorial tables or influence our
-        itinerary recommendations. See also our
+        We only link to services that solve practical travel needs for international visitors in China—such as
+        booking mainland high-speed trains with a foreign passport, finding hotels that complete foreign-guest
+        registration, or landing with working mobile data. Partners never pay for placement in our editorial tables or
+        influence our itinerary recommendations. See also our
         <NuxtLink to="/editorial-policy/" class="editorial-link font-semibold text-[var(--accent-pine)]">
           Editorial Policy
         </NuxtLink>.

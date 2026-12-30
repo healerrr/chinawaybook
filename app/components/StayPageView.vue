@@ -23,10 +23,16 @@ const tocItems = computed<ArticleTocItem[]>(() => [
   { id: 'stay-faq', label: 'Neighborhood Stay FAQ' },
 ])
 
+const hasUrbanMetro = computed(() =>
+  !['zhangjiajie-where-to-stay', 'guilin-yangshuo-where-to-stay'].includes(props.stay.slug),
+)
+const transitColumnHeading = computed(() => (hasUrbanMetro.value ? 'Metro Lines' : 'Transport Connections'))
+const transitAnchorHeading = computed(() => (hasUrbanMetro.value ? 'Metro Anchor' : 'Getting Around'))
+
 const sidebarMeta = computed<ArticleSidebarMeta[]>(() => [
   { label: 'CITY', value: props.stay.city },
   { label: 'DISTRICTS', value: `${props.stay.neighborhoods.length} Reviewed` },
-  { label: 'FOCUS', value: 'Rail & Metro Access' },
+  { label: 'FOCUS', value: hasUrbanMetro.value ? 'Rail & Metro Access' : 'Rail & Local Transfers' },
   { label: 'VERIFIED', value: 'DEC 2026' },
 ])
 </script>
@@ -135,7 +141,7 @@ const sidebarMeta = computed<ArticleSidebarMeta[]>(() => [
                   Best For
                 </th>
                 <th scope="col" class="w-40 px-4 py-3.5 font-medium">
-                  Metro Lines
+                  {{ transitColumnHeading }}
                 </th>
                 <th scope="col" class="w-28 px-4 py-3.5 font-medium">
                   USD/Night
@@ -233,7 +239,7 @@ const sidebarMeta = computed<ArticleSidebarMeta[]>(() => [
 
             <div class="border border-[var(--border-hairline)] bg-[var(--bg-canvas)] p-3.5 text-xs leading-relaxed">
               <p class="font-semibold text-[var(--accent-pine)]">
-                Metro Anchor: <span class="font-normal text-[var(--ink-primary)]">{{ district.metroLines }}</span>
+                {{ transitAnchorHeading }}: <span class="font-normal text-[var(--ink-primary)]">{{ district.metroLines }}</span>
               </p>
               <p class="mt-1 font-semibold text-[var(--accent-seal)]">
                 Watch-Out: <span class="font-normal text-[var(--ink-secondary)]">{{ district.watchOut }}</span>

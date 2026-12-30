@@ -57,7 +57,7 @@ usePageSeo({
         </li>
         <li>
           <strong class="text-[var(--ink-primary)]">Local Browser State:</strong> Interactive preferences—such as your
-          saved trip stack shortlist—are stored locally in your browser (<code>localStorage</code>) and remain under
+          Saved Trip shortlist—are stored locally in your browser (<code>localStorage</code>) and remain under
           your control.
         </li>
         <li>

@@ -343,15 +343,15 @@ export function calculate240HourTimeline(arrivalDate: string, arrivalTime: strin
     arrivalDate: normalizedDate,
     arrivalTime: normalizedTime,
     arrivalIsoCst: `${normalizedDate}T${normalizedTime}:00+08:00`,
-    arrivalDisplay: `${formatUtcDateHuman(parsed.midnightUtcMs)} · ${normalizedTime} CST (UTC+8)`,
+    arrivalDisplay: `${formatUtcDateHuman(parsed.midnightUtcMs)} · ${normalizedTime} UTC+8`,
     clockStartDate,
     clockStartIsoCst: `${clockStartDate}T00:00:00+08:00`,
-    clockStartDisplay: `${formatUtcDateHuman(clockStartUtcMs)} · 00:00 CST`,
+    clockStartDisplay: `${formatUtcDateHuman(clockStartUtcMs)} · 00:00 UTC+8`,
     deadlineLastMinuteDate,
-    deadlineLastMinuteDisplay: `${formatUtcDateHuman(deadlineLastDayUtcMs)} · 23:59 CST`,
+    deadlineLastMinuteDisplay: `${formatUtcDateHuman(deadlineLastDayUtcMs)} · 23:59 UTC+8`,
     deadlineExactCutoffDate,
     deadlineExactCutoffIsoCst: `${deadlineExactCutoffDate}T00:00:00+08:00`,
-    deadlineExactCutoffDisplay: `${formatUtcDateHuman(deadlineExactCutoffUtcMs)} · 00:00 CST`,
+    deadlineExactCutoffDisplay: `${formatUtcDateHuman(deadlineExactCutoffUtcMs)} · 00:00 UTC+8`,
     arrivalDayBonusMinutes,
     arrivalDayBonusFormatted: formatDurationMinutes(arrivalDayBonusMinutes),
     totalMaxStayMinutes,
@@ -436,11 +436,11 @@ export function check30DayUnilateralVisaFree(
       const clockStartUtcMs = parsed.midnightUtcMs + ONE_DAY_MS
       const cutoffUtcMs = clockStartUtcMs + maxDays * ONE_DAY_MS
       const lastDayUtcMs = cutoffUtcMs - ONE_DAY_MS
-      arrivalDisplay = `${formatUtcDateHuman(parsed.midnightUtcMs)} (China CST)`
-      clockStartDisplay = `${formatUtcDateHuman(clockStartUtcMs)} · 00:00 CST`
+      arrivalDisplay = `${formatUtcDateHuman(parsed.midnightUtcMs)} (China Time, UTC+8)`
+      clockStartDisplay = `${formatUtcDateHuman(clockStartUtcMs)} · 00:00 UTC+8`
       deadlineLastMinuteDate = formatUtcDateIso(lastDayUtcMs)
-      deadlineLastMinuteDisplay = `${formatUtcDateHuman(lastDayUtcMs)} · 23:59 CST`
-      deadlineExactCutoffDisplay = `${formatUtcDateHuman(cutoffUtcMs)} · 00:00 CST`
+      deadlineLastMinuteDisplay = `${formatUtcDateHuman(lastDayUtcMs)} · 23:59 UTC+8`
+      deadlineExactCutoffDisplay = `${formatUtcDateHuman(cutoffUtcMs)} · 00:00 UTC+8`
     }
   }
 
@@ -633,7 +633,7 @@ export function calculateVisaTransitEligibility(input: VisaCalculatorInput): Vis
     } else {
       exitTimeChecked = true
       const normDepTime = `${pad2(parsedDeparture.hour)}:${pad2(parsedDeparture.minute)}`
-      plannedDepartureDisplay = `${formatUtcDateHuman(parsedDeparture.midnightUtcMs)} · ${normDepTime} CST`
+      plannedDepartureDisplay = `${formatUtcDateHuman(parsedDeparture.midnightUtcMs)} · ${normDepTime} UTC+8`
 
       if (parsedArrival && parsedDeparture.timestampUtcMs <= parsedArrival.timestampUtcMs) {
         within240hWindow = false

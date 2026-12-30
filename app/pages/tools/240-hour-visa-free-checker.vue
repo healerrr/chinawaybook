@@ -24,7 +24,7 @@ const siteName = config.public.siteName
 const path = '/tools/240-hour-visa-free-checker/'
 const title = 'China Visa-Free Transit & 30-Day Entry Calculator'
 const description =
-  'Check China 240-hour visa-free transit (57 countries, 65 ports) and 30-day unilateral visa-free entry (50 countries) with exact next-day 00:00 CST limits.'
+  'Check China 240-hour visa-free transit (57 countries, 65 ports) and 30-day unilateral visa-free entry (50 countries) with next-day 00:00 UTC+8 limits.'
 
 const faqItems: FaqSchemaItem[] = [
   {
@@ -100,7 +100,7 @@ const visaToolTripStackItem: TripStackItem = {
   title: '240-Hour Visa-Free Transit Calculator',
   category: 'tool',
   region: '57 Countries · 65 Ports',
-  summary: 'Check 57 eligible passports, 65 open ports, and your 00:00 next-day CST departure deadline.',
+  summary: 'Check 57 eligible passports, 65 open ports, and your 00:00 next-day China Standard Time (UTC+8) departure cutoff.',
 }
 
 const tocItems: ArticleTocItem[] = [
@@ -222,7 +222,7 @@ const clockExamples = [
           <p class="editorial-prose text-[var(--ink-secondary)]">
             Verify whether your passport, Mainland China entry port, and onward third-country/region itinerary qualify
             for China’s 10-day (240-hour) visa-free transit policy—and calculate your exact departure cutoff counted
-            from <strong class="font-semibold text-[var(--ink-primary)]">00:00 CST (UTC+8) the morning after arrival</strong>.
+            from <strong class="font-semibold text-[var(--ink-primary)]">00:00 China Standard Time (UTC+8) the morning after arrival</strong>.
           </p>
         </div>
 
@@ -261,7 +261,7 @@ const clockExamples = [
             <thead>
               <tr class="border-b border-[var(--border-hairline)] bg-[var(--bg-muted)] font-mono text-[11px] tracking-[0.12em] text-[var(--ink-secondary)] uppercase">
                 <th scope="col" class="px-4 py-3.5 font-medium">Scenario</th>
-                <th scope="col" class="px-4 py-3.5 font-medium">Arrival (CST)</th>
+                <th scope="col" class="px-4 py-3.5 font-medium">Arrival (UTC+8)</th>
                 <th scope="col" class="px-4 py-3.5 font-medium">240h Clock Starts</th>
                 <th scope="col" class="px-4 py-3.5 font-medium">Departure Cutoff</th>
                 <th scope="col" class="px-4 py-3.5 font-medium">Arrival Bonus</th>

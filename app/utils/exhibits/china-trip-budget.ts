@@ -239,7 +239,7 @@ export const BUDGET_EXHIBIT_ESSAY: readonly BudgetEssaySection[] = [
   {
     id: 'zero-tipping-baseline',
     eyebrow: '01 · PRICING TRANSPARENCY',
-    heading: 'Why China’s Zero-Tipping Norm Reshapes Daily Travel Math',
+    heading: 'Tipping in China: Why Menu Prices Are What You Pay',
     paragraphs: [
       'First-time visitors arriving from North America or Western Europe consistently overestimate mainland China’s day-to-day dining and transport costs because they mentally add twenty percent in gratuities and layered local sales taxes. Across China, menu prices already include tax, and tipping is neither expected nor customary in restaurants, cafés, taxis, or standard hotels.',
       'That single structural difference keeps daily food budgets remarkably predictable. A hand-pulled bowl of Lanzhou beef noodles or Chengdu dan dan mian costs 18 to 32 CNY ($2.50 to $4.50), while a generous multi-dish regional dinner with tea for two in a respected neighborhood dining room routinely closes under 220 CNY ($31) total. Only international five-star hotel dining rooms and cocktail bars in Shanghai or Beijing append a printed 10 to 15 percent service charge.',

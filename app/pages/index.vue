@@ -115,7 +115,7 @@ const stackedDispatches = [
     index: '02',
     kicker: 'ENTRY COMPLIANCE · 57 TRANSIT · 50 UNILATERAL',
     title: '240-Hour Transit & 30-Day Visa-Free Calculator',
-    summary: 'Triage 30-day round-trip visa-free eligibility vs. 240h third-country transit across 65 ports and optional exit timestamps.',
+    summary: 'Check if you qualify for 30-day visa-free entry or 240-hour third-country transit across 65 ports, with optional exit checks.',
     to: '/tools/240-hour-visa-free-checker/',
     cta: 'Check Entry Rules →',
   },
@@ -123,7 +123,7 @@ const stackedDispatches = [
     index: '03',
     kicker: 'OFFLINE UTILITY · 1080×1440 PNG EXPORT',
     title: 'Custom Chinese Hotel, Taxi & Severe Allergy Cards',
-    summary: 'Paste your hotel’s Chinese address or pick verified peanut/celiac cards and export crisp offline PNGs to phone Photos.',
+    summary: 'Enter your hotel’s Chinese address or pick peanut allergy and celiac cards, then save images for offline use.',
     to: '/tools/chinese-phrase-cards/',
     cta: 'Make Offline Cards →',
   },
@@ -156,7 +156,7 @@ const quickToolDock = [
     num: '03',
     kicker: 'OFFLINE PNG',
     title: 'Chinese Phrase & Hotel Cards',
-    note: 'Export 1080×1440 PNG to Photos',
+    note: 'Save images for offline use',
     to: '/tools/chinese-phrase-cards/',
   },
   {
@@ -186,8 +186,8 @@ const needHelpSolvers = [
   },
   {
     tag: 'PAYMENTS',
-    question: 'Foreign Card Not Linking?',
-    answer: 'Verify passport at home, bind 2 cards, and watch the 200 RMB tier.',
+    question: 'Can’t Add Your International Card?',
+    answer: 'Verify your passport at home, link two cards issued outside China, and note the ¥200 fee threshold.',
     to: '/guides/alipay-wechat-pay-setup/',
   },
   {
@@ -205,7 +205,7 @@ const needHelpSolvers = [
   {
     tag: 'DINING SAFETY',
     question: 'Severe Allergies or Celiac?',
-    answer: 'Save offline PNG peanut/nut cross-contact & strict gluten-free cards.',
+    answer: 'Save offline peanut/nut cross-contact and strict gluten-free cards.',
     to: '/tools/chinese-phrase-cards/',
   },
   {
@@ -304,8 +304,9 @@ const corridorSummaryRows = [
             </p>
 
             <p class="editorial-prose text-[var(--ink-secondary)]">
-              Before you fly: check 240-hour transit or 30-day visa-free entry, set up Alipay and eSIMs, model CNY/USD
-              rail budgets, and save offline PNG hotel cards. Already landed? Jump straight to airport transit.
+              Plan your first trip to China with confidence. Check visa-free entry rules, compare itineraries, estimate
+              your travel budget, set up mobile payments and data, and save Chinese phrase cards for use offline.
+              Already in China? Find your airport transfer and get practical help for your first day.
             </p>
 
             <div class="flex flex-wrap items-center gap-3 pt-1">
@@ -313,19 +314,19 @@ const corridorSummaryRows = [
                 to="/guides/china-travel-apps-checklist/#preflight-checklist"
                 class="inline-flex items-center border border-[var(--accent-seal)] bg-[var(--accent-seal)] px-5 py-2.5 text-sm font-semibold text-[var(--bg-surface)] transition-colors hover:bg-[var(--accent-seal-hover)]"
               >
-                Before You Fly Checklist →
+                Before You Fly
               </NuxtLink>
               <NuxtLink
                 to="/first-day/"
                 class="inline-flex items-center border border-[var(--ink-primary)] bg-[var(--ink-primary)] px-5 py-2.5 text-sm font-semibold text-[var(--bg-surface)] transition-colors hover:border-[var(--accent-pine)] hover:bg-[var(--accent-pine)]"
               >
-                I’ve Just Landed →
+                I’ve Just Landed
               </NuxtLink>
               <NuxtLink
                 to="/itineraries/"
                 class="inline-flex items-center border border-[var(--border-strong)] bg-[var(--bg-surface)] px-4 py-2.5 text-sm font-semibold text-[var(--ink-primary)] transition-colors hover:border-[var(--accent-seal)] hover:text-[var(--accent-seal)]"
               >
-                Compare 7-, 10- &amp; 14-Day Routes
+                Explore Itineraries
               </NuxtLink>
             </div>
           </div>
@@ -415,7 +416,7 @@ const corridorSummaryRows = [
               ALREADY LANDED OR PLANNING ARRIVAL?
             </p>
             <h2 class="font-serif text-2xl font-normal text-[var(--ink-primary)] sm:text-3xl">
-              Pick Your Landing Airport or Rail Port
+              Choose Your Arrival Airport or Railway Station
             </h2>
           </div>
           <NuxtLink to="/first-day/" class="editorial-link text-sm font-semibold text-[var(--accent-pine)]">
@@ -449,10 +450,10 @@ const corridorSummaryRows = [
       <div class="space-y-4 border-t border-[var(--border-hairline)] pt-10">
         <div class="space-y-1">
           <p class="editorial-eyebrow text-[var(--accent-pine)]">
-            NEED HELP? · INSTANT TROUBLESHOOTING
+            NEED HELP? · COMMON QUESTIONS
           </p>
           <h2 id="need-help-heading" class="font-serif text-2xl font-normal text-[var(--ink-primary)] sm:text-3xl">
-            Solve the Six Biggest First-Trip Friction Points
+            Six Common Problems on Your First Trip to China
           </h2>
         </div>
 
@@ -550,7 +551,7 @@ const corridorSummaryRows = [
           </h2>
           <p class="text-sm leading-relaxed text-[var(--ink-secondary)]">
             Explore palace elevations, bullet-train mountain passes, seasonal weather windows, and daily CNY/USD cost
-            breakdowns—designed for instant loading on mobile travel connections.
+            breakdowns—designed for fast loading on mobile travel connections.
           </p>
           <div class="pt-1">
             <NuxtLink
@@ -900,7 +901,7 @@ const corridorSummaryRows = [
             Frequently Asked Questions
           </h2>
           <p class="text-sm leading-relaxed text-[var(--ink-secondary)]">
-            Quick answers on 10-day vs. 14-day pacing, source verification, pre-departure connectivity, and Trip Stack sharing.
+            Quick answers on 10-day vs. 14-day pacing, source verification, pre-departure connectivity, and Saved Trip sharing.
           </p>
         </div>
 

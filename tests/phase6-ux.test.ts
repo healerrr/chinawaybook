@@ -89,7 +89,7 @@ describe('Phase 6 international traveler UX modules', () => {
       query: 'days=7&travelers=2&tier=mid-range&rail=first&cities=beijing,xian,shanghai',
     }
     const md = formatTripStackMarkdown([budgetSnapshot, ...sample], 'https://chinawaybook.com')
-    expect(md).toContain('# ChinaWaybook — Saved Trip Stack')
+    expect(md).toContain('# ChinaWaybook — Saved Trip')
     expect(md).toContain('days=7&travelers=2&tier=mid-range&rail=first&cities=beijing,xian,shanghai')
     expect(md).toContain(`https://chinawaybook.com${sample[0]!.path}`)
   })

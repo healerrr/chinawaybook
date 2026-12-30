@@ -63,7 +63,7 @@ export const PREFLIGHT_CHECKLIST_ITEMS: readonly PreFlightChecklistItem[] = [
     id: 'china-esim',
     phase: 'before-departure',
     title: 'Buy & Pre-Install an International-Routed China eSIM',
-    detail: 'Install the eSIM profile on home Wi-Fi (leave it turned off until touchdown) so maps, Alipay, translation, and Gmail work instantly at arrivals.',
+    detail: 'Install the eSIM profile on home Wi-Fi (leave it turned off until touchdown) so maps, Alipay, translation, and Gmail connect soon after landing.',
     linkLabel: 'Compare Airalo vs. Holafly eSIM →',
     linkTo: '/guides/china-esim-comparison/',
     badge: 'Essential',
@@ -77,7 +77,7 @@ export const PREFLIGHT_CHECKLIST_ITEMS: readonly PreFlightChecklistItem[] = [
   {
     id: 'offline-png-cards',
     phase: 'before-departure',
-    title: 'Export Offline PNG Hotel Address & Dietary/Allergy Cards to Phone Photos',
+    title: 'Save Offline Hotel Address & Dietary/Allergy Cards',
     detail: 'Generate high-contrast Chinese driver cards for your hotels and any severe allergies or celiac requirements so they open in 1 tap with zero signal.',
     linkLabel: 'Create Offline PNG Chinese Cards →',
     linkTo: '/tools/chinese-phrase-cards/',

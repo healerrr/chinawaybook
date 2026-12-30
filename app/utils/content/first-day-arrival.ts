@@ -105,7 +105,7 @@ export const FIRST_DAY_AIRPORT_HUBS: readonly ArrivalAirportHub[] = [
     taxiRangeAndTime: '¥190–250 (60–75 min · 65 km highway)',
     lateNightNote: 'Line 18 runs until ~23:30; Airport Express Bus Line 1 runs 24/7 directly to Chunxi Road / IFS downtown for ¥15–25.',
     immigrationTip: 'Double-check TFU (Tianfu, 65 km SE) vs. CTU (Shuangliu, 16 km SW) on every boarding pass—almost all international flights use TFU.',
-    metroQrNote: 'Activate Chengdu Tianfu Tong Metro QR inside Alipay → Transport to pass Line 18 gates seamlessly.',
+    metroQrNote: 'Activate Chengdu Tianfu Tong Metro QR inside Alipay → Transport to scan straight through Line 18 gates.',
     stayGuidePath: '/stays/chengdu-where-to-stay/',
     stayGuideLabel: 'Chengdu Where to Stay Guide',
     card: {

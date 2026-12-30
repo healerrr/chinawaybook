@@ -308,7 +308,7 @@ export const FORBIDDEN_CITY_EXHIBIT_FAQS: readonly FaqSchemaItem[] = [
   {
     question: 'When do Forbidden City tickets release for foreign passport holders?',
     answer:
-      'Official Palace Museum tickets release exactly 7 days in advance at 20:00 Beijing time (CST) via the official booking portal (bookingticket.dpm.org.cn). The museum is closed every Monday except national holidays.',
+      'Official Palace Museum tickets release 7 days in advance at 20:00 China Standard Time (UTC+8) via the official booking portal (bookingticket.dpm.org.cn). The museum is closed every Monday except national holidays.',
   },
   {
     question: 'Is Jingshan Park included in the Forbidden City ticket?',

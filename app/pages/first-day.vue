@@ -132,14 +132,14 @@ const relatedLinks = [
   {
     title: 'Offline Chinese Phrase Cards (PNG Export)',
     category: 'Travel Tool',
-    description: 'Type your hotel’s Chinese address and export an offline 1080×1440 PNG card to your phone Photos for taxi drivers.',
+    description: 'Type your hotel’s Chinese address and save a 1080×1440 PNG image for offline use with taxi drivers.',
     to: '/tools/chinese-phrase-cards/',
     meta: 'Works Without Signal',
   },
   {
     title: '240-Hour Transit & 30-Day Entry Calculator',
     category: 'Entry Compliance',
-    description: 'Confirm your exact stay cutoff from next-day 00:00 CST across 57 transit or 50 unilateral 30-day passports.',
+    description: 'Confirm your exact stay cutoff from next-day 00:00 China Standard Time (UTC+8) across 57 transit or 50 unilateral 30-day passports.',
     to: '/tools/240-hour-visa-free-checker/',
     meta: 'NIA Verified',
   },
@@ -184,8 +184,8 @@ const relatedLinks = [
           </h1>
 
           <p class="editorial-prose text-[var(--ink-secondary)]">
-            Pick your arrival airport or Hong Kong rail port right below for the fastest train into town, late-night taxi rules,
-            Alipay Metro QR setup, and an instant full-screen Chinese taxi card.
+            Choose your arrival airport or Hong Kong railway station right below for the fastest train into town,
+            late-night taxi rules, Alipay Metro QR setup, and a full-screen Chinese taxi card.
           </p>
 
           <div class="flex flex-wrap items-center gap-2.5 pt-1">
@@ -437,7 +437,7 @@ const relatedLinks = [
       <section id="airport-comparison" aria-labelledby="airport-comparison-heading" class="scroll-mt-8 space-y-4 border-t border-[var(--border-hairline)] pt-12">
         <div class="space-y-1.5">
           <p class="editorial-eyebrow text-[var(--accent-pine)]">
-            02 · FULL SSR TRANSFER MATRIX
+            02 · AIRPORT TRANSFER COMPARISON
           </p>
           <h2 id="airport-comparison-heading" class="font-serif text-2xl font-normal text-[var(--ink-primary)] sm:text-3xl">
             China Entry Airports: Rail Fares, Taxi Ranges &amp; Cutoffs
@@ -516,7 +516,7 @@ const relatedLinks = [
             STILL NEED DATA OR A {{ (activeAirportHotelAffiliate.cityLabel || 'CHINA').toUpperCase() }} HOTEL?
           </p>
           <h2 id="arrival-partners-heading" class="font-serif text-2xl font-normal text-[var(--ink-primary)]">
-            Instant eSIM Activation &amp; {{ activeAirportHotelAffiliate.cityLabel || 'China' }} First-Night Stays
+            China eSIM Plans &amp; {{ activeAirportHotelAffiliate.cityLabel || 'China' }} First-Night Stays
           </h2>
         </div>
         <div class="grid gap-5 md:grid-cols-2">

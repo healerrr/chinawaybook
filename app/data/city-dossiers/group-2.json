@@ -102,7 +102,7 @@
       },
       {
         "question": "Does Shaoxing allow China’s 240-hour visa-free transit?",
-        "answer": "Yes. Zhejiang Province permits statewide travel under China’s 240-hour visa-free transit policy, making Shaoxing fully eligible alongside Hangzhou, Ningbo, and Shanghai."
+        "answer": "Yes. Zhejiang Province is within the permitted province-wide 240-hour visa-free transit area, making Shaoxing eligible alongside Hangzhou, Ningbo, and Shanghai."
       },
       {
         "question": "How is Shaoxing different from Wuzhen or Zhouzhuang water towns?",
@@ -218,7 +218,7 @@
       },
       {
         "question": "Can I visit Hangzhou on China’s 240-hour visa-free transit policy?",
-        "answer": "Yes. Zhejiang Province permits statewide 240-hour visa-free transit travel, and Hangzhou Xiaoshan International Airport (HGH) is an approved 240h port seamlessly paired with Shanghai PVG/SHA."
+        "answer": "Yes. Zhejiang Province is within the permitted province-wide 240-hour visa-free transit area, and Hangzhou Xiaoshan International Airport (HGH) is an approved 240h port well paired with Shanghai PVG/SHA."
       },
       {
         "question": "Is West Lake really free to visit?",
@@ -329,11 +329,11 @@
     "faqs": [
       {
         "question": "Is Nanjing allowed on China’s 240-hour visa-free transit?",
-        "answer": "Yes. Jiangsu Province allows statewide travel under the 240-hour visa-free transit scheme, and Nanjing Lukou International Airport (NKG) is an approved 240h port."
+        "answer": "Yes. Jiangsu Province is within the permitted province-wide 240-hour visa-free transit area, and Nanjing Lukou International Airport (NKG) is an approved 240h port."
       },
       {
         "question": "How do foreign visitors book free tickets to Nanjing Museum?",
-        "answer": "Nanjing Museum releases free timed reservations 7 days in advance at 18:00 CST via its official WeChat mini-program (supports foreign passport numbers). If slots fill up, check again early morning or ask your hotel concierge to assist."
+        "answer": "Nanjing Museum releases free timed reservations 7 days in advance at 18:00 China Standard Time (UTC+8) via its official WeChat mini-program (supports foreign passport numbers). If slots fill up, check again early morning or ask your hotel concierge to assist."
       },
       {
         "question": "Which station is better for trains from Shanghai: Nanjing or Nanjing South?",
@@ -448,7 +448,7 @@
       },
       {
         "question": "Does Luoyang qualify for China’s 240-hour visa-free transit?",
-        "answer": "Yes. Henan Province allows statewide 240-hour visa-free transit travel, covering Luoyang, Zhengzhou, Kaifeng, and Dengfeng (Shaolin Temple)."
+        "answer": "Yes. Henan Province is within the permitted province-wide 240-hour visa-free transit area, covering Luoyang, Zhengzhou, Kaifeng, and Dengfeng (Shaolin Temple)."
       },
       {
         "question": "When do Longmen Grottoes night lights turn on?",
@@ -560,7 +560,7 @@
     "faqs": [
       {
         "question": "Is Mount Huangshan permitted under China’s 240-hour visa-free transit policy?",
-        "answer": "Yes. Anhui Province permits statewide 240-hour visa-free transit travel, and Huangshan Tunxi International Airport (TXN) is also an approved 240h port."
+        "answer": "Yes. Anhui Province is within the permitted province-wide 240-hour visa-free transit area, and Huangshan Tunxi International Airport (TXN) is also an approved 240h port."
       },
       {
         "question": "Should I sleep on top of Mount Huangshan or stay at the base?",

@@ -39,7 +39,7 @@
         },
         {
           "label": "Booking Window",
-          "value": "7 Days Ahead · 20:00 CST",
+          "value": "7 Days Ahead · 20:00 UTC+8",
           "note": "Real-name passport reservation required; no walk-up ticket windows"
         },
         {
@@ -153,7 +153,7 @@
           {
             "badge": "Booking",
             "title": "Use the Official English Ticket Portal at 20:00 Beijing Time",
-            "detail": "Tickets drop exactly 7 days in advance at 20:00 CST via the Palace Museum's official English web portal (bookingticket.dpm.org.cn) and official WeChat mini-program. Have your passport number and international credit card ready 5 minutes early.",
+            "detail": "Tickets drop 7 days in advance at 20:00 China Standard Time (UTC+8) via the Palace Museum's official English web portal (bookingticket.dpm.org.cn) and official WeChat mini-program. Have your passport number and international credit card ready 5 minutes early.",
             "note": "Foreign passports do not need a Chinese phone number on the English web portal."
           },
           {
@@ -216,7 +216,7 @@
         "title": "Forbidden City Guide",
         "category": "landmark",
         "region": "Beijing",
-        "summary": "South-to-north Meridian Gate route, 7-day 20:00 CST passport ticket release, and Jingshan Park panorama."
+        "summary": "South-to-north Meridian Gate route, 7-day 20:00 UTC+8 passport ticket release, and Jingshan Park panorama."
       },
       "relatedLinks": [
         {
@@ -1483,7 +1483,7 @@
               "Badaling (Fastest by Bullet Train)",
               "20–35 min HSR from Beijing North / Qinghe Station",
               "Very High (peak domestic coaches)",
-              "Widest paved ramparts with effortless rail access, but heavily congested on weekends and holidays."
+              "Widest paved ramparts with direct rail access, but heavily congested on weekends and holidays."
             ],
             [
               "Jinshanling (Photographers & Hikers)",
@@ -1529,7 +1529,7 @@
       ],
       "logisticsTips": {
         "eyebrow": "Field Logistics",
-        "heading": "Four Operational Rules for an Effortless Mutianyu Morning",
+        "heading": "Four Operational Rules for a Smooth Mutianyu Morning",
         "intro": "Solving the Dongzhimen transfer and lift ticketing upfront turns the Great Wall into Beijing’s easiest half-day trip.",
         "items": [
           {
@@ -1625,7 +1625,7 @@
         {
           "title": "China Food, Vegan & QR Menu Guide",
           "category": "Dining Logistics",
-          "description": "Navigate table-corner WeChat QR ordering, zero-tipping norms, and full-screen Chinese dietary cards.",
+          "description": "Navigate table-corner WeChat QR ordering, tipping customs, and full-screen Chinese dietary cards.",
           "to": "/guides/china-food-dietary-qr-ordering/",
           "meta": "Dining Survival"
         }

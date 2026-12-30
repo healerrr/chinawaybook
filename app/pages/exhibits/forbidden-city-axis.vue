@@ -45,7 +45,7 @@ const relatedLinks = [
   {
     title: 'Forbidden City Field Guide',
     category: 'Companion Dossier',
-    description: 'Complete 7-day 20:00 CST ticket booking timetable, seasonal hours, and Treasure Gallery notes.',
+    description: 'Complete 7-day 20:00 China Standard Time (UTC+8) ticket booking timetable, seasonal hours, and Treasure Gallery notes.',
     to: '/landmarks/forbidden-city/',
     meta: 'Beijing · Imperial Axis',
   },

@@ -93,7 +93,7 @@ export const AFFILIATE_PARTNERS: Record<AffiliatePartnerId, AffiliatePartnerConf
   holafly: {
     id: 'holafly',
     name: 'Holafly',
-    tagline: 'Unlimited-data China eSIM plans with instant QR activation before departure',
+    tagline: 'Unlimited-data China eSIM plans with pre-departure QR setup',
     baseUrl: 'https://esim.holafly.com',
     subIdParam: 'subid',
     defaultParams: {
@@ -137,7 +137,7 @@ export const AFFILIATE_PLACEMENTS: Record<AffiliatePlacementId, AffiliatePlaceme
     path: '/trains/china/',
     title: 'Step 2: Reserve High-Speed Rail with a Foreign Passport',
     description:
-      'Search English timetables, seat classes, and instant e-ticket booking for intercity bullet trains across China.',
+      'Search English timetables, seat classes, and online e-ticket booking for intercity bullet trains across China.',
     ctaLabel: 'Search China Bullet Trains',
     badge: 'Step 2 · Transport',
   },
@@ -366,7 +366,7 @@ export const AFFILIATE_PLACEMENTS: Record<AffiliatePlacementId, AffiliatePlaceme
     sid: 'c3d_stay_xian_trip',
     path: '/hotels/xian-hotels-list-10/',
     title: 'Compare Verified Xi’an Neighborhood Hotels',
-    description: 'Stay inside the South Gate City Wall or near Metro Line 2 for effortless Terracotta Army & rail transfers.',
+    description: 'Stay inside the South Gate City Wall or near Metro Line 2 for direct Terracotta Army & rail transfers.',
     ctaLabel: 'Check Xi’an Rates',
     badge: 'Xi’an Stays',
   },

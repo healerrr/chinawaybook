@@ -121,7 +121,7 @@ onBeforeUnmount(() => {
         <button
           type="button"
           class="inline-flex h-8 w-8 shrink-0 cursor-pointer items-center justify-center border border-[var(--border-hairline)] bg-[var(--bg-canvas)] font-mono text-xs text-[var(--ink-secondary)] transition-colors hover:border-[var(--ink-primary)] hover:text-[var(--ink-primary)]"
-          aria-label="Close Your Trip Stack"
+          aria-label="Close Saved Trip"
           title="Close"
           @click="closeDrawer"
         >
@@ -208,7 +208,7 @@ onBeforeUnmount(() => {
                     <button
                       type="button"
                       class="shrink-0 cursor-pointer px-1.5 py-0.5 font-mono text-[11px] tracking-[0.08em] text-[var(--ink-secondary)] uppercase transition-colors hover:text-[var(--accent-seal)]"
-                      :aria-label="`Remove ${item.title} from Trip Stack`"
+                      :aria-label="`Remove ${item.title} from Saved Trip`"
                       @click="removeItem(item.path)"
                     >
                       Remove

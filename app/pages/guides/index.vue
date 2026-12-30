@@ -20,8 +20,8 @@ const guides = getAllGuides().map(guide => ({
 const preDepartureMilestones = [
   { timing: '30–60 Days Prior', task: 'Verify visa or 240-hour transit window & reserve refundable hotels', route: '/tools/240-hour-visa-free-checker/', linkLabel: 'Visa Checker' },
   { timing: '15 Days Prior', task: 'Book China high-speed rail tickets right as 12306 inventory opens', route: '/guides/china-high-speed-rail/', linkLabel: 'Rail Guide' },
-  { timing: '7 Days Prior (20:00 CST)', task: 'Secure Forbidden City passport-linked entry tickets', route: '/landmarks/forbidden-city/', linkLabel: 'Palace Guide' },
-  { timing: '3–7 Days Prior', task: 'Install China eSIM QR profile and bind foreign cards in Alipay & WeChat Pay', route: '/guides/alipay-wechat-pay-setup/', linkLabel: 'Payments Setup' },
+  { timing: '7 Days Prior (20:00 UTC+8)', task: 'Secure Forbidden City passport-linked entry tickets', route: '/landmarks/forbidden-city/', linkLabel: 'Palace Guide' },
+  { timing: '3–7 Days Prior', task: 'Install a China eSIM QR profile and link international cards in Alipay & WeChat Pay', route: '/guides/alipay-wechat-pay-setup/', linkLabel: 'Payments Setup' },
 ]
 
 usePageSeo({
@@ -56,8 +56,9 @@ usePageSeo({
           Operational Logistics for Independent Travel in China
         </h1>
         <p class="editorial-prose text-[var(--ink-secondary)]">
-          Step-by-step manuals addressing the four real friction points international visitors encounter on arrival:
-          rail ticketing with a foreign passport, international-routed mobile data, QR payments, and transit deadlines.
+          Step-by-step manuals covering the practical logistics international visitors handle on a trip to China:
+          high-speed rail booking with a foreign passport, mobile data eSIMs, Alipay and WeChat Pay, dining and dietary
+          cards, seasonal timing, and essential travel apps.
         </p>
       </div>
       <div class="lg:col-span-4 lg:text-right">

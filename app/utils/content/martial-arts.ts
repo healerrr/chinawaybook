@@ -70,8 +70,8 @@ export const SHAOLIN_VS_WUDANG_COMPARISON: readonly MartialArtsComparisonRow[] =
   },
   {
     dimension: '240-Hour Transit Status',
-    shaolin: 'Permitted statewide across Henan province.',
-    wudang: 'Permitted statewide across Hubei province.',
+    shaolin: 'Henan is within the permitted 240-hour transit area.',
+    wudang: 'Hubei is within the permitted 240-hour transit area.',
   },
 ] as const
 
@@ -127,7 +127,7 @@ export const MARTIAL_ARTS_FAQS: FaqSchemaItem[] = [
   {
     question: 'Are Shaolin Temple, Wudang Mountain, Mount Emei, and Foshan all eligible under China’s 240-hour visa-free transit?',
     answer:
-      'Yes. Henan (Shaolin Temple), Hubei (Wudang Mountain), and Guangdong (Foshan) all allow statewide travel under the 240-hour transit scheme, while Mount Emei lies inside Leshan Prefecture, one of Sichuan’s 11 designated 240-hour cities. Always verify current permitted ports and cross-provincial rules against official National Immigration Administration (NIA) updates before booking.',
+      'Yes. Henan (Shaolin Temple), Hubei (Wudang Mountain), and Guangdong (Foshan) all lie within the permitted province-wide 240-hour transit area, while Mount Emei lies inside Leshan Prefecture, one of Sichuan’s 11 designated 240-hour cities. Always verify current permitted ports and cross-provincial rules against official National Immigration Administration (NIA) updates before booking.',
   },
   {
     question: 'Can foreign travelers book a genuine short-term Kung Fu or Tai Chi class at Shaolin or Wudang?',
