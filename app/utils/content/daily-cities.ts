@@ -7,6 +7,17 @@ export type DailyCityRegion = 'North' | 'East' | 'Central' | 'Southwest' | 'Coas
 
 export type DailyCityVisaStatus = 'permitted' | 'visa-required'
 
+export interface DailyCityPhoto {
+  src: string
+  width: number
+  height: number
+  alt: string
+  caption: string
+  credit: string
+  license: string
+  sourceUrl: string
+}
+
 export interface DailyCityEntry {
   id: string
   index: string
@@ -17,6 +28,7 @@ export interface DailyCityEntry {
   coordinates: string
   tagline: string
   summary: string
+  photo: DailyCityPhoto
   nearestHub: string
   hsrTime: string
   hsrStationEn: string

@@ -347,6 +347,21 @@ if (photoStats.length < 14) {
   fail(`Expected at least 14 documentary photos in .output/public/photos/, found ${photoStats.length}`)
 }
 
+const cityPhotosDir = path.join(photosDir, 'cities')
+const cityPhotoStats = []
+if (fs.existsSync(cityPhotosDir)) {
+  for (const name of fs.readdirSync(cityPhotosDir).filter(f => /\.(webp|avif)$/i.test(f))) {
+    const bytes = fs.statSync(path.join(cityPhotosDir, name)).size
+    cityPhotoStats.push({ name: `photos/cities/${name}`, kb: +(bytes / 1024).toFixed(1) })
+    if (bytes > posterBudgetBytes) {
+      fail(`City photo exceeds 150 KB LCP budget: photos/cities/${name} (${(bytes / 1024).toFixed(1)} KB)`)
+    }
+  }
+}
+if (cityPhotoStats.length < 20) {
+  fail(`Expected at least 20 regional city photos in .output/public/photos/cities/, found ${cityPhotoStats.length}`)
+}
+
 // 5. Audit all 17 prerendered HTML routes
 const seenTitles = new Map()
 const seenDescriptions = new Map()
@@ -645,7 +660,7 @@ console.log('\n=== ChinaWaybook — Static Editorial SEO & CWV Asset Audit ===\n
 console.table(routeRows)
 
 console.log('--- Archival Plate & Documentary Photo Assets (< 150 KB budget) ---')
-console.table([...posterStats, ...photoStats])
+console.table([...posterStats, ...photoStats, ...cityPhotoStats])
 
 console.log(
   `Summary: ${routes.length} HTML routes audited | ${rssItemsCount} RSS items verified | ${internalLinksVerified} internal links verified | ${affiliateLinksVerified} affiliate links verified`,

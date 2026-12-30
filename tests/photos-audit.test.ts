@@ -1,6 +1,7 @@
 import fs from 'node:fs'
 import path from 'node:path'
 import { describe, expect, it } from 'vitest'
+import { getAllDailyCities } from '~/utils/content/daily-cities'
 import { getAllGuides } from '~/utils/content/guides'
 import {
   getAllEditorialPhotos,
@@ -59,6 +60,29 @@ describe('Documentary photography & open-license attribution invariants', () => 
     for (const guide of getAllGuides()) {
       const photo = getEditorialPhotoForGuide(guide.slug)
       expect(photo.src.startsWith('/photos/')).toBe(true)
+    }
+  })
+
+  it('gives all 20 daily regional cities unique, licensed documentary photos under 150 KB', () => {
+    const cities = getAllDailyCities()
+    expect(cities).toHaveLength(20)
+    const seenSrcs = new Set<string>()
+
+    for (const city of cities) {
+      expect(city.photo.src).toBe(`/photos/cities/${city.id}.webp`)
+      expect(seenSrcs.has(city.photo.src)).toBe(false)
+      seenSrcs.add(city.photo.src)
+
+      expect(city.photo.alt.trim().length).toBeGreaterThan(25)
+      expect(city.photo.caption.trim().length).toBeGreaterThan(20)
+      expect(city.photo.credit.trim().length).toBeGreaterThan(1)
+      expect(city.photo.license).toMatch(/^(CC0|CC BY|Public domain)/i)
+      expect(city.photo.sourceUrl).toMatch(/^https:\/\/commons\.wikimedia\.org\//)
+      expect(city.photo.width / city.photo.height).toBeCloseTo(16 / 9, 2)
+
+      const abs = path.join(publicDir, city.photo.src.replace(/^\/+/, ''))
+      expect(fs.existsSync(abs), `Missing city photo: ${city.photo.src}`).toBe(true)
+      expect(fs.statSync(abs).size).toBeLessThanOrEqual(PHOTO_BUDGETS.maxPhotoBytes)
     }
   })
 })

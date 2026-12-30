@@ -124,8 +124,22 @@ onMounted(() => {
 
     <!-- Asymmetric 7/5 Archival Field Postcard Body -->
     <div class="grid gap-8 p-6 sm:p-8 lg:grid-cols-12 lg:items-start">
-      <!-- 7-Col Narrative & Primary Field Actions -->
+      <!-- 7-Col Documentary Photograph + Narrative & Primary Field Actions -->
       <div class="space-y-5 lg:col-span-7">
+        <EditorialPhotoFigure
+          :media="{
+            src: currentCity.photo.src,
+            width: currentCity.photo.width,
+            height: currentCity.photo.height,
+            alt: currentCity.photo.alt,
+            caption: currentCity.photo.caption,
+            badge: `CITY ${currentCity.index} · ${currentCity.province}`,
+            credit: currentCity.photo.credit,
+            license: currentCity.photo.license,
+            sourceUrl: currentCity.photo.sourceUrl,
+          }"
+        />
+
         <div class="space-y-2.5">
           <p class="editorial-eyebrow text-[var(--accent-pine)]">
             {{ currentCity.region.toUpperCase() }} · {{ currentCity.province.toUpperCase() }} · {{ currentCity.coordinates }}

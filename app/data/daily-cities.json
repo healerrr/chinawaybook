@@ -24,7 +24,17 @@
     "signatureSite": "Yungang Grottoes & Hanging Temple",
     "localDish": "Hand-shaved knife-cut noodles (Daoxiaomian) & mutton shaomai",
     "pairedRoutePath": "/stays/beijing-where-to-stay/",
-    "pairedRouteLabel": "Pair with Beijing Basecamp"
+    "pairedRouteLabel": "Pair with Beijing Basecamp",
+    "photo": {
+      "src": "/photos/cities/datong.webp",
+      "width": 800,
+      "height": 450,
+      "alt": "Documentary photograph of the wooden Hanging Temple cantilevered into the sheer sandstone cliff face of Mount Hengshan near Datong, Shanxi",
+      "caption": "Hanging Temple (Xuankong Si) anchored onto Mount Hengshan’s cliff face, south of Datong.",
+      "credit": "Nicor",
+      "license": "CC BY-SA 3.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Hanging_Monastery_02.JPG"
+    }
   },
   {
     "id": "pingyao",
@@ -51,7 +61,17 @@
     "signatureSite": "Ming City Wall & Rishengchang Draft Bank",
     "localDish": "Pingyao five-spice cured beef & honeycomb oat noodles (Kaolaolao)",
     "pairedRoutePath": "/stays/xian-where-to-stay/",
-    "pairedRouteLabel": "Pair with Xi’an Basecamp"
+    "pairedRouteLabel": "Pair with Xi’an Basecamp",
+    "photo": {
+      "src": "/photos/cities/pingyao.webp",
+      "width": 1120,
+      "height": 630,
+      "alt": "Architectural photograph of a weathered grey-brick courtyard gateway hung with two red lanterns framed through an arched passage in Pingyao Ancient City",
+      "caption": "Ming-and-Qing brick courtyard doorway and vermilion lanterns inside Pingyao’s walled quarter.",
+      "credit": "Severin.stalder",
+      "license": "CC BY-SA 3.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Backyard_Door_in_Pingyao.jpg"
+    }
   },
   {
     "id": "harbin",
@@ -78,7 +98,17 @@
     "signatureSite": "St. Sophia Cathedral & Ice-Snow World",
     "localDish": "Crispy caramelized pork (Guo Bao Rou) & red-sausage rye loaves",
     "pairedRoutePath": "/guides/best-time-to-visit-china/",
-    "pairedRouteLabel": "Check Winter Weather Guide"
+    "pairedRouteLabel": "Check Winter Weather Guide",
+    "photo": {
+      "src": "/photos/cities/harbin.webp",
+      "width": 960,
+      "height": 540,
+      "alt": "Documentary photograph of Saint Sophia Cathedral in Harbin showing red-brick Neo-Byzantine walls and green onion domes against a clear blue sky",
+      "caption": "1907 Neo-Byzantine brickwork and green domes of Saint Sophia Cathedral in central Harbin.",
+      "credit": "N509FZ",
+      "license": "CC BY-SA 4.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:West_facade_of_St._Sophia_Cathedral,_Harbin_(20230721150450).jpg"
+    }
   },
   {
     "id": "qingdao",
@@ -105,7 +135,17 @@
     "signatureSite": "Badaguan Villas, Signal Hill & Laoshan Coast",
     "localDish": "Wok-seared Yellow Sea clams (Gala) & raw brewery draft beer",
     "pairedRoutePath": "/guides/china-high-speed-rail/",
-    "pairedRouteLabel": "Read Rail Booking Guide"
+    "pairedRouteLabel": "Read Rail Booking Guide",
+    "photo": {
+      "src": "/photos/cities/qingdao.webp",
+      "width": 1120,
+      "height": 630,
+      "alt": "Coastal photograph of Qingdao’s Zhanqiao Pier extending across the bay toward the octagonal Huilan Pavilion and Little Qingdao Island",
+      "caption": "Zhanqiao Pier and the octagonal Huilan Pavilion stretching into Qingdao Bay.",
+      "credit": "---=XEON=---",
+      "license": "CC BY 3.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Qingdao_-_panoramio_(3).jpg"
+    }
   },
   {
     "id": "jingdezhen",
@@ -132,7 +172,17 @@
     "signatureSite": "Imperial Kiln Museum & Taoxichuan Studio Quarter",
     "localDish": "Thick cold rice noodles (Lengfen) with orange peel & clay-pot soup",
     "pairedRoutePath": "/stays/shanghai-where-to-stay/",
-    "pairedRouteLabel": "Pair with Shanghai Basecamp"
+    "pairedRouteLabel": "Pair with Shanghai Basecamp",
+    "photo": {
+      "src": "/photos/cities/jingdezhen.webp",
+      "width": 1120,
+      "height": 630,
+      "alt": "Museum photograph of a Ming Dynasty Xuande-era blue-and-white dragon porcelain bowl crafted in Jingdezhen imperial kilns",
+      "caption": "Ming Dynasty Xuande blue-and-white imperial porcelain crafted in Jingdezhen.",
+      "credit": "Gary Lee Todd, Ph.D.",
+      "license": "CC0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Ming_Jingdezhen_Porcelain,_Hongzhi_Reign_03.jpg"
+    }
   },
   {
     "id": "shaoxing",
@@ -159,7 +209,17 @@
     "signatureSite": "Cangqiao Straight Street, Shen Garden & Orchid Pavilion",
     "localDish": "Warmed Shaoxing yellow wine (Huangjiu), fennel beans & drunken chicken",
     "pairedRoutePath": "/landmarks/suzhou-classical-gardens/",
-    "pairedRouteLabel": "Compare with Suzhou Gardens"
+    "pairedRouteLabel": "Compare with Suzhou Gardens",
+    "photo": {
+      "src": "/photos/cities/shaoxing.webp",
+      "width": 960,
+      "height": 540,
+      "alt": "Tranquil documentary photograph of the historic stone towpath lined with weeping willows running across the Eastern Zhejiang Canal in Shaoxing",
+      "caption": "Stone canal towpath and weeping willows along Shaoxing’s centuries-old waterways.",
+      "credit": "猫猫的日记本",
+      "license": "CC BY-SA 4.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Ancient_towpaths_of_the_Eastern_Zhejiang_Canal_in_Shaoxing_18_2016-03.jpg"
+    }
   },
   {
     "id": "hangzhou",
@@ -186,7 +246,17 @@
     "signatureSite": "West Lake Dawn Loop, Lingyin Temple & Longjing Tea Hills",
     "localDish": "Dragon-Well tea-leaf river shrimp & braised Dongpo pork belly",
     "pairedRoutePath": "/itineraries/7-day-beijing-xian-shanghai/",
-    "pairedRouteLabel": "Add to 7-Day Rail Express"
+    "pairedRouteLabel": "Add to 7-Day Rail Express",
+    "photo": {
+      "src": "/photos/cities/hangzhou.webp",
+      "width": 1120,
+      "height": 630,
+      "alt": "Documentary photograph of a traditional timber courtyard pavilion surrounded by green trees in Hangzhou’s Longjing tea village",
+      "caption": "Timber tea pavilion shaded by ancient trees in Hangzhou’s Longjing hills.",
+      "credit": "Hans A. Rosbach",
+      "license": "CC BY-SA 3.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Dragon_Well_20090721-2.JPG"
+    }
   },
   {
     "id": "nanjing",
@@ -213,7 +283,17 @@
     "signatureSite": "Ming Xiaoling Sacred Way, Zhonghua Gate & Nanjing Museum",
     "localDish": "Nanjing brined duck (Yanshuinya) & duck-blood vermicelli soup",
     "pairedRoutePath": "/stays/shanghai-where-to-stay/",
-    "pairedRouteLabel": "Pair with Shanghai Basecamp"
+    "pairedRouteLabel": "Pair with Shanghai Basecamp",
+    "photo": {
+      "src": "/photos/cities/nanjing.webp",
+      "width": 1120,
+      "height": 630,
+      "alt": "Clear architectural photograph of the wide brick walkway atop Nanjing’s Ming Dynasty south city wall lined with red lanterns overlooking a distant pagoda",
+      "caption": "Ming Dynasty brick ramparts along the southern section of Nanjing’s City Wall.",
+      "credit": "Chainwit.",
+      "license": "CC BY 4.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:2024Apr_-_Nanjing_City_Wall_(south_section)_-_img_11.jpg"
+    }
   },
   {
     "id": "luoyang",
@@ -240,7 +320,17 @@
     "signatureSite": "Longmen Grottoes, White Horse Temple & Shaolin Temple (1h 15m)",
     "localDish": "Morning simmered beef broth (Niurou Tang) with torn flatbread",
     "pairedRoutePath": "/culture/shaolin-wudang-kung-fu-guide/",
-    "pairedRouteLabel": "Pair with Shaolin Temple Guide"
+    "pairedRouteLabel": "Pair with Shaolin Temple Guide",
+    "photo": {
+      "src": "/photos/cities/luoyang.webp",
+      "width": 1120,
+      "height": 630,
+      "alt": "Documentary archaeological photograph of Tang Dynasty stone-carved Buddha and attendant Bodhisattvas seated inside a limestone cave at Longmen Grottoes near Luoyang",
+      "caption": "Limestone cave sanctuary with seated Buddha and Bodhisattvas at Luoyang’s Longmen Grottoes.",
+      "credit": "Gary Todd",
+      "license": "CC0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Ancient_Buddhist_Grottoes_at_Longmen-_Grotto_of_Buddhas.jpg"
+    }
   },
   {
     "id": "huangshan",
@@ -267,7 +357,17 @@
     "signatureSite": "Mount Huangshan Summit Loop & Hongcun / Xidi Villages",
     "localDish": "Pan-seared fermented mandarin fish (Chou Guiyu) & sesame pastries",
     "pairedRoutePath": "/exhibits/china-climate-calendar/",
-    "pairedRouteLabel": "Check Mountain Fog & Rain Windows"
+    "pairedRouteLabel": "Check Mountain Fog & Rain Windows",
+    "photo": {
+      "src": "/photos/cities/huangshan.webp",
+      "width": 1120,
+      "height": 630,
+      "alt": "Documentary photograph of whitewashed Huizhou houses with stepped horse-head walls, stone archway, and a red pavilion reflected in a lotus pond at Xidi village near Huangshan",
+      "caption": "Whitewashed Huizhou architecture and ancestral archway reflected in Xidi village near Mount Huangshan.",
+      "credit": "EditQ",
+      "license": "CC BY-SA 4.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Xidi,_Anhui.jpg"
+    }
   },
   {
     "id": "fenghuang",
@@ -294,7 +394,17 @@
     "signatureSite": "Tuojiang Stilt Houses & Rainbow Bridge",
     "localDish": "Xiangxi braised blood duck & sour-broth river fish",
     "pairedRoutePath": "/landmarks/zhangjiajie/",
-    "pairedRouteLabel": "Pair with Zhangjiajie Dossier"
+    "pairedRouteLabel": "Pair with Zhangjiajie Dossier",
+    "photo": {
+      "src": "/photos/cities/fenghuang.webp",
+      "width": 960,
+      "height": 540,
+      "alt": "Atmospheric photograph of dark-timber stilt houses, a covered arched stone bridge, and a lone wooden skiff reflected in the still green Tuojiang River in Fenghuang Ancient Town",
+      "caption": "Timber diaojiaolou stilt houses and Rainbow Bridge mirrored in Fenghuang’s Tuojiang River.",
+      "credit": "凌晨疯子",
+      "license": "CC BY 2.5",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Fenghuang_County,_Hunan,_China,_21_December_2016a.jpg"
+    }
   },
   {
     "id": "zhenyuan",
@@ -321,7 +431,17 @@
     "signatureSite": "Wuyang River Gorge, Qinglong Cave & Langde Miao Village",
     "localDish": "Fermented red-tomato sour soup fish (Suantangyu) & rice tofu",
     "pairedRoutePath": "/guides/china-food-dietary-qr-ordering/",
-    "pairedRouteLabel": "Use Dining & QR Menu Guide"
+    "pairedRouteLabel": "Use Dining & QR Menu Guide",
+    "photo": {
+      "src": "/photos/cities/zhenyuan.webp",
+      "width": 960,
+      "height": 540,
+      "alt": "Serene photograph of the emerald Wuyang River curving past riverside timber buildings and forested karst hills framed by weeping willows in Zhenyuan, Guizhou",
+      "caption": "Willow-lined Wuyang River curving past Zhenyuan’s riverside timber quarter in eastern Guizhou.",
+      "credit": "Huangdan2060",
+      "license": "CC BY 3.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Wuyang_River_in_Zhenyuan_County_20200401007.jpg"
+    }
   },
   {
     "id": "chongqing",
@@ -348,7 +468,17 @@
     "signatureSite": "Shancheng Cliff Trail, Liziba Monorail & Yangtze Cableway",
     "localDish": "Nine-grid beef-tallow hotpot & spicy sesame Xiaomian noodles",
     "pairedRoutePath": "/itineraries/14-day-grand-china/",
-    "pairedRouteLabel": "Link via 14-Day Grand Loop"
+    "pairedRouteLabel": "Link via 14-Day Grand Loop",
+    "photo": {
+      "src": "/photos/cities/chongqing.webp",
+      "width": 960,
+      "height": 540,
+      "alt": "Documentary architectural photograph of Chongqing’s multi-tiered wooden Hongyadong stilt complex climbing a steep cliff beside modern concrete towers",
+      "caption": "Tiered cliffside timber pavilions at Hongyadong rising beneath Chongqing’s modern high-rises.",
+      "credit": "xiquinhosilva",
+      "license": "CC BY 2.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:31500-Chongqing_(49023400566).jpg"
+    }
   },
   {
     "id": "leshan",
@@ -375,7 +505,17 @@
     "signatureSite": "Leshan Giant Buddha & Mount Emei Foothills",
     "localDish": "Sweet-skin roasted duck (Tianpiya) & Qiaojiao herbal beef soup",
     "pairedRoutePath": "/stays/chengdu-where-to-stay/",
-    "pairedRouteLabel": "Pair with Chengdu Basecamp"
+    "pairedRouteLabel": "Pair with Chengdu Basecamp",
+    "photo": {
+      "src": "/photos/cities/leshan.webp",
+      "width": 800,
+      "height": 450,
+      "alt": "Documentary photograph of the monumental 71-meter Tang Dynasty Leshan Giant Buddha carved directly into red sandstone cliffs overlooking the river in Sichuan",
+      "caption": "Tang Dynasty 71-meter Leshan Giant Buddha carved into red sandstone cliffs above the Min River.",
+      "credit": "王计",
+      "license": "CC BY 2.5",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Leshan_Giant_Buddha,_20161102.jpg"
+    }
   },
   {
     "id": "dali",
@@ -402,7 +542,17 @@
     "signatureSite": "Erhai Lakeside Eco-Path, Xizhou Bai Town & Three Pagodas",
     "localDish": "Charcoal-grilled Rushan milk fan & flaky savory Xizhou baba bread",
     "pairedRoutePath": "/tools/240-hour-visa-free-checker/",
-    "pairedRouteLabel": "Verify Yunnan 240h Rules"
+    "pairedRouteLabel": "Verify Yunnan 240h Rules",
+    "photo": {
+      "src": "/photos/cities/dali.webp",
+      "width": 1120,
+      "height": 630,
+      "alt": "Crisp documentary photograph of the Three Pagodas of Chongsheng Temple rising in clean vertical symmetry above wooded foothills in Dali, Yunnan",
+      "caption": "Tang-and-Song Three Pagodas of Chongsheng Temple rising below Dali’s Cangshan foothills.",
+      "credit": "CEphoto, Uwe Aranas",
+      "license": "CC BY-SA 3.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Dali_Yunnan_China_Chongsheng-Temple-03.jpg"
+    }
   },
   {
     "id": "lijiang",
@@ -429,7 +579,17 @@
     "signatureSite": "Baisha Village Murals, Shuhe Lanes & Tiger Leaping Gorge",
     "localDish": "Naxi cured pork-rib hotpot with mountain greens & yak butter tea",
     "pairedRoutePath": "/tools/240-hour-visa-free-checker/",
-    "pairedRouteLabel": "Check 240h Prefecture Boundary"
+    "pairedRouteLabel": "Check 240h Prefecture Boundary",
+    "photo": {
+      "src": "/photos/cities/lijiang.webp",
+      "width": 1120,
+      "height": 630,
+      "alt": "Documentary street photograph looking over traditional dark-tiled curved timber rooftops in Lijiang Old Town toward the snow-capped peak of Jade Dragon Snow Mountain",
+      "caption": "Traditional Naxi timber roofs in Lijiang Old Town framing snow-capped Jade Dragon Snow Mountain.",
+      "credit": "chensiyuan",
+      "license": "CC BY-SA 4.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:1_lijiang_old_town_yulong_xueshan_2012.jpg"
+    }
   },
   {
     "id": "quanzhou",
@@ -456,7 +616,17 @@
     "signatureSite": "Kaiyuan Twin Pagodas, 1009 Qingjing Mosque & West Street",
     "localDish": "Silky Mianxianhu vermicelli stew with vinegar pork & ginger duck",
     "pairedRoutePath": "/guides/china-high-speed-rail/",
-    "pairedRouteLabel": "Plan Coastal Rail Link"
+    "pairedRouteLabel": "Plan Coastal Rail Link",
+    "photo": {
+      "src": "/photos/cities/quanzhou.webp",
+      "width": 1120,
+      "height": 630,
+      "alt": "Architectural photograph looking down a sunlit red-pillared wooden colonnade corridor inside Quanzhou’s historic Kaiyuan Temple, Fujian",
+      "caption": "Sunlit vermilion timber colonnade inside Quanzhou’s Song-era Kaiyuan Temple.",
+      "credit": "Tyg728",
+      "license": "CC BY-SA 4.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Interior_of_Quanzhou_Kaiyuan_Temple_20170727.jpg"
+    }
   },
   {
     "id": "xiamen",
@@ -483,7 +653,17 @@
     "signatureSite": "Gulangyu Island Backlanes & Nanjing/Yongding Fujian Tulou",
     "localDish": "Rich peanut-satay noodles (Shachamian) & crisp oyster omelet",
     "pairedRoutePath": "/exhibits/china-trip-budget-estimator/",
-    "pairedRouteLabel": "Estimate Coastal Trip Budget"
+    "pairedRouteLabel": "Estimate Coastal Trip Budget",
+    "photo": {
+      "src": "/photos/cities/xiamen.webp",
+      "width": 1120,
+      "height": 630,
+      "alt": "Quiet afternoon street photograph of dappled sunlight falling across mossy brick garden walls and overhanging banyan trees along a car-free lane on Gulangyu Island, Xiamen",
+      "caption": "Dappled afternoon light across mossy garden walls on car-free Gulangyu Island in Xiamen.",
+      "credit": "Jerry Luo",
+      "license": "CC BY 2.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Gulangyu_street.jpg"
+    }
   },
   {
     "id": "chaozhou",
@@ -510,7 +690,17 @@
     "signatureSite": "Guangji Pontoon Bridge, Paifang Archway Street & Kaiyuan Temple",
     "localDish": "Hand-carved Chaoshan beef hotpot, oysters & Phoenix Dancong oolong",
     "pairedRoutePath": "/guides/china-food-dietary-qr-ordering/",
-    "pairedRouteLabel": "Read China Dining Survival Guide"
+    "pairedRouteLabel": "Read China Dining Survival Guide",
+    "photo": {
+      "src": "/photos/cities/chaozhou.webp",
+      "width": 1120,
+      "height": 630,
+      "alt": "Clear daytime photograph of Chaozhou’s Guangji Bridge showing stone masonry piers topped with traditional timber pavilions spanning the Han River",
+      "caption": "Song-and-Ming stone piers and timber pavilions of Guangji Bridge spanning Chaozhou’s Han River.",
+      "credit": "Zhangzhugang",
+      "license": "CC BY-SA 4.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Chaozhou_Guangji_Qiao_2013.10.26_15-26-02.jpg"
+    }
   },
   {
     "id": "dunhuang",
@@ -537,6 +727,16 @@
     "signatureSite": "Mogao Grottoes, Crescent Spring Dunes & Yumen Pass",
     "localDish": "Donkey-meat yellow noodles (Lürou Huangmian) & spiced roast lamb",
     "pairedRoutePath": "/guides/best-time-to-visit-china/",
-    "pairedRouteLabel": "Check Silk Road Seasons"
+    "pairedRouteLabel": "Check Silk Road Seasons",
+    "photo": {
+      "src": "/photos/cities/dunhuang.webp",
+      "width": 1120,
+      "height": 630,
+      "alt": "Desert landscape photograph of Crescent Lake oasis lined with golden reeds and a traditional Chinese pagoda nestled beneath towering Singing Sand Dunes in Dunhuang, Gansu",
+      "caption": "Crescent Lake oasis, reeds, and pagoda nestled beneath Dunhuang’s Singing Sand Dunes.",
+      "credit": "Sigismund von Dobschütz",
+      "license": "CC BY-SA 3.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Mondsichelsee-01.JPG"
+    }
   }
 ]

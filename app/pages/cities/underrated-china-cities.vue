@@ -303,6 +303,19 @@ const pairingClusters = [
               </p>
             </div>
 
+            <EditorialPhotoFigure
+              :media="{
+                src: city.photo.src,
+                width: city.photo.width,
+                height: city.photo.height,
+                alt: city.photo.alt,
+                caption: city.photo.caption,
+                credit: city.photo.credit,
+                license: city.photo.license,
+                sourceUrl: city.photo.sourceUrl,
+              }"
+            />
+
             <p class="text-sm leading-relaxed text-[var(--ink-secondary)]">
               {{ city.summary }}
             </p>
