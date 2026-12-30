@@ -1,0 +1,580 @@
+[
+  {
+    "id": "lijiang",
+    "seoTitle": "Lijiang Travel Guide: Baisha, Tiger Leaping Gorge & Rail",
+    "seoDescription": "Explore Lijiang 2h from Dali by rail: Baisha murals, Shuhe quiet lanes, Tiger Leaping Gorge trek, 240h Yunnan boundary warning, and Naxi stays.",
+    "whyGo": [
+      "Perched at 2,400 meters beneath the 5,596-meter jagged limestone ridge of Jade Dragon Snow Mountain, Lijiang preserves the stone waterways, timber courtyards, and pictographic Dongba script of the Naxi people. The key to enjoying it is bypassing the loud bar blocks of central Dayan in favor of quiet satellite villages.",
+      "Base yourself in Baisha or Shuhe to sip Yunnan coffee facing unobstructed snow peaks, inspect rare 15th-century Sino-Tibetan Buddhist frescoes, and launch one of Asia’s premier accessible gorge treks above the roaring Jinsha River at Tiger Leaping Gorge."
+    ],
+    "sights": [
+      {
+        "name": "Baisha Ancient Village & Ming Murals",
+        "chineseName": "白沙古镇 / 白沙壁画",
+        "timingWindow": "08:00–11:30 (2.5 hrs)",
+        "entryFee": "Free village / ¥20 murals",
+        "insiderNote": "The original Naxi capital 10 km north of Dayan—direct snow-mountain backdrop right down the low timber street, quiet embroidery studios, and 15th-century Dabaoji Palace murals."
+      },
+      {
+        "name": "Shuhe Ancient Town Backlanes",
+        "chineseName": "束河古镇",
+        "timingWindow": "15:00–18:00 (2 hrs)",
+        "entryFee": "Free",
+        "insiderNote": "Walk past the central market square up toward Qinglong Stone Bridge and Nine-Tripod Dragon Pond where clear mountain spring streams feed quiet willow lanes."
+      },
+      {
+        "name": "Black Dragon Pool & Mu’s Residence (Dayan Old Town)",
+        "chineseName": "黑龙潭公园 / 木府",
+        "timingWindow": "07:00–09:00 (calm reflection)",
+        "entryFee": "¥50 Old Town Maintenance Fee / ¥40 Mu’s Residence",
+        "insiderNote": "Enter Black Dragon Pool right after 07:00 on a clear morning when Jade Dragon Snow Mountain mirrors cleanly behind Five-Phoenix Pavilion."
+      },
+      {
+        "name": "Tiger Leaping Gorge (High Trail or Upper Gorge)",
+        "chineseName": "虎跳峡（上虎跳 / 高路徒步）",
+        "timingWindow": "1–2 Days (1h 45m road north)",
+        "entryFee": "¥45 (Lijiang side or Diqing side)",
+        "insiderNote": "Critical 240h warning: the classic north-bank High Trail lies across the Jinsha River in Diqing Prefecture (outside Yunnan’s 240h zone); 240h transit travelers must stay strictly on the Lijiang south bank unless holding a 30-day visa-free passport or L visa."
+      }
+    ],
+    "whereToStay": [
+      {
+        "name": "Baisha Village (Best Snow-Mountain Views & Calm)",
+        "chineseName": "白沙古镇民宿区",
+        "stationTransfer": "35–40 min taxi (¥45–55) from Lijiang Railway Station",
+        "bestFor": "Quiet design courtyards facing Jade Dragon Snow Mountain with zero bar noise",
+        "bookingNote": "Clear winter and spring mornings reveal the entire massif straight from rooftop decks—easily connected to Shuhe and Dayan by ¥15–25 Didi."
+      },
+      {
+        "name": "Shuhe Ancient Town (Balanced Walkability)",
+        "chineseName": "束河古镇",
+        "stationTransfer": "30 min taxi (¥35–45) from Lijiang Station",
+        "bestFor": "Peaceful Naxi timber courtyard hotels with good restaurants and quick taxi access",
+        "bookingNote": "Much calmer than central Dayan Old Town while still offering easy shuttle pickup for Jade Dragon Snow Mountain or Tiger Leaping Gorge."
+      }
+    ],
+    "twoDayPlan": [
+      {
+        "day": "Day 1",
+        "title": "Dali Rail Arrival, Black Dragon Pool & Baisha Murals",
+        "morning": "Ride the 2-hour D-train north from Dali to Lijiang Station (丽江站). Check into a Naxi courtyard in Baisha or Shuhe and pace yourself gently at 2,400 m.",
+        "afternoon": "Visit the Ming-era Baisha Murals, stroll quiet artisan workshops facing Jade Dragon Snow Mountain, and walk Shuhe’s Qinglong Stone Bridge at golden hour.",
+        "evening": "Dine on Naxi cured pork-rib hotpot simmered with mountain greens and wild mushrooms."
+      },
+      {
+        "day": "Day 2",
+        "title": "Dawn Dayan Water Lanes & Gorge / Mountain Excursion",
+        "morning": "Catch crisp 07:30 mountain reflections at Black Dragon Pool and tour Mu’s Residence before Dayan’s main lanes crowd up.",
+        "afternoon": "Take a half-day excursion to Blue Moon Valley / Spruce Meadow on Jade Dragon Snow Mountain (book cableway tickets ahead via WeChat)—or launch a 2-day Tiger Leaping Gorge trek (with 30-day visa-free or L visa).",
+        "evening": "Depart via Lijiang Railway Station back south toward Dali/Kunming or fly direct from Lijiang Sanyi Airport (LJG)."
+      }
+    ],
+    "gettingAround": "Lijiang Railway Station sits 20 minutes south of Dayan Old Town and 35 minutes south of Baisha; Didi via Alipay works reliably across all three towns. Note that Jade Dragon Snow Mountain’s Glacier Park cableway climbs to 4,506 meters—carry a small oxygen canister and warm windproof shell if ascending.",
+    "dishes": [
+      {
+        "name": "Naxi Cured Pork-Rib Hotpot",
+        "chineseName": "纳西腊排骨火锅",
+        "note": "Air-cured highland pork ribs simmered into a savory golden broth with wild mushrooms, mint, tomatoes, and local potatoes."
+      },
+      {
+        "name": "Chickpea Jelly Noodles (Jidou Liangfen)",
+        "chineseName": "鸡豆凉粉",
+        "note": "Slate-grey highland chickpea jelly served cold in summer or pan-fried crisp in winter with chili oil, garlic, and scallions."
+      },
+      {
+        "name": "Naxi Baba Flatbread & Yak Butter Tea",
+        "chineseName": "丽江粑粑 / 酥油茶",
+        "note": "Flaky pan-layered griddle bread (sweet or savory) paired with warming salted butter tea on brisk mountain mornings."
+      }
+    ],
+    "siteCard": {
+      "englishTitle": "Take Me to Baisha Ancient Village / Shuhe North Gate",
+      "chineseMain": "请送我去白沙古镇 / 束河古镇北门",
+      "pinyin": "Qǐng sòng wǒ qù Báishā Gǔzhèn / Shùhé Gǔzhèn",
+      "chinesePhrase": "师傅您好，请按计价器打表送我去白沙古镇牌坊入口（或束河古镇北门），谢谢！",
+      "englishPhrase": "Hello driver, please take me by meter to the Baisha Ancient Village archway (or Shuhe Ancient Town North Gate)."
+    },
+    "nearbyCityIds": ["dali", "leshan", "chongqing"],
+    "faqs": [
+      {
+        "question": "Can I visit Shangri-La or Tiger Leaping Gorge on China’s 240-hour visa-free transit?",
+        "answer": "Be very careful with prefecture lines: Lijiang Municipality is inside Yunnan’s 9 approved 240-hour transit zones, but Diqing Prefecture (which includes Shangri-La and the north-bank Tiger Leaping Gorge High Trail) is NOT. Travelers on 240h transit must stay inside Lijiang/Dali/Kunming boundaries; holders of 30-day unilateral visa-free passports or L visas may continue freely."
+      },
+      {
+        "question": "Which Lijiang old town should I stay in: Dayan, Shuhe, or Baisha?",
+        "answer": "Choose Baisha for unobstructed snow-mountain views and maximum quiet, or Shuhe for a serene stone-bridge town with wider dining choices. Visit central Dayan Old Town early in the morning without sleeping near its loud nightclubs."
+      },
+      {
+        "question": "Do I need advance tickets for Jade Dragon Snow Mountain Glacier Cableway?",
+        "answer": "Yes. The Big Cableway (Glacier Park, 4,506 m) sells out rapidly through the official WeChat mini-program 1–7 days ahead; lower Spruce Meadow (云杉坪) and Yak Meadow cableways are easier to book and far gentler on altitude."
+      },
+      {
+        "question": "When is Jade Dragon Snow Mountain clearest for photography?",
+        "answer": "November through April brings crisp dry blue skies and fresh snow cover across the peaks; July and August monsoon clouds frequently shroud the summit ridge."
+      }
+    ]
+  },
+  {
+    "id": "quanzhou",
+    "seoTitle": "Quanzhou Travel Guide: Silk Road Temples, Rail & Food",
+    "seoDescription": "Visit UNESCO Quanzhou 25m from Xiamen by HSR: Kaiyuan Twin Pagodas, 1009 Qingjing Mosque, West Street snacks, stays, and Fujian 240h transit rules.",
+    "whyGo": [
+      "Known across medieval Arab and European chronicles as Zaytun, Song-and-Yuan Quanzhou was one of the world’s grandest Maritime Silk Road ports. Its walkable historic core compresses a millennium of religious coexistence into two square kilometers of red-brick Minnan architecture and swallowtail tiled roofs.",
+      "Just 25 minutes north of Xiamen by bullet train, Quanzhou has none of the sterile museum feel of reconstructed tourist zones: locals burn incense at Guanyue Temple at dawn, sip tieguanyin oolong along West Street, and preserve China’s finest regional snack culture."
+    ],
+    "sights": [
+      {
+        "name": "Kaiyuan Temple & Song Twin Stone Pagodas",
+        "chineseName": "泉州开元寺（东西塔）",
+        "timingWindow": "07:30–09:30 (1.5 hrs)",
+        "entryFee": "Free",
+        "insiderNote": "Look up inside the Mahavira Hall for flying wooden apsara brackets playing Minnan instruments, inspect the Hindu-style stone pillars behind the hall, and photograph the 13th-century granite East and West Pagodas."
+      },
+      {
+        "name": "Qingjing Mosque (Ashab Mosque, 1009 CE)",
+        "chineseName": "泉州清净寺",
+        "timingWindow": "09:30–10:30 (45 min)",
+        "entryFee": "¥3",
+        "insiderNote": "China’s oldest surviving Arabic-style granite mosque portal on Tumen Street—just a 3-minute walk from incense-swirling Guanyue Folk Temple right down the same block."
+      },
+      {
+        "name": "Maritime Museum (Quanzhou Museum of Overseas Communications)",
+        "chineseName": "泉州海外交通史博物馆",
+        "timingWindow": "14:00–16:00 (2 hrs)",
+        "entryFee": "Free (passport booking; closed Mondays)",
+        "insiderNote": "Houses an extraordinary collection of medieval Arabic, Nestorian Christian, Hindu, and Persian tombstones alongside an intact 13th-century Song ocean-going merchant shipwreck."
+      },
+      {
+        "name": "West Street Alleys & Luoyang Stone Bridge",
+        "chineseName": "西街 / 洛阳桥",
+        "timingWindow": "16:30–19:00 (2 hrs)",
+        "entryFee": "Free",
+        "insiderNote": "Walk the 1059 Song-era Luoyang tidal stone bridge anchored by live oyster beds at sunset, or explore Xiangfeng Alley behind West Street for quiet red-brick ancestral courtyards."
+      }
+    ],
+    "whereToStay": [
+      {
+        "name": "Licheng Historic Core (Near West Street / Zhongshan Road)",
+        "chineseName": "鲤城区古城核心（西街/中山路骑楼）",
+        "stationTransfer": "20–25 min taxi (¥25–30) from main Quanzhou Station",
+        "bestFor": "Walking between every temple, mosque, and snack stall without taxis",
+        "bookingNote": "Stay along Zhongshan South Road’s arcaded shophouses or quiet side alleys off West Street so you can explore on foot and hop on ¥2 electric ‘Xiaobai’ shuttles."
+      },
+      {
+        "name": "Fengze Modern District (Near Maritime Museum)",
+        "chineseName": "丰泽区（海交馆/浦西万达周边）",
+        "stationTransfer": "20 min taxi from Quanzhou Station",
+        "bestFor": "International hotel chains and quiet modern rooms",
+        "bookingNote": "Easy 10-minute Didi west into Licheng Old Town while keeping seamless luggage access."
+      }
+    ],
+    "twoDayPlan": [
+      {
+        "day": "Day 1",
+        "title": "Xiamen Rail Arrival, Kaiyuan Pagodas & Maritime Silk Road Walk",
+        "morning": "Take a 25-minute bullet train from Xiamen North to main Quanzhou Station (泉州站), drop bags in Licheng, and breakfast on hot Mianxianhu vermicelli stew with crispy vinegar pork.",
+        "afternoon": "Walk from Kaiyuan Temple’s twin granite pagodas down Zhongshan Road’s arcades to the 1009 Qingjing Mosque, Guanyue Temple, and Confucius Temple.",
+        "evening": "Watch sunset over West Street rooftops from a quiet third-floor tea terrace, then try bubbling ginger duck (Jiangmuya)."
+      },
+      {
+        "day": "Day 2",
+        "title": "Maritime History Museum, Luoyang Bridge & Coastal Onward Rail",
+        "morning": "Tour the Quanzhou Museum of Overseas Communications (Song shipwreck & global medieval gravestones) right at 09:00.",
+        "afternoon": "Take a 20-minute Didi east to walk the 11th-century Song Luoyang Stone Bridge over mangrove flats, or visit Xunpu fishing village’s oyster-shell wall houses.",
+        "evening": "Return to main Quanzhou Station for onward trains south to Xiamen/Chaozhou or north to Fuzhou."
+      }
+    ],
+    "gettingAround": "Always book main Quanzhou Station (泉州站)—it sits 20 minutes from West Street, whereas Quanzhou South and Quanzhou East sit far out in the suburbs. Inside Licheng Old Town, flag down cute white open-air electric ‘Xiaobai’ buses (小白, ¥2 flat fare via Alipay) to hop between temples effortlessly.",
+    "dishes": [
+      {
+        "name": "Silky Mianxianhu Vermicelli Stew",
+        "chineseName": "泉州面线糊 + 醋肉",
+        "note": "Delicate seafood-broth noodle soup customized with crispy fried vinegar pork, braised tofu, or oysters—eaten morning and late night."
+      },
+      {
+        "name": "Clay-Pot Ginger Duck (Jiangmuya)",
+        "chineseName": "泉州姜母鸭",
+        "note": "Muscovy duck slow-braised in sesame oil and abundant sliced mature ginger until deeply fragrant and fork-tender—zero chili heat."
+      },
+      {
+        "name": "Four-Fruit Iced Dessert Soup (Siguotang)",
+        "chineseName": "四果汤",
+        "note": "Shaved-ice bowl loaded with sea-agar jelly, lotus seeds, taro balls, and seasonal fruit—ideal on warm Fujian afternoons."
+      }
+    ],
+    "siteCard": {
+      "englishTitle": "Take Me to Quanzhou Kaiyuan Temple / West Street",
+      "chineseMain": "请送我去泉州开元寺 / 西街钟楼",
+      "pinyin": "Qǐng sòng wǒ qù Quánzhōu Kāiyuánsì / Xījiē Zhōnglóu",
+      "chinesePhrase": "师傅您好，请按计价器打表送我去鲤城区西街开元寺（或钟楼附近），谢谢！",
+      "englishPhrase": "Hello driver, please take me by meter to Kaiyuan Temple on West Street (or the Bell Tower) in Licheng District."
+    },
+    "nearbyCityIds": ["xiamen", "chaozhou", "hangzhou"],
+    "faqs": [
+      {
+        "question": "Is Quanzhou covered by China’s 240-hour visa-free transit policy?",
+        "answer": "Yes. Fujian Province allows statewide travel under China’s 240-hour visa-free transit scheme, easily combining Xiamen, Quanzhou, Fujian Tulou villages, and Fuzhou."
+      },
+      {
+        "question": "Which Quanzhou train station is closest to the historic old town?",
+        "answer": "Book main Quanzhou Station (泉州站, Beifeng), 20 minutes from West Street. Avoid Quanzhou South (泉州南) and Quanzhou East (泉州东) unless no other trains remain."
+      },
+      {
+        "question": "What are the ‘Xiaobai’ buses inside Quanzhou Old Town?",
+        "answer": "Xiaobai (小白) are small white electric neighborhood shuttles running throughout the pedestrian-friendly Licheng old town for ¥2 per ride (tap Alipay or WeChat); wave them down anywhere along historic streets."
+      },
+      {
+        "question": "When is the best weather for visiting Quanzhou?",
+        "answer": "October through April brings mild, dry subtropical temperatures (16–25°C) ideal for walking temples and eating outdoors; July through September can be hot and prone to coastal typhoons."
+      }
+    ]
+  },
+  {
+    "id": "xiamen",
+    "seoTitle": "Xiamen Travel Guide: Gulangyu Island, Tulou & Rail",
+    "seoDescription": "Plan Xiamen by coastal HSR from Shenzhen or Quanzhou: Gulangyu ferry tickets, Shapowei lanes, Fujian Tulou day trip, stays, and Fujian 240h rules.",
+    "whyGo": [
+      "Occupying a breezy subtropical island off China’s southeast strait, Xiamen blends early-twentieth-century colonial veranda architecture on car-free Gulangyu Island with coastal cycling paths, banyan-shaded alleyways, and indie roasteries in Shapowei.",
+      "Mild winter weather from October through April makes Xiamen one of China’s top off-season retreats—and its direct road links turn it into the cleanest base for visiting UNESCO-listed circular Hakka Tulou earthen fortresses tucked in inland valleys."
+    ],
+    "sights": [
+      {
+        "name": "Gulangyu Car-Free Island Backlanes",
+        "chineseName": "鼓浪屿（内厝澳/日光岩/菽庄花园）",
+        "timingWindow": "08:00–14:00 (Half day)",
+        "entryFee": "¥35 round-trip ferry + optional gardens",
+        "insiderNote": "Book your exact ferry departure 2–5 days ahead via WeChat/Trip.com from Xiamen Cruise Center (Dongdu) to Sanqiutian or Neicuo’ao Pier; step two lanes off Longtou Road for quiet mossy banyan mansions."
+      },
+      {
+        "name": "Shapowei Arts Harbor & Nanputuo Temple",
+        "chineseName": "沙坡尾 / 南普陀寺",
+        "timingWindow": "15:00–18:30 (2.5 hrs)",
+        "entryFee": "Free (book Nanputuo slot online)",
+        "insiderNote": "Climb the shaded granite boulders behind Tang-era Nanputuo Temple for panoramic views across Xiamen University’s red-tiled roofs, then stroll old fishing harbor cafes in Shapowei."
+      },
+      {
+        "name": "Huandao Coastal Cycling Road & Botanical Garden",
+        "chineseName": "环岛路海滨骑行 / 厦门园林植物园",
+        "timingWindow": "08:00–11:30 (2.5 hrs)",
+        "entryFee": "Free road / ¥30 Botanical Garden",
+        "insiderNote": "Cycle the dedicated coastal ocean path along Zengcuo’an and Huangcuo Beach, or walk the hillside rainforest mist zone and giant cactus ridge inside Xiamen Botanical Garden."
+      },
+      {
+        "name": "Fujian Tulou Earthen Fortresses Day Trip (Nanjing / Yongding)",
+        "chineseName": "福建土楼（田螺坑/云水谣/承启楼）",
+        "timingWindow": "08:00–17:30 (2h 15m inland)",
+        "entryFee": "¥90 per cluster",
+        "insiderNote": "Book a small-group or private driver from Xiamen (or take a 1h HSR to Nanjing Station + local car) to inspect multi-story circular rammed-earth clan compounds built between the 15th and 20th centuries."
+      }
+    ],
+    "whereToStay": [
+      {
+        "name": "Siming District (Zhongshan Road / Eighth Market / Metro Line 1)",
+        "chineseName": "思明区（中山路/八市/地铁1号线）",
+        "stationTransfer": "15 min taxi (¥18–22) from Xiamen Island Station; 40 min Metro Line 1 from Xiamen North",
+        "bestFor": "Walkable seafood markets, Gulangyu ferry access, and old arcaded shophouses",
+        "bookingNote": "Near Zhenhai Road Metro puts you minutes from the Eighth Seafood Market, Shapowei, and direct buses/taxis to Dongdu Cruise Ferry Pier."
+      },
+      {
+        "name": "Gulangyu Island Boutique Villa (1 Quiet Night)",
+        "chineseName": "鼓浪屿老别墅民宿",
+        "stationTransfer": "20 min ferry from Dongdu Cruise Center + walking with luggage",
+        "bestFor": "Zero-traffic island evenings after day-trippers clear off the last ferries",
+        "bookingNote": "Pack light—Gulangyu has zero cars or bicycles, so every suitcase rolls along hilly stone lanes."
+      }
+    ],
+    "twoDayPlan": [
+      {
+        "day": "Day 1",
+        "title": "Car-Free Gulangyu Island, Eighth Market & Shapowei Sunset",
+        "morning": "Catch an 08:10 pre-booked ferry from Dongdu Cruise Center to Gulangyu Island, climb Sunlight Rock for sweeping red-roof and strait panoramas, and wander quiet Neicuo’ao banyan lanes.",
+        "afternoon": "Return to Xiamen Island around 14:00, sample peanut-satay Shachamian noodles near the Eighth Market (Bashi), and stroll Shapowei’s old harbor studios.",
+        "evening": "Walk the illuminated coastal promenade along Zhongshan Road and try crisp Minnan oyster omelet."
+      },
+      {
+        "day": "Day 2",
+        "title": "Fujian Tulou Earthen Villages (or Botanical Garden + Quanzhou)",
+        "morning": "Depart at 08:00 by hired car or Nanjing HSR for the UNESCO Fujian Tulou earthen fortresses (Tianluokeng or Yunshuiyao)—or stay local for Xiamen Botanical Garden and Nanputuo Temple.",
+        "afternoon": "Tour multi-family circular clay compounds with local tea hosts before returning to Xiamen late afternoon.",
+        "evening": "Connect 25 minutes north by HSR to Quanzhou or south to Chaozhou and Shenzhen."
+      }
+    ],
+    "gettingAround": "Always check Xiamen Station (厦门站, right on Xiamen Island, 15 min to downtown) versus Xiamen North Station (厦门北站, on the mainland, 45 min via scenic sea-crossing Metro Line 1). Xiamen Gaoqi Airport (XMN) sits on the island itself just 20 minutes from Siming. Book Gulangyu daytime visitor ferry tickets online in advance (they use Dongdu Cruise Center, NOT the downtown Ferry Pier except after 17:50).",
+    "dishes": [
+      {
+        "name": "Peanut-Satay Noodles (Shachamian)",
+        "chineseName": "厦门沙茶面",
+        "note": "Rich, aromatic nutty-shrimp satay broth poured over yellow alkaline noodles with your choice of prawns, squid, tofu puffs, and pork—order near the Eighth Market."
+      },
+      {
+        "name": "Minnan Crisp Oyster Omelet",
+        "chineseName": "海蛎煎",
+        "note": "Tiny sweet local pearl oysters pan-fried with sweet-potato starch, egg, and green garlic shoots—served with tangy sweet-chili dipping sauce."
+      },
+      {
+        "name": "Five-Spice Pork Rolls (Wuxiangjuan)",
+        "chineseName": "五香卷",
+        "note": "Savory minced pork and water chestnut wrapped in crisp tofu skin and sliced hot straight from street stalls."
+      }
+    ],
+    "siteCard": {
+      "englishTitle": "Take Me to Dongdu Cruise Ferry Terminal (For Gulangyu Island)",
+      "chineseMain": "请送我去厦鼓码头（邮轮中心码头，去鼓浪屿）",
+      "pinyin": "Qǐng sòng wǒ qù Xiàgǔ Mǎtóu (Yóulún Zhōngxīn Mǎtóu)",
+      "chinesePhrase": "师傅您好，请按计价器打表送我去湖里区邮轮中心厦鼓码头（坐船去鼓浪屿），谢谢！",
+      "englishPhrase": "Hello driver, please take me by meter to the Xiamen Cruise Center Ferry Terminal (Dongdu) for Gulangyu Island ferries.",
+      "caution": "Daytime visitor ferries depart Cruise Center (邮轮中心厦鼓码头), NOT downtown Lundu Pier (which serves residents by day and visitors only after 17:50)."
+    },
+    "nearbyCityIds": ["quanzhou", "chaozhou", "hangzhou"],
+    "faqs": [
+      {
+        "question": "Is Xiamen permitted under China’s 240-hour visa-free transit policy?",
+        "answer": "Yes. Xiamen Gaoqi International Airport (XMN) and Xiamen Seaport are approved 240-hour transit ports, and Fujian Province permits statewide 240h travel including Quanzhou and the Fujian Tulou clusters."
+      },
+      {
+        "question": "Which ferry terminal do tourists use for Gulangyu Island?",
+        "answer": "During daytime (07:10–17:30), non-resident visitors must board at Xiamen Cruise Center (Dongdu / 邮轮中心厦鼓码头), booking tickets ahead with their passport number. Downtown Lundu Pier opens to visitors only for evening boats."
+      },
+      {
+        "question": "Should I book trains into Xiamen Station or Xiamen North Station?",
+        "answer": "Prefer Xiamen Station (厦门站) on the island whenever available—it saves 30 minutes of transfer time. If your route uses Xiamen North (厦门北站), Metro Line 1 crosses the sea bridge straight into downtown Siming in 45 minutes."
+      },
+      {
+        "question": "How far are the Fujian Tulou earthen castles from Xiamen?",
+        "answer": "Nanjing County Tulou clusters (Tianluokeng and Yunshuiyao) sit roughly 2 to 2.5 hours inland by car—or take a 1-hour bullet train to Nanjing (Fujian) Station followed by a 50-minute local taxi."
+      }
+    ]
+  },
+  {
+    "id": "chaozhou",
+    "seoTitle": "Chaozhou Travel Guide: Beef Hotpot, Bridges & Rail",
+    "seoDescription": "Visit Chaozhou 2h 30m from Hong Kong/Shenzhen via Chaoshan HSR: Guangji pontoon bridge, Teochew beef hotpot, Gongfu tea, stays, and Guangdong 240h rules.",
+    "whyGo": [
+      "Cultural anchor of eastern Guangdong’s Teochew heartland, Chaozhou is a pilgrimage city for serious eaters and craft architecture lovers. Two and a half hours east of Shenzhen and Hong Kong West Kowloon by bullet train, its compact walled core radiates from Song-era stone archways, gilded woodcarving halls, and tiny Gongfu oolong tea tables.",
+      "Every evening around 17:30, river tugs unhook the eighteen wooden pontoon boats forming the middle span of 1171 Guangji Bridge—before butcher-counter restaurants begin slicing freshly delivered yellow-cattle beef into clear radish-bone hotpots."
+    ],
+    "sights": [
+      {
+        "name": "Guangji Bridge (Song Floating Pontoon Span)",
+        "chineseName": "广济桥（湘子桥）",
+        "timingWindow": "15:30–17:45 (watch 17:30 boat separation)",
+        "entryFee": "¥20 to walk bridge",
+        "insiderNote": "Walk across the stone piers topped with 24 timber pavilions and central wooden boats before 17:00, then step back onto Guangji Gate wall at 17:30 to watch the central boats unhook for river navigation."
+      },
+      {
+        "name": "Paifang Street & Kaiyuan Temple",
+        "chineseName": "牌坊街 / 潮州开元寺",
+        "timingWindow": "08:00–11:00 (2 hrs)",
+        "entryFee": "Free",
+        "insiderNote": "Stroll beneath 23 reconstructed Ming-and-Qing stone memorial archways early in the morning, step inside Tang-founded Kaiyuan Temple, and duck into Jiadi Lane’s original Qing residential mansions."
+      },
+      {
+        "name": "Han Wen Gong Ancestral Shrine",
+        "chineseName": "韩文公祠",
+        "timingWindow": "09:30–11:00 (1 hr)",
+        "entryFee": "Free (passport booking; closed Mondays)",
+        "insiderNote": "Perched across the Han River facing Guangji Bridge, honoring Tang poet-official Han Yu with sweeping hillside views across the entire floating bridge."
+      },
+      {
+        "name": "Phoenix Dancong Tea Houses & West Lake Park",
+        "chineseName": "古城工夫茶馆 / 潮州西湖",
+        "timingWindow": "14:00–16:00 (1.5 hrs)",
+        "entryFee": "¥40–80 tea table",
+        "insiderNote": "Sit down at a courtyard tea house off Paifang Street to taste high-aroma Phoenix Dancong (Fenghuang Dancong) oolong brewed in tiny porcelain gaiwans."
+      }
+    ],
+    "whereToStay": [
+      {
+        "name": "Inside / Edge of Chaozhou Old Town (Near West Lake or Guangji Gate)",
+        "chineseName": "湘桥区牌坊街周边（西湖/南门静巷）",
+        "stationTransfer": "35–45 min taxi (¥60–80) or express bus from Chaoshan HSR Station",
+        "bestFor": "Walking between archways, bridges, night tea stalls, and beef hotpot alleys",
+        "bookingNote": "Stay just outside the narrow pedestrian core (along Nanjiao or Huanshi Road) so Didi taxis drop right at your door while keeping Paifang Street a 5-minute walk away."
+      },
+      {
+        "name": "Han River East Bank (Facing Guangji Bridge Light Show)",
+        "chineseName": "韩江东岸（韩文公祠周边）",
+        "stationTransfer": "40 min taxi from Chaoshan Station",
+        "bestFor": "Calm boutique riverside hotels overlooking Guangji Bridge illuminations",
+        "bookingNote": "Peaceful evening atmosphere with quick 10-minute walks across the Han River bridge into old town."
+      }
+    ],
+    "twoDayPlan": [
+      {
+        "day": "Day 1",
+        "title": "Chaoshan Rail Arrival, Paifang Lanes & Guangji Bridge Separation",
+        "morning": "Take a direct bullet train from Hong Kong West Kowloon or Shenzhen North to Chaoshan Station (潮汕站, 2h 15m–2h 30m), then ride a 40-minute Didi into Chaozhou Old Town.",
+        "afternoon": "Tour Tang-founded Kaiyuan Temple, wander Jiadi Lane’s historic Teochew courtyards, and cross Guangji Bridge before watching its central wooden boats separate at 17:30.",
+        "evening": "Dine at a local Chaoshan beef hotpot hall (order diaolong ribeye,匙柄 shoulder blade, and bouncy hand-pounded beef balls), followed by evening Guangji Bridge lights at 20:00."
+      },
+      {
+        "day": "Day 2",
+        "title": "Morning Rice Rolls, Han Yu Shrine & Gongfu Oolong",
+        "morning": "Breakfast on steamed rice-noodle rolls (Changfen) smothered in peanut-sesame sauce, then cross to Han Wen Gong Shrine for panoramic river views.",
+        "afternoon": "Pause for a slow Gongfu Phoenix Dancong oolong tea session and pick up pickled olives or preserved citrus snacks before collecting bags.",
+        "evening": "Leave 55 minutes for the road transfer back to Chaoshan Station for onward trains to Xiamen (1h 15m) or Shenzhen/Guangzhou."
+      }
+    ],
+    "gettingAround": "Chaoshan Station (潮汕站) sits 18 km west of Chaozhou Old Town serving the three-city Chaoshan region—budget 35–45 minutes by Didi (¥60–80) or airport/rail shuttle bus (¥15–20). Inside Chaozhou Old Town, walk or rent shared e-bikes/electric carts (¥10).",
+    "dishes": [
+      {
+        "name": "Fresh-Cut Chaoshan Beef Hotpot",
+        "chineseName": "潮汕鲜切牛肉火锅",
+        "note": "Non-spicy clear radish-and-beef-bone broth where hand-sliced cuts (diaolong 吊龙, wuhuazhi 五花趾) swish for 8–10 seconds and dip into nutty shacha sauce."
+      },
+      {
+        "name": "Chaozhou Peanut-Sauce Rice Rolls",
+        "chineseName": "潮州肠粉",
+        "note": "Unlike soy-sauced Guangzhou versions, Chaozhou rice rolls are generously dressed in thick toasted peanut-and-sesame sauce."
+      },
+      {
+        "name": "Braised Lion-Head Goose (Lu’e)",
+        "chineseName": "潮汕卤鹅",
+        "note": "Plump local goose poached in a complex twelve-spice master brine and served with garlicky white-vinegar dipping sauce."
+      }
+    ],
+    "siteCard": {
+      "englishTitle": "Take Me to Chaozhou Paifang Street / Guangji Gate",
+      "chineseMain": "请送我去潮州牌坊街 / 广济楼",
+      "pinyin": "Qǐng sòng wǒ qù Cháozhōu Páifāngjiē / Guǎngjìlóu",
+      "chinesePhrase": "师傅您好，请按计价器打表送我去潮州古城牌坊街入口（或广济楼城门），谢谢！",
+      "englishPhrase": "Hello driver, please take me by meter to the Paifang Street entrance (or Guangji Gate) in Chaozhou Old Town.",
+      "caution": "Chaoshan HSR Station lies 35–45 minutes outside town; depart early for return trains."
+    },
+    "nearbyCityIds": ["xiamen", "quanzhou", "fenghuang"],
+    "faqs": [
+      {
+        "question": "Is Chaozhou allowed under China’s 240-hour visa-free transit policy?",
+        "answer": "Yes. Guangdong Province permits statewide travel under China’s 240-hour visa-free transit scheme, letting you enter via Hong Kong West Kowloon, Shenzhen, or Guangzhou and continue right up the coast into Fujian (Xiamen and Quanzhou)."
+      },
+      {
+        "question": "Why is the train station called Chaoshan instead of Chaozhou?",
+        "answer": "Chaoshan Station (潮汕站) is a regional high-speed hub built between Chaozhou, Shantou, and Jieyang. Budget 35–45 minutes by Didi or express shuttle bus between Chaoshan Station and Chaozhou Old Town."
+      },
+      {
+        "question": "What time does Guangji Bridge separate its floating boats?",
+        "answer": "The bridge typically closes to pedestrians around 17:00–17:30 and separates its central wooden pontoon boats shortly after (exact times shift 30 minutes earlier in winter); light shows usually run around 20:00 and 21:30."
+      },
+      {
+        "question": "Is Chaoshan food spicy?",
+        "answer": "No—Teochew cooking prizes fresh ingredients, clear broths, herbal braises, and delicate shacha sauces, making Chaozhou one of China’s most welcoming food cities for travelers who prefer zero chili heat."
+      }
+    ]
+  },
+  {
+    "id": "dunhuang",
+    "seoTitle": "Dunhuang Travel Guide: Mogao Caves, Dunes & Silk Road",
+    "seoDescription": "Plan Dunhuang on the Silk Road: Mogao Caves 30-day Type-A booking, Crescent Spring dunes, Yumen Pass, flight/rail routes, stays, and L-visa/30-day rules.",
+    "whyGo": [
+      "Where the northern and southern branches of the Silk Road converged at the western rim of Gansu’s Hexi Corridor, oasis monks and merchants hollowed 492 Buddhist caves out of river conglomerate cliffs between the fourth and fourteenth centuries. Inside the Mogao Grottoes, intact Tang murals and painted stucco Buddhas document ten centuries of Eurasian exchange.",
+      "Outside the oasis poplar avenues, golden Singing Sand Dunes curve around Crescent Spring lake at dusk, while Han-dynasty rammed-earth beacon towers still stand along the empty Gobi frontier at Yumen Pass."
+    ],
+    "sights": [
+      {
+        "name": "Mogao Grottoes (UNESCO Thousand-Buddha Caves)",
+        "chineseName": "莫高窟（数字展示中心+实体洞窟）",
+        "timingWindow": "08:30–13:00 (3.5–4 hrs)",
+        "entryFee": "¥238 Type-A ticket (8 caves + 2 films)",
+        "insiderNote": "Reserve Type-A tickets 30 days ahead on the official Mogao website/WeChat using your passport (English tours available on site); photography inside painted caves is strictly prohibited."
+      },
+      {
+        "name": "Mingsha Mountain & Crescent Spring (Yueyaquan)",
+        "chineseName": "鸣沙山月牙泉",
+        "timingWindow": "17:00–21:00 (summer sunset ~20:45)",
+        "entryFee": "¥110 (valid 3 consecutive days)",
+        "insiderNote": "Because Dunhuang runs on Beijing time far in the west, summer sunset hits after 20:30—enter late afternoon to avoid scorching sand and climb the ridge overlooking the crescent oasis at dusk."
+      },
+      {
+        "name": "Dunhuang Museum",
+        "chineseName": "敦煌博物馆",
+        "timingWindow": "14:30–16:30 (1.5 hrs)",
+        "entryFee": "Free (passport entry; closed Mondays)",
+        "insiderNote": "Free, cool indoor stop housing Han bamboo slips, Silk Road coins, and a full-scale reproduction of Cave 45—ideal during hot midday desert hours."
+      },
+      {
+        "name": "West Route: Yumen Pass, Han Great Wall & Yardang",
+        "chineseName": "玉门关 / 汉长城遗址 / 雅丹地貌",
+        "timingWindow": "Full day (hire driver from town)",
+        "entryFee": "¥90 Yumen + shuttle / ¥120 Yardang",
+        "insiderNote": "Stand beside the 2,000-year-old Han-dynasty mud-brick Jade Gate fortress and weathered desert wind-carved formations along the Lop Nur edge."
+      }
+    ],
+    "whereToStay": [
+      {
+        "name": "Central Dunhuang (Near Shazhou Night Market / Danghe River)",
+        "chineseName": "敦煌市区（沙洲夜市/党河风情线）",
+        "stationTransfer": "20 min taxi (¥25–35) from Dunhuang Airport (DNH) or Dunhuang Station",
+        "bestFor": "Walkable dining, quiet evening riverfront, and easy access to Mogao & dunes",
+        "bookingNote": "Most travelers base here—only 15 minutes from Crescent Spring Dunes and 20 minutes from the Mogao Digital Exhibition Center."
+      },
+      {
+        "name": "Mingsha Foothill Oasis Boutique Stays (Yueyaquan Village)",
+        "chineseName": "月牙泉镇沙山脚下民宿",
+        "stationTransfer": "25 min taxi from Dunhuang Airport or Station",
+        "bestFor": "Walking straight out to the sand dunes at sunrise and desert stargazing",
+        "bookingNote": "Peaceful apricot-orchard courtyards with direct dune views; book peak July–October rooms well ahead."
+      }
+    ],
+    "twoDayPlan": [
+      {
+        "day": "Day 1",
+        "title": "Flight/Rail Arrival, Mogao Grottoes & Crescent Spring Sunset",
+        "morning": "Fly direct from Xi’an (2h 30m) into Dunhuang Airport (DNH)—or arrive by overnight train from Lanzhou at Dunhuang Station—and head straight to your pre-booked Mogao Grottoes Type-A morning slot.",
+        "afternoon": "Rest through midday desert glare at Dunhuang Museum (air-conditioned Han and Tang Silk Road artifacts) and eat donkey-meat yellow noodles.",
+        "evening": "Enter Mingsha Mountain around 17:30–18:00 (summer) to watch twilight glow across Crescent Spring Oasis, then browse Shazhou Night Market."
+      },
+      {
+        "day": "Day 2",
+        "title": "Yumen Pass Frontier, Han Wall & Silk Road Desert Sunset",
+        "morning": "Depart with a hired car (¥400–550/day) west into the Gobi Desert, stopping at Western Thousand-Buddha Caves and the 2,000-year-old rammed-earth Yangguan or Yumen Pass.",
+        "afternoon": "Walk beside surviving reed-layered Han-dynasty Great Wall watchtowers and enter Yardang National Geopark’s wind-sculpted ridges.",
+        "evening": "Return to Dunhuang for spiced roast lamb and apricot-peel tea before next-day departure."
+      }
+    ],
+    "gettingAround": "Dunhuang Airport (DNH) and Dunhuang Railway Station sit just 15–20 minutes from town—far more convenient than Liuyuan South HSR Station (柳园南站), which lies 130 km (1h 45m by bus/car) north across the Gobi. Remember Dunhuang sits far west yet uses Beijing UTC+8 time, so summer daylight runs past 21:00.",
+    "dishes": [
+      {
+        "name": "Donkey-Meat Yellow Noodles (Lürou Huangmian)",
+        "chineseName": "敦煌驴肉黄面",
+        "note": "Hand-pulled chewy golden wheat noodles topped with savory diced mushroom-and-meat ragu—Dunhuang’s most famous oasis lunch."
+      },
+      {
+        "name": "Spiced Gobi Roast Lamb & Apricot-Peel Water",
+        "chineseName": "胡羊焖饼 / 杏皮水",
+        "note": "Tender braised desert lamb layered under thin hand-torn dough sheets, washed down with chilled sweet-tart local dried-apricot infusion."
+      },
+      {
+        "name": "Shazhou Hand-Pulled Beef Noodles",
+        "chineseName": "兰州/敦煌牛肉拉面",
+        "note": "Clear spiced northwest beef broth with radish slices, coriander, and fragrant roasted chili oil—served fresh from 07:00."
+      }
+    ],
+    "siteCard": {
+      "englishTitle": "Take Me to Mogao Caves Digital Exhibition Center",
+      "chineseMain": "请送我去莫高窟数字展示中心",
+      "pinyin": "Qǐng sòng wǒ qù Mògāokū Shùzì Zhǎnshì Zhōngxīn",
+      "chinesePhrase": "师傅您好，请按计价器打表送我去莫高窟数字展示中心（检票大厅），谢谢！",
+      "englishPhrase": "Hello driver, please take me by meter to the Mogao Caves Digital Exhibition Center ticket entrance.",
+      "caution": "All Type-A visitors start at the Digital Exhibition Center (10 km east of town)—do not drive directly to the cave cliffs."
+    },
+    "nearbyCityIds": ["pingyao", "luoyang", "datong"],
+    "faqs": [
+      {
+        "question": "Can I visit Dunhuang under China’s 240-hour visa-free transit policy?",
+        "answer": "No. Gansu Province lies outside China’s 24-province 240-hour visa-free transit zone. Plan Dunhuang using a 30-day unilateral visa-free passport or a standard Chinese L tourist visa."
+      },
+      {
+        "question": "How far ahead must I book Mogao Grottoes Type-A tickets?",
+        "answer": "During peak season (May–October, especially July–August), Type-A tickets (8 caves + digital dome films) sell out rapidly after opening 30 days in advance. Book directly on mgk.org.cn or official WeChat with your passport number; Type-B emergency tickets cover 4 caves only."
+      },
+      {
+        "question": "Should I fly to Dunhuang or take the high-speed train?",
+        "answer": "Flying from Xi’an (2h 30m) or Lanzhou (1h 45m) directly into Dunhuang Airport (DNH) saves half a day. If traveling overland by high-speed rail, alight at Liuyuan South (柳园南站) and allow 1h 45m for the road shuttle south to Dunhuang, or ride the direct conventional/D-train from Lanzhou straight into Dunhuang Station."
+      },
+      {
+        "question": "What time is sunset at Crescent Spring Dunes?",
+        "answer": "Because all of China observes Beijing Time (UTC+8), solar time in far-western Dunhuang runs about 2 hours behind eastern cities—expect sunset near 20:45–21:15 in summer and 18:15–19:00 in autumn."
+      }
+    ]
+  }
+]

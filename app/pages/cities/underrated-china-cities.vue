@@ -289,7 +289,9 @@ const pairingClusters = [
             <div class="space-y-1.5">
               <div class="flex flex-wrap items-baseline justify-between gap-2">
                 <h3 class="font-serif text-2xl font-normal text-[var(--ink-primary)]">
-                  {{ city.name }}
+                  <NuxtLink :to="`/cities/${city.id}/`" class="transition-colors hover:text-[var(--accent-seal)]">
+                    {{ city.name }}
+                  </NuxtLink>
                   <span class="ml-1.5 font-sans text-base font-normal text-[var(--ink-secondary)]">
                     {{ city.chineseName }}
                   </span>
@@ -344,18 +346,26 @@ const pairingClusters = [
             </p>
           </div>
 
-          <div class="flex flex-wrap items-center justify-between gap-3 pt-1">
-            <button
-              type="button"
-              class="cursor-pointer border border-[var(--ink-primary)] bg-[var(--ink-primary)] px-3.5 py-1.5 font-mono text-[11px] tracking-[0.1em] text-[var(--bg-surface)] uppercase transition-colors hover:border-[var(--accent-seal)] hover:bg-[var(--accent-seal)]"
-              @click="openCityStation(city)"
-            >
-              Show {{ city.hsrStationZh }} →
-            </button>
+          <div class="flex flex-wrap items-center justify-between gap-2.5 pt-1">
+            <div class="flex flex-wrap items-center gap-2">
+              <NuxtLink
+                :to="`/cities/${city.id}/`"
+                class="inline-flex items-center border border-[var(--accent-seal)] bg-[var(--accent-seal)] px-3.5 py-1.5 font-mono text-[11px] tracking-[0.1em] text-[var(--bg-surface)] uppercase transition-colors hover:bg-[var(--accent-seal-hover)]"
+              >
+                Full {{ city.name }} Guide →
+              </NuxtLink>
+              <button
+                type="button"
+                class="cursor-pointer border border-[var(--border-strong)] bg-[var(--bg-canvas)] px-3 py-1.5 font-mono text-[11px] tracking-[0.08em] text-[var(--ink-primary)] uppercase transition-colors hover:border-[var(--accent-pine)] hover:text-[var(--accent-pine)]"
+                @click="openCityStation(city)"
+              >
+                {{ city.hsrStationZh }} Card
+              </button>
+            </div>
 
             <NuxtLink
               :to="city.pairedRoutePath"
-              class="editorial-link text-xs font-semibold text-[var(--accent-seal)]"
+              class="editorial-link text-xs font-semibold text-[var(--accent-pine)]"
             >
               {{ city.pairedRouteLabel }} →
             </NuxtLink>
@@ -403,7 +413,9 @@ const pairingClusters = [
               <tbody class="divide-y divide-[var(--border-hairline)]">
                 <tr v-for="city in allCities" :key="`row-${city.id}`" class="bg-[var(--bg-surface)]">
                   <th scope="row" class="bg-[var(--bg-surface)] px-3.5 py-3 font-semibold text-[var(--ink-primary)]">
-                    {{ city.index }} · {{ city.name }}
+                    <NuxtLink :to="`/cities/${city.id}/`" class="editorial-link text-[var(--ink-primary)]">
+                      {{ city.index }} · {{ city.name }}
+                    </NuxtLink>
                     <span class="block text-[11px] font-normal text-[var(--ink-secondary)]">
                       {{ city.province }}
                     </span>

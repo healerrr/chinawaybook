@@ -1,4 +1,11 @@
 import { describe, expect, it } from 'vitest'
+import { buildAffiliateUrl, resolveCityHotelAffiliate } from '~/data/affiliates'
+import {
+  getAllCityDossiers,
+  getCityDossierBySlug,
+  getCityGuidePath,
+  getRelatedCityDossiers,
+} from '~/utils/content/city-dossiers'
 import {
   DAILY_CITIES_FAQS,
   DAILY_CITY_REGIONS,
@@ -95,14 +102,73 @@ describe('Daily China city dispatch dataset & selector engine', () => {
     }
   })
 
-  it('indexes all 20 cities in editorial search and registers the guide in Trip Stack catalog', () => {
+  it('indexes all 20 individual city landing pages in editorial search and Trip Stack catalog', () => {
     for (const term of ['jingdezhen', 'quanzhou', 'dunhuang', 'chaozhou', 'datong']) {
       const results = searchEditorialIndex(term)
       expect(results.length).toBeGreaterThan(0)
-      expect(results[0]?.path).toBe(UNDERRATED_CITIES_PATH)
+      expect(results[0]?.path).toBe(getCityGuidePath(term))
+      expect(results.some(item => item.path === UNDERRATED_CITIES_PATH)).toBe(true)
     }
 
     const catalogPaths = new Set(getCatalogTripStackItems().map(item => item.path))
     expect(catalogPaths.has(UNDERRATED_CITIES_PATH)).toBe(true)
+    for (const city of cities) {
+      expect(catalogPaths.has(getCityGuidePath(city.id))).toBe(true)
+    }
+  })
+
+  it('provides 20 complete, SEO-compliant standalone city dossiers with zero banned clichés and city-matched hotel links', () => {
+    const dossiers = getAllCityDossiers()
+    expect(dossiers).toHaveLength(20)
+
+    const seenTitles = new Set<string>()
+    const seenDescriptions = new Set<string>()
+
+    for (const dossier of dossiers) {
+      expect(getCityDossierBySlug(dossier.id)?.id).toBe(dossier.id)
+      expect(dossier.path).toBe(`/cities/${dossier.id}/`)
+      expect(dossier.seoTitle.length).toBeGreaterThanOrEqual(35)
+      expect(dossier.seoTitle.length).toBeLessThanOrEqual(62)
+      expect(seenTitles.has(dossier.seoTitle)).toBe(false)
+      seenTitles.add(dossier.seoTitle)
+
+      expect(dossier.seoDescription.length).toBeGreaterThanOrEqual(120)
+      expect(dossier.seoDescription.length).toBeLessThanOrEqual(160)
+      expect(seenDescriptions.has(dossier.seoDescription)).toBe(false)
+      seenDescriptions.add(dossier.seoDescription)
+
+      expect(dossier.whyGo.length).toBeGreaterThanOrEqual(2)
+      expect(dossier.sights).toHaveLength(4)
+      expect(dossier.whereToStay.length).toBeGreaterThanOrEqual(2)
+      expect(dossier.twoDayPlan).toHaveLength(2)
+      expect(dossier.dishes).toHaveLength(3)
+      expect(dossier.driverCards).toHaveLength(2)
+      expect(dossier.faqs).toHaveLength(4)
+
+      const related = getRelatedCityDossiers(dossier.id)
+      expect(related.length).toBeGreaterThanOrEqual(2)
+      expect(related.every(item => item.id !== dossier.id)).toBe(true)
+
+      const hotelTarget = resolveCityHotelAffiliate(dossier.id)
+      const hotelUrl = buildAffiliateUrl('visa-step3-trip-hotels', {
+        pathOverride: hotelTarget.hotelPath,
+        queryOverride: hotelTarget.hotelQuery,
+      })
+      expect(hotelUrl).not.toContain('city=beijing')
+      expect(hotelUrl).toContain(`city=${dossier.id}`)
+
+      const fullText = [
+        dossier.seoTitle,
+        dossier.seoDescription,
+        ...dossier.whyGo,
+        dossier.gettingAround,
+        ...dossier.sights.map(s => `${s.name} ${s.insiderNote}`),
+        ...dossier.whereToStay.map(w => `${w.name} ${w.bestFor} ${w.bookingNote}`),
+        ...dossier.twoDayPlan.map(d => `${d.title} ${d.morning} ${d.afternoon} ${d.evening}`),
+        ...dossier.dishes.map(d => `${d.name} ${d.note}`),
+        ...dossier.faqs.map(f => `${f.question} ${f.answer}`),
+      ].join(' ')
+      expect(BANNED_COPY_RE.test(fullText)).toBe(false)
+    }
   })
 })

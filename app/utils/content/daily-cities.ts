@@ -154,6 +154,20 @@ export function filterDailyCities(options: {
   })
 }
 
+export function getCityGuidePath(id: string): string {
+  return `/cities/${id}/`
+}
+
+export function toCityTripStackItem(city: DailyCityEntry): TripStackItem {
+  return {
+    path: getCityGuidePath(city.id),
+    title: `${city.name} (${city.chineseName}) Rail & Field Guide`,
+    category: 'stay',
+    region: `${city.province} · ${city.hsrTime}`,
+    summary: city.tagline,
+  }
+}
+
 export function toDailyCityBilingualCard(city: DailyCityEntry): BilingualCardItem {
   return {
     id: `city-station-${city.id}`,

@@ -1,0 +1,578 @@
+[
+  {
+    "id": "fenghuang",
+    "seoTitle": "Fenghuang Ancient Town Guide: Stilt Houses & HSR",
+    "seoDescription": "Visit Fenghuang 55m south of Zhangjiajie by HSR: Tuojiang stilt houses, dawn river walks, maglev station transfer, stays, and Hunan 240h transit rules.",
+    "whyGo": [
+      "Linked directly to Zhangjiajie West by a 55-minute high-speed train through western Hunan’s karst tunnels, Fenghuang Ancient Town lines the emerald curve of the Tuojiang River with dark-timber Diaojiaolou stilt houses and stone stepping-stones.",
+      "Fenghuang lives two completely different daily cycles. After dusk, riverside bars and warm amber lanterns illuminate the wooden facades; by 06:30 the following morning, mist hangs over the green river, bamboo punts rest along mossy piers, and the timber lanes feel serene and timeless."
+    ],
+    "sights": [
+      {
+        "name": "Tuojiang River Stilt Houses & Stepping Stones",
+        "chineseName": "沱江吊脚楼 / 跳岩",
+        "timingWindow": "06:30–08:30 (morning mist)",
+        "entryFee": "Free",
+        "insiderNote": "Cross the stone stepping-stones below North Gate Tower right after sunrise for uncluttered reflections of leaning timber balconies before photo crowds gather."
+      },
+      {
+        "name": "Rainbow Bridge (Hongqiao) & Wanming Pagoda Walk",
+        "chineseName": "虹桥风雨楼 / 万名塔",
+        "timingWindow": "17:30–20:30 (blue hour)",
+        "entryFee": "Free walkway / ¥20 upper hall",
+        "insiderNote": "Walk downstream past Rainbow Bridge toward quieter Wanming Pagoda and Snow Bridge—far calmer evening photography angles than the noisy central bar strip."
+      },
+      {
+        "name": "Shen Congwen Residence & East Gate Lanes",
+        "chineseName": "沈从文故居 / 东门老巷",
+        "timingWindow": "09:30–11:30 (1.5 hrs)",
+        "entryFee": "Free lanes / ¥128 optional 8-site pass",
+        "insiderNote": "Wander the flagstone backstreets one block away from the riverfront where Miao silversmiths, indigo dyers, and ginger-candy makers work in quiet courtyards."
+      },
+      {
+        "name": "Furong Town Half-Day Rail Detour (Between Zhangjiajie & Fenghuang)",
+        "chineseName": "芙蓉镇（高铁中途站）",
+        "timingWindow": "16:30–20:00 (25m HSR from Zhangjiajie)",
+        "entryFee": "¥108",
+        "insiderNote": "If you have an extra afternoon along the same rail line, Furong Town drapes a dramatic multi-tier waterfall directly beneath cliffside Tujia timber pavilions."
+      }
+    ],
+    "whereToStay": [
+      {
+        "name": "Downstream Riverbank (Near Snow Bridge / Wanming Pagoda)",
+        "chineseName": "沱江下游（雪桥/万名塔安静江段）",
+        "stationTransfer": "20 min taxi (¥25–30) or 15 min Maglev + short walk from Fenghuang Gucheng HSR",
+        "bestFor": "River-view wooden balconies without late-night bar bass noise",
+        "bookingNote": "Avoid booking directly above the central bar strip between Hongqiao and South China Bridge if you value quiet sleep before 23:30."
+      },
+      {
+        "name": "Upstream Quiet Bank (Near Nanhua Bridge)",
+        "chineseName": "沱江上游（南华桥周边）",
+        "stationTransfer": "15–20 min taxi directly near bridge edge",
+        "bestFor": "Easier rolling-suitcase drop-off and calm morning light",
+        "bookingNote": "Taxis drop closer to hotel doors here than along deep flagstone alleys—confirm luggage help with your guesthouse host."
+      }
+    ],
+    "twoDayPlan": [
+      {
+        "day": "Day 1",
+        "title": "Zhangjiajie Rail Arrival, River Stilt Houses & Blue-Hour Lights",
+        "morning": "Finish your final morning in Zhangjiajie, then board an afternoon 55-minute Fuxing train from Zhangjiajie West to Fenghuang Gucheng (凤凰古城站).",
+        "afternoon": "Ride the 15-minute scenic Maglev tram (¥58 round-trip) or a ¥25 Didi into the old town, check into a quiet downstream riverside inn, and explore East Gate backstreets.",
+        "evening": "Walk Snow Bridge, Rainbow Bridge, and North Gate as warm twilight lanterns reflect across the Tuojiang, followed by Xiangxi sour-broth river fish."
+      },
+      {
+        "day": "Day 2",
+        "title": "06:30 River Mist Walk, Bamboo Raft & Onward Rail",
+        "morning": "Wake early for mist over the Tuojiang stepping stones, watch locals wash linen along the piers, and eat steamed rice noodles with pickled green beans.",
+        "afternoon": "Explore quieter upstream embankments or ride a 20-minute wooden skiff past stilt houses before collecting bags.",
+        "evening": "Take a 20-minute taxi back to Fenghuang Gucheng Station for direct trains toward Changsha South, Guiyang, or Guangzhou."
+      }
+    ],
+    "gettingAround": "Fenghuang Gucheng Station sits 10 km north of the old town. You can transfer via the glass-windowed Fenghuang Maglev train (15 min to Fenghuang Waiting Station) or take a direct metered taxi/Didi (20 min, ¥25–30) right to the perimeter bridges. Inside the old town, everything is pedestrian-only.",
+    "dishes": [
+      {
+        "name": "Xiangxi Braised Blood Duck",
+        "chineseName": "湘西血粑鸭",
+        "note": "Regional specialty pairing slow-braised duck with crispy glutinous-rice blood cakes—rich, savory, and mildly spicy."
+      },
+      {
+        "name": "Miao Sour-Broth River Fish",
+        "chineseName": "苗家酸汤鱼",
+        "note": "Fresh river fish simmered in tangy fermented rice and red-tomato broth with mountain herbs."
+      },
+      {
+        "name": "Hand-Pulled Ginger Candy & Mugwort Rice Cakes",
+        "chineseName": "现拉姜糖 / 社饭 / 蒿草粑粑",
+        "note": "Warm spiced ginger taffy pulled fresh on iron hooks along flagstone lanes and griddled green herb rice cakes."
+      }
+    ],
+    "siteCard": {
+      "englishTitle": "Take Me to Fenghuang Ancient Town (Nanhua Gate / Hongqiao)",
+      "chineseMain": "请送我去凤凰古城南华门 / 虹桥入口",
+      "pinyin": "Qǐng sòng wǒ qù Fènghuáng Gǔchéng Nánhuámén / Hóngqiáo",
+      "chinesePhrase": "师傅您好，请按计价器打表送我去凤凰古城南华门（或虹桥附近下客点），谢谢！",
+      "englishPhrase": "Hello driver, please take me by meter to Nanhua Gate (or the Hongqiao drop-off point) at Fenghuang Ancient Town."
+    },
+    "nearbyCityIds": ["zhenyuan", "chongqing", "leshan"],
+    "faqs": [
+      {
+        "question": "Is Fenghuang Ancient Town free to enter?",
+        "answer": "Yes. Walking the old town streets, bridges, and riverbanks is completely free. Only optional entry into 8 interior courtyard residences or boat rides requires a ticket."
+      },
+      {
+        "question": "Can I visit Fenghuang on China’s 240-hour visa-free transit policy?",
+        "answer": "Yes. Hunan Province allows statewide 240-hour visa-free transit travel, letting you combine Zhangjiajie, Furong Town, Fenghuang, and Changsha cleanly on one rail corridor."
+      },
+      {
+        "question": "How long should I stay in Fenghuang?",
+        "answer": "One night is the sweet spot—long enough to experience the illuminated twilight riverfront and the completely serene early-morning mist before moving onward by rail."
+      },
+      {
+        "question": "Should I take the Fenghuang Maglev or a taxi from the HSR station?",
+        "answer": "With rolling suitcases, a ¥25–30 Didi directly to Nanhua Bridge or Snow Bridge is easier than transferring from the Maglev station; take the Maglev primarily if you want the elevated hill views."
+      }
+    ]
+  },
+  {
+    "id": "zhenyuan",
+    "seoTitle": "Zhenyuan & Kaili Guide: Guizhou Gorges, Miao Craft & Rail",
+    "seoDescription": "Explore eastern Guizhou by HSR via Guiyang: Zhenyuan’s S-curve Wuyang River, Qinglong Cave, Langde Miao village batik, stays, and Guizhou 240h rules.",
+    "whyGo": [
+      "Eastern Guizhou offers China’s most genuine mountain-minority heritage without steep Tibetan-plateau altitude sickness. In Zhenyuan, the emerald Wuyang River slices an S-curve right between vertical limestone cliffs topped by Ming-era Qinglong Cave pavilions.",
+      "Forty minutes from Guiyang North on a 300 km/h bullet train, neighboring Kaili opens quiet highland Miao villages like Langde and Shiqiao where elders still weave hand-dyed indigo hemp, hammer silver ornaments, and beat ancient tree-bark paper by hand."
+    ],
+    "sights": [
+      {
+        "name": "Qinglong Cave Cliff Monasteries (Zhenyuan)",
+        "chineseName": "镇远青龙洞古建筑群",
+        "timingWindow": "08:30–10:30 (1.5 hrs)",
+        "entryFee": "¥60",
+        "insiderNote": "Confucian, Buddhist, and Taoist timber pavilions literally bolted into sheer limestone caves overhanging the emerald Wuyang River—climb to the upper courtyard for town-wide views."
+      },
+      {
+        "name": "Shiping Mountain & Wuyang River Evening Walk",
+        "chineseName": "石屏山 / 舞阳河古巷",
+        "timingWindow": "16:30–19:30 (2 hrs)",
+        "entryFee": "¥30 Shiping / Free town alleys",
+        "insiderNote": "Hike Shiping Mountain’s stone steps along the Ming defensive wall for the signature S-bend panorama over Zhenyuan’s roofs, then wander hidden crooked-gate residential lanes."
+      },
+      {
+        "name": "Langde Shangzhai Miao Village (Near Kaili)",
+        "chineseName": "朗德上寨苗寨",
+        "timingWindow": "09:30–13:30 (3 hrs)",
+        "entryFee": "¥50–60 incl. shuttle",
+        "insiderNote": "Skip overly commercialized Xijiang Thousand-Household Miao Village in favor of Langde—a wooden hillside village with cobblestone paths, indigo workshops, and warm unscripted hospitality."
+      },
+      {
+        "name": "Shiqiao Ancient Papermaking Valley (Danzhai / Kaili)",
+        "chineseName": "石桥古法造纸村",
+        "timingWindow": "14:00–16:30 (2 hrs)",
+        "entryFee": "Free village / ¥40–60 hands-on paper sheet",
+        "insiderNote": "Watch Miao artisans soak mulberry bark inside cool karst springs and deckle handmade botanical paper using 1,000-year-old techniques."
+      }
+    ],
+    "whereToStay": [
+      {
+        "name": "Zhenyuan Old Town Riverside (North Bank near Zhusheng Bridge)",
+        "chineseName": "镇远古城舞阳河畔（祝圣桥周边）",
+        "stationTransfer": "10 min taxi (¥10–15) from Zhenyuan Station; 1h 15m from Sansui HSR",
+        "bestFor": "Peaceful limestone gorge mornings and lantern-lit wooden terraces",
+        "bookingNote": "Zhenyuan’s riverfront stays quiet after 22:30; pick a timber guesthouse facing Qinglong Cave across the water."
+      },
+      {
+        "name": "Kaili South / City Center (For Miao Villages)",
+        "chineseName": "凯里市区 / 凯里南站周边",
+        "stationTransfer": "15 min taxi from Kaili South HSR (40m from Guiyang North)",
+        "bestFor": "Day-tripping to Langde, Shiqiao, and weekly rural Miao markets",
+        "bookingNote": "Modern city hotels with straightforward foreign-passport registration and easy early-morning car hire to mountain villages."
+      }
+    ],
+    "twoDayPlan": [
+      {
+        "day": "Day 1",
+        "title": "Guiyang HSR to Kaili, Langde Village & Papermaking Valley",
+        "morning": "Ride a 40-minute bullet train from Guiyang North to Kaili South (凯里南站), hire a local driver for the day (¥300–400), and head into Langde Miao Village.",
+        "afternoon": "Walk timber footpaths and indigo workshops in Langde, then visit Shiqiao karst-spring papermaking village before driving 1h 30m northeast (or riding conventional rail) to Zhenyuan.",
+        "evening": "Check into a Zhenyuan riverside inn and dine on Guizhou red-tomato sour soup fish overlooking Qinglong Cave."
+      },
+      {
+        "day": "Day 2",
+        "title": "Qinglong Cave, Crooked-Gate Alleys & Shiping Summit",
+        "morning": "Enter Qinglong Cave at 08:30 to walk cliffside Ming wooden corridors before mid-morning heat, then explore Zhenyuan’s stone ‘Wai Men Xie Dao’ crooked courtyard alleys.",
+        "afternoon": "Climb Shiping Mountain for the sweeping S-curve river bend view, then relax at a riverside tea terrace.",
+        "evening": "Depart via Zhenyuan Railway Station (direct conventional trains to Guiyang/Huaihua) or transfer to Sansui / Kaili South HSR for Chongqing, Fenghuang, or Guilin."
+      }
+    ],
+    "gettingAround": "Kaili South Station (凯里南站) sits on the 300 km/h Shanghai–Kunming HSR line (40 min from Guiyang North, 1h 15m from Huaihua South for Fenghuang). Zhenyuan sits directly on a scenic conventional rail line (1h 15m from Kaili Station) or 1h 15m by car from Sansui HSR Station. Arrange rural Miao village drivers via your hotel desk.",
+    "dishes": [
+      {
+        "name": "Guizhou Red-Tomato Sour Soup Fish",
+        "chineseName": "凯里红酸汤鱼",
+        "note": "Guizhou’s signature dish: fresh river fish simmered in naturally fermented wild mountain tomato broth fragrant with litsea pepper (mujiangzi)."
+      },
+      {
+        "name": "Silky Rice Tofu (Mifu)",
+        "chineseName": "镇远米豆腐",
+        "note": "Delicate lime-water rice curds served cold or warm with roasted soybeans, pickled radish, and smoky Guizhou chili oil."
+      },
+      {
+        "name": "Zhenyuan Dao Cai Preserved Greens",
+        "chineseName": "镇远陈年道菜",
+        "note": "Aged monastery-recipe fermented greens braised with tender pork—rich, earthy, and completely unique to eastern Guizhou."
+      }
+    ],
+    "siteCard": {
+      "englishTitle": "Take Me to Zhenyuan Old Town (Zhusheng Bridge / Qinglong Cave)",
+      "chineseMain": "请送我去镇远古城祝圣桥 / 青龙洞",
+      "pinyin": "Qǐng sòng wǒ qù Zhènyuǎn Gǔchéng Zhùshèngqiáo / Qīnglóngdòng",
+      "chinesePhrase": "师傅您好，请按计价器打表送我去镇远古城祝圣桥（或青龙洞景区入口），谢谢！",
+      "englishPhrase": "Hello driver, please take me by meter to Zhusheng Bridge (or the Qinglong Cave entrance) in Zhenyuan Old Town."
+    },
+    "nearbyCityIds": ["fenghuang", "chongqing", "dali"],
+    "faqs": [
+      {
+        "question": "Is eastern Guizhou (Zhenyuan and Kaili) eligible for China’s 240-hour visa-free transit?",
+        "answer": "Yes. Guizhou Province allows statewide 240-hour visa-free transit travel, covering Guiyang, Kaili, Zhenyuan, and rural Qiandongnan Miao/Dong villages."
+      },
+      {
+        "question": "Why choose Langde Miao Village over Xijiang Thousand-Household Miao Village?",
+        "answer": "Xijiang is visually dramatic at night but heavily commercialized with dense souvenir streets and steep crowd volume. Langde preserves genuine wooden architecture, open mountain views, and calm village pace."
+      },
+      {
+        "question": "How do I connect Zhenyuan with Zhangjiajie or Fenghuang by train?",
+        "answer": "Ride from Zhenyuan Station to Huaihua (1h 45m conventional train) or Kaili South to Huaihua South (45m HSR), then transfer onto the direct high-speed line north to Fenghuang Gucheng (25m) and Zhangjiajie West (1h 15m)."
+      },
+      {
+        "question": "Do small mountain villages around Kaili take Alipay?",
+        "answer": "Yes—even rural roadside stalls and craft weavers in Langde and Shiqiao display Alipay and WeChat QR codes, though keeping ¥100–200 in small cash notes is sensible for remote buses."
+      }
+    ]
+  },
+  {
+    "id": "chongqing",
+    "seoTitle": "Chongqing Travel Guide: Monorail, Hotpot, Rail & Stays",
+    "seoDescription": "Navigate Chongqing 1h 15m from Chengdu by HSR: Liziba monorail, Shancheng cliff trail, Hongyadong angles, beef-tallow hotpot, stays, and 240h rules.",
+    "whyGo": [
+      "Stacked across steep sandstone ridges where the Jialing River flows into the Yangtze, Chongqing breaks every assumption of flat urban geography. You can walk out of a subway station onto what looks like a ground-level plaza, cross to the railing, and realize you are eleven stories above the street below.",
+      "Just 75 minutes east of Chengdu East on high-frequency Fuxing trains, Chongqing pairs futuristic monorail engineering and cable-stayed bridges with quiet hillside stairways, subterranean WWII air-raid shelters, and China’s boldest numbing-spice beef-tallow hotpot."
+    ],
+    "sights": [
+      {
+        "name": "Liziba Monorail Through Apartment Block & Eling Park",
+        "chineseName": "李子坝轻轨穿楼 / 鹅岭公园",
+        "timingWindow": "08:30–11:00 (2 hrs)",
+        "entryFee": "Metro fare ¥2–5 / Free park",
+        "insiderNote": "Ride Line 2 yourself sitting in the front car as the straddle-beam train glides straight through floors 6–8 of the residential tower, then hike downhill via Eling Testbed 2."
+      },
+      {
+        "name": "Shancheng Cliffside Walking Trail",
+        "chineseName": "山城步道（中兴路—领事巷）",
+        "timingWindow": "15:00–17:30 (1.5 hrs)",
+        "entryFee": "Free",
+        "insiderNote": "Start at the top near Qixinggang Metro so you walk downhill along stone staircases, hanging cliffside boardwalks, old tea stalls, and unobstructed Yangtze River vistas."
+      },
+      {
+        "name": "Hongyadong & Qiansimen Bridge (Best Viewing Angle)",
+        "chineseName": "洪崖洞 / 千厮门大桥 / 大剧院江滩",
+        "timingWindow": "19:30–21:00 (night illumination)",
+        "entryFee": "Free",
+        "insiderNote": "Skip cramming inside Hongyadong’s souvenir escalators; cross Qiansimen Bridge on foot or ride Line 6 to Grand Theater riverside beach for the iconic tiered-cliff silhouette."
+      },
+      {
+        "name": "Raffles City Confluence & Yangtze River Cableway",
+        "chineseName": "来福士朝天门 / 长江索道",
+        "timingWindow": "17:00–19:00",
+        "entryFee": "¥20 one-way cableway",
+        "insiderNote": "Board the Yangtze Cableway from the South Bank (Shangxin Street) back toward Yuzhong to cut queue times in half while crossing above illuminated river barges."
+      }
+    ],
+    "whereToStay": [
+      {
+        "name": "Jiefangbei / Yuzhong Peninsula",
+        "chineseName": "渝中区解放碑核心",
+        "stationTransfer": "25–30 min via Metro Line 10 → Line 1/2/6 from Chongqing North or CKG Airport",
+        "bestFor": "First-time visitors wanting walkable trails, Line 2 monorail, and central hotpot alleys",
+        "bookingNote": "Stay within 5 minutes of Jiaochangkou, Linjiangmen, or Xiaoshizi Metro stations—on Chongqing’s steep slopes, subway proximity saves miles of stair climbing."
+      },
+      {
+        "name": "Nanbin Road (South Bank Facing Skyline)",
+        "chineseName": "南岸区南滨路江景带",
+        "stationTransfer": "25–35 min taxi (¥35–45) from Chongqing North HSR",
+        "bestFor": "Direct front-row river views across to Yuzhong’s neon peninsula and Raffles City",
+        "bookingNote": "Quiet, wide riverside promenade with restored historic dock architecture at Xiahaoli and Longmenhao Old Street."
+      }
+    ],
+    "twoDayPlan": [
+      {
+        "day": "Day 1",
+        "title": "Chengdu Bullet Train, Liziba Monorail & Hongyadong Skyline",
+        "morning": "Ride a 1h 15m Fuxing train from Chengdu East to Chongqing North (or Shapingba). Check into Yuzhong and eat a fiery bowl of Chongqing Xiaomian noodles.",
+        "afternoon": "Ride CRT Line 2 along the cliffside river tracks through Liziba, walk down from Eling Park to Shibati/Shancheng Cliff Trail, and rest in a neighborhood teahouse.",
+        "evening": "Cross Qiansimen Bridge around 19:30 to photograph Hongyadong from Grand Theater riverside, then settle into a subterranean air-raid-shelter hotpot hall."
+      },
+      {
+        "day": "Day 2",
+        "title": "Kuixinglou 22nd-Floor Plaza, South Bank Docks & Onward Rail",
+        "morning": "Experience Chongqing’s vertical architecture at Kuixinglou (enter at street level, walk onto the 22nd-floor bridge) and explore Longmenhao Old Street on the South Bank.",
+        "afternoon": "Ride the Yangtze River Cableway from South Bank back to Yuzhong, or take a 15-minute ferry across the confluence at Chaotianmen.",
+        "evening": "Verify exact station (North, West, or Shapingba) and allow 50 minutes for Chongqing’s bridge traffic before evening trains."
+      }
+    ],
+    "gettingAround": "Chongqing’s 3D terrain confuses flat 2D maps—install Amap (Gaode Maps) for exact floor-level pedestrian exits and rely on Chongqing’s fast CRT Metro/Monorail (Alipay Transport QR) to skip bridge congestion. Always verify which of the three main HSR terminals (Chongqing North, Chongqing West, or Shapingba) appears on your ticket.",
+    "dishes": [
+      {
+        "name": "Chongqing Nine-Grid Beef-Tallow Hotpot",
+        "chineseName": "重庆九宫格牛油老火锅",
+        "note": "Rich spiced tallow broth simmered with Sichuan peppercorns; order a half-and-half yuanyang pot (鸳鸯锅) if you want clear bone broth alongside chili."
+      },
+      {
+        "name": "Chongqing Spicy Sesame Noodles (Xiaomian)",
+        "chineseName": "重庆小面 / 豌杂面",
+        "note": "Alkaline wheat noodles tossed in chili oil, toasted sesame paste, garlic water, and braised yellow peas (Wanza Mian)—ask for ‘wei la’ (微辣) for mild heat."
+      },
+      {
+        "name": "Brown-Sugar Iced Rice Jelly",
+        "chineseName": "红糖冰粉",
+        "note": "Chilled botanical jelly topped with dark brown-sugar syrup, hawthorn flakes, and crushed peanuts—the essential palate cooler after hotpot."
+      }
+    ],
+    "siteCard": {
+      "englishTitle": "Take Me to Jiefangbei / Shancheng Cliff Trail",
+      "chineseMain": "请送我去解放碑 / 山城步道领事巷入口",
+      "pinyin": "Qǐng sòng wǒ qù Jiěfàngbēi / Shānchéng Bùdào",
+      "chinesePhrase": "师傅您好，请按计价器打表送我去渝中区解放碑（或山城步道上方入口领事巷），谢谢！",
+      "englishPhrase": "Hello driver, please take me by meter to Jiefangbei (or the upper Consular Lane entrance of Shancheng Trail) in Yuzhong District."
+    },
+    "nearbyCityIds": ["leshan", "fenghuang", "zhenyuan"],
+    "faqs": [
+      {
+        "question": "Is Chongqing permitted under China’s 240-hour visa-free transit policy?",
+        "answer": "Yes. Chongqing Municipality permits municipality-wide 240-hour visa-free transit travel, and Chongqing Jiangbei International Airport (CKG) is an approved 240h port."
+      },
+      {
+        "question": "Which Chongqing train station connects fastest to Chengdu?",
+        "answer": "Trains from Chengdu East arrive into Shapingba (62 min), Chongqing North (1h 15m), and Chongqing West (1h 25m). Shapingba and Chongqing North offer the quickest metro connections straight into Yuzhong."
+      },
+      {
+        "question": "Can I eat Chongqing hotpot if I do not handle extreme spice?",
+        "answer": "Yes—virtually every restaurant offers a split yuanyang pot (鸳鸯锅) with savory mushroom/tomato or bone broth on one side and mild chili (‘wei la’) on the other, plus sesame-oil dipping bowls that cool each bite."
+      },
+      {
+        "question": "How do I avoid getting lost on Chongqing’s multi-level streets?",
+        "answer": "Use the rail/metro system for cross-river moves and follow Amap (Gaode) walking directions rather than relying on Google Maps, which cannot map Chongqing’s overpass levels or elevator shortcuts accurately."
+      }
+    ]
+  },
+  {
+    "id": "leshan",
+    "seoTitle": "Leshan Travel Guide: Giant Buddha, Food & Chengdu Rail",
+    "seoDescription": "Visit Leshan 50m south of Chengdu by HSR: 71m Tang Giant Buddha cliff stairs vs river boat, Zhanggongqiao street food, stays, and Sichuan 240h rules.",
+    "whyGo": [
+      "Carved over ninety years during the Tang dynasty to calm treacherous currents where the Min, Qingyi, and Dadu rivers collide, the 71-meter Leshan Giant Buddha remains the tallest pre-modern stone statue on earth. Just 50 minutes south of Chengdu East by bullet train, it pairs effortlessly with any Sichuan itinerary.",
+      "Beyond the cliffside monument, Sichuan locals travel to Leshan purely to eat. Its riverside neighborhoods around Zhanggongqiao and Suji Ancient Town serve crisp caramelized sweet-skin duck, herbal beef broth, and tofu pudding at street-stall prices rarely matched in Chengdu."
+    ],
+    "sights": [
+      {
+        "name": "Leshan Giant Buddha (Cliff Staircase Walk)",
+        "chineseName": "乐山大佛（凌云栈道下佛脚）",
+        "timingWindow": "08:00–10:30 (2–2.5 hrs)",
+        "entryFee": "¥80 park entry",
+        "insiderNote": "Enter North Gate before 08:30 to walk the narrow nine-turn cliff plank staircase right down to the Buddha’s toes before midday waits stretch past 60–90 minutes."
+      },
+      {
+        "name": "Three-Rivers Panorama Boat Cruise",
+        "chineseName": "乐山大佛游江船票",
+        "timingWindow": "Anytime (30 min cruise)",
+        "entryFee": "¥70 boat ticket",
+        "insiderNote": "Ideal if knees dislike steep stairs or if cliff queues peak—the boat pauses directly offshore for the only complete head-to-toe frontal view of the 71-meter Tang carving."
+      },
+      {
+        "name": "Suji Ancient Town (Herbal Beef Soup Birthplace)",
+        "chineseName": "苏稽古镇",
+        "timingWindow": "12:00–15:00 (2 hrs)",
+        "entryFee": "Free",
+        "insiderNote": "Twenty minutes west of the Buddha along the Emei River, Suji’s stone bridge and riverside teahouses are the historic birthplace of Qiaojiao herbal beef soup."
+      },
+      {
+        "name": "Mount Emei Golden Summit Pairing",
+        "chineseName": "峨眉山（高铁15分钟直达）",
+        "timingWindow": "Add 1–2 extra nights",
+        "entryFee": "¥160 park + shuttle/cableway",
+        "insiderNote": "Leshan sits just 15 minutes by rail from Emeishan Station—easy to combine the Giant Buddha in the morning with Mount Emei’s Buddhist forest temples the next day."
+      }
+    ],
+    "whereToStay": [
+      {
+        "name": "Old Town / Zhanggongqiao & Min Riverfront",
+        "chineseName": "市中区张公桥 / 嘉州渡江畔",
+        "stationTransfer": "15–20 min taxi (¥18–25) from Leshan HSR Station",
+        "bestFor": "Evening food crawls and direct river views across to the Giant Buddha cliffs",
+        "bookingNote": "Stay along Binhai/Binjiang Road for views of the illuminated cliffs across the river and 5-minute walks to Leshan’s best sweet-skin duck shops."
+      },
+      {
+        "name": "Chengdu Basecamp (Same-Day HSR Day Trip)",
+        "chineseName": "成都东站/春熙路当天往返",
+        "stationTransfer": "50 min direct HSR each way (trains every 20–30 min)",
+        "bestFor": "Travelers on tight 10-day China routes avoiding extra hotel check-ins",
+        "bookingNote": "Catch a 07:30 Chengdu East train, finish the Buddha by 11:30, eat lunch along Zhanggongqiao, and return to Chengdu by 17:00."
+      }
+    ],
+    "twoDayPlan": [
+      {
+        "day": "Day 1",
+        "title": "08:30 Giant Buddha Descent, River Boat & Zhanggongqiao Food Crawl",
+        "morning": "Board an early 07:30 bullet train from Chengdu East to Leshan Station (50 min). Take a 20-minute Didi straight to Leshan Giant Buddha North Gate and descend the cliff steps ahead of mid-morning tour buses.",
+        "afternoon": "Cross the river into old Leshan to pick up crispy sweet-skin duck and stroll Zhanggongqiao and Shangzhongshun historic brick lanes.",
+        "evening": "Dine on Boboji cold skewers and watch river twilight lights along the Min River embankment."
+      },
+      {
+        "day": "Day 2",
+        "title": "Suji Ancient Town Beef Broth & Mount Emei / Return Rail",
+        "morning": "Take a 20-minute Didi west to Suji Ancient Town for piping-hot Qiaojiao herbal beef soup beside the stone bridge and bamboo tea stalls.",
+        "afternoon": "Continue 15 minutes west by HSR to Mount Emei’s foothill monasteries or return to Leshan Station for Chengdu East / Chongqing.",
+        "evening": "Back in Chengdu or settling into Mount Emei’s mountain village."
+      }
+    ],
+    "gettingAround": "Leshan Station (乐山站) handles all bullet trains from Chengdu East (50 min) and Emeishan (15 min). Didi via Alipay runs ¥15–25 between Leshan Station, the Giant Buddha North Gate, Zhanggongqiao food quarter, and Suji Ancient Town.",
+    "dishes": [
+      {
+        "name": "Leshan Sweet-Skin Roasted Duck (Tianpiya)",
+        "chineseName": "乐山甜皮鸭",
+        "note": "Halogen-braised duck finished in hot oil and brushed with crackling caramelized maltose glaze—buy a half duck vacuum-sealed or fresh to eat warm."
+      },
+      {
+        "name": "Qiaojiao Herbal Beef Soup",
+        "chineseName": "翘脚牛肉",
+        "note": "Clear, soothing Chinese-herb beef broth loaded with tender thinly sliced beef and cabbage—completely non-spicy until you dip into dry chili powder."
+      },
+      {
+        "name": "Leshan Tofu Pudding & Boboji Skewers",
+        "chineseName": "乐山豆腐脑 / 钵钵鸡",
+        "note": "Silky thick-gravy tofu topped with crispy steamed beef and roasted peanuts, paired with chilled sesame-chili bamboo skewers."
+      }
+    ],
+    "siteCard": {
+      "englishTitle": "Take Me to Leshan Giant Buddha North Gate",
+      "chineseMain": "请送我去乐山大佛景区北门",
+      "pinyin": "Qǐng sòng wǒ qù Lèshān Dàfó Jǐngqū Běimén",
+      "chinesePhrase": "师傅您好，请按计价器打表送我去乐山大佛景区北门售票入口，谢谢！",
+      "englishPhrase": "Hello driver, please take me by meter to the North Gate ticket entrance of the Leshan Giant Buddha Scenic Area.",
+      "caution": "If taking the boat-only view instead of climbing the cliff stairs, ask for Baxiandong Pier (八仙洞码头)."
+    },
+    "nearbyCityIds": ["chongqing", "dali", "lijiang"],
+    "faqs": [
+      {
+        "question": "Is Leshan included in Sichuan’s 240-hour visa-free transit area?",
+        "answer": "Yes. Leshan is explicitly one of Sichuan’s 11 designated 240-hour transit cities (alongside Chengdu, Deyang, Mianyang, Meishan, Yibin, and others), making day trips or overnight stays from Chengdu 240h-permitted."
+      },
+      {
+        "question": "Should I walk the cliff stairs or take the boat at Leshan Giant Buddha?",
+        "answer": "Walking the cliff park gives close-up details of the carved head, Lingyun Temple, and the dramatic staircase to the feet—go before 09:00 to avoid long waits. The 30-minute ¥70 boat gives the full panoramic frontal photo with zero climbing."
+      },
+      {
+        "question": "Can I do Leshan Giant Buddha as an easy day trip from Chengdu?",
+        "answer": "Yes—frequent 50-minute bullet trains run from Chengdu East and Chengdu South to Leshan Station all day. An overnight stay is mainly worthwhile if you want to explore Leshan’s evening food lanes or continue to Mount Emei."
+      },
+      {
+        "question": "Is Leshan food overly spicy for non-spicy eaters?",
+        "answer": "Not at all. Two of Leshan’s greatest signatures—Sweet-Skin Duck and Qiaojiao herbal beef soup—are naturally non-spicy, with chili served strictly on the side."
+      }
+    ]
+  },
+  {
+    "id": "dali",
+    "seoTitle": "Dali Travel Guide: Erhai Lake, Xizhou & Yunnan Rail",
+    "seoDescription": "Plan Dali 2h from Kunming by HSR: Erhai Lake e-bike loop, Xizhou Bai courtyards, Cangshan trails, where to stay, and Yunnan 240h prefecture rules.",
+    "whyGo": [
+      "Framed between the 4,000-meter ridges of the Cangshan range and the 40-kilometer length of Erhai Lake at 1,970 meters elevation, Dali runs at an unhurried, sunlit outdoor tempo unlike eastern China’s megacities. Crisp mountain air and wide sky views make it a restorative mid-trip pause.",
+      "Once the capital of the Nanzhao and Dali kingdoms, the valley preserves ornate whitewashed Bai stone courtyards painted with ink murals across Xizhou and Shaxi, linked by a 46-kilometer car-free lakeside ecological greenway built strictly for bicycles and pedestrians."
+    ],
+    "sights": [
+      {
+        "name": "Erhai Lake Car-Free Ecological Corridor",
+        "chineseName": "洱海生态廊道（才村—龙龛—喜洲）",
+        "timingWindow": "07:30–11:30 (2–3 hrs cycling)",
+        "entryFee": "Free corridor (bike rental ¥20–40)",
+        "insiderNote": "Rent a bike or e-scooter near Longkan Pier right after sunrise, riding north past cypress trees, stone docks, and grazing lake marshes all the way toward Xizhou."
+      },
+      {
+        "name": "Xizhou Ancient Bai Town & Rice Paddies",
+        "chineseName": "喜洲古镇（严家大院/稻田）",
+        "timingWindow": "10:00–14:30 (3 hrs)",
+        "entryFee": "Free town / ¥30 Yan Courtyard",
+        "insiderNote": "Inspect three-courtyard-one-screen-wall Bai timber mansions around Sifang Street, sample freshly griddled flaky Xizhou baba bread, and look out across emerald or golden rice fields."
+      },
+      {
+        "name": "Three Pagodas of Chongsheng Temple",
+        "chineseName": "崇圣寺三塔",
+        "timingWindow": "08:30–10:30 (1.5 hrs)",
+        "entryFee": "¥75",
+        "insiderNote": "The central 69-meter Qianxun Pagoda dates to the ninth-century Tang era and has survived more than thirty major earthquakes beneath the Cangshan slopes."
+      },
+      {
+        "name": "Cangshan Cloud-Walk Path (Yudai Lu)",
+        "chineseName": "苍山玉带云游路",
+        "timingWindow": "09:00–14:00 (Half day)",
+        "entryFee": "¥40 park + ¥80–110 Gantong Cableway",
+        "insiderNote": "Ride the Gantong Cableway up to 2,600 meters and walk the flat paved stone trail along pine gorges overlooking all of Erhai Lake below."
+      }
+    ],
+    "whereToStay": [
+      {
+        "name": "Dali Old Town West / North Edges (Near Cangshan Gate)",
+        "chineseName": "大理古城西侧/北门静区",
+        "stationTransfer": "35 min taxi (¥45–55) from Dali HSR Station (Xiaguan)",
+        "bestFor": "Walkable cafes, bakeries, craft beer, and easy Cangshan trail starts",
+        "bookingNote": "Stay two streets away from noisy Fuxing/Renmin Road bars; whitewashed Bai courtyard inns offer tranquil sunlit rooftops."
+      },
+      {
+        "name": "Xizhou Village or Longkan / Caicun Lakeside",
+        "chineseName": "喜洲古镇 / 龙龛码头洱海畔",
+        "stationTransfer": "45–55 min taxi (¥60–80) from Dali Station",
+        "bestFor": "Direct sunrise access onto the car-free Erhai bike path and rural paddy views",
+        "bookingNote": "Xizhou offers boutique architectural stays inside restored Bai mansions—ideal if you prefer village calm over old-town nightlife."
+      }
+    ],
+    "twoDayPlan": [
+      {
+        "day": "Day 1",
+        "title": "Kunming HSR Arrival, Three Pagodas & Dali Old Town",
+        "morning": "Arrive at Dali Station (2h HSR from Kunming), take a 35-minute Didi north to your Bai courtyard inn, and lunch on crisp grilled Rushan milk fan and wild-mushroom soup.",
+        "afternoon": "Photograph the ninth-century Three Pagodas against Cangshan peaks, then walk the old town’s stone canals and quiet northern alleys.",
+        "evening": "Sample local Yunnan pour-over coffee and Bai sour-spicy fish near Foreigner Street or Renmin Road’s quieter eastern lanes."
+      },
+      {
+        "day": "Day 2",
+        "title": "Erhai Sunrise Cycling Corridor & Xizhou Bai Town",
+        "morning": "Start at Longkan Pier at 07:30, cycling north along the car-free Erhai ecological path past water pines and lakeside villages straight to Xizhou (16 km flat).",
+        "afternoon": "Tour Xizhou’s carved Bai courtyard compounds, try tie-dye workshops in nearby Zhoucheng Village, and watch golden-hour light over the rice fields.",
+        "evening": "Return to Dali Old Town—or catch a 2-hour rail link north the next morning to Lijiang."
+      }
+    ],
+    "gettingAround": "Dali Station sits in modern Xiaguan at the southern tip of Erhai Lake, 35 minutes south of Dali Old Town (Didi ¥45–55 or direct bus ¥5). Inside the Erhai Ecological Corridor, private cars and taxis are prohibited—use rental bicycles, shared e-bikes, or official green corridor shuttles.",
+    "dishes": [
+      {
+        "name": "Flaky Griddled Xizhou Baba",
+        "chineseName": "喜洲破酥粑粑",
+        "note": "Charcoal-baked layered wheat flatbread made in sweet rose-sugar or savory scallion-pork versions—buy hot off the griddle around Xizhou Sifang Street."
+      },
+      {
+        "name": "Grilled Rushan Milk Fan",
+        "chineseName": "烤乳扇",
+        "note": "Dali’s unique stretched cow-milk cheese sheet roasted over charcoal until crisp and brushed with fragrant Yunnan rose petal jam."
+      },
+      {
+        "name": "Bai Sour-Papaya Erhai Fish",
+        "chineseName": "白族酸辣鱼",
+        "note": "Fresh lake fish braised with local highland sour papaya, tofu, and dried chilies—bright, tangy, and aromatic."
+      }
+    ],
+    "siteCard": {
+      "englishTitle": "Take Me to Dali Old Town (Erhai Gate) / Xizhou",
+      "chineseMain": "请送我去大理古城洱海门 / 喜洲古镇",
+      "pinyin": "Qǐng sòng wǒ qù Dàlǐ Gǔchéng Ěrhǎimén / Xǐzhōu Gǔzhèn",
+      "chinesePhrase": "师傅您好，请按计价器打表送我去大理古城洱海门（或喜洲古镇入口），谢谢！",
+      "englishPhrase": "Hello driver, please take me by meter to Dali Old Town Erhai Gate (or the Xizhou Ancient Town entrance)."
+    },
+    "nearbyCityIds": ["lijiang", "leshan", "zhenyuan"],
+    "faqs": [
+      {
+        "question": "Is Dali allowed under China’s 240-hour visa-free transit policy?",
+        "answer": "Yes. Dali Bai Autonomous Prefecture is explicitly included among Yunnan’s 9 designated 240-hour visa-free transit regions (alongside Kunming, Lijiang, Yuxi, Pu’er, Chuxiong, Xishuangbanna, Honghe, and Wenshan)."
+      },
+      {
+        "question": "Will I get altitude sickness in Dali?",
+        "answer": "Unlikely for healthy travelers. Dali sits around 1,970 meters—high enough for cool nights and strong UV sun (pack sunscreen and a light jacket), but well below typical altitude-sickness thresholds."
+      },
+      {
+        "question": "Can I cycle all the way around Erhai Lake in one day?",
+        "answer": "The full perimeter is ~130 km (too far for casual cycling). Instead, ride the scenic flat western ecological corridor from Longkan Pier north to Xizhou (~16–20 km one way) and return by Didi."
+      },
+      {
+        "question": "How long is the train from Dali to Lijiang?",
+        "answer": "Direct D-series high-speed trains link Dali Station and Lijiang Station in roughly 1h 55m to 2h 10m along scenic highland valleys."
+      }
+    ]
+  }
+]

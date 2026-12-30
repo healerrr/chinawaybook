@@ -1,0 +1,579 @@
+[
+  {
+    "id": "shaoxing",
+    "seoTitle": "Shaoxing Travel Guide: Real Canals, Rice Wine & Rail",
+    "seoDescription": "Visit Shaoxing 20m by HSR from Hangzhou: Cangqiao Straight Street, Wupengchuan boats, Shen Garden, Lu Xun’s quarters, stays, and Zhejiang 240h rules.",
+    "whyGo": [
+      "Many travelers near Shanghai pay steep entry tickets to visit manicured water-town theme parks while missing Shaoxing just 90 minutes away. Here, grey-stone arched bridges, whitewashed canal terraces, and mossy stone steps belong to an active residential city where morning residents wash vegetables beside moored wooden boats.",
+      "Celebrated for 2,500 years of aged Huangjiu yellow rice wine and as the hometown of modern writer Lu Xun and calligrapher Wang Xizhi, Shaoxing offers slower, unhurried Jiangnan street life at a fraction of Shanghai’s crowd density."
+    ],
+    "sights": [
+      {
+        "name": "Cangqiao Straight Street & Bazi Bridge",
+        "chineseName": "仓桥直街 / 八字桥",
+        "timingWindow": "07:30–10:30 (2 hrs)",
+        "entryFee": "Free",
+        "insiderNote": "Start at 1256 Song-dynasty Bazi Bridge—a triple-direction stone overpass spanning two intersecting canals—before strolling west to Cangqiao’s yellow-wine stalls."
+      },
+      {
+        "name": "Shusheng Hometown Quarter (Wang Xizhi District)",
+        "chineseName": "书圣故里",
+        "timingWindow": "10:30–12:30 (1.5 hrs)",
+        "entryFee": "Free alleys / ¥20–40 small halls",
+        "insiderNote": "Quiet residential lanes around Jiezhu Temple and Tishan Bridge—the calmest spot to hire a traditional foot-rowed Wupengchuan black-awning wooden boat."
+      },
+      {
+        "name": "Lu Xun Native Place & Shen Garden",
+        "chineseName": "鲁迅故里 / 沈园",
+        "timingWindow": "13:30–16:30 (2.5 hrs)",
+        "entryFee": "Free (passport booking) / ¥40 Shen Garden",
+        "insiderNote": "Walk through Lu Xun’s childhood Sanwei Study courtyard, then cross to Song-era Shen Garden—famed for its poignant poetry wall and evening Yue opera."
+      },
+      {
+        "name": "Orchid Pavilion (Lanting) & East Lake",
+        "chineseName": "兰亭 / 东湖",
+        "timingWindow": "08:30–12:00 (Half day)",
+        "entryFee": "¥70 Lanting / ¥50 East Lake",
+        "insiderNote": "East Lake sits inside a dramatic sheer-cliff Han-dynasty stone quarry traversed by narrow black-awning boats; Lanting celebrates China’s most famous calligraphy gathering."
+      }
+    ],
+    "whereToStay": [
+      {
+        "name": "Yuecheng Historic Quarter (Near Cangqiao / Lu Xun Road)",
+        "chineseName": "越城区古城核心（仓桥直街/鲁迅故里）",
+        "stationTransfer": "25–30 min taxi (¥35) or Metro Line 1 from Shaoxing North HSR",
+        "bestFor": "Walkable canal mornings, wine taverns, and historic courtyard hotels",
+        "bookingNote": "Stay near Cangqiao Straight Street or Shusheng Hometown so you can walk canal alleys before tour buses arrive from Hangzhou."
+      },
+      {
+        "name": "Near Metro Line 1 (Urban Center / City Square)",
+        "chineseName": "城市广场地铁站周边",
+        "stationTransfer": "25 min via Shaoxing Metro Line 1 (transfers directly to Hangzhou Metro)",
+        "bestFor": "Easy luggage logistics and direct rail/metro links to Hangzhou",
+        "bookingNote": "Clean modern mid-range hotels with straightforward foreign-passport registration and quick 10-minute walks into Cangqiao."
+      }
+    ],
+    "twoDayPlan": [
+      {
+        "day": "Day 1",
+        "title": "Bazi Bridge, Canal Boats & Lu Xun’s Old Town",
+        "morning": "Take a 20-minute bullet train from Hangzhou East to Shaoxing North (绍兴北站). Drop bags in Yuecheng and walk straight to Song-era Bazi Bridge and Shusheng Hometown.",
+        "afternoon": "Ride a 30-minute foot-rowed Wupengchuan boat under stone arches, then tour Lu Xun’s childhood residence and Sanwei Study.",
+        "evening": "Sip warmed aged Shaoxing yellow wine with aniseed fennel beans and drunken chicken at historic Xianheng Tavern along Lu Xun Middle Road."
+      },
+      {
+        "day": "Day 2",
+        "title": "East Lake Quarry Cliffs, Shen Garden & Onward Rail",
+        "morning": "Take a 20-minute Didi east to East Lake (东湖) at 08:30 to glide through towering cliff-walled quarry waterways before noon crowds.",
+        "afternoon": "Return for lunch on Cangqiao Straight Street, stroll Shen Garden’s bamboo ponds, and collect luggage.",
+        "evening": "Depart from Shaoxing North back to Hangzhou (20m) or Shanghai Hongqiao (1h 30m)."
+      }
+    ],
+    "gettingAround": "Shaoxing North Station handles high-speed trains 25 minutes north of the old town; Shaoxing Metro Line 1 even connects directly into Hangzhou’s subway system via Guniangqiao. Within Yuecheng old town, walking and ¥10–18 Didi rides cover every canal district easily.",
+    "dishes": [
+      {
+        "name": "Aged Shaoxing Yellow Wine & Fennel Beans",
+        "chineseName": "绍兴黄酒 / 茴香豆",
+        "note": "Warm amber rice wine (choose 5- or 10-year Gu Yue Long Shan or Kuaiji Shan) served alongside soft spiced broad beans."
+      },
+      {
+        "name": "Yellow-Wine Drunken Chicken",
+        "chineseName": "绍兴醉鸡",
+        "note": "Chilled poached free-range chicken marinated in aged Shaoxing wine, ginger, and goji berries—delicate and bone-in."
+      },
+      {
+        "name": "Braised Pork Belly with Preserved Mustard Greens",
+        "chineseName": "梅干菜扣肉",
+        "note": "Shaoxing’s sun-dried meigancai mustard greens balance rich slow-steamed pork belly—savory rather than spicy."
+      }
+    ],
+    "siteCard": {
+      "englishTitle": "Take Me to Cangqiao Straight Street / Bazi Bridge",
+      "chineseMain": "请送我去仓桥直街 / 八字桥历史街区",
+      "pinyin": "Qǐng sòng wǒ qù Cāngqiáo Zhíjiē / Bāzìqiáo",
+      "chinesePhrase": "师傅您好，请按计价器打表送我去越城区仓桥直街（或八字桥历史文化街区），谢谢！",
+      "englishPhrase": "Hello driver, please take me by meter to Cangqiao Straight Street (or Bazi Bridge Historic Quarter) in Yuecheng District."
+    },
+    "nearbyCityIds": ["hangzhou", "huangshan", "jingdezhen"],
+    "faqs": [
+      {
+        "question": "Is Shaoxing worth staying overnight instead of doing a quick Hangzhou day trip?",
+        "answer": "While a Hangzhou day trip works (20 minutes by HSR), staying 1 night lets you walk Bazi Bridge and Cangqiao canals at 07:30 in near silence and enjoy evening yellow-wine taverns without rushing for the last train."
+      },
+      {
+        "question": "Does Shaoxing allow China’s 240-hour visa-free transit?",
+        "answer": "Yes. Zhejiang Province permits statewide travel under China’s 240-hour visa-free transit policy, making Shaoxing fully eligible alongside Hangzhou, Ningbo, and Shanghai."
+      },
+      {
+        "question": "How is Shaoxing different from Wuzhen or Zhouzhuang water towns?",
+        "answer": "Wuzhen and Zhouzhuang are enclosed, ticketed heritage sites dominated by visitor shops. Shaoxing’s canal districts are open, free, lived-in residential neighborhoods with authentic Song bridges and minimal commercialization."
+      },
+      {
+        "question": "Where is the best place to ride a traditional Wupengchuan black-awning boat?",
+        "answer": "Two spots stand out: the dramatic vertical quarry cliffs of East Lake (东湖) or the residential canals around Shusheng Hometown and Cangqiao Straight Street (typically ¥60–100 per boat holding up to 3 passengers)."
+      }
+    ]
+  },
+  {
+    "id": "hangzhou",
+    "seoTitle": "Hangzhou Travel Guide: West Lake, Tea Hills & HSR",
+    "seoDescription": "Plan Hangzhou 45m from Shanghai by bullet train: West Lake dawn walk, Lingyin & Faxi temples, Longjing tea hills, where to stay, and Zhejiang 240h rules.",
+    "whyGo": [
+      "Southern Song emperors moved China’s capital to Hangzhou in 1138 and turned West Lake into an engineered poetic landscape of willow causeways, stone pagodas, and hillside monasteries. Forty-five minutes southwest of Shanghai Hongqiao by bullet train, it offers immediate relief from steel-and-glass urban density.",
+      "The secret to enjoying Hangzhou is shifting your clock by two hours. Midday lakeside boardwalks fill quickly on weekends, but walking Su Causeway before 07:30 or climbing behind Lingyin Temple into Longjing’s terraced green-tea ridges reveals the quiet cedar-and-mist atmosphere that drew centuries of painters."
+    ],
+    "sights": [
+      {
+        "name": "West Lake Dawn Loop (Su Causeway & Solitary Hill)",
+        "chineseName": "西湖苏堤 / 孤山",
+        "timingWindow": "06:30–08:30 (2 hrs)",
+        "entryFee": "Free (rowboat ~¥150/hr)",
+        "insiderNote": "Walk or rent a red public bike along the 2.8 km Su Causeway right after sunrise, pausing at Quyuan Fenghe lotus ponds before tour coaches arrive at 09:00."
+      },
+      {
+        "name": "Lingyin Temple & Feilai Feng Grottoes",
+        "chineseName": "灵隐寺 / 飞来峰",
+        "timingWindow": "07:30–10:00 (2 hrs)",
+        "entryFee": "¥45 Feilai Feng + ¥30 Lingyin Temple",
+        "insiderNote": "Inspect over 300 Song-and-Yuan Buddhist carvings along the mossy limestone stream before entering Lingyin’s incense-filled timber halls—go on a weekday morning."
+      },
+      {
+        "name": "Faxi Temple & Longjing Tea Village Trail",
+        "chineseName": "法喜寺 / 龙井村 / 九溪十八涧",
+        "timingWindow": "10:30–15:00 (Half day)",
+        "entryFee": "¥10 Faxi / Free tea trails",
+        "insiderNote": "Continue uphill from Lingyin to quieter yellow-walled Faxi Monastery, then hike the Nine Creeks bamboo gorge (Jiuxi) through Longjing tea terraces."
+      },
+      {
+        "name": "China National Tea Museum (Shuangfeng) & Hefang Lane",
+        "chineseName": "中国茶叶博物馆（双峰馆）",
+        "timingWindow": "14:00–16:00 (1.5 hrs)",
+        "entryFee": "Free (closed Tuesdays)",
+        "insiderNote": "Set directly among manicured green-tea slopes west of the lake with crisp English signage explaining green, oolong, white, and pu-erh processing."
+      }
+    ],
+    "whereToStay": [
+      {
+        "name": "Hubin / Longxiangqiao (East Shore West Lake)",
+        "chineseName": "湖滨 / 龙翔桥地铁站周边",
+        "stationTransfer": "25 min via Metro Line 1 direct from Hangzhou East HSR",
+        "bestFor": "First-time visitors wanting Metro Line 1 convenience and walkable lake sunsets",
+        "bookingNote": "Direct subway access from both Hangzhou East Station and Xiaoshan Airport (HGH); step two blocks back from the lakeside strip for calmer boutique pricing."
+      },
+      {
+        "name": "Manjuelong / Maojiabu Tea Valley (West Shore)",
+        "chineseName": "满觉陇 / 茅家埠茶园民宿区",
+        "stationTransfer": "35 min taxi (¥40–55) from Hangzhou East HSR",
+        "bestFor": "Quiet hillside guesthouses, autumn osmanthus fragrance, and morning hikes",
+        "bookingNote": "Peaceful village courtyards minutes from West Lake’s quieter western coves; confirm foreign-guest check-in on Trip.com."
+      }
+    ],
+    "twoDayPlan": [
+      {
+        "day": "Day 1",
+        "title": "Shanghai Bullet Train, West Lake Twilight & Tea Valley",
+        "morning": "Ride a 45-minute Fuxing train from Shanghai Hongqiao to Hangzhou East (杭州东站), transfer by Metro Line 1 to drop bags near Hubin or Maojiabu.",
+        "afternoon": "Visit the China National Tea Museum surrounded by terraced hills, then stroll West Lake’s quiet western shore through Maojiabu’s wooden boardwalks and lotus coves.",
+        "evening": "Watch sunset behind Leifeng Pagoda from Changqiao Park and dine on braised Dongpo pork and Dragon-Well tea shrimp."
+      },
+      {
+        "day": "Day 2",
+        "title": "Dawn Su Causeway, Lingyin Grottoes & Nine Creeks Hike",
+        "morning": "Walk Su Causeway at 07:00, then take a short Didi or Bus 7 to enter Feilai Feng and Lingyin Temple before 08:30.",
+        "afternoon": "Climb up to Faxi Monastery and hike downhill through Longjing Tea Village and Nine Creeks’ shaded streams (2 hours easy downhill walk).",
+        "evening": "Return to Hangzhou East (allow 45 minutes inside this massive hub) for onward trains to Shaoxing, Huangshan, or Shanghai."
+      }
+    ],
+    "gettingAround": "Hangzhou East Station (杭州东站) handles almost all Shanghai, Huangshan, and Beijing bullet trains; Metro Lines 1 and 4 connect directly beneath the concourse. On weekends, private cars face odd/even license restrictions around West Lake—walk, use Alipay Metro QR, or take green electric buses near Lingyin.",
+    "dishes": [
+      {
+        "name": "Longjing Tea-Leaf River Shrimp",
+        "chineseName": "龙井虾仁",
+        "note": "Delicate hand-shelled freshwater shrimp flash-seared with fragrant fresh Dragon-Well green tea leaves—clean, light, and non-spicy."
+      },
+      {
+        "name": "Braised Dongpo Pork Belly",
+        "chineseName": "东坡肉",
+        "note": "Square cubes of pork belly slow-simmered in Shaoxing yellow wine, soy sauce, and rock sugar inside individual clay pots."
+      },
+      {
+        "name": "Pian’er Chuan Noodle Soup",
+        "chineseName": "片儿川",
+        "note": "Hangzhou’s classic savory breakfast bowl of wheat noodles with pickled snow greens, bamboo shoots, and sliced pork."
+      }
+    ],
+    "siteCard": {
+      "englishTitle": "Take Me to Lingyin Temple / Longjing Tea Village",
+      "chineseMain": "请送我去灵隐寺景区 / 龙井村",
+      "pinyin": "Qǐng sòng wǒ qù Língyǐnsì / Lóngjǐngcūn",
+      "chinesePhrase": "师傅您好，请按计价器打表送我去灵隐寺景区（或龙井村茶园入口），谢谢！",
+      "englishPhrase": "Hello driver, please take me by meter to Lingyin Temple (or Longjing Tea Village) in West Lake District.",
+      "caution": "On weekends and holidays, taxis drop passengers at a transfer hub outside Lingyin; connect via the short shuttle bus."
+    },
+    "nearbyCityIds": ["shaoxing", "huangshan", "nanjing"],
+    "faqs": [
+      {
+        "question": "How long does the bullet train take from Shanghai to Hangzhou?",
+        "answer": "Fastest Fuxing G-trains run from Shanghai Hongqiao to Hangzhou East in 45 to 55 minutes, departing every 10–15 minutes all day."
+      },
+      {
+        "question": "Can I visit Hangzhou on China’s 240-hour visa-free transit policy?",
+        "answer": "Yes. Zhejiang Province permits statewide 240-hour visa-free transit travel, and Hangzhou Xiaoshan International Airport (HGH) is an approved 240h port seamlessly paired with Shanghai PVG/SHA."
+      },
+      {
+        "question": "Is West Lake really free to visit?",
+        "answer": "Yes. Unlike many scenic zones in China, Hangzhou removed all perimeter fencing around West Lake—walking the causeways, parks, and shoreline is 100% free. Only select island boats, Leifeng Pagoda, and temple enclosures charge admission."
+      },
+      {
+        "question": "When is the best season to avoid crowds and rain in Hangzhou?",
+        "answer": "Late March through early May (spring tea harvest and willow blossoms) and mid-October through November (autumn osmanthus and red maples) are optimal. Avoid weekend visits to West Lake if your schedule allows Tuesday–Thursday."
+      }
+    ]
+  },
+  {
+    "id": "nanjing",
+    "seoTitle": "Nanjing Travel Guide: Ming Walls, Museums & HSR",
+    "seoDescription": "Explore Nanjing 1h 10m from Shanghai by bullet train: Ming City Wall, Xiaoling Sacred Way, Nanjing Museum booking, where to stay, and Jiangsu 240h rules.",
+    "whyGo": [
+      "Capital of six ancient dynasties, the founding Ming empire, and early twentieth-century Republican China, Nanjing carries more layered urban history than almost any city outside Beijing and Xi’an. Towering fourteenth-century brick walls wind directly through residential parks and beneath broad plane-tree boulevards.",
+      "Just 70 minutes northwest of Shanghai Hongqiao by Fuxing train, Nanjing combines world-class museum collections with green lakeside walks around Xuanwu Lake and Purple Mountain—without the intense crowding of Beijing’s central axis."
+    ],
+    "sights": [
+      {
+        "name": "Nanjing Museum (National Collection)",
+        "chineseName": "南京博物院",
+        "timingWindow": "09:00–12:00 (2.5–3 hrs)",
+        "entryFee": "Free (advance passport reservation mandatory)",
+        "insiderNote": "Book your free slot 7 days ahead (closed Mondays). Do not miss the Han jade burial suit, Ming ceramics, and the full-scale underground Republican street pavilion."
+      },
+      {
+        "name": "Ming Xiaoling Mausoleum & Sacred Way",
+        "chineseName": "明孝陵（石象路）",
+        "timingWindow": "07:00–09:30 (2 hrs)",
+        "entryFee": "¥70 (early entry before 06:30 free)",
+        "insiderNote": "Walk the 1381 Elephant Road lined with monumental carved stone camels, lions, and elephants beneath golden autumn ginkgo and maple canopies on Purple Mountain."
+      },
+      {
+        "name": "Ming City Wall (Zhonghua Gate to Laomendong)",
+        "chineseName": "南京明城墙（中华门—老门东）",
+        "timingWindow": "15:30–18:00 (2 hrs)",
+        "entryFee": "¥50 Zhonghua Gate",
+        "insiderNote": "Inspect the four-layered barbican fortress built to trap attacking troops, then descend straight into Laomendong’s brick courtyard lanes for dinner."
+      },
+      {
+        "name": "Memorial Hall of the Victims in Nanjing Massacre",
+        "chineseName": "侵华日军南京大屠杀遇难同胞纪念馆",
+        "timingWindow": "10:00–12:00 (1.5–2 hrs)",
+        "entryFee": "Free (advance passport reservation; closed Mondays)",
+        "insiderNote": "Solemn, architecturally understated historical memorial with thorough English documentation; bring your physical passport for entry security."
+      }
+    ],
+    "whereToStay": [
+      {
+        "name": "Xinjiekou / Metro Line 1 & 2 Interchange",
+        "chineseName": "新街口（地铁1/2号线换乘核心）",
+        "stationTransfer": "25 min via Metro Line 1 direct from Nanjing South HSR",
+        "bestFor": "First-time visitors wanting one-seat subway access to Purple Mountain, museums, and walls",
+        "bookingNote": "Line 2 runs straight east from Xinjiekou to Nanjing Museum (Minggugong) and Ming Xiaoling (Muxuyuan) in 10–15 minutes."
+      },
+      {
+        "name": "Laomendong / Qinhuai South Wall",
+        "chineseName": "老门东 / 中华门周边",
+        "stationTransfer": "15 min via Metro Line 3 or taxi (¥20) from Nanjing South HSR",
+        "bestFor": "Evening courtyard strolls and boutique Ming-style guesthouses",
+        "bookingNote": "Far quieter and more tasteful than crowded Confucius Temple (Fuzimiao) right across the canal."
+      }
+    ],
+    "twoDayPlan": [
+      {
+        "day": "Day 1",
+        "title": "Purple Mountain Sacred Way, Nanjing Museum & Plane-Tree Streets",
+        "morning": "Arrive at Nanjing South (1h 10m from Shanghai Hongqiao), ride Metro Line 1/2 to drop luggage, and walk the shaded stone-guardian Sacred Way at Ming Xiaoling Mausoleum.",
+        "afternoon": "Take Metro Line 2 one stop back to Minggugong for a pre-booked afternoon inside Nanjing Museum’s history, art, and Republican galleries.",
+        "evening": "Walk Yihe Road’s quiet 1930s Republic-era plane-tree villas before dining on Nanjing brined duck and soup dumplings."
+      },
+      {
+        "day": "Day 2",
+        "title": "Xuanwu Lake Wall, Memorial Hall & Zhonghua Gate",
+        "morning": "Walk the Jiefangmen–Taicheng Ming City Wall above Xuanwu Lake beside Jiming Temple, then take Metro Line 2 west to the 1937 Memorial Hall (pre-booked).",
+        "afternoon": "Explore Zhonghua Gate’s massive barbican masonry fortress and exit into Laomendong’s grey-brick lanes for afternoon tea and duck-blood vermicelli soup.",
+        "evening": "Ride Metro Line 1 or 3 south to Nanjing South Station for onward bullet trains toward Beijing, Shanghai, or Wuhan."
+      }
+    ],
+    "gettingAround": "Check whether your train uses Nanjing South Station (南京南站, main Beijing–Shanghai HSR hub) or central Nanjing Station (南京站, beside Xuanwu Lake). Both plug straight into Nanjing’s crisp Metro system via Alipay Transport QR.",
+    "dishes": [
+      {
+        "name": "Nanjing Salted Brined Duck",
+        "chineseName": "南京盐水鸭",
+        "note": "Lean duck cured in star-anise brine and gently poached to a silky pale texture—served cold in quarter portions at neighborhood delis."
+      },
+      {
+        "name": "Duck-Blood & Vermicelli Soup",
+        "chineseName": "鸭血粉丝汤",
+        "note": "Aromatic duck-bone broth filled with glass noodles, fried tofu puffs, and duck offal—ask for ‘bu yao nei zang’ (不要内脏) if you prefer tofu and vermicelli only."
+      },
+      {
+        "name": "Pan-Fried Beef Potstickers",
+        "chineseName": "南京牛肉锅贴",
+        "note": "Golden crescent dumplings crisped in rapeseed oil with a juicy lightly sweet beef broth inside—bite cautiously so broth does not splash."
+      }
+    ],
+    "siteCard": {
+      "englishTitle": "Take Me to Nanjing Museum / Ming Xiaoling Mausoleum",
+      "chineseMain": "请送我去南京博物院 / 明孝陵景区",
+      "pinyin": "Qǐng sòng wǒ qù Nánjīng Bówùyuàn / Míng Xiàolíng",
+      "chinesePhrase": "师傅您好，请按计价器打表送我去玄武区南京博物院正门（或明孝陵3号门），谢谢！",
+      "englishPhrase": "Hello driver, please take me by meter to the main entrance of Nanjing Museum (or Ming Xiaoling Gate 3)."
+    },
+    "nearbyCityIds": ["hangzhou", "qingdao", "huangshan"],
+    "faqs": [
+      {
+        "question": "Is Nanjing allowed on China’s 240-hour visa-free transit?",
+        "answer": "Yes. Jiangsu Province allows statewide travel under the 240-hour visa-free transit scheme, and Nanjing Lukou International Airport (NKG) is an approved 240h port."
+      },
+      {
+        "question": "How do foreign visitors book free tickets to Nanjing Museum?",
+        "answer": "Nanjing Museum releases free timed reservations 7 days in advance at 18:00 CST via its official WeChat mini-program (supports foreign passport numbers). If slots fill up, check again early morning or ask your hotel concierge to assist."
+      },
+      {
+        "question": "Which station is better for trains from Shanghai: Nanjing or Nanjing South?",
+        "answer": "Both connect directly to Metro Line 1 and Line 3. Nanjing South (南京南站) receives far more 350 km/h Fuxing departures (1h 10m from Shanghai Hongqiao), while central Nanjing Station sits right next to Xuanwu Lake."
+      },
+      {
+        "question": "When do Nanjing’s famous plane-tree avenues and ginkgos turn golden?",
+        "answer": "Mid-November through early December is peak foliage along Ming Xiaoling’s Elephant Road, Meiling Palace necklace avenue, and Yihe Road."
+      }
+    ]
+  },
+  {
+    "id": "luoyang",
+    "seoTitle": "Luoyang Travel Guide: Longmen Grottoes, Rail & Shaolin",
+    "seoDescription": "Visit Luoyang 85m east of Xi’an by HSR: Longmen Grottoes night lighting, White Horse Temple, Shaolin day trip, stays, and Henan 240h transit rules.",
+    "whyGo": [
+      "Capital of thirteen dynasties along the Yellow River basin, Luoyang sits 85 minutes east of Xi’an North right on the main Beijing–Xi’an high-speed rail corridor. That linear geography turns it into China’s easiest high-impact cultural stopover between the Terracotta Army and Beijing.",
+      "Its defining monument—the UNESCO Longmen Grottoes—carves over 100,000 Northern Wei and Tang Buddhist figures directly into sheer limestone cliffs along the Yi River, just fifteen minutes by taxi from Luoyang Longmen HSR Station."
+    ],
+    "sights": [
+      {
+        "name": "Longmen Grottoes (West & East Hills)",
+        "chineseName": "龙门石窟",
+        "timingWindow": "15:30–19:30 (daylight into night illumination)",
+        "entryFee": "¥90",
+        "insiderNote": "Walk the West Hill caves up to Empress Wu Zetian’s 17-meter Vairocana Buddha in late afternoon light, then cross Manyshui Bridge to East Hill to watch cliff lights ignite at dusk."
+      },
+      {
+        "name": "White Horse Temple (Baima Si)",
+        "chineseName": "白马寺",
+        "timingWindow": "08:30–10:30 (1.5 hrs)",
+        "entryFee": "¥35",
+        "insiderNote": "Founded in 68 CE as China’s earliest officially established Buddhist monastery; quiet red-walled courtyards sit beside international Thai, Indian, and Burmese temple pavilions."
+      },
+      {
+        "name": "Luoyang Museum & Erlitou Ruins",
+        "chineseName": "洛阳博物馆",
+        "timingWindow": "10:30–12:30 (2 hrs)",
+        "entryFee": "Free (passport booking; closed Mondays)",
+        "insiderNote": "Unrivaled Tang sancai tri-color glazed camels, Northern Wei terracotta figures, and bronze ritual vessels from the Central Plains."
+      },
+      {
+        "name": "Shaolin Temple Day Excursion (Dengfeng)",
+        "chineseName": "嵩山少林寺（登封）",
+        "timingWindow": "07:30–15:30 (1h 15m road east)",
+        "entryFee": "¥80",
+        "insiderNote": "Luoyang is actually closer to Songshan Shaolin Temple than Zhengzhou is—combine the Pagoda Forest and martial arts hall easily by morning bus or hired car."
+      }
+    ],
+    "whereToStay": [
+      {
+        "name": "Luolong New District (Near Longmen HSR & Luoyang Museum)",
+        "chineseName": "洛龙区（龙门高铁站/洛阳博物馆周边）",
+        "stationTransfer": "10 min taxi (¥12–18) from Luoyang Longmen HSR",
+        "bestFor": "Short 1-night stopovers focused on Longmen Grottoes and early bullet trains",
+        "bookingNote": "Spacious modern hotels along Metro Line 2 with quick 15-minute access to both the station and Longmen Grottoes."
+      },
+      {
+        "name": "Old Town / Lijing Gate & Yingtian Gate Area",
+        "chineseName": "老城区（丽景门/应天门周边）",
+        "stationTransfer": "25–30 min via Metro Line 2 → Line 1 or taxi (¥30)",
+        "bestFor": "Evening lantern architecture, morning beef-soup shops, and old-city streets",
+        "bookingNote": "Lively after dark around Yingtian Gate’s illuminated Tang-style reconstructions; pick rooms slightly off the main pedestrian lane for quiet sleep."
+      }
+    ],
+    "twoDayPlan": [
+      {
+        "day": "Day 1",
+        "title": "Xi’an Bullet Train, Luoyang Museum & Illuminated Longmen Grottoes",
+        "morning": "Board a morning G-train from Xi’an North to Luoyang Longmen (1h 25m). Store bags at your Luolong hotel or station lockers and tour Luoyang Museum’s Tang tri-color ceramics.",
+        "afternoon": "Enter Longmen Grottoes around 15:30, ascending West Hill to the monumental Vairocana Buddha as afternoon light softens the limestone.",
+        "evening": "Cross to East Hill for full night illumination reflected across the Yi River, then ride Metro Line 2 north to explore Yingtian Gate."
+      },
+      {
+        "day": "Day 2",
+        "title": "White Horse Temple (or Shaolin Temple) & Onward Rail",
+        "morning": "Start at 07:30 with a steaming bowl of Luoyang beef soup and flatbread, then visit White Horse Temple (68 CE)—or hire a car 1h 15m east for Shaolin Temple’s Pagoda Forest.",
+        "afternoon": "Return to Luoyang Longmen Station for a direct Fuxing bullet train to Beijing West (4h) or Xi’an North (1h 25m).",
+        "evening": "Arrive in your next hub with zero flight transfers."
+      }
+    ],
+    "gettingAround": "Luoyang Longmen Station (洛阳龙门站) sits on Metro Line 2 and is just 15 minutes from Longmen Grottoes—making even a 6-hour luggage-stored transit stopover viable between Xi’an and Beijing. Avoid conventional Luoyang Station for bullet trains. Both Metro Lines 1 and 2 accept Alipay Transport QR.",
+    "dishes": [
+      {
+        "name": "Luoyang Morning Beef Broth",
+        "chineseName": "洛阳牛肉汤",
+        "note": "Rich, peppery bone broth ladled over thinly sliced beef and vermicelli with crispy shredded flatbread (bing si)—eaten before noon at bustling local soup halls."
+      },
+      {
+        "name": "Water Banquet (Shui Xi) Peony Swallow Dish",
+        "chineseName": "牡丹燕菜",
+        "note": "Radish julienned thread-thin and steamed into a tart, peppery Tang-style celebratory broth—sample one bowl rather than ordering a 24-course banquet."
+      },
+      {
+        "name": "Luoyang Slurry Noodles (Jiangmian Tiao)",
+        "chineseName": "洛阳浆面条",
+        "note": "Comforting lightly fermented mung-bean broth noodles topped with celery, peanuts, and chives."
+      }
+    ],
+    "siteCard": {
+      "englishTitle": "Take Me to Longmen Grottoes Northwest Entrance",
+      "chineseMain": "请送我去龙门石窟西北服务区入口",
+      "pinyin": "Qǐng sòng wǒ qù Lóngmén Shíkū Xīběi Fúwùqū",
+      "chinesePhrase": "师傅您好，请按计价器打表送我去龙门石窟西北服务区（检票入口），谢谢！",
+      "englishPhrase": "Hello driver, please take me by meter to the Northwest Service Area main entrance of Longmen Grottoes."
+    },
+    "nearbyCityIds": ["pingyao", "datong", "huangshan"],
+    "faqs": [
+      {
+        "question": "Can I visit Longmen Grottoes as a stopover between Xi’an and Beijing?",
+        "answer": "Yes. Luoyang Longmen HSR Station sits 15 minutes from the grottoes and offers luggage storage nearby—book a morning Xi’an → Luoyang train (1h 25m) and an evening Luoyang → Beijing West train (4h), or stay 1 night to see dusk illumination."
+      },
+      {
+        "question": "Does Luoyang qualify for China’s 240-hour visa-free transit?",
+        "answer": "Yes. Henan Province allows statewide 240-hour visa-free transit travel, covering Luoyang, Zhengzhou, Kaifeng, and Dengfeng (Shaolin Temple)."
+      },
+      {
+        "question": "When do Longmen Grottoes night lights turn on?",
+        "answer": "Cliff floodlights typically switch on around 18:30–19:30 depending on sunset season (earlier in autumn/winter, later in summer). Check same-day lighting schedules at the ticket counter or ask your hotel before entering."
+      },
+      {
+        "question": "When is Luoyang’s famous Peony Festival?",
+        "answer": "Peak peony bloom runs roughly April 5 to April 25 each spring—visually striking in Wangcheng and National Peony parks, though hotel prices double and rail tickets sell out quickly."
+      }
+    ]
+  },
+  {
+    "id": "huangshan",
+    "seoTitle": "Huangshan & Huizhou Guide: Summit Loop, Villages & Rail",
+    "seoDescription": "Plan Mount Huangshan and Huizhou villages by HSR from Shanghai: cable-car route, summit overnight vs day trip, Hongcun/Xidi, stays, and Anhui 240h rules.",
+    "whyGo": [
+      "No landscape shaped classical Chinese ink-wash painting more directly than Mount Huangshan. Vertical granite spires, gnarled cliffside pines, and drifting cloud seas rise above narrow stone stairways engineered across 1,800-meter ridges—only 2h 40m from Shanghai Hongqiao and 45 minutes from Jingdezhen by bullet train.",
+      "Just as compelling are the whitewashed Huizhou merchant valleys encircling the mountain’s foothills. Villages like Xidi, Hongcun, and quieter Chengkan preserve Ming-and-Qing horse-head firewall courtyards, carved ancestral halls, and lotus ponds linked by quick rural taxis."
+    ],
+    "sights": [
+      {
+        "name": "Mount Huangshan Summit Loop (Yungu → Bright Summit → Xihai)",
+        "chineseName": "黄山风景区（云谷索道—光明顶—西海大峡谷）",
+        "timingWindow": "07:00–16:30 (or 1 night on summit)",
+        "entryFee": "¥190 park + ¥80–90 each cableway + ¥19 shuttle",
+        "insiderNote": "Ascend via Yungu Cableway (eastern slope, gentler) and descend via Yuping Cableway past Greeting Pine; add the West Sea Grand Canyon monorail (¥100) only in clear visibility."
+      },
+      {
+        "name": "Xidi Ancient Huizhou Village",
+        "chineseName": "西递古村落",
+        "timingWindow": "08:00–10:30 (2 hrs)",
+        "entryFee": "¥104 (valid 3 days)",
+        "insiderNote": "UNESCO-listed 16th-century merchant village with intricate stone memorial archways and carved timber courtyard halls—calmer and less crowded than Hongcun."
+      },
+      {
+        "name": "Hongcun Moon Pond & South Lake",
+        "chineseName": "宏村（月沼 / 南湖）",
+        "timingWindow": "06:30–08:30 or 16:30–18:30",
+        "entryFee": "¥104 (valid 3 days)",
+        "insiderNote": "Walk Moon Pond right after dawn to catch crisp reflections of whitewashed horse-head walls before painting students and tour groups fill the narrow alleys."
+      },
+      {
+        "name": "Chengkan Village & Tunxi Old Street",
+        "chineseName": "呈坎古村 / 屯溪老街",
+        "timingWindow": "14:00–18:00 (2.5 hrs)",
+        "entryFee": "¥107 Chengkan / Free Tunxi",
+        "insiderNote": "Built on an eight-trigram feng shui lane layout 25 minutes from Huangshan North HSR, Chengkan preserves untouched Ming stone bridges and lakeside halls."
+      }
+    ],
+    "whereToStay": [
+      {
+        "name": "Huangshan Summit Hotel (1 Night for Sunrise)",
+        "chineseName": "黄山山顶酒店（排云型旅/白云宾馆/狮林）",
+        "stationTransfer": "50 min shuttle from Huangshan North to Tangkou + 20 min park bus + cableway",
+        "bestFor": "Catching dawn sea-of-clouds light and walking empty cliff stairs at 06:30",
+        "bookingNote": "Leave big suitcases at Tangkou luggage lockers or your foot-of-mountain hotel; carry only a light daypack up the summit steps."
+      },
+      {
+        "name": "Tangkou South Gate (Mountain Base) or Hongcun / Xidi Courtyard",
+        "chineseName": "汤口镇南大门 / 宏村西递古村民宿",
+        "stationTransfer": "50–60 min direct tourist bus (¥23–30) from Huangshan North HSR",
+        "bestFor": "Budget-friendly mountain starts (Tangkou) or tranquil Huizhou village evenings (Xidi/Hongcun)",
+        "bookingNote": "If skipping a summit hotel, stay in Tangkou South Gate so you catch the 06:30 park shuttle bus ahead of day-trippers."
+      }
+    ],
+    "twoDayPlan": [
+      {
+        "day": "Day 1",
+        "title": "HSR Arrival, Yungu Cableway & Summit Sunset",
+        "morning": "Arrive at Huangshan North (黄山北站) from Shanghai (2h 40m) or Hangzhou (1h 30m). Ride the 50-minute direct shuttle bus to Tangkou South Gate, store large luggage, and board the park bus to Yungu Cableway.",
+        "afternoon": "Walk Beginning-to-Believe Peak, Black Tiger Pine, and Cloud-Dispelling Pavilion overlooking the West Sea Grand Canyon.",
+        "evening": "Watch sunset from Bright Summit or Flying Rock, then check into a summit lodge (or descend via Yuping Cableway before 16:30 to sleep in Hongcun)."
+      },
+      {
+        "day": "Day 2",
+        "title": "Cloud-Sea Sunrise, Greeting Pine & Huizhou Villages",
+        "morning": "Watch dawn light break across the granite needles, then hike down via Bright Summit, Lotus Peak pass, and Greeting Pine to Yuping Cableway.",
+        "afternoon": "Retrieve suitcases in Tangkou and take a 40-minute Didi to Xidi or Hongcun village for slow afternoon courtyard walks and Huizhou sesame pastries.",
+        "evening": "Ride a 50-minute taxi or shuttle back to Huangshan North HSR for Jingdezhen (45m) or Shanghai."
+      }
+    ],
+    "gettingAround": "Huangshan North Station (黄山北站) is the main HSR gateway; its adjacent bus hub runs direct shuttles every 30 minutes to Tangkou South Gate (50 min, ¥23) and Hongcun (65 min, ¥30). Never accept unmarked touts offering ‘private mountain entry’—all visitors must transfer onto official yellow park shuttle buses at Tangkou.",
+    "dishes": [
+      {
+        "name": "Pan-Seared Fermented Mandarin Fish",
+        "chineseName": "徽州臭鳜鱼",
+        "note": "Anhui’s iconic dish: mildly fermented river perch seared crisp and braised in garlic and soy—pungent aroma, remarkably firm garlicky flesh."
+      },
+      {
+        "name": "Huangshan Baked Sesame Pastries",
+        "chineseName": "黄山烧饼",
+        "note": "Flaky charcoal-oven pockets filled with savory preserved mustard greens and diced pork—ideal trail fuel for summit hikes."
+      },
+      {
+        "name": "Crisp Hair-Tofu (Mao Doufu)",
+        "chineseName": "徽州毛豆腐",
+        "note": "Velvety fermented tofu pan-fried golden on iron griddles and served with chili-garlic sauce along Tunxi and Hongcun alleys."
+      }
+    ],
+    "siteCard": {
+      "englishTitle": "Take Me to Mount Huangshan South Gate (Tangkou Transfer Center)",
+      "chineseMain": "请送我去黄山风景区南大门（汤口换乘中心）",
+      "pinyin": "Qǐng sòng wǒ qù Huángshān Nándàmén (Tāngkǒu Huànchéng Zhōngxīn)",
+      "chinesePhrase": "师傅您好，请送我去黄山风景区南大门汤口新国线换乘中心，谢谢！",
+      "englishPhrase": "Hello driver, please take me to the Mount Huangshan South Gate (Tangkou Transfer Center) official shuttle terminal.",
+      "caution": "Verify real-time mountain fog and rain forecasts the night before—cableways close during lightning storms."
+    },
+    "nearbyCityIds": ["jingdezhen", "hangzhou", "shaoxing"],
+    "faqs": [
+      {
+        "question": "Is Mount Huangshan permitted under China’s 240-hour visa-free transit policy?",
+        "answer": "Yes. Anhui Province permits statewide 240-hour visa-free transit travel, and Huangshan Tunxi International Airport (TXN) is also an approved 240h port."
+      },
+      {
+        "question": "Should I sleep on top of Mount Huangshan or stay at the base?",
+        "answer": "Sleeping 1 night on the summit lets you catch dawn sea-of-clouds light and walk stone stairs before 09:00 day-trippers arrive, though rooms cost ¥700–1,400+. If weather looks heavily overcast or budgets are tight, staying in Tangkou and ascending at 06:30 works well."
+      },
+      {
+        "question": "How strenuous is hiking Mount Huangshan?",
+        "answer": "Using both Yungu and Yuping cableways removes 1,000 meters of steep climb, leaving 6–9 km of paved granite ridge paths with frequent staircases (moderate fitness required; pack knee support and grippy shoes)."
+      },
+      {
+        "question": "Can I visit both Hongcun and Xidi villages in one afternoon?",
+        "answer": "Yes—they sit just 20 minutes apart by Didi. However, each charges ¥104 admission; most independent travelers prefer picking one village for unhurried exploration rather than rushing both."
+      }
+    ]
+  }
+]

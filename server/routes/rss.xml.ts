@@ -1,5 +1,9 @@
 import { defineEventHandler, setHeader } from 'h3'
 import { useRuntimeConfig } from '#imports'
+import group1Dossiers from '../../app/data/city-dossiers/group-1.json'
+import group2Dossiers from '../../app/data/city-dossiers/group-2.json'
+import group3Dossiers from '../../app/data/city-dossiers/group-3.json'
+import group4Dossiers from '../../app/data/city-dossiers/group-4.json'
 import guidesData from '../../app/data/guides.json'
 import itinerariesData from '../../app/data/itineraries.json'
 import landmarksData from '../../app/data/landmarks.json'
@@ -140,6 +144,13 @@ export default defineEventHandler((event) => {
       category: 'Culture & Landmarks',
       pubDate: 'Mon, 28 Dec 2026 03:00:00 +0000',
     })),
+    ...[...group1Dossiers, ...group2Dossiers, ...group3Dossiers, ...group4Dossiers].map(city => ({
+      title: city.seoTitle,
+      path: `/cities/${city.id}/`,
+      description: city.seoDescription,
+      category: 'Regional City Guides',
+      pubDate: 'Wed, 30 Dec 2026 08:00:00 +0000',
+    })),
   ]
 
   const xmlItems = items
@@ -167,7 +178,7 @@ export default defineEventHandler((event) => {
     `    <atom:link href="${escapeXml(`${siteUrl}/rss.xml`)}" rel="self" type="application/rss+xml" />`,
     '    <description>Independent English-language digital magazine and practical field guide to China travel, geography, architecture, high-speed rail, and living culture.</description>',
     '    <language>en-us</language>',
-    '    <lastBuildDate>Tue, 29 Dec 2026 09:00:00 +0000</lastBuildDate>',
+    '    <lastBuildDate>Wed, 30 Dec 2026 08:00:00 +0000</lastBuildDate>',
     xmlItems,
     '  </channel>',
     '</rss>',

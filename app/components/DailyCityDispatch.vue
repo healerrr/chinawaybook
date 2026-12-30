@@ -147,7 +147,9 @@ onMounted(() => {
 
           <div class="flex flex-wrap items-baseline gap-x-3 gap-y-1">
             <h3 class="font-serif text-3xl font-normal tracking-[-0.02em] text-[var(--ink-primary)] sm:text-4xl">
-              {{ currentCity.name }}
+              <NuxtLink :to="`/cities/${currentCity.id}/`" class="transition-colors hover:text-[var(--accent-seal)]">
+                {{ currentCity.name }}
+              </NuxtLink>
             </h3>
             <span class="font-sans text-xl font-normal text-[var(--ink-secondary)]">
               {{ currentCity.chineseName }}
@@ -164,25 +166,25 @@ onMounted(() => {
         </p>
 
         <div class="flex flex-wrap items-center gap-3 pt-2">
+          <NuxtLink
+            :to="`/cities/${currentCity.id}/`"
+            class="inline-flex items-center border border-[var(--accent-seal)] bg-[var(--accent-seal)] px-4 py-2 font-mono text-[11px] tracking-[0.11em] text-[var(--bg-surface)] uppercase transition-colors hover:bg-[var(--accent-seal-hover)]"
+          >
+            Read {{ currentCity.name }} Guide →
+          </NuxtLink>
+
           <button
             type="button"
-            class="cursor-pointer border border-[var(--ink-primary)] bg-[var(--ink-primary)] px-4 py-2 font-mono text-[11px] tracking-[0.11em] text-[var(--bg-surface)] uppercase transition-colors hover:border-[var(--accent-seal)] hover:bg-[var(--accent-seal)]"
+            class="cursor-pointer border border-[var(--ink-primary)] bg-[var(--ink-primary)] px-4 py-2 font-mono text-[11px] tracking-[0.11em] text-[var(--bg-surface)] uppercase transition-colors hover:border-[var(--accent-pine)] hover:bg-[var(--accent-pine)]"
             @click="openStationCard"
           >
-            Show Station in Chinese →
+            Station Card →
           </button>
-
-          <NuxtLink
-            :to="currentCity.pairedRoutePath"
-            class="inline-flex items-center border border-[var(--border-hairline)] bg-[var(--bg-canvas)] px-4 py-2 font-mono text-[11px] tracking-[0.1em] text-[var(--ink-primary)] uppercase transition-colors hover:border-[var(--accent-pine)] hover:text-[var(--accent-pine)]"
-          >
-            {{ currentCity.pairedRouteLabel }} →
-          </NuxtLink>
 
           <NuxtLink
             v-if="showDirectoryLink"
             :to="UNDERRATED_CITIES_PATH"
-            class="editorial-link ml-auto text-xs font-semibold text-[var(--accent-seal)]"
+            class="editorial-link ml-auto text-xs font-semibold text-[var(--accent-pine)]"
           >
             Explore All 20 Cities →
           </NuxtLink>

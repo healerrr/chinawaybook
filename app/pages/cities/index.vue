@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { getAllDailyCities, getCityGuidePath } from '~/utils/content/daily-cities'
 import { getAllLandmarks } from '~/utils/content/landmarks'
 import { getEditorialPhotoForStay } from '~/utils/content/photos'
 import { getEditorialPlate } from '~/utils/content/plates'
@@ -17,6 +18,10 @@ const description =
 const stays = getAllStays().map(stay => ({
   ...stay,
   photo: getEditorialPhotoForStay(stay.slug),
+}))
+const cityDossiers = getAllDailyCities().map(city => ({
+  ...city,
+  path: getCityGuidePath(city.id),
 }))
 const landmarks = getAllLandmarks().map(item => ({
   ...item,
@@ -107,6 +112,28 @@ usePageSeo({
       </div>
 
       <DailyCityDispatch />
+
+      <div class="exhibition-card space-y-3 p-5 sm:p-6">
+        <div class="flex flex-wrap items-baseline justify-between gap-2 border-b border-[var(--border-hairline)] pb-3">
+          <p class="editorial-eyebrow text-[var(--accent-pine)]">
+            DIRECT LINKS TO ALL 20 REGIONAL CITY GUIDES
+          </p>
+          <span class="font-mono text-[10px] tracking-[0.1em] text-[var(--ink-secondary)] uppercase">
+            2-DAY PLANS · STATIONS · 240H RULES
+          </span>
+        </div>
+        <ul class="grid gap-2 sm:grid-cols-2 lg:grid-cols-4">
+          <li v-for="city in cityDossiers" :key="city.id">
+            <NuxtLink
+              :to="city.path"
+              class="flex items-baseline justify-between gap-2 border border-[var(--border-hairline)] bg-[var(--bg-canvas)] px-3 py-2 text-xs transition-colors hover:border-[var(--accent-seal)] hover:text-[var(--accent-seal)]"
+            >
+              <span class="font-semibold text-[var(--ink-primary)]">{{ city.index }} · {{ city.name }}</span>
+              <span class="font-mono text-[10px] text-[var(--ink-secondary)]">{{ city.province }}</span>
+            </NuxtLink>
+          </li>
+        </ul>
+      </div>
     </section>
 
     <!-- Asymmetric 5/7 Neighborhood Stay Guides -->

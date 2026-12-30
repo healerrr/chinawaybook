@@ -29,9 +29,33 @@ const CORE_ROUTES_WITH_EXHIBIT = new Set([
   '/exhibits/chinese-courtyard-anatomy/',
 ])
 
+const CITY_DOSSIER_ROUTES = [
+  '/cities/datong/',
+  '/cities/pingyao/',
+  '/cities/harbin/',
+  '/cities/qingdao/',
+  '/cities/jingdezhen/',
+  '/cities/shaoxing/',
+  '/cities/hangzhou/',
+  '/cities/nanjing/',
+  '/cities/luoyang/',
+  '/cities/huangshan/',
+  '/cities/fenghuang/',
+  '/cities/zhenyuan/',
+  '/cities/chongqing/',
+  '/cities/leshan/',
+  '/cities/dali/',
+  '/cities/lijiang/',
+  '/cities/quanzhou/',
+  '/cities/xiamen/',
+  '/cities/chaozhou/',
+  '/cities/dunhuang/',
+]
+
 const CORE_ROUTES_WITH_FAQ = new Set([
   '/',
   '/cities/underrated-china-cities/',
+  ...CITY_DOSSIER_ROUTES,
   '/culture/shaolin-wudang-kung-fu-guide/',
   '/exhibits/forbidden-city-axis/',
   '/exhibits/china-rail-corridor/',
@@ -71,6 +95,7 @@ const CORE_ROUTES_WITH_TABLE = new Set([
   '/itineraries/',
   '/cities/',
   '/cities/underrated-china-cities/',
+  ...CITY_DOSSIER_ROUTES,
   '/culture/shaolin-wudang-kung-fu-guide/',
   '/guides/',
   '/exhibits/forbidden-city-axis/',
@@ -108,6 +133,7 @@ const CORE_ROUTES_WITH_TABLE = new Set([
 
 const ROUTES_REQUIRING_DISCLAIMER = new Set([
   '/cities/underrated-china-cities/',
+  ...CITY_DOSSIER_ROUTES,
   '/culture/shaolin-wudang-kung-fu-guide/',
   '/exhibits/forbidden-city-axis/',
   '/exhibits/china-rail-corridor/',
@@ -141,6 +167,7 @@ const EXPECTED_JSONLD_TYPES = {
   '/itineraries/': ['CollectionPage', 'BreadcrumbList'],
   '/cities/': ['CollectionPage', 'BreadcrumbList'],
   '/cities/underrated-china-cities/': ['CollectionPage', 'Article', 'FAQPage', 'BreadcrumbList'],
+  ...Object.fromEntries(CITY_DOSSIER_ROUTES.map(route => [route, ['Article', 'WebPage', 'FAQPage', 'BreadcrumbList']])),
   '/culture/': ['CollectionPage', 'BreadcrumbList'],
   '/culture/shaolin-wudang-kung-fu-guide/': ['Article', 'WebPage', 'FAQPage', 'BreadcrumbList'],
   '/exhibits/': ['CollectionPage', 'BreadcrumbList'],

@@ -1,0 +1,580 @@
+[
+  {
+    "id": "datong",
+    "seoTitle": "Datong Travel Guide: Yungang Grottoes, Trains & 240h Visa",
+    "seoDescription": "Plan Datong by 2h bullet train from Beijing: Yungang Grottoes, Hanging Temple ticketing, Huayan Monastery, where to stay, and Shanxi 240h transit rules.",
+    "whyGo": [
+      "Datong rewards travelers who want early northern Buddhist sculpture and intact Liao-dynasty timber architecture without flying across China. Two hours west of Beijing North on a Fuxing bullet train, this former Northern Wei capital concentrates fifth-century imperial cave carvings and eleventh-century hall interiors within a single compact base.",
+      "Unlike heavily reconstructed old towns, Datong pairs monumental sandstone cliffs at Yungang with genuine dark-timber bracketing inside Huayan and Shanhua monasteries. Because Datong sits inside Shanxi’s designated 240-hour visa-free transit zone alongside Taiyuan, international visitors can attach it cleanly to any Beijing arrival."
+    ],
+    "sights": [
+      {
+        "name": "Yungang Grottoes",
+        "chineseName": "云冈石窟",
+        "timingWindow": "08:30–11:30 (2.5–3 hrs)",
+        "entryFee": "¥120 peak / ¥100 off-peak",
+        "insiderNote": "Walk straight to Caves 5–6 (painted polychrome ceilings) and Cave 20 (the open-air seated Buddha) before tour buses reach the western cliff at 10:30."
+      },
+      {
+        "name": "Hanging Temple (Xuankong Si)",
+        "chineseName": "悬空寺",
+        "timingWindow": "08:00–10:00 (1.5 hrs)",
+        "entryFee": "¥15 entry + ¥100 cliff climb",
+        "insiderNote": "The ¥100 upper-walkway climb ticket sells out online days ahead in summer; reserve via WeChat mini-program or hire a morning car from Datong (75 min south)."
+      },
+      {
+        "name": "Huayan Monastery",
+        "chineseName": "华严寺",
+        "timingWindow": "14:00–16:00 (1.5 hrs)",
+        "entryFee": "¥50 peak / ¥40 off-peak",
+        "insiderNote": "Inside the Lower Hall, inspect the Liao-dynasty smiling Bodhisattva with clasped palms and climb the wooden pagoda for a wide view inside the restored Ming wall."
+      },
+      {
+        "name": "Nine-Dragon Screen & Shanhua Temple",
+        "chineseName": "九龙壁 / 善化寺",
+        "timingWindow": "16:30–18:30 (1.5 hrs)",
+        "entryFee": "Free (Shanhua) / ¥10 (Screen)",
+        "insiderNote": "Shanhua Temple preserves four original Jin-and-Liao halls with almost zero crowds—ideal right before sunset walks along the south ramparts."
+      }
+    ],
+    "whereToStay": [
+      {
+        "name": "Inside Datong Ancient City (Near Huayan Temple)",
+        "chineseName": "大同古城内（华严寺/鼓楼周边）",
+        "stationTransfer": "20–25 min taxi (¥25–35) from Datong South HSR",
+        "bestFor": "First-time visitors wanting walkable temples and evening noodle alleys",
+        "bookingNote": "Courtyard boutique inns around Drum Tower and Gulou West Street register foreign passports smoothly; confirm elevator access if carrying large luggage."
+      },
+      {
+        "name": "Pingcheng Modern District (Near Datong Museum)",
+        "chineseName": "平城区御东新区（大同博物馆周边）",
+        "stationTransfer": "10–15 min taxi (¥15–20) from Datong South HSR",
+        "bestFor": "Early train departures and international-standard hotel rooms",
+        "bookingNote": "Best choice for winter visits when modern central heating and fast station transfers matter most."
+      }
+    ],
+    "twoDayPlan": [
+      {
+        "day": "Day 1",
+        "title": "Beijing Arrival, Yungang Grottoes & Ancient City Timber Halls",
+        "morning": "Board a 07:30–08:30 G-train from Beijing North or Qinghe to Datong South (2h). Drop luggage inside the walled town and take a 30-minute Didi west to Yungang Grottoes.",
+        "afternoon": "Return to town for knife-cut noodles, then tour Huayan Monastery’s Liao-dynasty scripture cabinets and the glazed Ming Nine-Dragon Screen.",
+        "evening": "Walk the south city wall at dusk when floodlights trace the watchtowers, followed by mutton shaomai near Drum Tower."
+      },
+      {
+        "day": "Day 2",
+        "title": "Hanging Temple, Yingxian Wooden Pagoda & Return Rail",
+        "morning": "Depart at 07:30 with a hired driver (¥350–450 round-trip) to Hanging Temple in Hunyuan County, reaching the gorge before cliff walkways queue.",
+        "afternoon": "Optional 1-hour detour west to the 1056 Yingxian Wooden Pagoda (China’s oldest standing multi-story timber tower; note Yingxian lies in Shuozhou Prefecture—skip if strictly on a 240h Datong/Taiyuan transit permit).",
+        "evening": "Return to Datong South Station by 17:30 for an evening Fuxing bullet train back to Beijing or south toward Taiyuan."
+      }
+    ],
+    "gettingAround": "Datong South Station handles all Beijing and Taiyuan high-speed trains; avoid conventional Datong Station unless taking overnight sleepers. Within town, Didi via Alipay costs ¥12–25 per ride. For Hanging Temple (65 km south), direct tourist buses depart Datong Ancient City East Gate around 07:30–08:00, or book a round-trip car through your hotel.",
+    "dishes": [
+      {
+        "name": "Datong Knife-Cut Noodles",
+        "chineseName": "大同刀削面",
+        "note": "Thick ribbons shaved off a dough block into boiling broth and topped with slow-braised pork ragu and Shanxi aged black vinegar."
+      },
+      {
+        "name": "Steamed Mutton Shaomai",
+        "chineseName": "浑源/大同羊肉烧麦",
+        "note": "Paper-thin pleated wrappers filled with minced northern lamb and ginger—order one steamer basket (一笼) for two."
+      },
+      {
+        "name": "Hunyuan Cold Mung-Bean Jelly",
+        "chineseName": "浑源凉粉",
+        "note": "Chilled jelly noodles tossed with roasted lotus-root crunch, fried tofu cubes, chili oil, and local vinegar right near Hanging Temple."
+      }
+    ],
+    "siteCard": {
+      "englishTitle": "Take Me to Yungang Grottoes Main Visitor Center",
+      "chineseMain": "请送我去云冈石窟游客中心",
+      "pinyin": "Qǐng sòng wǒ qù Yúngāng Shíkū Yóukè Zhōngxīn",
+      "chinesePhrase": "师傅您好，请按计价器打表送我去云冈石窟景区游客中心正门，谢谢！",
+      "englishPhrase": "Hello driver, please take me by meter to the main Visitor Center entrance of the Yungang Grottoes.",
+      "caution": "The grottoes sit 16 km west of central Datong (25–35 minutes by taxi or Bus 3)."
+    },
+    "nearbyCityIds": ["pingyao", "luoyang", "harbin"],
+    "faqs": [
+      {
+        "question": "Can I visit Datong from Beijing as a day trip, or should I stay overnight?",
+        "answer": "You can cover Yungang Grottoes and Huayan Monastery on a tight 1-day Beijing round-trip (2h each way by HSR), but adding Hanging Temple requires 1 to 2 nights so you can reach Hunyuan gorge early without rushing."
+      },
+      {
+        "question": "Is Datong allowed under China’s 240-hour visa-free transit policy?",
+        "answer": "Yes. Shanxi’s designated 240-hour transit area covers Taiyuan and Datong municipalities. Note that Yingxian Wooden Pagoda lies in neighboring Shuozhou Prefecture, so travelers using 240h transit should remain strictly inside Datong and Taiyuan boundaries unless holding a 30-day visa-free passport or L visa."
+      },
+      {
+        "question": "Do I need to book Hanging Temple climb tickets in advance?",
+        "answer": "Yes. General park admission lets you photograph the monastery from the canyon floor, but climbing onto the narrow wooden galleries requires a separate timed ¥100 ticket that frequently sells out 3–5 days ahead from May through October."
+      },
+      {
+        "question": "Which Beijing train station has the fastest trains to Datong?",
+        "answer": "Most 2-hour Fuxing trains depart Beijing North Station (北京北站, Xizhimen Metro Lines 2/4/13) or Qinghe Station (清河站, Line 13) directly into Datong South Station (大同南站)."
+      }
+    ]
+  },
+  {
+    "id": "pingyao",
+    "seoTitle": "Pingyao Ancient City Guide: Walls, Rail & Visa Rules",
+    "seoDescription": "Visit Pingyao Ancient City by HSR from Xi’an or Beijing: Ming wall pass, Rishengchang bank, Shuanglin Temple, courtyard inns, and 30-day/L-visa rules.",
+    "whyGo": [
+      "Pingyao preserves an entire late-imperial county town inside six kilometers of 1370 Ming masonry walls. Unlike riverside water towns rebuilt around souvenir chains, its grey-brick lanes still show the exact street geometry of Qing China’s nineteenth-century financial hub, complete with subterranean silver vaults and residential courtyards.",
+      "Staying overnight transforms the experience completely. Day-trippers pack South Street between 10:00 and 16:00, yet by 07:00 the next morning local noodle sellers sweep brick alleys beneath quiet red lanterns and you can climb the south ramparts almost alone."
+    ],
+    "sights": [
+      {
+        "name": "Ming City Wall Ramparts",
+        "chineseName": "平遥古城墙",
+        "timingWindow": "08:00–09:30 or 16:30–18:00",
+        "entryFee": "Included in ¥125 3-day combo pass",
+        "insiderNote": "Ascend at South Gate (Yingxun Gate) and walk east toward Kuixing Tower for clean views over grey courtyard tile grids without midday sun."
+      },
+      {
+        "name": "Rishengchang Draft Bank",
+        "chineseName": "日昇昌票号",
+        "timingWindow": "08:30–10:00 (45 min)",
+        "entryFee": "Included in ¥125 combo pass",
+        "insiderNote": "Founded in 1823 as China’s first intercity remittance bank; inspect the watermarked paper drafts, coded security ciphers, and underground silver cellar."
+      },
+      {
+        "name": "County Government Yamen",
+        "chineseName": "平遥县署",
+        "timingWindow": "10:00–11:30 (1 hr)",
+        "entryFee": "Included in ¥125 combo pass",
+        "insiderNote": "China’s best-preserved imperial magistrate complex, stepping sequentially from tax archives and courtroom to private residential gardens."
+      },
+      {
+        "name": "Shuanglin Temple",
+        "chineseName": "双林寺",
+        "timingWindow": "14:00–16:00 (1.5 hrs)",
+        "entryFee": "¥35 separate ticket",
+        "insiderNote": "Just 15 minutes southwest of town by taxi, Shuanglin houses over 2,000 painted Ming clay sculptures in quiet halls that most tour groups skip entirely."
+      }
+    ],
+    "whereToStay": [
+      {
+        "name": "Inside the Walled Old Town (West or North Lanes)",
+        "chineseName": "平遥古城内（西大街/北大街静巷）",
+        "stationTransfer": "20 min taxi (¥25–30) from Pingyao Gucheng HSR to town gate + inn golf cart",
+        "bestFor": "Historic kang-bed merchant courtyards and early-morning quiet walks",
+        "bookingNote": "Private cars cannot enter the walled town; message your courtyard inn on Trip.com or WeChat so their electric shuttle picks you up directly at the nearest city gate."
+      },
+      {
+        "name": "Outside South Gate / West Gate Perimeter",
+        "chineseName": "南门/西门城墙外围",
+        "stationTransfer": "15 min taxi directly to hotel lobby from Pingyao Gucheng HSR",
+        "bestFor": "Travelers with heavy suitcases wanting direct taxi drop-off",
+        "bookingNote": "Easy 5-minute walk through the historic gate with larger modern bathrooms and quieter rooms during festival weekends."
+      }
+    ],
+    "twoDayPlan": [
+      {
+        "day": "Day 1",
+        "title": "High-Speed Rail Arrival, Ming Banks & Sunset Ramparts",
+        "morning": "Arrive at Pingyao Ancient Town Station (平遥古城站) from Xi’an North (2h 45m) or Beijing West (4h 15m). Take a taxi to your gate and check into a grey-brick courtyard inn.",
+        "afternoon": "Activate the ¥125 three-day heritage pass to tour Rishengchang Draft Bank, Xietongqing Vaults, and the County Government Yamen.",
+        "evening": "Walk the south city wall at golden hour, then dine on cured Pingyao beef and oat noodles off quieter East Street."
+      },
+      {
+        "day": "Day 2",
+        "title": "Dawn Alleys, Shuanglin Painted Sculptures & Onward Train",
+        "morning": "Stroll South Street and Confucian Temple before 08:30 while shutters open and breakfast stalls steam bowls of millet porridge.",
+        "afternoon": "Take a 15-minute Didi southwest to Shuanglin Temple (¥35) to view its extraordinary Ming clay Bodhisattvas, then return for luggage.",
+        "evening": "Leave 35 minutes before departure to reach Pingyao Ancient Town Station for onward trains to Xi’an or Taiyuan."
+      }
+    ],
+    "gettingAround": "Always book and request Pingyao Ancient Town Station (平遥古城站) for high-speed rail—old Pingyao Station serves slow overnight trains only. Inside the walled town, all distances are under 20 minutes on foot; electric sightseeing carts cost ¥10 per hop. Didi works reliably for Shuanglin Temple and Zhenguo Temple.",
+    "dishes": [
+      {
+        "name": "Pingyao Five-Spice Cured Beef",
+        "chineseName": "平遥牛肉",
+        "note": "Tender, ruby-pink slow-braised local beef sliced thin and eaten cool with Shanxi aged vinegar."
+      },
+      {
+        "name": "Oat-Flour Honeycomb Noodles",
+        "chineseName": "莜面栲栳栳",
+        "note": "Hand-rolled oat-flour cylinders steamed in a wicker basket and served with savory tomato-egg or braised lamb dipping sauces."
+      },
+      {
+        "name": "Aged Vinegar Braised Eggplant & Bowl Cake",
+        "chineseName": "平遥碗托",
+        "note": "Buckwheat gel cakes sliced and pan-seared or dressed cold with garlic, sesame paste, and fragrant chili oil."
+      }
+    ],
+    "siteCard": {
+      "englishTitle": "Take Me to Pingyao Ancient City South Gate (Yingxun Gate)",
+      "chineseMain": "请送我去平遥古城迎薰门（南门）",
+      "pinyin": "Qǐng sòng wǒ qù Píngyáo Gǔchéng Yíngxūnmén (Nánmén)",
+      "chinesePhrase": "师傅您好，请按计价器打表送我去平遥古城南门（迎薰门）停车场，谢谢！",
+      "englishPhrase": "Hello driver, please take me by meter to the South Gate (Yingxun Gate) drop-off area of Pingyao Ancient City.",
+      "caution": "Cars cannot drive inside the walled streets—confirm which gate is closest to your courtyard inn."
+    },
+    "nearbyCityIds": ["datong", "luoyang", "dunhuang"],
+    "faqs": [
+      {
+        "question": "Can I visit Pingyao on China’s 240-hour visa-free transit policy?",
+        "answer": "No. Pingyao sits in Jinzhong Prefecture, which lies outside Shanxi’s designated 240-hour transit zone (restricted to Taiyuan and Datong). Visit Pingyao using a 30-day unilateral visa-free passport or a standard Chinese L tourist visa."
+      },
+      {
+        "question": "Do I have to pay just to walk into Pingyao Ancient City?",
+        "answer": "No. Entering the walled town and walking all historic streets is free. You only need the ¥125 three-day combo ticket (sold at gate counters or WeChat) to climb the Ming City Wall and enter the 22 ticketed courtyards such as Rishengchang Bank and the Yamen."
+      },
+      {
+        "question": "Which Pingyao train station do high-speed trains from Xi’an and Beijing use?",
+        "answer": "All bullet trains stop at Pingyao Ancient Town Station (平遥古城站), located 7 km southwest of the walled city. Do not confuse it with Pingyao Station (平遥站), which handles conventional slow trains."
+      },
+      {
+        "question": "Is Shuanglin Temple worth adding outside the main city wall?",
+        "answer": "Yes—art historians rank Shuanglin Temple’s 2,000+ painted Ming clay sculptures among the finest surviving sculptural ensembles in China, and it sits just 15 minutes from town by Didi."
+      }
+    ]
+  },
+  {
+    "id": "harbin",
+    "seoTitle": "Harbin Travel Guide: Ice Festival, Rail & Winter Tips",
+    "seoDescription": "Plan Harbin by HSR from Beijing: Ice-Snow World timing, St. Sophia Cathedral, cold-weather battery prep, where to stay, and 240h transit boundaries.",
+    "whyGo": [
+      "Founded in 1898 as the hub of the Chinese Eastern Railway, Harbin has an architectural skyline unlike anywhere else in China. Red-brick Neo-Byzantine domes, Art Nouveau balconies along cobblestone Zhongyang Street, and Russian bakeries coexist with boisterous northeastern Chinese dumpling halls.",
+      "From late December through February, temperatures plunge to minus 25°C and blocks sawn directly from the frozen Songhua River rise into multi-story illuminated ice palaces. Even in July and August, Harbin’s cool river breeze makes it a refreshing summer rail escape north of Beijing."
+    ],
+    "sights": [
+      {
+        "name": "Harbin Ice-Snow World",
+        "chineseName": "哈尔滨冰雪大世界",
+        "timingWindow": "15:00–19:30 (Late Dec–Feb)",
+        "entryFee": "¥328 standard winter ticket",
+        "insiderNote": "Enter around 15:00 to photograph translucent blue Songhua ice in daylight before illuminations switch on around 16:00; metro Line 2 stops right at the gate."
+      },
+      {
+        "name": "Saint Sophia Cathedral",
+        "chineseName": "圣索菲亚教堂",
+        "timingWindow": "08:30–10:00 or twilight",
+        "entryFee": "Free plaza / ¥20 interior hall",
+        "insiderNote": "The 1907 red-brick Russian Orthodox cathedral now hosts architectural heritage exhibitions and chamber recitals inside its vaulted interior."
+      },
+      {
+        "name": "Zhongyang Pedestrian Street & Flood Control Monument",
+        "chineseName": "中央大街 / 防洪纪念塔",
+        "timingWindow": "Anytime (1.5 hrs walk)",
+        "entryFee": "Free",
+        "insiderNote": "Walk 1.4 km of 1924 granite cobbles from Modern Hotel (Madieer popsicles even at -20°C) straight to the frozen Songhua River embankment."
+      },
+      {
+        "name": "Chinese Baroque Historic Quarter (Laodaowai)",
+        "chineseName": "中华巴洛克历史文化街区",
+        "timingWindow": "11:00–14:00 (2 hrs)",
+        "entryFee": "Free",
+        "insiderNote": "Early-20th-century Chinese merchants adapted European Baroque street facades onto traditional interior courtyard compounds—great for lunch at Zhang Baopu steamed buns."
+      }
+    ],
+    "whereToStay": [
+      {
+        "name": "Daoli District (Near Zhongyang Street & Metro Line 2)",
+        "chineseName": "道里区（中央大街/地铁2号线沿线）",
+        "stationTransfer": "15 min taxi (¥18–25) from Harbin Station; direct Metro Line 2 to Ice-Snow World",
+        "bestFor": "First-time winter visitors wanting walkable food, St. Sophia, and direct metro access",
+        "bookingNote": "Book winter peak rooms (late Dec–late Jan) 4–6 weeks ahead; choose hotels within 5 minutes of a Metro Line 2 entrance so you minimize exposure to freezing wind."
+      },
+      {
+        "name": "Nangang District (Near Harbin Station & Gogol Street)",
+        "chineseName": "南岗区（哈尔滨站/果戈里大街）",
+        "stationTransfer": "5–10 min from central Harbin Station",
+        "bestFor": "Early bullet trains, museum access, and calmer hotel pricing",
+        "bookingNote": "Historic consulate villas and spacious business hotels with dependable heating and quick rail connections."
+      }
+    ],
+    "twoDayPlan": [
+      {
+        "day": "Day 1",
+        "title": "Rail Arrival, St. Sophia Cathedral & Ice-Snow World",
+        "morning": "Arrive from Beijing Chaoyang (4h 30m HSR) at central Harbin Station, drop bags in Daoli, and warm up with crispy Guo Bao Rou pork.",
+        "afternoon": "Photograph Saint Sophia Cathedral and walk down Zhongyang Street, then ride Metro Line 2 across the Songhua River to enter Ice-Snow World at 15:00.",
+        "evening": "Stay through dusk lighting until 19:00, then return by Metro Line 2 for hot northeastern iron-pot stew (Tieguodun)."
+      },
+      {
+        "day": "Day 2",
+        "title": "Laodaowai Baroque Courtyards, Sun Island & River Walk",
+        "morning": "Visit the Sun Island Snow Sculpture Expo (winter) or stroll Stalin Park along the Songhua embankment (summer).",
+        "afternoon": "Explore Laodaowai’s Chinese Baroque courtyard alleys, sample steamed pork-rib buns, and pick up smoked Harbin red sausage.",
+        "evening": "Verify whether your outbound train departs Harbin Station or Harbin West Station and leave 50 minutes ahead in icy traffic."
+      }
+    ],
+    "gettingAround": "Harbin Metro Line 2 directly connects Harbin Station, Zhongyang Street, Sun Island, and Ice-Snow World—far faster and warmer than taxis during peak winter evenings. Keep smartphones inside an inner coat pocket with a sticky chemical hand-warmer stuck to the phone case, as sub-zero cold drains lithium batteries in 20 minutes.",
+    "dishes": [
+      {
+        "name": "Crispy Caramelized Pork (Guo Bao Rou)",
+        "chineseName": "锅包肉",
+        "note": "Invented in Harbin: paper-thin pork tenderloin double-fried crisp and tossed in a sharp amber sweet-and-vinegar glaze with ginger threads."
+      },
+      {
+        "name": "Northeastern Iron-Pot Stew",
+        "chineseName": "东北铁锅炖",
+        "note": "Slow-simmered goose, ribs, or river fish cooked tableside in a wood-fired cauldron ringed with steamed cornmeal flatbreads."
+      },
+      {
+        "name": "Harbin Smoked Red Sausage & Kvass",
+        "chineseName": "哈尔滨红肠 / 格瓦斯",
+        "note": "Garlic-smoked Qiulin or Shangwei pork sausages paired with malty Russian-style fermented rye bread soda."
+      }
+    ],
+    "siteCard": {
+      "englishTitle": "Take Me to Saint Sophia Cathedral / Zhongyang Street",
+      "chineseMain": "请送我去圣索菲亚教堂 / 中央大街",
+      "pinyin": "Qǐng sòng wǒ qù Shèng Suǒfēiyà Jiàotáng / Zhōngyāng Dàjiē",
+      "chinesePhrase": "师傅您好，请按计价器打表送我去道里区圣索菲亚教堂（或中央大街入口），谢谢！",
+      "englishPhrase": "Hello driver, please take me by meter to Saint Sophia Cathedral (or the Zhongyang Street entrance) in Daoli District.",
+      "caution": "During peak winter evenings, use Metro Line 2 to/from Ice-Snow World to bypass heavy snow-season bridge traffic."
+    },
+    "nearbyCityIds": ["datong", "qingdao", "nanjing"],
+    "faqs": [
+      {
+        "question": "When is Harbin Ice-Snow World actually open each winter?",
+        "answer": "Opening depends on Songhua River freeze thickness, typically running from mid-to-late December through mid-to-late February. Early January through Chinese New Year offers the sharpest, unmelted ice architecture."
+      },
+      {
+        "question": "Is Harbin covered by China’s 240-hour visa-free transit policy?",
+        "answer": "Yes. Heilongjiang’s 240-hour visa-free transit zone covers Harbin’s municipal administrative boundaries via Harbin Taiping International Airport (HRB) or cross-province arrival from another approved 240h port. Stay strictly inside Harbin’s administrative area."
+      },
+      {
+        "question": "How cold does Harbin get in January, and how do I protect my phone?",
+        "answer": "January highs average -13°C and evening lows regularly hit -22°C to -28°C. Wear thermal base layers, insulated snow boots, and stick a disposable heat pack to the back of your phone inside an interior pocket so Alipay and cameras do not shut down."
+      },
+      {
+        "question": "Should I book trains into Harbin Station or Harbin West Station?",
+        "answer": "Central Harbin Station (哈尔滨站) sits 10 minutes from St. Sophia Cathedral and connects directly to Metro Line 2, whereas Harbin West (哈尔滨西站) sits 25–30 minutes southwest. Always check which station your 12306 ticket prints."
+      }
+    ]
+  },
+  {
+    "id": "qingdao",
+    "seoTitle": "Qingdao Travel Guide: Badaguan, Beer & Coastal Rail",
+    "seoDescription": "Explore Qingdao by 3h HSR from Beijing: Badaguan villas, Signal Hill views, Tsingtao Brewery, Laoshan coast, where to stay, and Shandong 240h rules.",
+    "whyGo": [
+      "Built across granite headlands overlooking the Yellow Sea, Qingdao trades China’s flat megacity grids for steep sycamore-shaded lanes, terracotta-roofed early-twentieth-century villas, and breezy coastal boardwalks. From May through October, sea air keeps the old peninsula noticeably cooler than inland northern cities.",
+      "Its street rhythm revolves around fresh shellfish and unpasteurized brewery draft beer carried home from neighborhood taps. Three hours south of Beijing South by bullet train, Qingdao pairs coastal architecture with half-day coastal mountain hikes in Laoshan."
+    ],
+    "sights": [
+      {
+        "name": "Badaguan Historic Villa Quarter",
+        "chineseName": "八大关风景区",
+        "timingWindow": "08:00–11:00 (2 hrs)",
+        "entryFee": "Free lanes / ¥8–20 selected villas",
+        "insiderNote": "Walk quiet tree-lined avenues named after Great Wall passes, stepping down to Second Bathing Beach and the coastal stone seawall toward Huashi Villa."
+      },
+      {
+        "name": "Signal Hill & Xiaoyushan Park",
+        "chineseName": "信号山公园 / 小鱼山公园",
+        "timingWindow": "16:00–18:00 (1.5 hrs)",
+        "entryFee": "Free entry (reservation recommended)",
+        "insiderNote": "Skip crowds at Zhanqiao Pier and climb Xiaoyushan’s low hilltop pavilion for Qingdao’s classic panorama of red tile roofs framed against emerald sea bays."
+      },
+      {
+        "name": "Tsingtao Beer Museum (1903 Original Brewery)",
+        "chineseName": "青岛啤酒博物馆",
+        "timingWindow": "10:00–12:00 (1.5 hrs)",
+        "entryFee": "¥60 standard ticket (includes 2 pours)",
+        "insiderNote": "Tour the original 1903 brick mash house and taste unfiltered raw draft beer (Yuanjiang) straight off the bottling line—far fresher than bottled exports."
+      },
+      {
+        "name": "Laoshan Coastal Mountain Trail (Yangko / Taiqing)",
+        "chineseName": "崂山风景区（太清宫/仰口）",
+        "timingWindow": "08:30–15:00 (Half day)",
+        "entryFee": "¥90–130 incl. park shuttle",
+        "insiderNote": "Take Metro Line 4/11 east to hike Taoist cliff temples overlooking fishing coves where granite peaks meet the Yellow Sea."
+      }
+    ],
+    "whereToStay": [
+      {
+        "name": "Shinan Old Town (Near Signal Hill / Zhanqiao / Metro Line 3)",
+        "chineseName": "市南区老城区（栈桥/信号山/地铁3号线）",
+        "stationTransfer": "5–10 min walk or taxi from central Qingdao Station",
+        "bestFor": "Historic architecture walks, sunrise sea views, and walkable bakeries",
+        "bookingNote": "Stay close to Qingdao Station or Renmin Huitang Metro for instant access to old town hills without paying peak resort premiums."
+      },
+      {
+        "name": "May Fourth Square / Fushan Bay",
+        "chineseName": "五四广场 / 浮山湾",
+        "stationTransfer": "20 min via Metro Line 3 from Qingdao Station",
+        "bestFor": "Modern sea-view high-rise hotels and evening harbor promenade walks",
+        "bookingNote": "Convenient metro hub linking old Shinan west and Laoshan east via Metro Line 2 and Line 3."
+      }
+    ],
+    "twoDayPlan": [
+      {
+        "day": "Day 1",
+        "title": "Old Town Hills, Badaguan Villas & Tsingtao Brewery",
+        "morning": "Arrive at central Qingdao Station (青岛站), stroll past St. Michael’s Cathedral and University Road’s yellow-walled corners, and climb Xiaoyushan for bay panoramas.",
+        "afternoon": "Walk the coastal boardwalk through Badaguan’s shaded villas, then ride Metro Line 2 north to tour the 1903 Tsingtao Beer Museum.",
+        "evening": "Skip tourist-trap stalls on Beer Street itself; pick up fresh clams and unpasteurized draft beer at neighborhood seafood kitchens along Yingkou Road market."
+      },
+      {
+        "day": "Day 2",
+        "title": "Laoshan Taoist Coast & Yellow Sea Sunset",
+        "morning": "Ride Metro Line 4 east to Dahedong Visitor Center for Laoshan’s Taiqing coastal bus and seaside granite walkways.",
+        "afternoon": "Walk between Taoist cliff courtyards and coastal overlooks before returning to town mid-afternoon.",
+        "evening": "Watch sunset along Wheat Island (Maidao) grassy headland before an evening train or next-morning departure."
+      }
+    ],
+    "gettingAround": "Choose central Qingdao Station (青岛站) whenever booking trains from Beijing or Jinan—it opens right into the historic Shinan waterfront, whereas Qingdao North sits 35 minutes north by Metro Line 3. Qingdao’s Alipay Metro QR covers all lines smoothly, including airport Line 8 from Jiaodong (TAO).",
+    "dishes": [
+      {
+        "name": "Wok-Seared Yellow Sea Clams",
+        "chineseName": "辣炒蛤蜊",
+        "note": "Plump local Manila clams flash-fried with ginger, scallions, and mild dried chili—Qingdao’s universal beer companion."
+      },
+      {
+        "name": "Spanish Mackerel Dumplings",
+        "chineseName": "鲅鱼水饺",
+        "note": "Oversized handmade dumplings stuffed with whipped fresh mackerel fillets and Chinese chives—order half a jin (半斤) to share."
+      },
+      {
+        "name": "Unpasteurized Draft Tsingtao (Yuanjiang)",
+        "chineseName": "青岛原浆啤酒",
+        "note": "Cloudy, seven-day shelf-life raw draft poured chilled into pitchers or sealed takeaway bags at neighborhood brewery stations."
+      }
+    ],
+    "siteCard": {
+      "englishTitle": "Take Me to Badaguan / Xiaoyushan Old Town",
+      "chineseMain": "请送我去八大关景区 / 小鱼山公园",
+      "pinyin": "Qǐng sòng wǒ qù Bādàguān Jǐngqū / Xiǎoyúshān Gōngyuán",
+      "chinesePhrase": "师傅您好，请按计价器打表送我去市南区八大关景区（或小鱼山公园入口），谢谢！",
+      "englishPhrase": "Hello driver, please take me by meter to the Badaguan Historic Quarter (or Xiaoyushan Park entrance) in Shinan District."
+    },
+    "nearbyCityIds": ["nanjing", "hangzhou", "harbin"],
+    "faqs": [
+      {
+        "question": "Is Qingdao permitted under China’s 240-hour visa-free transit policy?",
+        "answer": "Yes. Shandong Province permits statewide 240-hour visa-free transit travel, and Qingdao Jiaodong International Airport (TAO) and Qingdao Seaport are approved 240h entry/exit ports."
+      },
+      {
+        "question": "Should I arrive at Qingdao Station or Qingdao North Station?",
+        "answer": "Book trains terminating at central Qingdao Station (青岛站) whenever possible—it sits steps from Zhanqiao Pier and the historic Shinan quarter. If your train uses Qingdao North (青岛北站), Metro Line 3 reaches the old town in 35–40 minutes."
+      },
+      {
+        "question": "How do I avoid overpriced seafood restaurants near Beer Street?",
+        "answer": "Avoid touts flagging tourists along Dengzhou Road Beer Street. Instead, choose neighborhood restaurants with clearly posted per-jin prices or buy fresh shellfish at Yingkou Road Market and pay a neighboring kitchen ¥10–20 per dish to cook it."
+      },
+      {
+        "question": "When is the best season to visit Qingdao?",
+        "answer": "Late May to June and September to October deliver clear blue skies, comfortable coastal walking weather, and calmer beaches. August brings heavy crowds and the annual International Beer Festival."
+      }
+    ]
+  },
+  {
+    "id": "jingdezhen",
+    "seoTitle": "Jingdezhen Travel Guide: Porcelain Kilns, Trains & Stays",
+    "seoDescription": "Visit China’s porcelain capital Jingdezhen by HSR from Shanghai or Huangshan: Imperial Kiln Museum, Taoxichuan markets, Sanbao studios, and 240h rules.",
+    "whyGo": [
+      "For over a millennium, Jingdezhen fired the blue-and-white and celadon porcelains that defined imperial Chinese tables and global maritime trade. Today the city feels less like a static heritage park and more like a working design campus where thousands of young ceramicists fire wood kilns inside repurposed brick factories.",
+      "High-speed rail puts Jingdezhen just 45 minutes from Huangshan North and 3h 15m from Shanghai Hongqiao. Between Pritzker-shortlisted museum brickwork, weekend maker markets, and quiet mountain studios in Sanbao Valley, it is China’s premier destination for design and craft travelers."
+    ],
+    "sights": [
+      {
+        "name": "Imperial Kiln Museum (Yuyao Museum)",
+        "chineseName": "御窑博物馆",
+        "timingWindow": "16:30–20:30 (sunset + night lighting)",
+        "entryFee": "¥53 (reserve via WeChat/Trip.com)",
+        "insiderNote": "Designed by Studio Zhu-Pei as interlocking brick kiln vaults above active Ming excavation pits; go late afternoon to see warm light wash over the arched brickwork and shattered imperial dragons."
+      },
+      {
+        "name": "Taoxichuan Ceramic Art Avenue",
+        "chineseName": "陶溪川文创街区",
+        "timingWindow": "Fri–Sun 16:00–21:30 (Weekend Market)",
+        "entryFee": "Free entry",
+        "insiderNote": "A restored 1950s state porcelain factory whose Friday–Sunday evening market hosts vetted independent ceramicists selling wheel-thrown cups and bowls directly from their studios."
+      },
+      {
+        "name": "Sanbao International Ceramic Village",
+        "chineseName": "三宝国际陶艺村",
+        "timingWindow": "09:30–14:30 (3 hrs)",
+        "entryFee": "Free valley / studio galleries",
+        "insiderNote": "Rent an e-scooter or ride a short taxi up this wooded creek valley dotted with mud-wall tea houses, studio museums, and working wood-fired kilns."
+      },
+      {
+        "name": "China Ceramics Museum & Sculpture Factory",
+        "chineseName": "中国陶瓷博物馆 / 雕塑瓷厂",
+        "timingWindow": "09:00–12:00 (2.5 hrs)",
+        "entryFee": "Free (passport reservation required for museum)",
+        "insiderNote": "Trace Song celadon through Qing enamels at the national museum (closed Mondays), then browse Saturday morning’s Lexiao market inside the old Sculpture Factory."
+      }
+    ],
+    "whereToStay": [
+      {
+        "name": "Taoxichuan Art Quarter",
+        "chineseName": "陶溪川文创街区周边",
+        "stationTransfer": "15 min taxi (¥15–20) from Jingdezhen North HSR",
+        "bestFor": "Design hotels, evening ceramic markets, and cafes",
+        "bookingNote": "Home to Hyatt Place and architectural brick boutique hotels right beside the weekend studio stalls—book Fridays and Saturdays early."
+      },
+      {
+        "name": "Sanbao Valley",
+        "chineseName": "三宝村（陶源谷）",
+        "stationTransfer": "25 min taxi (¥25–35) from Jingdezhen North HSR",
+        "bestFor": "Quiet riverside studio courtyards and ceramic-making workshops",
+        "bookingNote": "Peaceful bamboo-lined valley; confirm hotel check-in details and arrange Didi rides back into town at night."
+      }
+    ],
+    "twoDayPlan": [
+      {
+        "day": "Day 1",
+        "title": "Porcelain Museum, Sculpture Factory & Imperial Kiln Vaults",
+        "morning": "Arrive at Jingdezhen North Station (45m from Huangshan North or 3h 15m from Shanghai), check in near Taoxichuan, and visit the China Ceramics Museum (book free passport slot ahead).",
+        "afternoon": "Browse independent craft shops and throwing studios inside the old Sculpture Factory (雕塑瓷厂), then head to the Taoyangli historic kiln quarter at 16:30.",
+        "evening": "Tour the Imperial Kiln Museum as dusk illuminates its brick arches, followed by Taoxichuan’s evening maker market (Fri–Sun)."
+      },
+      {
+        "day": "Day 2",
+        "title": "Sanbao Valley Studios, Tea & High-Speed Rail Departure",
+        "morning": "Ride a 15-minute Didi into Sanbao Valley to tour small ceramic galleries, watch hand-painting workshops, and pause at a kiln-wall coffee house.",
+        "afternoon": "Pack ceramics carefully (Taoxichuan and Sculpture Factory SF Express counters pack fragile porcelain in foam boxes for domestic or international shipping).",
+        "evening": "Take a 15-minute taxi to Jingdezhen North Station for onward bullet trains to Huangshan, Hangzhou, or Shanghai."
+      }
+    ],
+    "gettingAround": "Jingdezhen has no metro, but Didi rides via Alipay are fast, honest, and cheap (¥10–25 across town). Jingdezhen North Station handles all modern 300–350 km/h Fuxing trains; leave 35 minutes before departure. Time your visit to overlap Friday, Saturday, or Sunday so you catch Taoxichuan’s curated maker stalls.",
+    "dishes": [
+      {
+        "name": "Jingdezhen Cold Rice Noodles (Lengfen)",
+        "chineseName": "景德镇冷粉",
+        "note": "Thick, bouncy cylindrical rice noodles dressed with candied tangerine peel, pickled radish, chili oil, and scallions—an unmistakable local breakfast."
+      },
+      {
+        "name": "Oil-Cruller Rice Crepe",
+        "chineseName": "油条包麻糍",
+        "note": "Warm sesame-coated mochi wrapped inside a freshly fried crispy cruller—sold at street carts around Taoyangli and Fuzhou Alley."
+      },
+      {
+        "name": "Clay-Pot Simmered Soup & Chili Stir-Fries",
+        "chineseName": "景德镇瓦罐汤 / 辣椒炒肉",
+        "note": "Jiangxi cuisine runs savory and moderately spicy; ask for ‘wei la’ (微辣, mild spice) if sensitive to fresh green chilies."
+      }
+    ],
+    "siteCard": {
+      "englishTitle": "Take Me to Imperial Kiln Museum / Taoxichuan",
+      "chineseMain": "请送我去御窑博物馆 / 陶溪川文创街区",
+      "pinyin": "Qǐng sòng wǒ qù Yùyáo Bówùguǎn / Táoxīchuān",
+      "chinesePhrase": "师傅您好，请按计价器打表送我去陶阳里御窑博物馆入口（或陶溪川文创街区），谢谢！",
+      "englishPhrase": "Hello driver, please take me by meter to the Imperial Kiln Museum entrance at Taoyangli (or Taoxichuan Ceramic Art Avenue)."
+    },
+    "nearbyCityIds": ["huangshan", "hangzhou", "shaoxing"],
+    "faqs": [
+      {
+        "question": "Is Jingdezhen permitted on China’s 240-hour visa-free transit policy?",
+        "answer": "Yes. Jiangxi Province’s designated 240-hour visa-free transit zone specifically covers Nanchang and Jingdezhen municipalities. Keep your movement inside Jiangxi restricted to those two designated cities (while cross-province travel to neighboring Zhejiang and Anhui is permitted statewide)."
+      },
+      {
+        "question": "What are the best days of the week to visit Jingdezhen?",
+        "answer": "Friday through Sunday is ideal: Taoxichuan’s evening creative market runs Friday–Sunday nights, and the Sculpture Factory’s Saturday morning Lexiao market showcases independent makers. Note that China Ceramics Museum closes Mondays."
+      },
+      {
+        "question": "How do I safely carry or ship porcelain home from Jingdezhen?",
+        "answer": "Most galleries bubble-wrap cups cleanly for carry-on luggage, and SF Express (顺丰) shipping desks inside Taoxichuan and Sculpture Factory build custom foam-lined boxes for domestic hotel forwarding or overseas air parcel delivery."
+      },
+      {
+        "question": "How easy is it to combine Jingdezhen with Mount Huangshan?",
+        "answer": "Extremely easy—direct Fuxing bullet trains link Jingdezhen North and Huangshan North in just 40 to 50 minutes, making them one of eastern China’s cleanest twin-city rail pairings."
+      }
+    ]
+  }
+]

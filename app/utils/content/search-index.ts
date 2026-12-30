@@ -1,4 +1,10 @@
-import { getAllDailyCities, UNDERRATED_CITIES_PATH, UNDERRATED_CITIES_TRIP_STACK } from '~/utils/content/daily-cities'
+import {
+  getAllDailyCities,
+  getCityGuidePath,
+  toCityTripStackItem,
+  UNDERRATED_CITIES_PATH,
+  UNDERRATED_CITIES_TRIP_STACK,
+} from '~/utils/content/daily-cities'
 import { EXHIBIT_TRIP_STACK_ITEMS, getExhibitTripStackItem } from '~/utils/content/exhibit-stack'
 import { getAllGuides, toGuideTripStackItem } from '~/utils/content/guides'
 import { getAllItineraries } from '~/utils/content/itineraries'
@@ -278,6 +284,26 @@ export function getEditorialSearchIndex(): EditorialSearchEntry[] {
   }))
 
   const dailyCities = getAllDailyCities()
+  const cityGuideEntries: EditorialSearchEntry[] = dailyCities.map(city => ({
+    path: getCityGuidePath(city.id),
+    title: `${city.name} (${city.chineseName}) Travel Guide — ${city.province}`,
+    kind: 'City Stay',
+    region: `${city.region} · ${city.hsrTime}`,
+    summary: city.summary,
+    keywords: [
+      city.id,
+      city.name.toLowerCase(),
+      city.chineseName,
+      city.province.toLowerCase(),
+      city.region.toLowerCase(),
+      city.hsrStationEn.toLowerCase(),
+      city.hsrStationZh,
+      city.signatureSite.toLowerCase(),
+      city.localDish.toLowerCase(),
+      'city guide',
+    ],
+    priorityBoost: 2,
+  }))
   const underratedCitiesEntry: EditorialSearchEntry = {
     path: UNDERRATED_CITIES_PATH,
     title: '20 Underrated Chinese Cities by High-Speed Rail — Daily City Dispatch',
@@ -362,6 +388,7 @@ export function getEditorialSearchIndex(): EditorialSearchEntry[] {
     ...itineraries,
     ...landmarks,
     ...stays,
+    ...cityGuideEntries,
   ]
 }
 
@@ -415,5 +442,6 @@ export function getCatalogTripStackItems(): TripStackItem[] {
     ...getAllLandmarks().map(item => item.tripStack),
     ...getAllStays().map(toStayTripStackItem),
     ...getAllGuides().map(toGuideTripStackItem),
+    ...getAllDailyCities().map(toCityTripStackItem),
   ]
 }
