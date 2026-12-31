@@ -1,0 +1,83 @@
+{
+  "version": "1.0.0",
+  "budgets": {
+    "maxCoverBytes": 153600
+  },
+  "covers": [
+    {
+      "id": "yangshuo-sunrise",
+      "plateNumber": "FIG. 01",
+      "location": "YANGSHUO · GUANGXI",
+      "ctaLabel": "Explore 10-Day Route",
+      "to": "/itineraries/10-day-classic-china/",
+      "src": "/photos/hero/yangshuo-sunrise.webp",
+      "width": 1280,
+      "height": 720,
+      "alt": "Golden sunrise breaking through morning mist over the winding Li River and limestone karst peaks from Xianggong Hill in Yangshuo, Guangxi",
+      "caption": "FIG. 01 — Dawn light over Xianggong Hill and the Li River bend—southern finale of China’s classic north-to-south rail route.",
+      "credit": "Rod Waddington",
+      "license": "CC BY-SA 2.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Xianggong_Sunrise_(50731813618).jpg"
+    },
+    {
+      "id": "forbidden-city-moat",
+      "plateNumber": "FIG. 02",
+      "location": "BEIJING · IMPERIAL AXIS",
+      "ctaLabel": "Forbidden City Guide",
+      "to": "/landmarks/forbidden-city/",
+      "src": "/photos/hero/forbidden-city-moat.webp",
+      "width": 1280,
+      "height": 720,
+      "alt": "Illuminated Ming Dynasty northwestern corner tower of Beijing's Forbidden City and full moon reflected cleanly across the still palace moat at dusk",
+      "caption": "FIG. 02 — Moonrise over the Forbidden City’s Ming corner tower and moat—plan 7-day passport tickets and Meridian Gate entry.",
+      "credit": "Morio",
+      "license": "CC BY-SA 4.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:North-western_corner_tower_(Forbidden_City)_2015_October.jpg"
+    },
+    {
+      "id": "zhangjiajie-tianzishan",
+      "plateNumber": "FIG. 03",
+      "location": "ZHANGJIAJIE · HUNAN",
+      "ctaLabel": "Zhangjiajie Guide",
+      "to": "/landmarks/zhangjiajie/",
+      "src": "/photos/hero/zhangjiajie-tianzishan.webp",
+      "width": 1280,
+      "height": 720,
+      "alt": "Layered quartz-sandstone monoliths rising out of misty subtropical valleys at Tianzi Mountain in Zhangjiajie Wulingyuan, Hunan",
+      "caption": "FIG. 03 — Quartz-sandstone spires fading into mist across Tianzi Mountain—map gates, cableways, and 4-day park tickets.",
+      "credit": "Chensiyuan",
+      "license": "CC BY-SA 4.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:1_tianzishan_wulingyuan_zhangjiajie_2012.jpg"
+    },
+    {
+      "id": "great-wall-ridges",
+      "plateNumber": "FIG. 04",
+      "location": "NORTH BEIJING · GREAT WALL",
+      "ctaLabel": "Great Wall Guide",
+      "to": "/landmarks/great-wall-mutianyu/",
+      "src": "/photos/hero/great-wall-ridges.webp",
+      "width": 1120,
+      "height": 630,
+      "alt": "Ming Dynasty brick watchtower and stone ramparts of the Great Wall winding across sunlit green mountain ridges north of Beijing beneath clear skies",
+      "caption": "FIG. 04 — Ming watchtowers climbing green northern Beijing ridges—compare quieter sections, cableways, and day-trip transport.",
+      "credit": "Jakub Hałun",
+      "license": "CC BY-SA 4.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:20090529_Great_Wall_8216.jpg"
+    },
+    {
+      "id": "shanghai-bund-night",
+      "plateNumber": "FIG. 05",
+      "location": "SHANGHAI · THE BUND",
+      "ctaLabel": "Where to Stay in Shanghai",
+      "to": "/stays/shanghai-where-to-stay/",
+      "src": "/photos/hero/shanghai-bund-night.webp",
+      "width": 1280,
+      "height": 720,
+      "alt": "Deep-indigo twilight view from Shanghai's Bund looking across the Huangpu River toward the illuminated Lujiazui towers and Oriental Pearl Tower",
+      "caption": "FIG. 05 — Lujiazui illuminated across the Huangpu River from the Bund—compare hotel districts across Jing’an, French Concession, and Pudong.",
+      "credit": "King of Hearts",
+      "license": "CC BY-SA 4.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Pudong_Shanghai_November_2017_HDR_panorama.jpg"
+    }
+  ]
+}

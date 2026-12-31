@@ -3,6 +3,7 @@ import path from 'node:path'
 import { describe, expect, it } from 'vitest'
 import { getAllDailyCities } from '~/utils/content/daily-cities'
 import { getAllGuides } from '~/utils/content/guides'
+import { getHeroCoverPlates, HERO_COVER_BUDGETS } from '~/utils/content/hero-covers'
 import {
   getAllEditorialPhotos,
   getEditorialPhotoForGuide,
@@ -83,6 +84,27 @@ describe('Documentary photography & open-license attribution invariants', () => 
       const abs = path.join(publicDir, city.photo.src.replace(/^\/+/, ''))
       expect(fs.existsSync(abs), `Missing city photo: ${city.photo.src}`).toBe(true)
       expect(fs.statSync(abs).size).toBeLessThanOrEqual(PHOTO_BUDGETS.maxPhotoBytes)
+    }
+  })
+
+  it('gives all 5 homepage hero cover plates licensed Wikimedia photography under 150 KB', () => {
+    const covers = getHeroCoverPlates()
+    expect(covers).toHaveLength(5)
+    expect(covers[0]?.to).toBe('/itineraries/10-day-classic-china/')
+    expect(covers[4]?.to).toBe('/stays/shanghai-where-to-stay/')
+
+    for (const cover of covers) {
+      expect(cover.src.startsWith('/photos/hero/')).toBe(true)
+      expect(cover.to.startsWith('/') && cover.to.endsWith('/')).toBe(true)
+      expect(cover.caption).toContain('FIG.')
+      expect(cover.credit.trim().length).toBeGreaterThan(1)
+      expect(cover.license).toMatch(/^(CC0|CC BY|Public domain)/i)
+      expect(cover.sourceUrl).toMatch(/^https:\/\/commons\.wikimedia\.org\//)
+      expect(cover.width / cover.height).toBeCloseTo(16 / 9, 2)
+
+      const abs = path.join(publicDir, cover.src.replace(/^\/+/, ''))
+      expect(fs.existsSync(abs), `Missing hero cover: ${cover.src}`).toBe(true)
+      expect(fs.statSync(abs).size).toBeLessThanOrEqual(HERO_COVER_BUDGETS.maxCoverBytes)
     }
   })
 })

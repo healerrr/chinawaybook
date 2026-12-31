@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { getAllGuides } from '~/utils/content/guides'
-import { getAllItineraries, getItineraryBySlug } from '~/utils/content/itineraries'
+import { getAllItineraries } from '~/utils/content/itineraries'
 import { getAllLandmarks } from '~/utils/content/landmarks'
 import { getEditorialPlate } from '~/utils/content/plates'
 import { getAllStays } from '~/utils/content/stays'
@@ -74,8 +74,6 @@ usePageSeo({
   ],
 })
 
-const corridorPlate = getEditorialPlate('china-macro')
-const classicItinerary = getItineraryBySlug('10-day-classic-china')
 const allItineraries = getAllItineraries()
 
 const landmarksBySlug = Object.fromEntries(
@@ -279,23 +277,9 @@ const needHelpSolvers = [
           </dl>
         </div>
 
-        <!-- Row 1 Right (Desktop) / Below Tools (Mobile): Flagship Editorial Photograph -->
+        <!-- Row 1 Right (Desktop) / Below Tools (Mobile): Curated 5-Plate Featured Photograph Switcher -->
         <div class="order-3 lg:order-2 lg:col-span-5">
-          <EditorialPhotoFigure
-            :to="classicItinerary.path"
-            :priority="true"
-            :media="{
-              src: corridorPlate.src,
-              width: corridorPlate.width,
-              height: corridorPlate.height,
-              alt: corridorPlate.alt,
-              caption: corridorPlate.caption,
-              badge: `${corridorPlate.plateNumber} · 2,100 KM`,
-              credit: corridorPlate.credit,
-              license: corridorPlate.license,
-              sourceUrl: corridorPlate.sourceUrl,
-            }"
-          />
+          <HeroPlateSwitcher />
         </div>
 
         <!-- Row 2 Left (Desktop) / Right Below CTAs (Mobile): 9 Essential Tools (3x3 Grid) -->
