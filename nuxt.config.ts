@@ -2,6 +2,8 @@ import process from 'node:process'
 import tailwindcss from '@tailwindcss/vite'
 
 const siteUrl = (process.env.NUXT_PUBLIC_SITE_URL || 'https://chinawaybook.com').replace(/\/+$/, '')
+const rawGa4Id = (process.env.NUXT_PUBLIC_GA4_ID || 'G-LMVK9H4864').trim()
+const ga4Id = /^G-[A-Z0-9]+$/i.test(rawGa4Id) ? rawGa4Id : ''
 
 export default defineNuxtConfig({
   compatibilityDate: '2025-07-15',
@@ -22,7 +24,7 @@ export default defineNuxtConfig({
       siteUrl,
       siteName: 'ChinaWaybook',
       contactEmail: 'hello@chinawaybook.com',
-      ga4Id: process.env.NUXT_PUBLIC_GA4_ID || 'G-LMVK9H4864',
+      ga4Id,
       adsenseClient: process.env.NUXT_PUBLIC_ADSENSE_CLIENT || '',
       tripAllianceId: process.env.NUXT_PUBLIC_TRIP_ALLIANCE_ID || '',
     },
@@ -66,6 +68,17 @@ export default defineNuxtConfig({
         { name: 'robots', content: 'index,follow,max-image-preview:large' },
       ],
       script: [
+        ...(ga4Id
+          ? [
+              {
+                async: true,
+                src: `https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(ga4Id)}`,
+              },
+              {
+                innerHTML: `window.dataLayer = window.dataLayer || []; function gtag(){dataLayer.push(arguments);} gtag('js', new Date()); gtag('config', '${ga4Id}');`,
+              },
+            ]
+          : []),
         {
           'data-noptimize': '1',
           'data-cfasync': 'false',
