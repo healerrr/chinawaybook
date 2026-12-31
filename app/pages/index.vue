@@ -101,7 +101,7 @@ const companionLandmarks = [
 const stays = getAllStays()
 const guides = getAllGuides()
 
-const sixCoreTools = [
+const nineCoreTools = [
   {
     id: 'visa',
     title: 'Visa Checker',
@@ -111,7 +111,7 @@ const sixCoreTools = [
   {
     id: 'payments',
     title: 'Payments',
-    note: 'Alipay, WeChat & foreign cards',
+    note: 'Alipay, WeChat & cards',
     to: '/guides/alipay-wechat-pay-setup/',
   },
   {
@@ -123,7 +123,7 @@ const sixCoreTools = [
   {
     id: 'trains',
     title: 'Train Tickets',
-    note: '12306 release date & seats',
+    note: '12306 release & seats',
     to: '/guides/china-high-speed-rail/',
   },
   {
@@ -135,8 +135,26 @@ const sixCoreTools = [
   {
     id: 'cards',
     title: 'Taxi Cards',
-    note: 'Save offline Chinese cards',
+    note: 'Offline Chinese cards',
     to: '/tools/chinese-phrase-cards/',
+  },
+  {
+    id: 'stays',
+    title: 'Where to Stay',
+    note: '6 cities · hotels & metro',
+    to: '/cities/#where-to-stay',
+  },
+  {
+    id: 'food',
+    title: 'Food & Allergies',
+    note: 'QR menus & allergy cards',
+    to: '/guides/china-food-dietary-qr-ordering/',
+  },
+  {
+    id: 'climate',
+    title: 'Best Time & Crowds',
+    note: 'Weather & holiday crowds',
+    to: '/exhibits/china-climate-calendar/',
   },
 ] as const
 
@@ -280,7 +298,7 @@ const needHelpSolvers = [
           />
         </div>
 
-        <!-- Row 2 Left (Desktop) / Right Below CTAs (Mobile): 6 High-Frequency Tools Panel -->
+        <!-- Row 2 Left (Desktop) / Right Below CTAs (Mobile): 9 Essential Tools (3x3 Grid) -->
         <div class="order-2 flex flex-col border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-4 lg:order-3 lg:col-span-7">
           <div class="flex items-baseline justify-between gap-2 border-b border-[var(--border-hairline)] pb-2.5">
             <p class="editorial-eyebrow text-[var(--accent-pine)]">
@@ -290,12 +308,15 @@ const needHelpSolvers = [
               All Tools →
             </NuxtLink>
           </div>
-          <div class="mt-3 grid flex-1 grid-cols-2 gap-2.5 sm:grid-cols-3">
+          <div class="mt-3 grid flex-1 grid-cols-2 gap-2 sm:grid-cols-3">
             <NuxtLink
-              v-for="tool in sixCoreTools"
+              v-for="(tool, idx) in nineCoreTools"
               :key="tool.id"
               :to="tool.to"
-              class="group flex items-start gap-3 border border-[var(--border-hairline)] bg-[var(--bg-canvas)] p-3.5 transition-colors hover:border-[var(--accent-seal)] hover:bg-[var(--bg-surface)]"
+              :class="[
+                'group flex items-start gap-2.5 border border-[var(--border-hairline)] bg-[var(--bg-canvas)] px-3 py-2.5 transition-colors hover:border-[var(--accent-seal)] hover:bg-[var(--bg-surface)]',
+                idx === nineCoreTools.length - 1 ? 'col-span-2 sm:col-span-1' : '',
+              ]"
             >
               <span class="mt-0.5 shrink-0 text-[var(--accent-pine)] transition-colors group-hover:text-[var(--accent-seal)]" aria-hidden="true">
                 <!-- Passport / Visa -->
@@ -324,13 +345,28 @@ const needHelpSolvers = [
                   <path d="M10 6.25V13.75M7.75 8.5C7.75 7.7 8.75 7.25 10 7.25C11.25 7.25 12 7.7 12 8.45C12 9.4 10.9 9.75 10 10C9.1 10.25 8 10.6 8 11.55C8 12.3 8.8 12.75 10 12.75C11.25 12.75 12.25 12.3 12.25 11.5" stroke="currentColor" stroke-width="1.15" />
                 </svg>
                 <!-- Taxi / Offline Card -->
-                <svg v-else viewBox="0 0 20 20" fill="none" class="h-4 w-4">
+                <svg v-else-if="tool.id === 'cards'" viewBox="0 0 20 20" fill="none" class="h-4 w-4">
                   <rect x="2.75" y="4" width="14.5" height="12" stroke="currentColor" stroke-width="1.25" />
                   <path d="M5.75 8H14.25M5.75 11.75H11" stroke="currentColor" stroke-width="1.25" />
                 </svg>
+                <!-- Hotel / Where to Stay -->
+                <svg v-else-if="tool.id === 'stays'" viewBox="0 0 20 20" fill="none" class="h-4 w-4">
+                  <rect x="3.75" y="3.5" width="12.5" height="13.25" stroke="currentColor" stroke-width="1.25" />
+                  <path d="M8 16.75V12.5H12V16.75M7 7H8.5M11.5 7H13M7 10H8.5M11.5 10H13" stroke="currentColor" stroke-width="1.25" />
+                </svg>
+                <!-- Food & Allergies -->
+                <svg v-else-if="tool.id === 'food'" viewBox="0 0 20 20" fill="none" class="h-4 w-4">
+                  <path d="M3.25 10.25H16.75C16.5 13.75 13.75 16 10 16C6.25 16 3.5 13.75 3.25 10.25Z" stroke="currentColor" stroke-width="1.25" />
+                  <path d="M6.75 4L10.25 10.25M10.75 3.75L13 10.25" stroke="currentColor" stroke-width="1.25" />
+                </svg>
+                <!-- Calendar / Climate & Crowds -->
+                <svg v-else viewBox="0 0 20 20" fill="none" class="h-4 w-4">
+                  <rect x="3" y="4.25" width="14" height="12.5" stroke="currentColor" stroke-width="1.25" />
+                  <path d="M3 8.25H17M6.75 2.75V5.5M13.25 2.75V5.5M6.75 11.75H9.25M11.25 11.75H13.25" stroke="currentColor" stroke-width="1.25" />
+                </svg>
               </span>
               <div class="min-w-0">
-                <p class="font-serif text-base leading-tight font-normal text-[var(--ink-primary)] group-hover:text-[var(--accent-seal)]">
+                <p class="font-serif text-[15px] leading-tight font-normal text-[var(--ink-primary)] group-hover:text-[var(--accent-seal)]">
                   {{ tool.title }}
                 </p>
                 <p class="mt-0.5 text-[11px] leading-snug text-[var(--ink-secondary)]">

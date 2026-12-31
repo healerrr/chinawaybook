@@ -137,7 +137,7 @@ usePageSeo({
     </section>
 
     <!-- Asymmetric 5/7 Neighborhood Stay Guides -->
-    <section aria-labelledby="stay-dossiers-heading" class="grid gap-10 lg:grid-cols-12">
+    <section id="where-to-stay" aria-labelledby="stay-dossiers-heading" class="grid scroll-mt-24 gap-10 lg:grid-cols-12">
       <div class="space-y-3 lg:col-span-4">
         <p class="editorial-eyebrow text-[var(--accent-pine)]">
           01 · NEIGHBORHOOD BASECAMP GUIDES
