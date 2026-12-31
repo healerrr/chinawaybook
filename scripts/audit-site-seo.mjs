@@ -52,8 +52,24 @@ const CITY_DOSSIER_ROUTES = [
   '/cities/dunhuang/',
 ]
 
+const AIRPORT_GUIDE_ROUTES = [
+  '/airports/beijing-capital/',
+  '/airports/beijing-daxing/',
+  '/airports/shanghai-pudong/',
+  '/airports/shanghai-hongqiao/',
+  '/airports/hangzhou-xiaoshan/',
+  '/airports/guangzhou-baiyun/',
+  '/airports/shenzhen-baoan/',
+  '/airports/chengdu-tianfu/',
+  '/airports/chongqing-jiangbei/',
+  '/airports/xian-xianyang/',
+  '/airports/kunming-changshui/',
+]
+
 const CORE_ROUTES_WITH_FAQ = new Set([
   '/',
+  '/airports/',
+  ...AIRPORT_GUIDE_ROUTES,
   '/cities/underrated-china-cities/',
   ...CITY_DOSSIER_ROUTES,
   '/culture/shaolin-wudang-kung-fu-guide/',
@@ -92,6 +108,8 @@ const CORE_ROUTES_WITH_FAQ = new Set([
 
 const CORE_ROUTES_WITH_TABLE = new Set([
   '/',
+  '/airports/',
+  ...AIRPORT_GUIDE_ROUTES,
   '/itineraries/',
   '/cities/',
   '/cities/underrated-china-cities/',
@@ -132,6 +150,8 @@ const CORE_ROUTES_WITH_TABLE = new Set([
 ])
 
 const ROUTES_REQUIRING_DISCLAIMER = new Set([
+  '/airports/',
+  ...AIRPORT_GUIDE_ROUTES,
   '/cities/underrated-china-cities/',
   ...CITY_DOSSIER_ROUTES,
   '/culture/shaolin-wudang-kung-fu-guide/',
@@ -179,6 +199,8 @@ const EXPECTED_JSONLD_TYPES = {
   '/exhibits/chinese-courtyard-anatomy/': ['Article', 'WebPage', 'FAQPage', 'BreadcrumbList'],
   '/guides/': ['CollectionPage', 'BreadcrumbList'],
   '/first-day/': ['WebPage', 'FAQPage', 'BreadcrumbList'],
+  '/airports/': ['CollectionPage', 'FAQPage', 'BreadcrumbList'],
+  ...Object.fromEntries(AIRPORT_GUIDE_ROUTES.map(route => [route, ['Article', 'WebPage', 'FAQPage', 'BreadcrumbList']])),
   '/tools/240-hour-visa-free-checker/': ['WebPage', 'FAQPage', 'BreadcrumbList'],
   '/tools/chinese-phrase-cards/': ['WebPage', 'FAQPage', 'BreadcrumbList'],
   '/itineraries/10-day-classic-china/': ['TouristTrip', 'WebPage', 'FAQPage', 'BreadcrumbList'],

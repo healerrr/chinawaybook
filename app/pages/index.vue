@@ -157,12 +157,21 @@ const nineCoreTools = [
 ] as const
 
 const airportQuickLinks = [
-  { codes: 'PEK / PKX', city: 'Beijing', note: 'Express ¥25–35', to: '/first-day/#pek' },
-  { codes: 'PVG / SHA', city: 'Shanghai', note: 'Line 2 / Night Bus', to: '/first-day/#pvg' },
-  { codes: 'CAN', city: 'Guangzhou', note: 'Metro Line 3', to: '/first-day/#can' },
-  { codes: 'TFU', city: 'Chengdu', note: 'Line 18 / 24h Bus', to: '/first-day/#tfu' },
-  { codes: 'XIY', city: 'Xi’an', note: 'Line 14 → HSR', to: '/first-day/#xiy' },
+  { codes: 'PEK', city: 'Beijing', note: 'Express ¥25', to: '/airports/beijing-capital/' },
+  { codes: 'PVG', city: 'Shanghai', note: 'Line 2 / Night Bus', to: '/airports/shanghai-pudong/' },
+  { codes: 'CAN', city: 'Guangzhou', note: 'Metro Line 3', to: '/airports/guangzhou-baiyun/' },
+  { codes: 'TFU', city: 'Chengdu', note: 'Line 18 / 24h Bus', to: '/airports/chengdu-tianfu/' },
+  { codes: 'XIY', city: 'Xi’an', note: 'Line 14 → HSR', to: '/airports/xian-xianyang/' },
   { codes: 'WKL', city: 'HK Rail Port', note: 'Co-Located CIQ', to: '/first-day/#wkl' },
+] as const
+
+const secondaryAirportPorts = [
+  { label: 'Beijing Daxing (PKX)', to: '/airports/beijing-daxing/' },
+  { label: 'Shanghai Hongqiao (SHA)', to: '/airports/shanghai-hongqiao/' },
+  { label: 'Shenzhen (SZX)', to: '/airports/shenzhen-baoan/' },
+  { label: 'Chongqing (CKG)', to: '/airports/chongqing-jiangbei/' },
+  { label: 'Hangzhou (HGH)', to: '/airports/hangzhou-xiaoshan/' },
+  { label: 'Kunming (KMG)', to: '/airports/kunming-changshui/' },
 ] as const
 
 const needHelpSolvers = [
@@ -268,7 +277,7 @@ const needHelpSolvers = [
             </div>
             <div>
               <dt class="font-mono text-[10px] tracking-[0.12em] text-[var(--accent-pine)] uppercase">
-                65 Field Pages
+                77 Field Pages
               </dt>
               <dd class="mt-0.5 text-xs text-[var(--ink-secondary)]">
                 Official sources linked
@@ -413,8 +422,8 @@ const needHelpSolvers = [
               Choose Your Arrival Airport or Railway Station
             </h2>
           </div>
-          <NuxtLink to="/first-day/" class="editorial-link text-xs font-semibold text-[var(--accent-pine)] sm:text-sm">
-            Open Full Arrival Hub →
+          <NuxtLink to="/airports/" class="editorial-link text-xs font-semibold text-[var(--accent-pine)] sm:text-sm">
+            All 11 Airports &amp; Rail Ports →
           </NuxtLink>
         </div>
 
@@ -436,6 +445,29 @@ const needHelpSolvers = [
             <p class="font-mono text-[10px] tracking-[0.04em] text-[var(--ink-secondary)]">
               {{ hub.note }} →
             </p>
+          </NuxtLink>
+        </div>
+
+        <!-- Subtle single-line link strip for additional major international arrival airports -->
+        <div class="flex flex-wrap items-center gap-x-2.5 gap-y-1.5 border-t border-[var(--border-hairline)] pt-3 text-xs text-[var(--ink-secondary)]">
+          <span class="font-mono text-[10px] tracking-[0.12em] text-[var(--accent-pine)] uppercase">
+            More airports:
+          </span>
+          <template v-for="(port, idx) in secondaryAirportPorts" :key="port.to">
+            <NuxtLink
+              :to="port.to"
+              class="transition-colors hover:text-[var(--accent-seal)] hover:underline"
+            >
+              {{ port.label }}
+            </NuxtLink>
+            <span v-if="idx < secondaryAirportPorts.length - 1" aria-hidden="true" class="text-[var(--border-strong)]">·</span>
+          </template>
+          <span aria-hidden="true" class="text-[var(--border-strong)]">·</span>
+          <NuxtLink
+            to="/first-day/"
+            class="font-mono text-[11px] text-[var(--accent-seal)] hover:underline"
+          >
+            First-Day Survival Hub →
           </NuxtLink>
         </div>
       </div>

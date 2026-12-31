@@ -677,6 +677,12 @@ const CANONICAL_TRIP_CITY_PATHS: Record<string, { label: string, path: string, q
     query: { city: 'dunhuang' },
     areas: 'central Shazhou Danghe riverfront and Mingsha foothill oasis courtyards',
   },
+  kunming: {
+    label: 'Kunming',
+    path: '/hotels/',
+    query: { city: 'kunming' },
+    areas: 'Green Lake (Cuihu), Nanping Street, and Metro Line 6 / Kunming South HSR hubs',
+  },
 }
 
 const AIRPORT_OR_PORT_ALIAS_TO_CITY: Record<string, string> = {
@@ -695,6 +701,7 @@ const AIRPORT_OR_PORT_ALIAS_TO_CITY: Record<string, string> = {
   dyg: 'zhangjiajie',
   hgh: 'hangzhou',
   ckg: 'chongqing',
+  kmg: 'kunming',
 }
 
 function normalizeCitySlug(raw: string): string {

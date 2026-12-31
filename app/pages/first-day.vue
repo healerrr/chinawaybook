@@ -91,6 +91,17 @@ const activeAirportHotelAffiliate = computed(() =>
   resolveCityHotelAffiliate(activeAirport.value.id),
 )
 
+const dedicatedAirportPageMap: Record<ArrivalAirportId, { path: string, label: string }> = {
+  pek: { path: '/airports/beijing-capital/', label: 'Full Beijing PEK Guide (or PKX)' },
+  pvg: { path: '/airports/shanghai-pudong/', label: 'Full Shanghai PVG Guide (or SHA)' },
+  can: { path: '/airports/guangzhou-baiyun/', label: 'Full Guangzhou CAN Guide' },
+  tfu: { path: '/airports/chengdu-tianfu/', label: 'Full Chengdu TFU Guide' },
+  xiy: { path: '/airports/xian-xianyang/', label: 'Full Xi’an XIY Guide' },
+  wkl: { path: '/airports/', label: 'All 11 China Arrival Airports' },
+}
+
+const activeAirportDedicatedLink = computed(() => dedicatedAirportPageMap[activeAirport.value.id])
+
 function syncFromLocation() {
   const fromQuery = typeof route.query.airport === 'string' ? extractAirportId(route.query.airport) : null
   const fromRouteHash = extractAirportId(route.hash)
@@ -162,6 +173,13 @@ const sidebarMeta: ArticleSidebarMeta[] = [
 ]
 
 const relatedLinks = [
+  {
+    title: 'All 11 China Arrival Airports & Transfers Directory',
+    category: 'Airports Atlas',
+    description: 'Dedicated transfer guides for Beijing PEK & PKX, Shanghai PVG & SHA, Shenzhen SZX, Chongqing CKG, Hangzhou HGH, Kunming KMG, and more.',
+    to: '/airports/',
+    meta: '11 Dedicated Guides',
+  },
   {
     title: 'Offline Chinese Phrase Cards (PNG Export)',
     category: 'Travel Tool',
@@ -393,11 +411,14 @@ const relatedLinks = [
           </dl>
 
           <div class="flex flex-wrap items-center gap-4 pt-1 text-xs">
+            <NuxtLink :to="activeAirportDedicatedLink.path" class="editorial-link font-semibold text-[var(--accent-seal)]">
+              {{ activeAirportDedicatedLink.label }} →
+            </NuxtLink>
             <NuxtLink :to="activeAirport.stayGuidePath" class="editorial-link font-semibold text-[var(--accent-pine)]">
               {{ activeAirport.stayGuideLabel }} →
             </NuxtLink>
-            <NuxtLink to="/tools/chinese-phrase-cards/" class="editorial-link font-semibold text-[var(--accent-seal)]">
-              Customize with Your Exact Hotel Address (PNG) →
+            <NuxtLink to="/tools/chinese-phrase-cards/" class="editorial-link font-semibold text-[var(--ink-primary)]">
+              Customize Hotel Card (PNG) →
             </NuxtLink>
           </div>
         </div>

@@ -1,0 +1,1517 @@
+[
+  {
+    "slug": "beijing-capital",
+    "code": "PEK",
+    "city": "Beijing",
+    "citySlug": "beijing",
+    "name": "Beijing Capital International Airport",
+    "shortName": "Beijing Capital (PEK)",
+    "chineseName": "北京首都国际机场",
+    "regionGroup": "North China",
+    "province": "Beijing Municipality",
+    "coordinates": "40.08°N · 116.59°E",
+    "seoTitle": "Beijing Capital Airport (PEK) Transfer & Night Bus Guide",
+    "seoDescription": "How to get from Beijing Capital Airport (PEK) to downtown: ¥25 Airport Express train, late-night shuttle buses, official taxis, T2/T3 tips, and Chinese cards.",
+    "tagline": "Beijing’s primary northeast international gateway—25 minutes by express rail to Dongzhimen and historic Dongcheng.",
+    "intro": "Located 28 kilometers northeast of central Beijing, Beijing Capital International Airport (PEK) handles most North American and European flagship arrivals through Terminal 3 (T3E for international flights) and Terminal 2. Because the Capital Airport Express drops straight into Dongzhimen and Beixinqiao, PEK offers the shortest rail commute to central hutong and Wangfujing hotels.",
+    "photo": {
+      "src": "/photos/beijing-qianmen-street.webp",
+      "width": 1280,
+      "height": 720,
+      "alt": "Documentary street photograph looking down Beijing's historic Qianmen Dajie pedestrian avenue lined with grey-brick shopfronts, red lanterns, and tram rails",
+      "caption": "FIG. 20 — Historic Qianmen pedestrian avenue in central Beijing—reachable via Capital Airport Express to Dongzhimen and Metro Line 2.",
+      "credit": "Gary Todd",
+      "license": "CC0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Qianmen_Dajie_Walking_Street_and_Qianmen_Gate_(9870535414).jpg"
+    },
+    "terminalsSummary": "Terminal 3 (T3E international arrivals → automated people mover to T3C baggage claim and Airport Express) and Terminal 2 (SkyTeam and select regional carriers). Free 24/7 inter-terminal shuttle buses link T2 and T3 every 10–15 minutes.",
+    "distanceFromCenter": "28 km northeast of Dongzhimen / Forbidden City",
+    "railCutoff": "~22:30 (T2) – 23:10 (T3) China Standard Time (UTC+8)",
+    "visa240hArea": "Approved NIA 240-hour visa-free transit port. Permitted stay covers all of Beijing Municipality plus cross-province travel across China’s 24 designated transit provinces.",
+    "immigrationNote": "In Terminal 3E, follow overhead “24/240-Hour Temporary Entry Permit” signs BEFORE standard foreign passport lanes. Keep your hotel reservation and confirmed onward third-country/region ticket offline or printed.",
+    "metroQrNote": "Open Alipay → Transport → Beijing Metro (Beijing Rail Transit) QR code to tap through Capital Airport Express turnstiles without buying a paper ticket.",
+    "wifiAndMoneyNote": "Free passport-scan Wi-Fi kiosks sit in T3E/T3C and T2 arrivals halls (no Chinese phone number needed), though mainland firewall rules apply—activate your pre-installed travel eSIM first. Bank of China and ICBC ATMs in T3C and T2 accept foreign Visa/Mastercard debit cards.",
+    "luggageNote": "Official left-luggage counters operate in T3C (2nd floor east/west sides) and T2 arrivals hall, priced roughly ¥20–50 per suitcase per day depending on size.",
+    "officialSourceLabel": "Beijing Capital International Airport (BCIA)",
+    "officialSourceUrl": "https://en.bcia.com.cn/",
+    "verifiedDate": "2026-12-31",
+    "stayGuidePath": "/stays/beijing-where-to-stay/",
+    "stayGuideLabel": "Where to Stay in Beijing (Dongcheng & Qianmen)",
+    "siblingAirportSlug": "beijing-daxing",
+    "siblingComparisonNote": "Comparing Beijing’s two airports? PEK sits 28 km northeast (closest to Dongcheng/Wangfujing), whereas Daxing (PKX) sits 46 km south with a 19-minute 160 km/h express train to Caoqiao.",
+    "daytimeOptions": [
+      {
+        "mode": "Capital Airport Express Rail",
+        "status": "Available",
+        "fare": "¥25",
+        "duration": "25–30 min",
+        "note": "Departs T3C and T2 every 8–10 minutes (~06:20–23:10) to Sanyuanqiao (Line 10), Dongzhimen (Lines 2 & 13), and Beixinqiao (Line 5). Tap Alipay Beijing Metro QR."
+      },
+      {
+        "mode": "Official Metered Taxi",
+        "status": "Available",
+        "fare": "¥110–150",
+        "duration": "40–60 min",
+        "note": "Follow indoor Taxi signs outside T3C Gate 7/9 or T2 Gate 5–9. Best for 2+ travelers with heavy luggage; avoid unsolicited drivers inside arrivals."
+      },
+      {
+        "mode": "DiDi (via Alipay Mini-App)",
+        "status": "Available",
+        "fare": "¥95–145",
+        "duration": "40–60 min",
+        "note": "Walk to the signed E-Hailing pickup bays inside T3 Parking Garage B1 (Zone H) or T2 Parking Garage. Pay automatically via linked foreign card."
+      },
+      {
+        "mode": "Airport Shuttle Bus (Daytime)",
+        "status": "Available",
+        "fare": "¥20–30",
+        "duration": "55–85 min",
+        "note": "Direct buses to Beijing Railway Station, Beijing West Station, Xidan, and Gongzhufen. Useful if your hotel is next to a bus stop."
+      }
+    ],
+    "lateNightOptions": [
+      {
+        "mode": "Capital Airport Express / Metro",
+        "status": "Closed",
+        "fare": "—",
+        "duration": "Last train ~22:30–23:10",
+        "note": "Even if you catch the final T3 express train, connecting city metro lines at Dongzhimen close around 23:00–23:30."
+      },
+      {
+        "mode": "Beijing Airport Night Shuttle Bus",
+        "status": "Night Service",
+        "fare": "¥30–40",
+        "duration": "55–75 min",
+        "note": "Official night routes (including Xidan Night Line and Gongzhufen Night Line) operate after midnight from T3 Gate 7 and T2 Gate 11 until the last landing."
+      },
+      {
+        "mode": "Official Metered Taxi",
+        "status": "Available",
+        "fare": "¥135–185",
+        "duration": "35–50 min",
+        "note": "Includes standard 20% night surcharge (23:00–05:00) plus ~¥10 expressway toll. Fast overnight highway run; insist on the meter."
+      },
+      {
+        "mode": "DiDi / Pre-Booked Transfer",
+        "status": "Pre-Book",
+        "fare": "Check live quote",
+        "duration": "35–50 min",
+        "note": "DiDi runs 24/7 from the indoor parking pickup zone; families landing after 01:00 may prefer a pre-booked arrival transfer."
+      }
+    ],
+    "driverCards": [
+      {
+        "id": "airport-pek-hotel",
+        "badge": "Hotel Drop-Off",
+        "englishTitle": "Take Me to My Hotel in Beijing (Use Meter)",
+        "chineseMain": "请送我去北京这家酒店（打表计费）",
+        "pinyin": "Qǐng sòng wǒ qù Běijīng zhè jiā jiǔdiàn (dǎbiǎo jìfèi)",
+        "chinesePhrase": "师傅您好，我刚到首都机场，请按计价器打表送我去屏幕上的这家酒店，谢谢！",
+        "englishPhrase": "Hello driver, I just arrived at Beijing Capital Airport. Please use the meter to take me to this hotel, thank you.",
+        "caution": "Show your hotel’s exact Chinese street address alongside this card, or generate a combined offline PNG card before flying."
+      },
+      {
+        "id": "airport-pek-west-hsr",
+        "badge": "Beijing West HSR",
+        "englishTitle": "Take Me to Beijing West Railway Station",
+        "chineseMain": "北京西站（高铁出发层）",
+        "pinyin": "Běijīng Xīzhàn (Gāotiě Chūfācéng)",
+        "chinesePhrase": "师傅您好，我要坐高铁去西安/成都，请打表送我去北京西站出发层，谢谢！",
+        "englishPhrase": "Hello driver, I am catching a high-speed train to Xi’an/Chengdu. Please take me by meter to Beijing West Railway Station departures."
+      },
+      {
+        "id": "airport-pek-south-hsr",
+        "badge": "Beijing South HSR",
+        "englishTitle": "Take Me to Beijing South Railway Station",
+        "chineseMain": "北京南站（高铁出发层）",
+        "pinyin": "Běijīng Nánzhàn (Gāotiě Chūfācéng)",
+        "chinesePhrase": "师傅您好，我要坐高铁去上海/南京，请打表送我去北京南站出发层，谢谢！",
+        "englishPhrase": "Hello driver, I am catching a high-speed train to Shanghai/Nanjing. Please take me by meter to Beijing South Railway Station departures."
+      },
+      {
+        "id": "airport-pek-daxing",
+        "badge": "Daxing Airport",
+        "englishTitle": "Take Me to Beijing Daxing Airport (PKX)",
+        "chineseMain": "北京大兴国际机场（出发层）",
+        "pinyin": "Běijīng Dàxīng Guójì Jīchǎng (Chūfācéng)",
+        "chinesePhrase": "师傅您好，我要转机，请打表送我去北京大兴国际机场出发层，谢谢！",
+        "englishPhrase": "Hello driver, I have a connecting flight. Please take me by meter to Beijing Daxing International Airport departures.",
+        "caution": "Allow at least 4.5–5 hours between flights when transferring across Beijing between PEK and PKX."
+      }
+    ],
+    "faqs": [
+      {
+        "question": "How long does the Capital Airport Express take from PEK to central Beijing?",
+        "answer": "The Capital Airport Express takes roughly 25–30 minutes from Terminal 3 (and about 20 minutes from Terminal 2) to Dongzhimen Station, then continues one more stop to Beixinqiao on Metro Line 5. The flat fare is ¥25 and can be paid by tapping your Alipay Beijing Metro QR code."
+      },
+      {
+        "question": "How do I get from Beijing Capital Airport (PEK) to downtown after midnight?",
+        "answer": "The Capital Airport Express ends between 22:30 (T2) and 23:10 (T3). After cutoff, follow indoor signs to the official metered taxi queue (roughly ¥135–185 including the 20% night surcharge and toll), request a DiDi from the garage pickup zone via Alipay, or board an official Airport Night Shuttle Bus to Xidan or Gongzhufen (¥30–40)."
+      },
+      {
+        "question": "Does Beijing Capital Airport (PEK) allow 240-hour visa-free transit?",
+        "answer": "Yes. PEK is an officially approved NIA 240-hour visa-free transit port. Eligible travelers with a confirmed onward ticket to a third country or region (including Hong Kong, Macao, or Taiwan) must follow the Temporary Entry Permit counter signs inside T3E or T2 before entering standard immigration queues."
+      },
+      {
+        "question": "How long should I allow to transfer between Beijing Capital (PEK) and Beijing Daxing (PKX)?",
+        "answer": "Plan at least 4.5 to 5 hours between scheduled flights if transferring between PEK and PKX on separate tickets. By highway taxi the cross-city ride is ~70–80 km (75–110 minutes depending on Beijing traffic); by rail it requires Capital Airport Express → Metro Line 10 → Daxing Airport Express (~95–115 minutes door-to-door)."
+      }
+    ]
+  },
+  {
+    "slug": "beijing-daxing",
+    "code": "PKX",
+    "city": "Beijing",
+    "citySlug": "beijing",
+    "name": "Beijing Daxing International Airport",
+    "shortName": "Beijing Daxing (PKX)",
+    "chineseName": "北京大兴国际机场",
+    "regionGroup": "North China",
+    "province": "Beijing Municipality",
+    "coordinates": "39.51°N · 116.41°E",
+    "seoTitle": "Beijing Daxing Airport (PKX) Express Rail & Taxi Guide",
+    "seoDescription": "Complete Beijing Daxing Airport (PKX) arrival guide: 19-minute ¥35 Airport Express to Caoqiao, Beijing West train, night buses, taxis, and Chinese driver cards.",
+    "tagline": "Beijing’s unified single-terminal southern hub—linked to south Beijing by a 19-minute 160 km/h express train.",
+    "intro": "Opened 46 kilometers south of central Beijing, Beijing Daxing International Airport (PKX) places every departure gate, international arrival corridor, baggage carousel, and railway platform inside a single starfish-shaped building. While farther from central Beijing than PEK, its 160 km/h Daxing Airport Express reaches Caoqiao Metro Station in 19 minutes—and direct intercity trains reach Beijing West Railway Station in under 30 minutes.",
+    "photo": {
+      "src": "/photos/beijing-daxing-airport.webp",
+      "width": 1280,
+      "height": 720,
+      "alt": "Clean architectural interior photograph of Beijing Daxing International Airport's arrivals baggage claim hall with numbered carousels and daylight columns",
+      "caption": "FIG. 19 — Arrivals hall inside Beijing Daxing International Airport (PKX), where express airport rail and metro QR gates sit one level below baggage claim.",
+      "credit": "Arne Müseler",
+      "license": "CC BY-SA 3.0 de",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Beijing_Daxing_International_Airport_32.jpg"
+    },
+    "terminalsSummary": "Single integrated terminal with five radial concourses (Concourse E handles international flights). All trains—Daxing Airport Express and China Railway intercity trains—depart directly from Level B1/B2 beneath the central atrium.",
+    "distanceFromCenter": "46 km south of Tiananmen / Qianmen",
+    "railCutoff": "~23:00 China Standard Time (UTC+8) for Daxing Airport Express",
+    "visa240hArea": "Approved NIA 240-hour visa-free transit port covering Beijing Municipality and cross-province travel across China’s 24 designated transit provinces.",
+    "immigrationNote": "International arrivals clear immigration in Concourse E; look for the dedicated “24/240-Hour Temporary Entry Permit” desk before regular foreign queues. Walking distances are short compared to multi-terminal hubs.",
+    "metroQrNote": "Activate Beijing Metro QR inside Alipay → Transport to tap straight through the Daxing Airport Express gates on Level B1 (¥35 regular car, ¥50 business car).",
+    "wifiAndMoneyNote": "Self-service Wi-Fi kiosks in the arrivals concourse print a free login code when you scan your passport. Bank of China, ICBC, and currency exchange counters sit on the 1F arrivals floor; use Alipay/WeChat Pay for nearly all train and taxi payments.",
+    "luggageNote": "24-hour left-luggage counters operate in the 1F arrivals hall (east and west wings) and 4F departure hall, plus luggage delivery services to central Beijing hotels.",
+    "officialSourceLabel": "Beijing Daxing International Airport (BDIA)",
+    "officialSourceUrl": "https://www.bdia.com.cn/",
+    "verifiedDate": "2026-12-31",
+    "stayGuidePath": "/stays/beijing-where-to-stay/",
+    "stayGuideLabel": "Where to Stay in Beijing (Qianmen & Metro Lines 2/19)",
+    "siblingAirportSlug": "beijing-capital",
+    "siblingComparisonNote": "Landing at PEK instead? Capital Airport (PEK) sits northeast of Beijing and connects straight to Dongzhimen rather than Caoqiao.",
+    "daytimeOptions": [
+      {
+        "mode": "Daxing Airport Express Rail",
+        "status": "Available",
+        "fare": "¥35 (standard) / ¥50 (business)",
+        "duration": "19 min to Caoqiao",
+        "note": "Runs every ~8–10 minutes (06:00–23:00) at 160 km/h from Level B1 to Caoqiao Station; transfer seamlessly to Metro Line 10 or express Line 19 north toward downtown."
+      },
+      {
+        "mode": "Intercity Train to Beijing West HSR",
+        "status": "Available",
+        "fare": "¥30 (2nd Class)",
+        "duration": "28 min",
+        "note": "Book via 12306 or Trip.com directly from Daxing Airport Station (Level B2) into Beijing West Railway Station—ideal if catching a Xi’an or Chengdu bullet train."
+      },
+      {
+        "mode": "Official Metered Taxi",
+        "status": "Available",
+        "fare": "¥180–230",
+        "duration": "55–75 min",
+        "note": "Follow indoor signs on 1F to official taxi lanes (Beijing-bound vs. Hebei-bound lanes are clearly signed—join the Beijing City lane)."
+      },
+      {
+        "mode": "DiDi (via Alipay Mini-App)",
+        "status": "Available",
+        "fare": "¥150–210",
+        "duration": "55–75 min",
+        "note": "Walk across to the East/West Parking Building 1F E-Hailing pickup bays clearly numbered in English."
+      }
+    ],
+    "lateNightOptions": [
+      {
+        "mode": "Daxing Airport Express & Metro",
+        "status": "Closed",
+        "fare": "—",
+        "duration": "Last train ~23:00",
+        "note": "The final Airport Express leaves around 23:00; connecting downtown Metro Line 19/10 trains stop around 23:15–23:30."
+      },
+      {
+        "mode": "Daxing Airport Night Shuttle Bus",
+        "status": "Night Service",
+        "fare": "¥40",
+        "duration": "65–85 min",
+        "note": "Official night airport buses operate past midnight from 1F Gate 20 toward Beijing Railway Station, Xuanwumen, and Guanyuan Bridge; confirm departure times at the 1F ticket desk."
+      },
+      {
+        "mode": "Official Metered Taxi",
+        "status": "Available",
+        "fare": "¥215–270",
+        "duration": "45–60 min",
+        "note": "Includes 20% night rate (23:00–05:00) plus expressway toll. Make sure to queue in the “Beijing Direction” taxi lane."
+      },
+      {
+        "mode": "DiDi / Pre-Booked Transfer",
+        "status": "Pre-Book",
+        "fare": "Check live quote",
+        "duration": "45–60 min",
+        "note": "Straightforward 24/7 highway run into southern/central Beijing once traffic clears after 23:00."
+      }
+    ],
+    "driverCards": [
+      {
+        "id": "airport-pkx-hotel",
+        "badge": "Hotel Drop-Off",
+        "englishTitle": "Take Me to My Hotel in Beijing (Use Meter)",
+        "chineseMain": "请送我去北京市区这家酒店（打表计费）",
+        "pinyin": "Qǐng sòng wǒ qù Běijīng shìqū zhè jiā jiǔdiàn",
+        "chinesePhrase": "师傅您好，我刚到大兴机场，请按计价器打表送我去北京市区这家酒店，谢谢！",
+        "englishPhrase": "Hello driver, I just arrived at Beijing Daxing Airport. Please use the meter to take me to this hotel in central Beijing, thank you.",
+        "caution": "Verify you are in the “Beijing City (北京方向)” taxi queue rather than the Hebei Province queue."
+      },
+      {
+        "id": "airport-pkx-west-hsr",
+        "badge": "Beijing West HSR",
+        "englishTitle": "Take Me to Beijing West Railway Station",
+        "chineseMain": "北京西站（高铁出发层）",
+        "pinyin": "Běijīng Xīzhàn (Gāotiě Chūfācéng)",
+        "chinesePhrase": "师傅您好，我要坐高铁，请打表送我去北京西站出发层，谢谢！",
+        "englishPhrase": "Hello driver, I am catching a high-speed train. Please take me by meter to Beijing West Railway Station departures."
+      },
+      {
+        "id": "airport-pkx-south-hsr",
+        "badge": "Beijing South HSR",
+        "englishTitle": "Take Me to Beijing South Railway Station",
+        "chineseMain": "北京南站（高铁出发层）",
+        "pinyin": "Běijīng Nánzhàn (Gāotiě Chūfācéng)",
+        "chinesePhrase": "师傅您好，我要坐高铁去上海，请打表送我去北京南站出发层，谢谢！",
+        "englishPhrase": "Hello driver, I am catching a high-speed train to Shanghai. Please take me by meter to Beijing South Railway Station departures."
+      }
+    ],
+    "faqs": [
+      {
+        "question": "Is Beijing Daxing (PKX) too far from downtown Beijing?",
+        "answer": "Not when you use the rail link. Although PKX sits 46 km south of central Beijing, the 160 km/h Daxing Airport Express reaches Caoqiao Station in 19 minutes, where Metro Line 19 runs north across central Beijing in another 15–20 minutes—often beating rush-hour highway traffic from PEK."
+      },
+      {
+        "question": "Which Beijing airport is better for tourists: PEK or PKX?",
+        "answer": "Choose based on flight price and schedule rather than airport alone. PEK is closer to Dongcheng, Wangfujing, and Sanlitun by taxi; PKX is newer, has shorter single-terminal walks, and connects directly to Beijing West Railway Station in 28 minutes by intercity train."
+      },
+      {
+        "question": "Can I take a train directly from Beijing Daxing Airport to Beijing West Railway Station?",
+        "answer": "Yes. Direct C-series and G-series intercity trains depart from Daxing Airport Railway Station right underneath the terminal (Level B2) to Beijing West Station in about 28 minutes for ¥30 (2nd Class), bookable via 12306 or Trip.com with your foreign passport."
+      },
+      {
+        "question": "What happens if my flight lands at Beijing Daxing after 23:00?",
+        "answer": "The Daxing Airport Express stops around 23:00. Late-night arrivals can take an official night airport bus (¥40 from 1F Gate 20), walk to the indoor Beijing-direction metered taxi queue (¥215–270 overnight), or order a DiDi inside Alipay from the Parking Building E-Hailing zone."
+      }
+    ]
+  },
+  {
+    "slug": "shanghai-pudong",
+    "code": "PVG",
+    "city": "Shanghai",
+    "citySlug": "shanghai",
+    "name": "Shanghai Pudong International Airport",
+    "shortName": "Shanghai Pudong (PVG)",
+    "chineseName": "上海浦东国际机场",
+    "regionGroup": "East China",
+    "province": "Shanghai Municipality",
+    "coordinates": "31.14°N · 121.81°E",
+    "seoTitle": "Shanghai Pudong Airport (PVG) to Downtown & Midnight Bus Guide",
+    "seoDescription": "Shanghai Pudong Airport (PVG) transfer guide: Metro Line 2 (¥7), Maglev (¥50), 40-min Hongqiao Airport Link, midnight bus 守航夜宵线, taxis, and Chinese cards.",
+    "tagline": "China’s busiest international air gateway—served by Metro Line 2, the 300 km/h Maglev, the 40-minute Hongqiao Link, and all-night downtown buses.",
+    "intro": "Sitting 42 kilometers east of central Shanghai along the Yangtze estuary, Shanghai Pudong International Airport (PVG) handles nearly all long-haul international flights into East China. Your best transfer depends strictly on arrival time and destination: Metro Line 2 runs straight to Lujiazui, East Nanjing Road, and Jing’an for ¥7 during the day, the Airport Link Line crosses directly to Hongqiao HSR Station in 40 minutes, and the official 守航夜宵线 night bus covers arrivals after midnight.",
+    "photo": {
+      "src": "/photos/shanghai-bund.webp",
+      "width": 1280,
+      "height": 720,
+      "alt": "Clear late-afternoon photograph of Shanghai's Lujiazui skyline across the Huangpu River as seen from the historic Bund waterfront",
+      "caption": "FIG. 09 — Lujiazui towers across the Huangpu River viewed from the Bund—linked directly to Pudong Airport (PVG) via Metro Line 2.",
+      "credit": "King of Hearts",
+      "license": "CC BY-SA 4.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Pudong_Shanghai_November_2017.jpg"
+    },
+    "terminalsSummary": "Terminal 1 and Terminal 2 are connected by a covered central transport concourse housing the Maglev, Metro Line 2, and Airport Link Line. Satellite concourses S1/S2 connect to T1/T2 via a 3-minute underground automated shuttle train.",
+    "distanceFromCenter": "42 km east of People’s Square / The Bund",
+    "railCutoff": "Maglev ~21:42 · Metro Line 2 ~22:30 · Airport Link ~22:00 (UTC+8)",
+    "visa240hArea": "Approved NIA 240-hour visa-free transit port covering Shanghai Municipality plus cross-province travel across Jiangsu, Zhejiang, and China’s other 21 designated transit provinces.",
+    "immigrationNote": "Both T1 and T2 operate dedicated 24/240-Hour Temporary Entry Permit desks ahead of regular foreign lanes. If catching a same-day Suzhou or Hangzhou bullet train, take the Airport Link Line straight to Hongqiao Railway Station.",
+    "metroQrNote": "Activate Shanghai Public Transport QR inside Alipay → Transport to scan into Metro Line 2, the Airport Link Line, and city buses. Maglev requires a separate ticket or QR payment at the Maglev gate.",
+    "wifiAndMoneyNote": "Scan your passport at free Wi-Fi kiosks in T1/T2 arrivals halls if your eSIM is not yet active. Bank of China, ICBC, and HSBC ATMs sit near baggage claim exits in both terminals.",
+    "luggageNote": "Official baggage storage counters operate in T1 and T2 (both departures and arrivals levels), priced roughly ¥15–50 per bag per day; verify pickup hours if storing overnight.",
+    "officialSourceLabel": "Shanghai Airport Authority (PVG Ground Transport)",
+    "officialSourceUrl": "https://www.shanghaiairport.com/pudong/dmjt/index.html",
+    "verifiedDate": "2026-12-31",
+    "stayGuidePath": "/stays/shanghai-where-to-stay/",
+    "stayGuideLabel": "Where to Stay in Shanghai (French Concession, Jing’an & Bund)",
+    "siblingAirportSlug": "shanghai-hongqiao",
+    "siblingComparisonNote": "Transferring to Shanghai Hongqiao Airport (SHA) or Hongqiao HSR Station? Skip downtown traffic by riding the 40-minute Airport Link Line (市域机场线, ¥26) direct between PVG and Hongqiao.",
+    "daytimeOptions": [
+      {
+        "mode": "Metro Line 2 (Direct Downtown)",
+        "status": "Available",
+        "fare": "¥7",
+        "duration": "55–65 min",
+        "note": "Best value directly to Lujiazui, East Nanjing Road (Bund), People’s Square, and Jing’an Temple (~06:00–22:30). Zero transfers needed."
+      },
+      {
+        "mode": "Airport Link Line (to Hongqiao HSR/SHA)",
+        "status": "Available",
+        "fare": "¥26",
+        "duration": "40 min",
+        "note": "High-speed suburban rail linking Pudong T1/T2 directly to Hongqiao Terminal 2 & Hongqiao Railway Station—cuts cross-city rail transfers in half."
+      },
+      {
+        "mode": "Shanghai Maglev + Metro Line 2",
+        "status": "Available",
+        "fare": "¥50 (¥40 w/ boarding pass)",
+        "duration": "8 min + transfer",
+        "note": "Cruises at 300 km/h to Longyang Road (~07:02–21:42), where you switch to Metro Line 2 or a taxi. Fun novelty, best with light rolling luggage."
+      },
+      {
+        "mode": "Official Metered Taxi / DiDi",
+        "status": "Available",
+        "fare": "¥180–240",
+        "duration": "50–70 min",
+        "note": "Follow official T1/T2 Taxi signs or walk to P1/P2 Parking Garage for DiDi pickup. Best door-to-door choice for families or 2+ large bags."
+      }
+    ],
+    "lateNightOptions": [
+      {
+        "mode": "Metro Line 2 & Maglev",
+        "status": "Closed",
+        "fare": "—",
+        "duration": "Cutoffs ~21:42–22:30",
+        "note": "Maglev stops ~21:42; Airport Link stops ~22:00; final downtown Metro Line 2 departs PVG around 22:30."
+      },
+      {
+        "mode": "Night Bus (守航夜宵线)",
+        "status": "Night Service",
+        "fare": "¥20–34",
+        "duration": "60–90 min",
+        "note": "Runs from 23:00 until 45 minutes after the final arriving flight (every 30–45 min) stopping at Longyang Rd, Century Ave, People’s Square, Jing’an, and Hongqiao. Pay with Alipay/WeChat."
+      },
+      {
+        "mode": "Official Metered Taxi",
+        "status": "Available",
+        "fare": "¥220–290",
+        "duration": "45–65 min",
+        "note": "Includes Shanghai’s 30% night surcharge (23:00–05:00). Queue only at official outdoor T1/T2 taxi stands and show a single-destination Chinese card."
+      },
+      {
+        "mode": "DiDi / Pre-Booked Transfer",
+        "status": "Pre-Book",
+        "fare": "Check live quote",
+        "duration": "45–65 min",
+        "note": "Order via Alipay → DiDi Travel to P1/P2 E-Hailing bays, or pre-book an arrival driver if landing past 01:00 with children."
+      }
+    ],
+    "driverCards": [
+      {
+        "id": "airport-pvg-hotel",
+        "badge": "Hotel Drop-Off",
+        "englishTitle": "Take Me to My Hotel in Shanghai (Use Meter)",
+        "chineseMain": "请送我去上海这家酒店（打表计费）",
+        "pinyin": "Qǐng sòng wǒ qù Shànghǎi zhè jiā jiǔdiàn",
+        "chinesePhrase": "师傅您好，我刚到浦东机场，请按计价器打表送我去这家酒店，谢谢！",
+        "englishPhrase": "Hello driver, I just arrived at Shanghai Pudong Airport. Please use the meter to take me to this hotel, thank you.",
+        "caution": "Pair this with your exact Chinese hotel address, or create a single combined offline PNG card before landing."
+      },
+      {
+        "id": "airport-pvg-hongqiao-hsr",
+        "badge": "Hongqiao HSR",
+        "englishTitle": "Take Me to Shanghai Hongqiao Railway Station",
+        "chineseMain": "上海虹桥火车站（出发层）",
+        "pinyin": "Shànghǎi Hóngqiáo Huǒchēzhàn (Chūfācéng)",
+        "chinesePhrase": "师傅您好，我要坐高铁，请打表送我去上海虹桥火车站出发层，谢谢！",
+        "englishPhrase": "Hello driver, I am catching a high-speed train. Please take me by meter to Shanghai Hongqiao Railway Station departures."
+      },
+      {
+        "id": "airport-pvg-shanghai-station",
+        "badge": "Shanghai Railway Stn",
+        "englishTitle": "Take Me to Downtown Shanghai Railway Station",
+        "chineseMain": "上海火车站（市区，不是虹桥站）",
+        "pinyin": "Shànghǎi Huǒchēzhàn (shìqū, bùshì Hóngqiáozhàn)",
+        "chinesePhrase": "师傅您好，请打表送我去上海市区的上海火车站（不是虹桥火车站），谢谢！",
+        "englishPhrase": "Hello driver, please take me by meter to downtown Shanghai Railway Station (not Hongqiao Station), thank you."
+      },
+      {
+        "id": "airport-pvg-hongqiao-airport",
+        "badge": "Hongqiao Airport",
+        "englishTitle": "Take Me to Shanghai Hongqiao Airport (SHA)",
+        "chineseMain": "上海虹桥国际机场（出发层）",
+        "pinyin": "Shànghǎi Hóngqiáo Guójì Jīchǎng (Chūfācéng)",
+        "chinesePhrase": "师傅您好，我要转机，请打表送我去上海虹桥国际机场出发层，谢谢！",
+        "englishPhrase": "Hello driver, I have a connecting flight. Please take me by meter to Shanghai Hongqiao International Airport departures."
+      }
+    ],
+    "faqs": [
+      {
+        "question": "How do I get from Shanghai Pudong Airport (PVG) to downtown after midnight?",
+        "answer": "Once Metro Line 2 closes (~22:30), you have three reliable choices: board Shanghai’s official Night Bus (守航夜宵线, ¥20–34, running from 23:00 until 45 minutes after the last flight to People’s Square and Jing’an), join the official T1/T2 metered taxi stand (¥220–290 with the 30% night tariff), or hail a DiDi inside Alipay from the P1/P2 parking garage."
+      },
+      {
+        "question": "Is the Shanghai Maglev worth taking from Pudong Airport?",
+        "answer": "The Maglev is a memorable 8-minute ride at 300 km/h (¥50, or ¥40 if you show a same-day boarding pass), but it ends at Longyang Road rather than downtown—so you still transfer to Metro Line 2 or a taxi. If you carry multiple heavy suitcases or stay directly on Line 2 (Jing’an, People’s Square, East Nanjing Rd), riding Metro Line 2 all the way for ¥7 is simpler."
+      },
+      {
+        "question": "What is the fastest way from Shanghai Pudong (PVG) to Hongqiao Railway Station or SHA Airport?",
+        "answer": "Take the Shanghai Airport Link Line (市域机场线) directly from the Pudong T1/T2 transport hub to Hongqiao Terminal 2 / Hongqiao Railway Station in about 40 minutes for ¥26—far faster and cheaper than a cross-city taxi during Shanghai traffic."
+      },
+      {
+        "question": "Should I stay near Pudong Airport or go straight into downtown Shanghai?",
+        "answer": "Unless you have a sub-10-hour overnight layover with a 07:00 departure, go straight into central Shanghai (Jing’an, Former French Concession, or East Nanjing Road). Metro Line 2 and late-night taxis make staying downtown far more rewarding for sightseeing and dining."
+      }
+    ]
+  },
+  {
+    "slug": "shanghai-hongqiao",
+    "code": "SHA",
+    "city": "Shanghai",
+    "citySlug": "shanghai",
+    "name": "Shanghai Hongqiao International Airport",
+    "shortName": "Shanghai Hongqiao (SHA)",
+    "chineseName": "上海虹桥国际机场",
+    "regionGroup": "East China",
+    "province": "Shanghai Municipality",
+    "coordinates": "31.20°N · 121.34°E",
+    "seoTitle": "Shanghai Hongqiao Airport (SHA) & HSR Hub Transfer Guide",
+    "seoDescription": "Shanghai Hongqiao Airport (SHA) arrival guide: Metro Lines 2 & 10 downtown (¥4–6), T2 walkway to Hongqiao bullet trains, 40-min PVG link, and Chinese cards.",
+    "tagline": "Shanghai’s close-in western aviation and high-speed rail superhub—25 minutes from the French Concession and steps from Suzhou/Hangzhou bullet trains.",
+    "intro": "Only 15 kilometers west of downtown Shanghai, Shanghai Hongqiao International Airport (SHA) serves regional flights from Tokyo Haneda, Seoul Gimpo, Taipei Songshan, Hong Kong, and Macao (via Terminal 1) alongside major domestic routes (via Terminal 2). Better yet, Terminal 2 connects indoors directly to Shanghai Hongqiao Railway Station—letting you walk off a plane and board a 25-minute bullet train to Suzhou or 45-minute train to Hangzhou.",
+    "photo": {
+      "src": "/photos/fuxing-high-speed-rail.webp",
+      "width": 960,
+      "height": 540,
+      "alt": "Documentary railway photograph of a silver-and-crimson CR400AF-BZ Fuxing smart bullet train cruising along multi-track high-speed rail lines in China",
+      "caption": "FIG. 17 — CR400AF-BZ Fuxing high-speed train—Shanghai Hongqiao Terminal 2 links indoors to China’s busiest eastern bullet-train hub.",
+      "credit": "N509FZ",
+      "license": "CC BY-SA 4.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:CR400AF-BZ-2250@BJN_(20210627113050).jpg"
+    },
+    "terminalsSummary": "Terminal 1 (older eastern side: international/regional arrivals & Spring Airlines) and Terminal 2 (western side, directly linked by indoor concourse to Hongqiao Railway Station). Do NOT mix up T1 and T2—they sit on opposite sides of the runway (15–20 min apart by Metro Line 10 or free shuttle).",
+    "distanceFromCenter": "15 km west of Jing’an / Former French Concession",
+    "railCutoff": "Metro Lines 2 & 10 ~22:30–23:00 China Standard Time (UTC+8)",
+    "visa240hArea": "Approved NIA 240-hour visa-free transit port covering Shanghai Municipality and cross-province travel across Jiangsu, Zhejiang, and 21 other transit provinces.",
+    "immigrationNote": "All international and Hong Kong/Macao/Taiwan flights arrive at Terminal 1, which runs dedicated 240-hour visa-free transit permit counters ahead of standard foreign queues.",
+    "metroQrNote": "Use Alipay → Transport → Shanghai Public Transport QR across Metro Line 10 (T1 & T2), Metro Line 2 (T2 only), and the Airport Link Line to Pudong (PVG).",
+    "wifiAndMoneyNote": "Free passport-scan Wi-Fi kiosks operate in T1 international arrivals and T2; Bank of China and ICBC ATMs sit on the arrivals level of both terminals.",
+    "luggageNote": "Official luggage storage operates in T1 arrivals, T2 departures/arrivals, and inside the adjacent Hongqiao Railway Station B1 concourse (useful for quick Shanghai layovers).",
+    "officialSourceLabel": "Shanghai Airport Authority (Hongqiao Ground Transport)",
+    "officialSourceUrl": "https://www.shanghaiairport.com/hongqiao/dmjt/index.html",
+    "verifiedDate": "2026-12-31",
+    "stayGuidePath": "/stays/shanghai-where-to-stay/",
+    "stayGuideLabel": "Where to Stay in Shanghai (Line 2 & Line 10 Corridors)",
+    "siblingAirportSlug": "shanghai-pudong",
+    "siblingComparisonNote": "Connecting to an intercontinental flight at Shanghai Pudong (PVG)? Take the 40-minute Airport Link Line (¥26) directly from Hongqiao T2 / Railway Station.",
+    "daytimeOptions": [
+      {
+        "mode": "Metro Line 10 (T1 & T2 → French Concession / Yuyuan)",
+        "status": "Available",
+        "fare": "¥4–5",
+        "duration": "25–35 min",
+        "note": "Serves BOTH Terminal 1 and Terminal 2 directly to South Shaanxi Rd, Xintiandi, Yuyuan Garden, and East Nanjing Rd."
+      },
+      {
+        "mode": "Metro Line 2 (T2 → Jing’an / People’s Square / Bund)",
+        "status": "Available",
+        "fare": "¥4–5",
+        "duration": "22–32 min",
+        "note": "Departs Terminal 2 and Hongqiao Railway Station directly into Zhongshan Park, Jing’an Temple, and Lujiazui."
+      },
+      {
+        "mode": "Airport Link Line (to Pudong PVG)",
+        "status": "Available",
+        "fare": "¥26",
+        "duration": "40 min",
+        "note": "Direct high-speed suburban link from Hongqiao T2 Hub to Pudong T1/T2—far more predictable than highway taxis."
+      },
+      {
+        "mode": "Official Metered Taxi / DiDi",
+        "status": "Available",
+        "fare": "¥60–90",
+        "duration": "25–40 min",
+        "note": "Quick and inexpensive hop into Jing’an or the Former French Concession from T1 or T2 official taxi queues."
+      }
+    ],
+    "lateNightOptions": [
+      {
+        "mode": "Metro Lines 2 & 10",
+        "status": "Closed",
+        "fare": "—",
+        "duration": "Last trains ~22:30–23:00",
+        "note": "Note that Line 2 runs an additional late-night limited-stop train toward downtown/Longyang Rd around 23:00–23:30 on peak evenings; verify live platform boards."
+      },
+      {
+        "mode": "Night Buses (316 / 320 / Hongqiao Night)",
+        "status": "Night Service",
+        "fare": "¥2–20",
+        "duration": "45–65 min",
+        "note": "Shanghai municipal night buses (316 toward Yan’an Rd/Bund, 320 toward Jing’an/People’s Square) depart from Hongqiao East Transport Hub after 23:00."
+      },
+      {
+        "mode": "Official Metered Taxi",
+        "status": "Available",
+        "fare": "¥75–115",
+        "duration": "20–30 min",
+        "note": "Because Hongqiao is only 15 km from central Shanghai, an overnight metered taxi is fast and affordable even with the 30% night tariff."
+      }
+    ],
+    "driverCards": [
+      {
+        "id": "airport-sha-hotel",
+        "badge": "Hotel Drop-Off",
+        "englishTitle": "Take Me to My Hotel in Shanghai (Use Meter)",
+        "chineseMain": "请送我去上海这家酒店（打表计费）",
+        "pinyin": "Qǐng sòng wǒ qù Shànghǎi zhè jiā jiǔdiàn",
+        "chinesePhrase": "师傅您好，我刚到虹桥机场，请按计价器打表送我去这家酒店，谢谢！",
+        "englishPhrase": "Hello driver, I just arrived at Shanghai Hongqiao Airport. Please use the meter to take me to this hotel, thank you."
+      },
+      {
+        "id": "airport-sha-t1-vs-t2",
+        "badge": "T1 International",
+        "englishTitle": "Take Me to Hongqiao Airport Terminal 1 (International)",
+        "chineseMain": "上海虹桥机场 1号航站楼（T1 国际出发）",
+        "pinyin": "Shànghǎi Hóngqiáo Jīchǎng Yīhào Hángzhànlóu (T1)",
+        "chinesePhrase": "师傅您好，我要坐国际/港澳台航班，请送我去虹桥机场T1（1号航站楼，不是T2），谢谢！",
+        "englishPhrase": "Hello driver, I have an international/regional flight. Please take me to Hongqiao Airport Terminal 1 (T1, not T2), thank you.",
+        "caution": "T1 and T2 are on opposite sides of the airfield—always verify T1 vs. T2 on your ticket before leaving your hotel."
+      },
+      {
+        "id": "airport-sha-pvg",
+        "badge": "Pudong Airport",
+        "englishTitle": "Take Me to Shanghai Pudong Airport (PVG)",
+        "chineseMain": "上海浦东国际机场（出发层）",
+        "pinyin": "Shànghǎi Pǔdōng Guójì Jīchǎng (Chūfācéng)",
+        "chinesePhrase": "师傅您好，我要转机，请打表送我去上海浦东国际机场出发层，谢谢！",
+        "englishPhrase": "Hello driver, I have a connecting flight. Please take me by meter to Shanghai Pudong International Airport departures."
+      }
+    ],
+    "faqs": [
+      {
+        "question": "Can I walk directly from Shanghai Hongqiao Airport to Hongqiao High-Speed Rail Station?",
+        "answer": "From Terminal 2, yes—an air-conditioned indoor pedestrian corridor links Hongqiao T2 directly to Shanghai Hongqiao Railway Station in about 10–15 minutes. From Terminal 1 (where international flights land), you must ride Metro Line 10 one stop (or the free T1–T2 shuttle bus) to reach T2 and the railway station."
+      },
+      {
+        "question": "Which Hongqiao terminal handles flights from Tokyo, Seoul, Taipei, and Hong Kong?",
+        "answer": "Terminal 1 (T1) handles all international and Hong Kong/Macao/Taiwan flights at Hongqiao Airport. Terminal 2 (T2) handles domestic Mainland China flights. Double-check your terminal carefully because driving between T1 and T2 around the runway takes 15–20 minutes."
+      },
+      {
+        "question": "How far is Hongqiao Airport (SHA) from the Former French Concession and the Bund?",
+        "answer": "Hongqiao is only 15 km west of central Shanghai. Metro Line 10 reaches South Shaanxi Road (French Concession) in ~25 minutes and East Nanjing Road (near the Bund) in ~35 minutes for ¥4–5, while a metered taxi takes 25–40 minutes (¥60–90)."
+      },
+      {
+        "question": "How much connection time do I need between Hongqiao (SHA) and Pudong (PVG)?",
+        "answer": "Allow at least 4 to 4.5 hours between flights when switching between SHA and PVG on separate tickets. The Airport Link Line runs directly between Hongqiao T2 and Pudong T1/T2 in 40 minutes (¥26), plus allow time for immigration, baggage claim, and T1-to-T2 transit if arriving internationally at SHA."
+      }
+    ]
+  },
+  {
+    "slug": "hangzhou-xiaoshan",
+    "code": "HGH",
+    "city": "Hangzhou",
+    "citySlug": "hangzhou",
+    "name": "Hangzhou Xiaoshan International Airport",
+    "shortName": "Hangzhou Xiaoshan (HGH)",
+    "chineseName": "杭州萧山国际机场",
+    "regionGroup": "East China",
+    "province": "Zhejiang Province",
+    "coordinates": "30.23°N · 120.43°E",
+    "seoTitle": "Hangzhou Xiaoshan Airport (HGH) Metro & Transfer Guide",
+    "seoDescription": "Hangzhou Xiaoshan Airport (HGH) transfer guide: Metro Line 19 Express (¥7–9), Line 1 to West Lake, late-night buses, taxis, T4 arrival tips, and Chinese cards.",
+    "tagline": "Zhejiang’s gateway to West Lake and Jiangnan water towns—connected by three metro lines including the 120 km/h Line 19 Express.",
+    "intro": "Located 30 kilometers east of West Lake across the Qiantang River, Hangzhou Xiaoshan International Airport (HGH) serves international routes across Asia, Europe, and the Middle East via its modern Terminal 4. Three metro lines meet directly under the terminal transport center—including express Metro Line 19 straight to Hangzhou East HSR Station and downtown—making HGH one of China’s easiest airports to exit without a taxi.",
+    "photo": {
+      "src": "/photos/west-lake-dusk.webp",
+      "width": 1280,
+      "height": 720,
+      "alt": "Serene sunset photograph of Leifeng Pagoda silhouetted on wooded hills across the calm dark waters of Hangzhou's West Lake under golden twilight clouds",
+      "caption": "FIG. 21 — Dusk over Hangzhou’s West Lake and Leifeng Pagoda—reachable in roughly 40–50 minutes by metro from Xiaoshan Airport (HGH).",
+      "credit": "Yinweichen",
+      "license": "CC BY-SA 4.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Leifeng_Pagoda_on_West_Lake_at_Dusk.jpg"
+    },
+    "terminalsSummary": "Terminal 4 handles all international flights plus major domestic airlines; Terminal 3 handles remaining domestic flights. All metro lines (Lines 1, 7, and 19) depart from Xiaoshan International Airport Station directly between T3 and T4.",
+    "distanceFromCenter": "30 km east of West Lake (Longxiangqiao / Hubin)",
+    "railCutoff": "Metro Lines 1, 7 & 19 ~22:30–23:15 China Standard Time (UTC+8)",
+    "visa240hArea": "Approved NIA 240-hour visa-free transit port covering all of Zhejiang Province plus cross-province travel to Shanghai, Jiangsu, Anhui, and 20 other designated transit provinces.",
+    "immigrationNote": "Terminal 4 operates dedicated 240-hour transit permit counters ahead of standard foreign lanes. Zhejiang permits province-wide stays (including Shaoxing and Wuzhen) plus seamless rail travel to Shanghai and Suzhou.",
+    "metroQrNote": "Activate Hangzhou Metro QR inside Alipay → Transport (Hangzhou is Alipay’s home city, so QR scanning works across all metro turnstiles, city buses, and taxis).",
+    "wifiAndMoneyNote": "Free airport Wi-Fi kiosks in T4 arrivals issue passport-scanned login codes; Bank of China ATMs and currency exchange desks operate on the T4 arrivals floor.",
+    "luggageNote": "Official baggage storage counters sit inside T4 and T3 (typically ¥15–40 per bag per day depending on size and duration).",
+    "officialSourceLabel": "Hangzhou Xiaoshan International Airport",
+    "officialSourceUrl": "https://www.hzairport.com/",
+    "verifiedDate": "2026-12-31",
+    "stayGuidePath": "/cities/hangzhou/",
+    "stayGuideLabel": "Hangzhou Travel Guide (West Lake & Tea Hills)",
+    "daytimeOptions": [
+      {
+        "mode": "Metro Line 19 (Airport Express)",
+        "status": "Available",
+        "fare": "¥7–9",
+        "duration": "25 min to Hangzhou East HSR · 38 min downtown",
+        "note": "Fastest express line (~120 km/h) linking HGH straight to Hangzhou East Railway Station, West Lake Culture Square, and Hangzhou West HSR."
+      },
+      {
+        "mode": "Metro Line 1 (Direct to West Lake)",
+        "status": "Available",
+        "fare": "¥8",
+        "duration": "55–60 min",
+        "note": "Single-seat ride directly to Longxiangqiao (West Lake East Shore / Hubin) and Fengqi Road with zero transfers."
+      },
+      {
+        "mode": "Official Metered Taxi / DiDi",
+        "status": "Available",
+        "fare": "¥100–140",
+        "duration": "40–55 min",
+        "note": "Follow indoor signs from T4 to official taxi stands or the GTC E-Hailing pickup bay for DiDi via Alipay."
+      }
+    ],
+    "lateNightOptions": [
+      {
+        "mode": "Metro Lines 1, 7 & 19",
+        "status": "Closed",
+        "fare": "—",
+        "duration": "Last trains ~22:30–23:15",
+        "note": "Line 19 typically runs latest (~23:15 toward downtown); verify live station boards after 22:30."
+      },
+      {
+        "mode": "Airport Express Night Bus",
+        "status": "Night Service",
+        "fare": "¥20",
+        "duration": "50–70 min",
+        "note": "Wulinmen / Pinghai Road (West Lake) Airport Bus operates late into the night for arriving flights; check counters in the GTC bus hall."
+      },
+      {
+        "mode": "Official Metered Taxi / DiDi",
+        "status": "Available",
+        "fare": "¥120–165",
+        "duration": "35–45 min",
+        "note": "Available 24/7 from T4 official taxi lanes and DiDi garage; quick overnight drive straight to West Lake hotels."
+      }
+    ],
+    "driverCards": [
+      {
+        "id": "airport-hgh-hotel",
+        "badge": "West Lake Hotel",
+        "englishTitle": "Take Me to My Hotel in Hangzhou (Use Meter)",
+        "chineseMain": "请送我去杭州这家酒店（打表计费）",
+        "pinyin": "Qǐng sòng wǒ qù Hángzhōu zhè jiā jiǔdiàn",
+        "chinesePhrase": "师傅您好，我刚到杭州萧山机场，请按计价器打表送我去这家酒店，谢谢！",
+        "englishPhrase": "Hello driver, I just arrived at Hangzhou Xiaoshan Airport. Please use the meter to take me to this hotel, thank you."
+      },
+      {
+        "id": "airport-hgh-east-hsr",
+        "badge": "Hangzhou East HSR",
+        "englishTitle": "Take Me to Hangzhou East Railway Station",
+        "chineseMain": "杭州东站（高铁出发层）",
+        "pinyin": "Hángzhōu Dōngzhàn (Gāotiě Chūfācéng)",
+        "chinesePhrase": "师傅您好，我要坐高铁，请打表送我去杭州东站出发层，谢谢！",
+        "englishPhrase": "Hello driver, I am catching a high-speed train. Please take me by meter to Hangzhou East Railway Station departures."
+      }
+    ],
+    "faqs": [
+      {
+        "question": "Which metro line is fastest from Hangzhou Airport (HGH) to West Lake?",
+        "answer": "If you want zero transfers right to West Lake’s eastern shore (Longxiangqiao Station), take Metro Line 1 (~55–60 minutes, ¥8). For faster travel to Hangzhou East HSR or West Lake Culture Square, take the 120 km/h Metro Line 19 Express (~25–38 minutes, ¥7–9)."
+      },
+      {
+        "question": "How easy is it to reach Shanghai or Shaoxing from Hangzhou Airport?",
+        "answer": "Ride Metro Line 19 directly to Hangzhou East Railway Station (~25 minutes), where frequent Fuxing bullet trains reach Shanghai Hongqiao in 45–60 minutes and Shaoxing North in 19 minutes."
+      },
+      {
+        "question": "Does Hangzhou Xiaoshan Airport participate in China’s 240-hour visa-free transit?",
+        "answer": "Yes. HGH is an approved NIA 240-hour transit port. Eligible travelers can explore all of Zhejiang Province and cross freely by rail into Shanghai, Suzhou, Nanjing, and Huangshan before departing from an approved exit port."
+      },
+      {
+        "question": "How do I get to downtown Hangzhou if my flight lands after 23:15?",
+        "answer": "Once Metro Line 19 ends around 23:15, board the Wulinmen / Pinghai Road Airport Bus (¥20) from the GTC hall or take an official metered taxi / DiDi via Alipay directly to your hotel (¥120–165, 35–45 minutes)."
+      }
+    ]
+  },
+  {
+    "slug": "guangzhou-baiyun",
+    "code": "CAN",
+    "city": "Guangzhou",
+    "citySlug": "guangzhou",
+    "name": "Guangzhou Baiyun International Airport",
+    "shortName": "Guangzhou Baiyun (CAN)",
+    "chineseName": "广州白云国际机场",
+    "regionGroup": "South China",
+    "province": "Guangdong Province",
+    "coordinates": "23.39°N · 113.30°E",
+    "seoTitle": "Guangzhou Baiyun Airport (CAN) Metro & Arrival Guide",
+    "seoDescription": "Guangzhou Baiyun Airport (CAN) arrival guide: Metro Line 3 from T1/T2 (¥7–8), late-night buses, taxis, 240h transit rules, and Chinese driver cards.",
+    "tagline": "South China’s flagship international hub—linking directly to Tianhe and Zhujiang New Town via Metro Line 3.",
+    "intro": "Situated 32 kilometers north of central Guangzhou, Guangzhou Baiyun International Airport (CAN) is a major entry point for flights from Australia, New Zealand, Europe, North America, and Southeast Asia. Metro Line 3 runs straight beneath both Terminal 1 (Airport South Station) and Terminal 2 (Airport North Station), carrying travelers into downtown Tianhe in 40–48 minutes for ¥7–8.",
+    "photo": {
+      "src": "/photos/beijing-daxing-airport.webp",
+      "width": 1280,
+      "height": 720,
+      "alt": "Clean architectural interior photograph of a modern Chinese international airport arrivals baggage claim hall with numbered carousels and daylight columns",
+      "caption": "FIG. 19 — Modern Chinese international arrivals concourse (pictured: Beijing Daxing PKX)—Guangzhou Baiyun T2 similarly places Metro Line 3 directly beneath arrivals.",
+      "credit": "Arne Müseler",
+      "license": "CC BY-SA 3.0 de",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Beijing_Daxing_International_Airport_32.jpg"
+    },
+    "terminalsSummary": "Terminal 2 handles China Southern and most SkyTeam/international carriers (served by Airport North Metro Station); Terminal 1 handles remaining international and domestic flights (served by Airport South Metro Station). Free inter-terminal metro rides (one stop between Airport South and Airport North) and shuttle buses connect T1 and T2.",
+    "distanceFromCenter": "32 km north of Tianhe / Zhujiang New Town",
+    "railCutoff": "Metro Line 3 last southbound train ~23:15 from Airport North (T2)",
+    "visa240hArea": "Approved NIA 240-hour visa-free transit port covering all of Guangdong Province plus cross-province travel across China’s 24 designated transit provinces.",
+    "immigrationNote": "Both T1 and T2 run dedicated 24/240-Hour Temporary Entry Permit lanes. Travelers transiting onward to Hong Kong can exit Mainland China via Hong Kong West Kowloon HSR (from Guangzhou South), Nansha/Pazhou ferry ports, or flights.",
+    "metroQrNote": "Activate Guangzhou Metro Pass inside Alipay → Transport before descending to Airport North (T2) or Airport South (T1) station turnstiles.",
+    "wifiAndMoneyNote": "Free passport-scan Wi-Fi kiosks sit in T1 and T2 arrivals halls (no Chinese SIM required). Bank of China and ICBC ATMs operate in both terminals’ arrivals concourses.",
+    "luggageNote": "Official baggage storage operates in T1 and T2 departures/arrivals halls (typically ¥15–50 per suitcase per day depending on size).",
+    "officialSourceLabel": "Guangzhou Baiyun International Airport",
+    "officialSourceUrl": "https://www.baiyunairport.com/",
+    "verifiedDate": "2026-12-31",
+    "stayGuidePath": "/cities/",
+    "stayGuideLabel": "Explore South China Cities & Rail Routes",
+    "siblingAirportSlug": "shenzhen-baoan",
+    "siblingComparisonNote": "Comparing Pearl River Delta gateways? Shenzhen Bao’an (SZX) sits closer to Hong Kong ferries and Futian CBD, whereas Guangzhou Baiyun (CAN) offers broader long-haul international connections and direct access to Guangzhou South HSR.",
+    "daytimeOptions": [
+      {
+        "mode": "Metro Line 3 (North Extension)",
+        "status": "Available",
+        "fare": "¥7–8",
+        "duration": "40–48 min to Tiyu Xilu",
+        "note": "Board at Airport North (T2) or Airport South (T1) for direct access to Tianhe, Zhujiang New Town, and Canton Tower (~06:00–23:15). Avoid 08:00–09:30 / 17:30–19:30 peak crush with giant suitcases."
+      },
+      {
+        "mode": "Airport Express Bus",
+        "status": "Available",
+        "fare": "¥20–30",
+        "duration": "55–75 min",
+        "note": "Direct buses from T1/T2 Ground Transport Center to Yuexiu, Haizhu Square, Guangzhou Railway Station, and Canton Fair / Pazhou hotels."
+      },
+      {
+        "mode": "Official Metered Taxi / DiDi",
+        "status": "Available",
+        "fare": "¥120–160",
+        "duration": "45–60 min",
+        "note": "Follow official Taxi signs or walk to the GTC E-Hailing pickup bay for DiDi via Alipay. Best choice for Shamian Island or groups."
+      }
+    ],
+    "lateNightOptions": [
+      {
+        "mode": "Metro Line 3",
+        "status": "Closed",
+        "fare": "—",
+        "duration": "Last train ~23:15 from T2",
+        "note": "Southbound trains end around 23:15 (23:18 from T1); verify connecting line cutoffs before boarding late trains."
+      },
+      {
+        "mode": "Airport Express Night Bus",
+        "status": "Night Service",
+        "fare": "¥25–35",
+        "duration": "60–75 min",
+        "note": "Selected Airport Express night lines (e.g., Line 1 toward Civil Aviation Ticket Office / Guangzhou Railway Station) run until the final arriving flight."
+      },
+      {
+        "mode": "Official Metered Taxi / DiDi",
+        "status": "Available",
+        "fare": "¥145–195",
+        "duration": "40–55 min",
+        "note": "24/7 official taxi queues outside T1/T2 and designated DiDi pickup bays; smooth overnight expressway drive."
+      }
+    ],
+    "driverCards": [
+      {
+        "id": "airport-can-hotel",
+        "badge": "Hotel Drop-Off",
+        "englishTitle": "Take Me to My Hotel in Guangzhou (Use Meter)",
+        "chineseMain": "请送我去广州这家酒店（打表计费）",
+        "pinyin": "Qǐng sòng wǒ qù Guǎngzhōu zhè jiā jiǔdiàn",
+        "chinesePhrase": "师傅您好，我刚到广州白云机场，请按计价器打表送我去这家酒店，谢谢！",
+        "englishPhrase": "Hello driver, I just arrived at Guangzhou Baiyun Airport. Please use the meter to take me to this hotel, thank you."
+      },
+      {
+        "id": "airport-can-south-hsr",
+        "badge": "Guangzhou South HSR",
+        "englishTitle": "Take Me to Guangzhou South Railway Station",
+        "chineseMain": "广州南站（高铁出发层）",
+        "pinyin": "Guǎngzhōu Nánzhàn (Gāotiě Chūfācéng)",
+        "chinesePhrase": "师傅您好，我要坐高铁去香港/桂林，请打表送我去广州南站出发层，谢谢！",
+        "englishPhrase": "Hello driver, I am catching a high-speed train to Hong Kong/Guilin. Please take me by meter to Guangzhou South Railway Station departures."
+      }
+    ],
+    "faqs": [
+      {
+        "question": "Is Guangzhou Baiyun Terminal 1 or Terminal 2 better connected to the metro?",
+        "answer": "Both connect directly to Metro Line 3: Terminal 2 sits above Airport North Station (first stop, so you usually get a seat), while Terminal 1 sits one stop south above Airport South Station. Moving between T1 and T2 by metro takes under 5 minutes."
+      },
+      {
+        "question": "How do I reach Guangzhou South Railway Station from Baiyun Airport?",
+        "answer": "By metro, take Line 3 south to Jiahewanggang or Tiyu Xilu and transfer via Line 2 or Line 7 to Guangzhou South Station (~75–85 minutes, ¥10–12). By taxi or DiDi, allow 65–90 minutes (¥180–240) across the city ring roads."
+      },
+      {
+        "question": "Can I use China’s 240-hour visa-free transit when landing at Guangzhou Baiyun (CAN)?",
+        "answer": "Yes. CAN is an approved 240-hour transit port. Eligible travelers with an onward third-country/region ticket (such as a confirmed bullet train from Guangzhou South to Hong Kong West Kowloon or a flight out of China) can stay up to 240 hours and even travel into Guilin, Hunan, or Shanghai."
+      },
+      {
+        "question": "What transport runs after 23:15 from Guangzhou Baiyun Airport?",
+        "answer": "After Metro Line 3 ends (~23:15), take the Airport Express Night Bus from the Ground Transport Center (¥25–35) or queue at the official T1/T2 metered taxi stand / DiDi bay (¥145–195, 40–55 minutes)."
+      }
+    ]
+  },
+  {
+    "slug": "shenzhen-baoan",
+    "code": "SZX",
+    "city": "Shenzhen",
+    "citySlug": "shenzhen",
+    "name": "Shenzhen Bao’an International Airport",
+    "shortName": "Shenzhen Bao’an (SZX)",
+    "chineseName": "深圳宝安国际机场",
+    "regionGroup": "South China",
+    "province": "Guangdong Province",
+    "coordinates": "22.64°N · 113.81°E",
+    "seoTitle": "Shenzhen Bao’an Airport (SZX) Metro & HK Ferry Guide",
+    "seoDescription": "Shenzhen Bao’an Airport (SZX) arrival guide: 32-min Metro Line 11 Express (¥7) to Futian, HK/Macao ferry pier, late-night bus A1, taxis, and Chinese cards.",
+    "tagline": "Fast Greater Bay Area gateway—32 minutes by 120 km/h Metro Line 11 Express to Futian CBD and direct Hong Kong ferries.",
+    "intro": "Located 34 kilometers northwest of Futian CBD along the Pearl River estuary, Shenzhen Bao’an International Airport (SZX) combines a striking honeycomb Terminal 3 with one of China’s fastest airport metro lines. Metro Line 11 reaches Futian Station in 32 minutes for ¥7—putting you steps from 14-minute cross-border bullet trains to Hong Kong West Kowloon—while Shenzhen Airport Ferry Pier sails directly to Hong Kong Airport (Skypier) and Macao.",
+    "photo": {
+      "src": "/photos/fuxing-high-speed-rail.webp",
+      "width": 960,
+      "height": 540,
+      "alt": "Documentary railway photograph of a silver-and-crimson CR400AF-BZ Fuxing smart bullet train cruising along multi-track high-speed rail lines in China",
+      "caption": "FIG. 17 — High-speed rail corridor serving China’s Greater Bay Area—Shenzhen Bao’an links via Metro Line 11 to Futian and Shenzhen North bullet trains.",
+      "credit": "N509FZ",
+      "license": "CC BY-SA 4.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:CR400AF-BZ-2250@BJN_(20210627113050).jpg"
+    },
+    "terminalsSummary": "Single unified Terminal 3 (GTC ground transport hub sits directly at the south end of the arrivals concourse) plus an airside Satellite Concourse connected by a 3-minute automated train.",
+    "distanceFromCenter": "34 km northwest of Futian CBD / Civic Center",
+    "railCutoff": "Metro Line 11 last eastbound train ~23:30–00:00 China Standard Time (UTC+8)",
+    "visa240hArea": "Approved NIA 240-hour visa-free transit port covering all of Guangdong Province plus cross-province travel across China’s 24 designated transit provinces.",
+    "immigrationNote": "Terminal 3 international arrivals run dedicated 24/240-Hour Temporary Entry Permit counters. Shenzhen also offers separate 5-day Port Visas at select land checkpoints (not identical to 240h transit)—confirm your exact visa pathway before arrival.",
+    "metroQrNote": "Open Alipay → Transport → Shenzhen Tong Metro QR to tap directly into Metro Line 11 Airport Station beneath the GTC. Note: Line 11 has two purple-signed Business Class cars (3× fare); board standard cars unless tapping the Business Class reader.",
+    "wifiAndMoneyNote": "Free passport-scan Wi-Fi kiosks sit inside T3 arrivals; Bank of China and China Merchants Bank ATMs plus currency exchange counters are located on the 2F arrivals hall.",
+    "luggageNote": "Official left-luggage counters operate in the T3 departure hall and GTC arrivals area, priced roughly ¥15–45 per item per day.",
+    "officialSourceLabel": "Shenzhen Bao’an International Airport",
+    "officialSourceUrl": "https://www.szairport.com/",
+    "verifiedDate": "2026-12-31",
+    "stayGuidePath": "/cities/",
+    "stayGuideLabel": "Explore Shenzhen & Greater Bay Area Routes",
+    "siblingAirportSlug": "guangzhou-baiyun",
+    "siblingComparisonNote": "Comparing South China hubs? Guangzhou Baiyun (CAN) has more intercontinental flights; Shenzhen Bao’an (SZX) wins for fast links to Futian, Shekou, and Hong Kong ferries.",
+    "daytimeOptions": [
+      {
+        "mode": "Metro Line 11 (Airport Express)",
+        "status": "Available",
+        "fare": "¥7 (standard) / ¥21 (business car)",
+        "duration": "32 min to Futian",
+        "note": "Fast 120 km/h express metro running ~06:30–23:30 (until ~00:00 on select days) directly to Qianhaiwan, Nanshan, Chegongmiao, and Futian CBD."
+      },
+      {
+        "mode": "Official Metered Taxi / DiDi",
+        "status": "Available",
+        "fare": "¥110–150",
+        "duration": "40–55 min",
+        "note": "Shenzhen’s all-electric blue taxis queue at GTC Gate 13; DiDi pickup bays sit inside GTC P3 / E-Hailing zone."
+      },
+      {
+        "mode": "Airport Ferry Pier (to HK / Macao)",
+        "status": "Available",
+        "fare": "¥200–380",
+        "duration": "30–70 min ferry",
+        "note": "Free 10-minute shuttle bus from GTC Gate 17 to Shenzhen Airport Ferry Terminal for direct boats to Hong Kong Airport (Skypier), Zhongshan, and Macao."
+      }
+    ],
+    "lateNightOptions": [
+      {
+        "mode": "Metro Line 11",
+        "status": "Closed",
+        "fare": "—",
+        "duration": "Last train ~23:30–00:00",
+        "note": "Metro Line 11 runs later than many Chinese cities, but shuts around midnight."
+      },
+      {
+        "mode": "Night Airport Bus (A1 / A4 / NA Lines)",
+        "status": "Night Service",
+        "fare": "¥20–35",
+        "duration": "50–70 min",
+        "note": "Official Shenzhen Airport Express night buses run from GTC Gate 17 toward Futian, Luohu, and Nanshan until after the final arriving flight."
+      },
+      {
+        "mode": "Official Metered Taxi / DiDi",
+        "status": "Available",
+        "fare": "¥130–180",
+        "duration": "35–45 min",
+        "note": "All-electric metered taxis and Alipay DiDi run 24/7 with clear highway speeds overnight."
+      }
+    ],
+    "driverCards": [
+      {
+        "id": "airport-szx-hotel",
+        "badge": "Hotel Drop-Off",
+        "englishTitle": "Take Me to My Hotel in Shenzhen (Use Meter)",
+        "chineseMain": "请送我去深圳这家酒店（打表计费）",
+        "pinyin": "Qǐng sòng wǒ qù Shēnzhèn zhè jiā jiǔdiàn",
+        "chinesePhrase": "师傅您好，我刚到深圳宝安机场，请按计价器打表送我去这家酒店，谢谢！",
+        "englishPhrase": "Hello driver, I just arrived at Shenzhen Bao’an Airport. Please use the meter to take me to this hotel, thank you."
+      },
+      {
+        "id": "airport-szx-north-hsr",
+        "badge": "Shenzhen North HSR",
+        "englishTitle": "Take Me to Shenzhen North Railway Station",
+        "chineseMain": "深圳北站（高铁出发层）",
+        "pinyin": "Shēnzhèn Běizhàn (Gāotiě Chūfācéng)",
+        "chinesePhrase": "师傅您好，我要坐高铁，请打表送我去深圳北站出发层，谢谢！",
+        "englishPhrase": "Hello driver, I am catching a high-speed train. Please take me by meter to Shenzhen North Railway Station departures."
+      },
+      {
+        "id": "airport-szx-futian",
+        "badge": "Futian Checkpoint",
+        "englishTitle": "Take Me to Futian Port (Hong Kong Border)",
+        "chineseMain": "福田口岸（去香港过关）",
+        "pinyin": "Fútián Kǒu’àn (qù Xiānggǎng guòguān)",
+        "chinesePhrase": "师傅您好，我要过关去香港，请打表送我去福田口岸，谢谢！",
+        "englishPhrase": "Hello driver, I am crossing the border into Hong Kong. Please take me by meter to Futian Port, thank you."
+      }
+    ],
+    "faqs": [
+      {
+        "question": "How fast is Metro Line 11 from Shenzhen Airport (SZX) to Futian?",
+        "answer": "Metro Line 11 takes roughly 32 minutes from Airport Station beneath Terminal 3 straight to Futian Station (¥7 standard class). Watch platform signs so you do not accidentally board the two Business Class cars (3× fare) unless intended."
+      },
+      {
+        "question": "How do I get from Shenzhen Airport (SZX) to Hong Kong?",
+        "answer": "You have three easy options: (1) Metro Line 11 to Futian Station (32 min) + 14-minute bullet train to Hong Kong West Kowloon; (2) direct cross-border coaches from GTC to Kowloon/Hong Kong Island; or (3) free 10-minute shuttle to Shenzhen Airport Ferry Pier for boats directly to Hong Kong International Airport (Skypier)."
+      },
+      {
+        "question": "Can I enter China at Shenzhen Bao’an Airport on the 240-hour visa-free transit?",
+        "answer": "Yes. Shenzhen Bao’an (SZX) is an approved NIA 240-hour transit port. Travelers from 57 eligible countries holding a confirmed onward ticket to a third country or region (including Hong Kong or Macao) can apply at the Temporary Entry Permit counter in T3 arrivals."
+      },
+      {
+        "question": "How do I get downtown if landing at Shenzhen Airport after midnight?",
+        "answer": "Take the official Shenzhen Airport Express Night Bus (A1/NA lines, ¥20–35 from GTC Gate 17), queue at the 24/7 electric blue taxi rank (GTC Gate 13, ¥130–180), or request a DiDi inside Alipay."
+      }
+    ]
+  },
+  {
+    "slug": "chengdu-tianfu",
+    "code": "TFU",
+    "city": "Chengdu",
+    "citySlug": "chengdu",
+    "name": "Chengdu Tianfu International Airport",
+    "shortName": "Chengdu Tianfu (TFU)",
+    "chineseName": "成都天府国际机场",
+    "regionGroup": "Southwest & Northwest",
+    "province": "Sichuan Province",
+    "coordinates": "30.31°N · 104.44°E",
+    "seoTitle": "Chengdu Tianfu Airport (TFU) Transfer Guide: Line 18 & 24h Bus",
+    "seoDescription": "Chengdu Tianfu Airport (TFU) arrival guide: 35-min Metro Line 18 Express (¥11), 24/7 Bus Line 1 to Chunxi Road (¥25), TFU vs CTU warning, and Chinese cards.",
+    "tagline": "Southwest China’s main international gateway—65 km southeast of Chengdu, linked by 140 km/h Metro Line 18 and 24-hour Chunxi Road buses.",
+    "intro": "Opened 65 kilometers southeast of downtown Chengdu, Chengdu Tianfu International Airport (TFU) handles almost all international flights into Sichuan (do not confuse it with older Shuangliu CTU, which sits 16 km southwest and serves mainly domestic flights). Because of the 65 km highway distance, daytime travelers save substantial time and money by riding the 140 km/h Metro Line 18 Express, while late-night arrivals benefit from Airport Bus Line 1 running 24/7 directly to Chunxi Road.",
+    "photo": {
+      "src": "/photos/chengdu-jinli.webp",
+      "width": 1280,
+      "height": 720,
+      "alt": "Evening documentary photograph of warm red and amber lanterns glowing beneath traditional Sichuan timber eaves and dark branches along Jinli Street in Chengdu",
+      "caption": "FIG. 12 — Warm lanterns glowing beneath carved timber eaves in central Chengdu—linked to Tianfu Airport (TFU) via Metro Line 18 Express and 24/7 Bus Line 1.",
+      "credit": "Zairon",
+      "license": "CC BY-SA 4.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Chengdu_Jinli-Stra%C3%9Fe_09.jpg"
+    },
+    "terminalsSummary": "Terminal 1 handles all international flights and select domestic routes; Terminal 2 handles domestic airlines. A central Ground Transport Center (GTC) sits cleanly between T1 and T2 housing Metro Line 18, Airport Buses, taxis, and Tianfu Airport High-Speed Rail Station.",
+    "distanceFromCenter": "65 km southeast of Tianfu Square / Chunxi Road",
+    "railCutoff": "Metro Line 18 last train ~23:30 China Standard Time (UTC+8)",
+    "visa240hArea": "Approved NIA 240-hour visa-free transit port. Permitted stay in Sichuan covers 11 designated cities (Chengdu, Zigong, Luzhou, Deyang, Suining, Neijiang, Leshan, Yibin, Ya’an, Meishan, Ziyang) plus cross-province travel across China’s 24 designated transit provinces.",
+    "immigrationNote": "Terminal 1 international arrivals run dedicated 240-hour transit permit desks. Double-check TFU vs. CTU on every domestic flight booking before heading to the airport.",
+    "metroQrNote": "Open Alipay → Transport → Chengdu Tianfu Tong Metro QR to scan straight through Line 18 turnstiles inside the GTC. Check overhead platform LED screens for Express (快车) vs. Local (普车) trains.",
+    "wifiAndMoneyNote": "Free passport-scan Wi-Fi kiosks sit inside T1 arrivals; Bank of China and ICBC ATMs plus currency exchange booths operate in T1 and the GTC.",
+    "luggageNote": "Official baggage storage counters operate in T1/T2 and the GTC (typically ¥15–50 per suitcase per day).",
+    "officialSourceLabel": "Chengdu Tianfu International Airport",
+    "officialSourceUrl": "https://www.cdairport.com/",
+    "verifiedDate": "2026-12-31",
+    "stayGuidePath": "/stays/chengdu-where-to-stay/",
+    "stayGuideLabel": "Where to Stay in Chengdu (Taikoo Li, Kuanzhai & Wenshu)",
+    "siblingAirportSlug": "chongqing-jiangbei",
+    "siblingComparisonNote": "Exploring Southwest China? High-speed trains connect Chengdu East and Chongqing in just 1h 15m—making open-jaw flights into TFU and out of Chongqing (CKG) easy.",
+    "daytimeOptions": [
+      {
+        "mode": "Metro Line 18 Express (快车)",
+        "status": "Available",
+        "fare": "¥11",
+        "duration": "35–42 min to South Station",
+        "note": "Fastest and best-value transit across the 65 km corridor (~06:00–23:30). Transfer at Chengdu South Station to Metro Line 1 for Tianfu Square/Chunxi Road (~55–65 min total)."
+      },
+      {
+        "mode": "Airport Express Bus Line 1",
+        "status": "Available",
+        "fare": "¥15 (day) / ¥25 (night)",
+        "duration": "70–85 min",
+        "note": "Direct seat to Chunxi Road / IFS downtown with zero metro transfers—great if carrying large suitcases."
+      },
+      {
+        "mode": "Official Metered Taxi / DiDi",
+        "status": "Available",
+        "fare": "¥190–250",
+        "duration": "60–75 min",
+        "note": "65 km highway drive including tolls. Worth splitting for 3–4 travelers heading straight to a hotel."
+      }
+    ],
+    "lateNightOptions": [
+      {
+        "mode": "Metro Line 18",
+        "status": "Closed",
+        "fare": "—",
+        "duration": "Last train ~23:30",
+        "note": "Even if you catch a late 23:00 Line 18 train, connecting downtown Metro Line 1 ends around 23:30–23:45."
+      },
+      {
+        "mode": "Airport Bus Line 1 (Runs 24/7)",
+        "status": "Night Service",
+        "fare": "¥25 (night fare)",
+        "duration": "65–80 min",
+        "note": "Operates 24 hours a day directly from the GTC bus bay to downtown Chunxi Road / IFS. Buy tickets via Alipay/WeChat QR or the GTC counter."
+      },
+      {
+        "mode": "Official Metered Taxi / DiDi",
+        "status": "Available",
+        "fare": "¥230–300",
+        "duration": "55–70 min",
+        "note": "Available 24/7 from the GTC indoor taxi queue and numbered DiDi E-Hailing bays."
+      }
+    ],
+    "driverCards": [
+      {
+        "id": "airport-tfu-hotel",
+        "badge": "Hotel Drop-Off",
+        "englishTitle": "Take Me to My Hotel in Chengdu (Use Meter)",
+        "chineseMain": "请送我去成都这家酒店（打表计费）",
+        "pinyin": "Qǐng sòng wǒ qù Chéngdū zhè jiā jiǔdiàn",
+        "chinesePhrase": "师傅您好，我从天府机场出发，请按计价器打表送我去这家酒店，谢谢！",
+        "englishPhrase": "Hello driver, departing from Chengdu Tianfu Airport—please use the meter to take me to this hotel, thank you."
+      },
+      {
+        "id": "airport-tfu-east-hsr",
+        "badge": "Chengdu East HSR",
+        "englishTitle": "Take Me to Chengdu East Railway Station",
+        "chineseMain": "成都东站（高铁出发层）",
+        "pinyin": "Chéngdū Dōngzhàn (Gāotiě Chūfācéng)",
+        "chinesePhrase": "师傅您好，我要坐高铁，请打表送我去成都东站出发层，谢谢！",
+        "englishPhrase": "Hello driver, I am catching a high-speed train. Please take me by meter to Chengdu East Railway Station departures."
+      },
+      {
+        "id": "airport-tfu-return",
+        "badge": "Return to TFU",
+        "englishTitle": "Take Me to Chengdu Tianfu Airport (TFU — NOT Shuangliu)",
+        "chineseMain": "成都天府国际机场（不是双流机场）",
+        "pinyin": "Chéngdū Tiānfǔ Guójì Jīchǎng (bùshì Shuāngliú Jīchǎng)",
+        "chinesePhrase": "师傅您好，请送我去天府国际机场出发层（注意不是双流机场），谢谢！",
+        "englishPhrase": "Hello driver, please take me to Chengdu Tianfu International Airport departures (note: NOT Shuangliu Airport), thank you.",
+        "caution": "Always confirm TFU (Tianfu) vs. CTU (Shuangliu) before leaving central Chengdu—they sit 70+ km apart."
+      }
+    ],
+    "faqs": [
+      {
+        "question": "What is the difference between Chengdu Tianfu (TFU) and Chengdu Shuangliu (CTU)?",
+        "answer": "Tianfu (TFU) sits 65 km southeast of downtown and handles nearly all international flights plus many domestic routes. Shuangliu (CTU) sits 16 km southwest and handles mainly domestic flights. Metro Line 19 links TFU and CTU directly in roughly 30 minutes if you ever need to connect between the two."
+      },
+      {
+        "question": "How do I get from Chengdu Tianfu Airport to Chunxi Road after midnight?",
+        "answer": "Airport Express Bus Line 1 runs 24/7 straight from the GTC bus hall to Chunxi Road / IFS downtown for ¥25 overnight (65–80 minutes). Alternatively, take an official metered taxi or DiDi via Alipay (¥230–300, 55–70 minutes)."
+      },
+      {
+        "question": "Can I visit Leshan Giant Buddha or Chongqing using Chengdu’s 240-hour visa-free transit?",
+        "answer": "Yes. Both Leshan (included in Sichuan’s 11 designated transit cities) and all of Chongqing Municipality fall inside China’s permitted 240-hour visa-free transit areas. Note that Jiuzhaigou (Aba Prefecture) sits outside Sichuan’s 11 designated 240h cities and requires a 30-day visa-free passport or L-visa."
+      },
+      {
+        "question": "How early should I leave downtown Chengdu for an international flight out of TFU?",
+        "answer": "Leave central Chengdu at least 4 hours before an international departure from TFU: allow 60–75 minutes for Metro Line 1 + Line 18 Express (or taxi), plus 2.5–3 hours inside Terminal 1 for check-in, security, and exit immigration."
+      }
+    ]
+  },
+  {
+    "slug": "chongqing-jiangbei",
+    "code": "CKG",
+    "city": "Chongqing",
+    "citySlug": "chongqing",
+    "name": "Chongqing Jiangbei International Airport",
+    "shortName": "Chongqing Jiangbei (CKG)",
+    "chineseName": "重庆江北国际机场",
+    "regionGroup": "Southwest & Northwest",
+    "province": "Chongqing Municipality",
+    "coordinates": "29.72°N · 106.64°E",
+    "seoTitle": "Chongqing Jiangbei Airport (CKG) Rail & Taxi Guide",
+    "seoDescription": "Chongqing Jiangbei Airport (CKG) arrival guide: CRT Line 10 Express & Line 3 (¥5–7), Airport Bus K01 to Jiefangbei, official yellow taxis, and Chinese cards.",
+    "tagline": "China’s cliffside river metropolis—just 23 km from Jiefangbei via CRT Line 10 Express, Line 3, or fast yellow taxis.",
+    "intro": "Sitting 23 kilometers northeast of the Yuzhong Peninsula, Chongqing Jiangbei International Airport (CKG) is surprisingly close to downtown compared to Beijing or Chengdu’s newest hubs. Terminal 3 handles all international flights and connects directly to Chongqing Rail Transit (CRT) Line 10—linking straight to Chongqing North HSR Station and across the river toward Jiefangbei in 35–45 minutes for ¥5–7.",
+    "photo": {
+      "src": "/photos/cities/chongqing.webp",
+      "width": 960,
+      "height": 540,
+      "alt": "Documentary architectural photograph of Chongqing’s multi-tiered wooden Hongyadong stilt complex climbing a steep cliff beside modern concrete towers",
+      "caption": "FIG. 23 — Tiered cliffside timber pavilions at Hongyadong rising beneath Chongqing’s modern towers—30–40 minutes from Jiangbei Airport (CKG).",
+      "credit": "xiquinhosilva",
+      "license": "CC BY 2.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:31500-Chongqing_(49023400566).jpg"
+    },
+    "terminalsSummary": "Terminal 3A (and connected T3B satellite via automated people mover) handles all international arrivals and major domestic flights; Terminal 2 handles secondary domestic airlines. Free 24/7 shuttle buses and CRT Line 10 link T2 and T3.",
+    "distanceFromCenter": "23 km northeast of Jiefangbei / Hongyadong",
+    "railCutoff": "CRT Line 10 & Line 3 last downtown trains ~23:00 China Standard Time (UTC+8)",
+    "visa240hArea": "Approved NIA 240-hour visa-free transit port covering all of Chongqing Municipality plus cross-province rail travel to Chengdu/Leshan (Sichuan), Guizhou, Hunan, and 20 other transit provinces.",
+    "immigrationNote": "Terminal 3A international arrivals operate dedicated 24/240-Hour Temporary Entry Permit lanes. Because Chongqing’s 3D terrain creates multi-level hotel entrances, keep your hotel’s Chinese address and phone number saved offline.",
+    "metroQrNote": "Open Alipay → Transport → Chongqing Public Transit QR to scan through CRT Line 10 and Line 3 turnstiles directly beneath T3A and T2.",
+    "wifiAndMoneyNote": "Free passport-scan Wi-Fi kiosks sit in T3A arrivals; Bank of China and ICBC ATMs operate on the T3A arrivals concourse.",
+    "luggageNote": "Official left-luggage counters operate in T3A (Level L1 arrivals & L4 departures) and T2, priced roughly ¥10–40 per item per day.",
+    "officialSourceLabel": "Chongqing Jiangbei International Airport",
+    "officialSourceUrl": "https://www.cqa.cn/",
+    "verifiedDate": "2026-12-31",
+    "stayGuidePath": "/cities/chongqing/",
+    "stayGuideLabel": "Chongqing Travel Guide (Jiefangbei, Shancheng Trail & HSR)",
+    "siblingAirportSlug": "chengdu-tianfu",
+    "siblingComparisonNote": "Combining Chongqing and Chengdu? Bullet trains run every 15–20 minutes between Chongqing North/West and Chengdu East in ~1h 15m.",
+    "daytimeOptions": [
+      {
+        "mode": "CRT Line 10 (T3 & T2 → Chongqing North HSR / Downtown)",
+        "status": "Available",
+        "fare": "¥5–7",
+        "duration": "35–45 min",
+        "note": "Board beneath Terminal 3A (serves Chongqing North Station South/North Squares and continues south across the river; transfer to Line 1/2/6 for Jiefangbei)."
+      },
+      {
+        "mode": "Airport Express Bus K01 (Direct Jiefangbei)",
+        "status": "Available",
+        "fare": "¥15",
+        "duration": "45–60 min",
+        "note": "Direct bus from T3A/T2 straight into Jiefangbei Pedestrian Street with zero rail transfers or hilly stairs."
+      },
+      {
+        "mode": "Official Metered Yellow Taxi / DiDi",
+        "status": "Available",
+        "fare": "¥65–95",
+        "duration": "30–45 min",
+        "note": "Very affordable in Chongqing and avoids carrying heavy luggage up hillside stairways near Jiefangbei or Hongyadong."
+      }
+    ],
+    "lateNightOptions": [
+      {
+        "mode": "CRT Line 10 & Line 3",
+        "status": "Closed",
+        "fare": "—",
+        "duration": "Last trains ~23:00",
+        "note": "Urban rail ends around 23:00; verify connecting lines if arriving after 22:15."
+      },
+      {
+        "mode": "Airport Express K01 Night Service",
+        "status": "Night Service",
+        "fare": "¥15",
+        "duration": "40–55 min",
+        "note": "K01 airport buses typically run from T3A toward Jiefangbei until after the final arriving flight; confirm at the L1 bus counter."
+      },
+      {
+        "mode": "Official Metered Taxi / DiDi",
+        "status": "Available",
+        "fare": "¥80–115",
+        "duration": "25–35 min",
+        "note": "Fast, inexpensive overnight run straight to your hotel lobby—highly recommended for late arrivals in hilly Chongqing."
+      }
+    ],
+    "driverCards": [
+      {
+        "id": "airport-ckg-hotel",
+        "badge": "Hotel Drop-Off",
+        "englishTitle": "Take Me to My Hotel in Chongqing (Use Meter)",
+        "chineseMain": "请送我去重庆这家酒店（打表计费）",
+        "pinyin": "Qǐng sòng wǒ qù Chóngqìng zhè jiā jiǔdiàn",
+        "chinesePhrase": "师傅您好，我刚到江北机场，请按计价器打表送我去这家酒店正门，谢谢！",
+        "englishPhrase": "Hello driver, I just arrived at Chongqing Jiangbei Airport. Please use the meter to take me to this hotel main entrance, thank you."
+      },
+      {
+        "id": "airport-ckg-north-hsr",
+        "badge": "Chongqing North HSR",
+        "englishTitle": "Take Me to Chongqing North Railway Station",
+        "chineseMain": "重庆北站（高铁出发层）",
+        "pinyin": "Chóngqìng Běizhàn (Gāotiě Chūfācéng)",
+        "chinesePhrase": "师傅您好，我要坐高铁，请打表送我去重庆北站出发层，谢谢！",
+        "englishPhrase": "Hello driver, I am catching a high-speed train. Please take me by meter to Chongqing North Railway Station departures."
+      },
+      {
+        "id": "airport-ckg-west-hsr",
+        "badge": "Chongqing West HSR",
+        "englishTitle": "Take Me to Chongqing West Railway Station",
+        "chineseMain": "重庆西站（高铁出发层）",
+        "pinyin": "Chóngqìng Xīzhàn (Gāotiě Chūfācéng)",
+        "chinesePhrase": "师傅您好，我要坐高铁，请打表送我去重庆西站出发层，谢谢！",
+        "englishPhrase": "Hello driver, I am catching a high-speed train. Please take me by meter to Chongqing West Railway Station departures."
+      }
+    ],
+    "faqs": [
+      {
+        "question": "Is a taxi or metro better from Chongqing Jiangbei Airport (CKG) to Jiefangbei?",
+        "answer": "If traveling with rolling suitcases, an official metered taxi or DiDi (¥65–95 daytime, ¥80–115 night, 30–45 minutes) is often easier than transferring lines and navigating Chongqing’s steep hillside metro exits. Solo light packers can ride CRT Line 10 (¥5–7) or direct Airport Bus K01 (¥15)."
+      },
+      {
+        "question": "Which Chongqing Airport terminal handles international flights?",
+        "answer": "Terminal 3A (T3) handles all international flights into Chongqing Jiangbei Airport and houses the CRT Line 10 station directly underneath."
+      },
+      {
+        "question": "Can I enter Chongqing on the 240-hour visa-free transit and take a bullet train to Chengdu or Zhangjiajie?",
+        "answer": "Yes. Chongqing Jiangbei (CKG) is an approved NIA 240-hour transit port. Under China’s cross-province 240h transit rules, eligible travelers can move freely by rail across Chongqing, Sichuan’s 11 designated cities (including Chengdu and Leshan), and Hunan (including Zhangjiajie) before departing from an approved exit port."
+      },
+      {
+        "question": "How long does it take from Chongqing Airport to Chongqing North Railway Station?",
+        "answer": "CRT Line 10 runs directly from Terminal 3A to Chongqing North Station North Square in about 22–26 minutes (¥4–5), making rail transfers to Chengdu or Xi’an straightforward."
+      }
+    ]
+  },
+  {
+    "slug": "xian-xianyang",
+    "code": "XIY",
+    "city": "Xi’an",
+    "citySlug": "xian",
+    "name": "Xi’an Xianyang International Airport",
+    "shortName": "Xi’an Xianyang (XIY)",
+    "chineseName": "西安咸阳国际机场",
+    "regionGroup": "Southwest & Northwest",
+    "province": "Shaanxi Province",
+    "coordinates": "34.45°N · 108.75°E",
+    "seoTitle": "Xi’an Xianyang Airport (XIY) Metro & Night Bus Guide",
+    "seoDescription": "Xi’an Xianyang Airport (XIY) arrival guide: Metro Line 14 to Xi’an North HSR (33 min) & Bell Tower (¥8), 22:20 rail cutoff, night buses, and Chinese cards.",
+    "tagline": "Gateway to the Terracotta Army and Silk Road—linked in 33 minutes by Metro Line 14 straight to Xi’an North High-Speed Rail Station.",
+    "intro": "Located 37 kilometers northwest of Xi’an’s Ming City Wall, Xi’an Xianyang International Airport (XIY) connects international arrivals directly into China’s north-south bullet-train spine. Metro Line 14 departs from Airport West (T1/T2/T3) and Airport (T5) directly to Xi’an North Railway Station in 33 minutes—where a single platform transfer onto Metro Line 2 delivers you straight to Bell Tower and South Gate (Yongningmen) for ¥8 total.",
+    "photo": {
+      "src": "/photos/xian-pagoda.webp",
+      "width": 1280,
+      "height": 720,
+      "alt": "Architectural photograph of Xi'an's Tang Dynasty Giant Wild Goose Pagoda rising in tiered ochre brickwork against a deep blue sky",
+      "caption": "FIG. 11 — Tang Dynasty brickwork of Xi’an’s 652 CE Giant Wild Goose Pagoda—accessible via Metro Line 14 from Xianyang Airport (XIY) and Line 2/4.",
+      "credit": "Alexey Komarov",
+      "license": "CC BY-SA 4.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Giant_Wild_Goose_Pagoda,_Xi%27an,_May,_2018-1.jpg"
+    },
+    "terminalsSummary": "Terminal 5 (opened 2025 as Xi’an’s new international and main China Eastern hub, served by Airport T5 Metro Station) alongside Terminal 3 and Terminal 2 (served by Airport West Metro Station). Always check T5 vs. T3/T2 on your boarding pass.",
+    "distanceFromCenter": "37 km northwest of Bell Tower / Ming City Wall",
+    "railCutoff": "Metro Line 14 last train ~22:20 China Standard Time (UTC+8) — closes earlier than Beijing/Shanghai!",
+    "visa240hArea": "Approved NIA 240-hour visa-free transit port covering all of Shaanxi Province plus cross-province rail travel to Beijing, Luoyang (Henan), Chengdu (Sichuan), and 20 other designated transit provinces.",
+    "immigrationNote": "International arrivals clear immigration at Terminal 5, which houses dedicated 24/240-Hour Temporary Entry Permit counters and a small Tang-era museum gallery right inside the terminal.",
+    "metroQrNote": "Activate Xi’an Metro Pass inside Alipay → Transport to scan straight into Metro Line 14 and transfer smoothly to Metro Line 2 at Xi’an North Station.",
+    "wifiAndMoneyNote": "Free passport-scan Wi-Fi kiosks sit inside arrivals; Bank of China and ICBC ATMs operate in T5 and T3 arrivals halls.",
+    "luggageNote": "Official left-luggage counters operate in T5 and T3 (typically ¥10–40 per suitcase per day).",
+    "officialSourceLabel": "Xi’an Xianyang International Airport",
+    "officialSourceUrl": "https://www.xxia.com/",
+    "verifiedDate": "2026-12-31",
+    "stayGuidePath": "/stays/xian-where-to-stay/",
+    "stayGuideLabel": "Where to Stay in Xi’an (South Gate & Bell Tower)",
+    "daytimeOptions": [
+      {
+        "mode": "Metro Line 14 + Line 2",
+        "status": "Available",
+        "fare": "¥8",
+        "duration": "33 min to Xi’an North HSR · 55–65 min downtown",
+        "note": "Runs ~06:00–22:20 directly to Xi’an North High-Speed Rail Station; transfer to Line 2 south for Bell Tower and Yongningmen (South Gate)."
+      },
+      {
+        "mode": "Airport Shuttle Bus (Bell Tower / South Gate)",
+        "status": "Available",
+        "fare": "¥25",
+        "duration": "60–75 min",
+        "note": "Direct shuttle buses from the GTC bus hall straight to Bell Tower, Xi’an Railway Station, and Giant Wild Goose Pagoda."
+      },
+      {
+        "mode": "Official Metered Taxi / DiDi",
+        "status": "Available",
+        "fare": "¥110–150",
+        "duration": "45–60 min",
+        "note": "Best door-to-door choice to City Wall hotels or groups splitting the expressway fare."
+      }
+    ],
+    "lateNightOptions": [
+      {
+        "mode": "Metro Line 14",
+        "status": "Closed",
+        "fare": "—",
+        "duration": "Cutoff ~22:20 (Early!)",
+        "note": "Metro Line 14 closes significantly earlier than Beijing or Shanghai lines—plan on bus or taxi for flights landing after 21:30."
+      },
+      {
+        "mode": "Bell Tower / City Wall Night Shuttle",
+        "status": "Night Service",
+        "fare": "¥25",
+        "duration": "55–70 min",
+        "note": "Official night airport buses continue running for late flights toward Bell Tower and Xi’an Railway Station; verify bay at the GTC desk."
+      },
+      {
+        "mode": "Official Metered Taxi / DiDi",
+        "status": "Available",
+        "fare": "¥130–175",
+        "duration": "40–50 min",
+        "note": "24/7 official taxi queues outside T5/T3 arrivals and DiDi pickup zones; show a single-destination hotel card."
+      }
+    ],
+    "driverCards": [
+      {
+        "id": "airport-xiy-hotel",
+        "badge": "Hotel Drop-Off",
+        "englishTitle": "Take Me to My Hotel in Xi’an (Use Meter)",
+        "chineseMain": "请送我去西安这家酒店（打表计费）",
+        "pinyin": "Qǐng sòng wǒ qù Xī’ān zhè jiā jiǔdiàn",
+        "chinesePhrase": "师傅您好，我刚到西安咸阳机场，请按计价器打表送我去这家酒店，谢谢！",
+        "englishPhrase": "Hello driver, I just arrived at Xi’an Xianyang Airport. Please use the meter to take me to this hotel, thank you."
+      },
+      {
+        "id": "airport-xiy-north-hsr",
+        "badge": "Xi’an North HSR",
+        "englishTitle": "Take Me to Xi’an North Railway Station",
+        "chineseMain": "西安北站（高铁出发层）",
+        "pinyin": "Xī’ān Běizhàn (Gāotiě Chūfācéng)",
+        "chinesePhrase": "师傅您好，我要坐高铁，请打表送我去西安北站出发层，谢谢！",
+        "englishPhrase": "Hello driver, I am catching a high-speed train. Please take me by meter to Xi’an North Railway Station departures."
+      }
+    ],
+    "faqs": [
+      {
+        "question": "Why does Xi’an Airport Metro Line 14 close earlier than other cities?",
+        "answer": "Metro Line 14 typically runs its last train from Xianyang Airport around 22:20 China Standard Time (UTC+8). If your flight lands after 21:30, expect to use the ¥25 Bell Tower Night Airport Bus or an official metered taxi/DiDi (¥130–175)."
+      },
+      {
+        "question": "How fast can I get from Xi’an Airport (XIY) to Xi’an North High-Speed Rail Station?",
+        "answer": "Metro Line 14 runs directly between Xianyang Airport and Xi’an North Railway Station in roughly 33 minutes (¥7), making same-day rail connections to Beijing, Luoyang, or Chengdu very reliable."
+      },
+      {
+        "question": "Can I visit the Terracotta Army directly from Xi’an Xianyang Airport?",
+        "answer": "Yes—direct tourist shuttle buses (typically ¥30–40, ~75–90 minutes) run during daytime hours from the airport GTC to the Terracotta Army Museum in Lintong, or you can store luggage at the museum visitor center before continuing into downtown Xi’an."
+      },
+      {
+        "question": "Which terminal do international flights use at Xi’an Airport?",
+        "answer": "International flights operate from Terminal 5 (T5), which has its own Airport (T5) Metro Line 14 station. Domestic flights split between T5, T3, and T2—always double-check your terminal before departing your hotel."
+      }
+    ]
+  },
+  {
+    "slug": "kunming-changshui",
+    "code": "KMG",
+    "city": "Kunming",
+    "citySlug": "kunming",
+    "name": "Kunming Changshui International Airport",
+    "shortName": "Kunming Changshui (KMG)",
+    "chineseName": "昆明长水国际机场",
+    "regionGroup": "Southwest & Northwest",
+    "province": "Yunnan Province",
+    "coordinates": "25.10°N · 102.93°E",
+    "seoTitle": "Kunming Changshui Airport (KMG) Metro & Yunnan Guide",
+    "seoDescription": "Kunming Changshui Airport (KMG) arrival guide: Metro Line 6 downtown (¥6), links to Dali/Lijiang & China-Laos HSR, night buses, taxis, and Chinese cards.",
+    "tagline": "China’s sunny Yunnan plateau gateway—linked by Metro Line 6 downtown and onward bullet trains to Dali, Lijiang, and the China–Laos Railway.",
+    "intro": "Perched at 2,100 meters elevation 25 kilometers northeast of central Kunming, Kunming Changshui International Airport (KMG) is the main international hub linking Southeast Asia to Yunnan’s highland cities. Metro Line 6 departs right beneath the single main terminal to Tangzixiang in 30–35 minutes (¥6), where easy urban transfers connect you to central Kunming or high-speed trains heading to Dali (2h), Lijiang (3.5h), and Laos via Mohan Port.",
+    "photo": {
+      "src": "/photos/cities/dali.webp",
+      "width": 1120,
+      "height": 630,
+      "alt": "Crisp documentary photograph of the Three Pagodas of Chongsheng Temple rising in clean vertical symmetry above wooded foothills in Dali, Yunnan",
+      "caption": "FIG. 24 — Three Pagodas of Chongsheng Temple in Dali, Yunnan—reachable in 2 hours by bullet train after arriving at Kunming Changshui Airport (KMG).",
+      "credit": "CEphoto, Uwe Aranas",
+      "license": "CC BY-SA 3.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Dali_Yunnan_China_Chongsheng-Temple-03.jpg"
+    },
+    "terminalsSummary": "Single large unified terminal with an airside S1 satellite concourse linked by an underground automated shuttle. Airport Center Metro Station (Line 6) sits directly on Level B2 beneath the arrivals hall.",
+    "distanceFromCenter": "25 km northeast of Nanping Street / Green Lake (Cuihu)",
+    "railCutoff": "Metro Line 6 last train ~23:00 China Standard Time (UTC+8)",
+    "visa240hArea": "Approved NIA 240-hour visa-free transit port. Permitted stay in Yunnan covers 9 designated cities/prefectures (Kunming, Lijiang, Yuxi, Pu’er, Chuxiong, Dali, Xishuangbanna, Honghe, Wenshan) plus cross-province travel across China’s 24 designated transit provinces. Note: Diqing/Shangri-La is NOT inside the 240h zone.",
+    "immigrationNote": "Follow dedicated “24/240-Hour Temporary Entry Permit” signs ahead of regular foreign lanes. If continuing overland into Laos via the China–Laos Railway, Mohan Railway Port is also an approved 240h transit port.",
+    "metroQrNote": "Open Alipay → Transport → Kunming Metro QR to tap straight through Line 6 gates on Level B2.",
+    "wifiAndMoneyNote": "Free passport-scan Wi-Fi kiosks sit in the arrivals hall; Bank of China and ICBC ATMs plus currency exchange booths operate near international exits.",
+    "luggageNote": "Official luggage storage operates on the F3 departures and B1 arrivals levels (typically ¥10–35 per suitcase per day).",
+    "officialSourceLabel": "Yunnan Airport Group (Kunming Changshui)",
+    "officialSourceUrl": "https://www.ynairport.com/",
+    "verifiedDate": "2026-12-31",
+    "stayGuidePath": "/cities/dali/",
+    "stayGuideLabel": "Continue to Dali & Yunnan Rail Guides",
+    "daytimeOptions": [
+      {
+        "mode": "Metro Line 6 (Direct to Tangzixiang)",
+        "status": "Available",
+        "fare": "¥6",
+        "duration": "30–35 min",
+        "note": "Runs ~06:20–23:00 from Level B2 directly to Tangzixiang (Line 2 interchange for downtown Green Lake and Kunming Railway Station)."
+      },
+      {
+        "mode": "Airport Express Bus (Lines 919 / Konggang)",
+        "status": "Available",
+        "fare": "¥13–25",
+        "duration": "45–65 min",
+        "note": "Direct buses to Kunming Railway Station (central), Kunming South HSR Station (Chenggong), and downtown Nanping Street."
+      },
+      {
+        "mode": "Official Metered Taxi / DiDi",
+        "status": "Available",
+        "fare": "¥85–120",
+        "duration": "35–50 min",
+        "note": "Follow indoor signs on Level B1 to official taxi ranks or the designated DiDi E-Hailing pickup zone."
+      }
+    ],
+    "lateNightOptions": [
+      {
+        "mode": "Metro Line 6",
+        "status": "Closed",
+        "fare": "—",
+        "duration": "Last train ~23:00",
+        "note": "Metro Line 6 closes around 23:00; connecting Line 2 trains downtown end around 23:00–23:30."
+      },
+      {
+        "mode": "Airport Express Night Bus (Konggang Line 1/2)",
+        "status": "Night Service",
+        "fare": "¥25",
+        "duration": "45–60 min",
+        "note": "Official night airport buses operate toward Kunming Railway Station / Xiaoximen until the final flight lands; check the B1 ticket desk."
+      },
+      {
+        "mode": "Official Metered Taxi / DiDi",
+        "status": "Available",
+        "fare": "¥105–145",
+        "duration": "30–40 min",
+        "note": "Fast overnight highway run directly to central Kunming hotels."
+      }
+    ],
+    "driverCards": [
+      {
+        "id": "airport-kmg-hotel",
+        "badge": "Hotel Drop-Off",
+        "englishTitle": "Take Me to My Hotel in Kunming (Use Meter)",
+        "chineseMain": "请送我去昆明这家酒店（打表计费）",
+        "pinyin": "Qǐng sòng wǒ qù Kūnmíng zhè jiā jiǔdiàn",
+        "chinesePhrase": "师傅您好，我刚到昆明长水机场，请按计价器打表送我去这家酒店，谢谢！",
+        "englishPhrase": "Hello driver, I just arrived at Kunming Changshui Airport. Please use the meter to take me to this hotel, thank you."
+      },
+      {
+        "id": "airport-kmg-central-rail",
+        "badge": "Kunming Station",
+        "englishTitle": "Take Me to Kunming Railway Station (Central — Dali/Lijiang)",
+        "chineseMain": "昆明站（市区火车站，去大理/丽江）",
+        "pinyin": "Kūnmíng Zhàn (shìqū huǒchēzhàn)",
+        "chinesePhrase": "师傅您好，我要坐动车去大理/丽江，请送我去市区的昆明站（不是昆明南站），谢谢！",
+        "englishPhrase": "Hello driver, I am taking the train to Dali/Lijiang. Please take me to central Kunming Railway Station (not Kunming South), thank you.",
+        "caution": "Verify whether your 12306 ticket departs central Kunming Station (昆明站) or suburban Kunming South (昆明南站)—they sit 28 km apart."
+      },
+      {
+        "id": "airport-kmg-south-hsr",
+        "badge": "Kunming South HSR",
+        "englishTitle": "Take Me to Kunming South Railway Station",
+        "chineseMain": "昆明南站（高铁站出发层）",
+        "pinyin": "Kūnmíng Nánzhàn (Gāotiězhàn Chūfācéng)",
+        "chinesePhrase": "师傅您好，我要坐高铁，请打表送我去昆明南站出发层，谢谢！",
+        "englishPhrase": "Hello driver, I am catching a high-speed train. Please take me by meter to Kunming South Railway Station departures."
+      }
+    ],
+    "faqs": [
+      {
+        "question": "Which Kunming railway station serves trains to Dali, Lijiang, and Laos?",
+        "answer": "Most Dali, Lijiang, and China–Laos Railway international trains depart from central Kunming Railway Station (昆明站), while trunk bullet trains to Guiyang, Guangzhou, and Shanghai mainly use suburban Kunming South (昆明南站) 28 km south. Always check the exact Chinese station name on your 12306 or Trip.com booking."
+      },
+      {
+        "question": "Can I visit Dali, Lijiang, and Shangri-La using Kunming’s 240-hour visa-free transit?",
+        "answer": "Dali and Lijiang are both included inside Yunnan’s 9 designated 240-hour transit areas—along with Kunming and Xishuangbanna. However, Shangri-La (Diqing Prefecture) is NOT included in the 240-hour zone and requires a 30-day visa-free passport or standard L tourist visa."
+      },
+      {
+        "question": "Does Kunming Changshui Airport sit at high altitude?",
+        "answer": "Yes—Kunming sits at roughly 2,100 meters (6,900 ft) elevation, giving it mild spring-like weather year-round. Stay hydrated after landing, especially if continuing onward to higher-altitude Lijiang (2,400 m)."
+      },
+      {
+        "question": "How do I get to downtown Kunming after Metro Line 6 closes at 23:00?",
+        "answer": "Take the official night Airport Express Bus (¥25 to Kunming Railway Station / Xiaoximen) from Level B1, or take a metered taxi / DiDi via Alipay directly into downtown (¥105–145, 30–40 minutes)."
+      }
+    ]
+  }
+]

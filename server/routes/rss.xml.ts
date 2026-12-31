@@ -1,5 +1,6 @@
 import { defineEventHandler, setHeader } from 'h3'
 import { useRuntimeConfig } from '#imports'
+import airportsData from '../../app/data/airports.json'
 import group1Dossiers from '../../app/data/city-dossiers/group-1.json'
 import group2Dossiers from '../../app/data/city-dossiers/group-2.json'
 import group3Dossiers from '../../app/data/city-dossiers/group-3.json'
@@ -150,6 +151,21 @@ export default defineEventHandler((event) => {
       description: city.seoDescription,
       category: 'Regional City Guides',
       pubDate: 'Wed, 30 Dec 2026 08:00:00 +0000',
+    })),
+    {
+      title: 'China Arrival Airports & Transfer Guides (11 Hubs + HK Rail)',
+      path: '/airports/',
+      description:
+        'Compare 11 major Chinese international airports (PEK, PKX, PVG, SHA, CAN, SZX, TFU, CKG, HGH, XIY, KMG): express rail fares, cutoffs, night buses & taxi cards.',
+      category: 'Arrival Airports',
+      pubDate: 'Thu, 31 Dec 2026 06:00:00 +0000',
+    },
+    ...airportsData.map(airport => ({
+      title: airport.seoTitle,
+      path: `/airports/${airport.slug}/`,
+      description: airport.seoDescription,
+      category: 'Arrival Airports',
+      pubDate: 'Thu, 31 Dec 2026 06:00:00 +0000',
     })),
   ]
 

@@ -1,4 +1,10 @@
 import {
+  AIRPORT_SUMMARIES,
+  AIRPORTS_INDEX_PATH,
+  AIRPORTS_INDEX_TRIP_STACK,
+  toAirportTripStackItem,
+} from '~/utils/content/airport-summaries'
+import {
   getAllDailyCities,
   getCityGuidePath,
   toCityTripStackItem,
@@ -384,11 +390,50 @@ export function getEditorialSearchIndex(): EditorialSearchEntry[] {
     priorityBoost: 5,
   }
 
+  const airportDirectoryEntry: EditorialSearchEntry = {
+    path: AIRPORTS_INDEX_PATH,
+    title: 'China Arrival Airports & Downtown Transfer Guides (11 Major Hubs)',
+    kind: 'Field Guide',
+    region: 'PEK · PKX · PVG · SHA · CAN · SZX · TFU · CKG · HGH · XIY · KMG',
+    summary:
+      'Compare express rail fares, metro cutoffs, late-night buses, taxis, and 240h transit ports across 11 major Chinese international airports.',
+    keywords: [
+      'airports',
+      'china airports',
+      'arrival airports',
+      'airport transfer',
+      'airport train',
+      'pek vs pkx',
+      'pvg vs sha',
+    ],
+    priorityBoost: 4,
+  }
+
+  const airportGuideEntries: EditorialSearchEntry[] = AIRPORT_SUMMARIES.map(airport => ({
+    path: airport.path,
+    title: `${airport.shortName} Airport Transfer & Night Bus Guide`,
+    kind: 'Field Guide',
+    region: `${airport.code} · ${airport.city} · ${airport.railFareShort}`,
+    summary: `${airport.fastestRailShort} (${airport.railFareShort}); cutoff ${airport.railCutoff}; metered taxi ${airport.taxiRange}; ${airport.nightOptionShort}.`,
+    keywords: [
+      'airport',
+      'airport transfer',
+      airport.slug,
+      airport.code.toLowerCase(),
+      airport.city.toLowerCase(),
+      airport.chineseName,
+      ...airport.keywords,
+    ],
+    priorityBoost: 4,
+  }))
+
   return [
     ...guides,
     martialArtsEntry,
     underratedCitiesEntry,
+    airportDirectoryEntry,
     ...STATIC_EXHIBITS_AND_TOOLS,
+    ...airportGuideEntries,
     ...itineraries,
     ...landmarks,
     ...stays,
@@ -554,6 +599,8 @@ export function getCatalogTripStackItems(): TripStackItem[] {
     ...EXHIBIT_TRIP_STACK_ITEMS,
     UNDERRATED_CITIES_TRIP_STACK,
     MARTIAL_ARTS_TRIP_STACK,
+    AIRPORTS_INDEX_TRIP_STACK,
+    ...AIRPORT_SUMMARIES.map(toAirportTripStackItem),
     ...getAllItineraries().map(item => item.tripStack),
     ...getAllLandmarks().map(item => item.tripStack),
     ...getAllStays().map(toStayTripStackItem),

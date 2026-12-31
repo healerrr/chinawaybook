@@ -6,6 +6,7 @@ const dispatchLinks = [
   { label: '14-Day Grand China Rail Loop', to: '/itineraries/14-day-grand-china/' },
   { label: '10-Day Classic China Corridor', to: '/itineraries/10-day-classic-china/' },
   { label: '240-Hour Visa-Free Transit Calculator', to: '/tools/240-hour-visa-free-checker/' },
+  { label: 'China Arrival Airports & Transfer Guides', to: '/airports/' },
   { label: 'China Travel Budget & Rail Estimator', to: '/exhibits/china-trip-budget-estimator/' },
   { label: 'Food, Vegan, Allergy & QR Menu Guide', to: '/guides/china-food-dietary-qr-ordering/' },
   { label: 'Chinese Culture, Landmarks & Kung Fu Guides', to: '/culture/' },
