@@ -191,52 +191,111 @@ const needHelpSolvers = [
 
 <template>
   <div>
-    <!-- Band 1: Action-First Hero + 6 High-Frequency Tools + Lead Plate -->
+    <!-- Band 1: Action-First Hero + Balanced 2-Row Editorial & Tools Grid -->
     <section aria-labelledby="lead-dispatch-heading" class="pb-12 lg:pb-16">
-      <div class="grid gap-8 lg:grid-cols-12 lg:items-start">
-        <div class="space-y-5 lg:col-span-7">
-          <p class="editorial-eyebrow text-[var(--accent-seal)]">
-            THE PRACTICAL TRAVEL COMPANION · VERIFIED DEC 2026
-          </p>
+      <div class="grid gap-6 lg:grid-cols-12 lg:gap-x-8 lg:gap-y-7">
+        <!-- Row 1 Left: Title, Pitch, 3 Primary Paths & Verified Index Strip -->
+        <div class="order-1 flex flex-col justify-between gap-5 lg:col-span-7">
+          <div class="space-y-4">
+            <p class="editorial-eyebrow text-[var(--accent-seal)]">
+              THE PRACTICAL TRAVEL COMPANION · VERIFIED DEC 2026
+            </p>
 
-          <h1 id="lead-dispatch-heading" class="font-serif text-3xl font-normal tracking-[-0.025em] text-[var(--ink-primary)] sm:text-5xl">
-            Plan Your First Trip to China
-          </h1>
+            <h1 id="lead-dispatch-heading" class="font-serif text-3xl font-normal tracking-[-0.025em] text-[var(--ink-primary)] sm:text-5xl">
+              Plan Your First Trip to China
+            </h1>
 
-          <p class="editorial-prose text-[var(--ink-secondary)]">
-            Check visa-free entry rules, set up Alipay and mobile data, compare rail itineraries, estimate your travel
-            budget, and save Chinese phrase cards for offline use. Already in China? Find your airport transfer and get
-            practical help right away.
-          </p>
+            <p class="editorial-prose text-[var(--ink-secondary)]">
+              Check visa-free entry rules, set up Alipay and mobile data, compare rail itineraries, estimate your travel
+              budget, and save Chinese phrase cards for offline use. Already in China? Find your airport transfer and get
+              practical help right away.
+            </p>
 
-          <div class="flex flex-wrap items-center gap-2.5 pt-1">
-            <NuxtLink
-              to="/itineraries/"
-              class="inline-flex items-center border border-[var(--accent-seal)] bg-[var(--accent-seal)] px-4 py-2.5 text-sm font-semibold text-[var(--bg-surface)] transition-colors hover:bg-[var(--accent-seal-hover)] sm:px-5"
-            >
-              Plan My Trip
-            </NuxtLink>
-            <NuxtLink
-              to="/guides/china-travel-apps-checklist/#preflight-checklist"
-              class="inline-flex items-center border border-[var(--ink-primary)] bg-[var(--ink-primary)] px-4 py-2.5 text-sm font-semibold text-[var(--bg-surface)] transition-colors hover:border-[var(--accent-pine)] hover:bg-[var(--accent-pine)] sm:px-5"
-            >
-              Before I Fly
-            </NuxtLink>
-            <NuxtLink
-              to="/first-day/"
-              class="inline-flex items-center border border-[var(--border-strong)] bg-[var(--bg-surface)] px-4 py-2.5 text-sm font-semibold text-[var(--ink-primary)] transition-colors hover:border-[var(--accent-seal)] hover:text-[var(--accent-seal)] sm:px-5"
-            >
-              I’m in China
-            </NuxtLink>
+            <div class="flex flex-wrap items-center gap-2.5 pt-1">
+              <NuxtLink
+                to="/itineraries/"
+                class="inline-flex items-center border border-[var(--accent-seal)] bg-[var(--accent-seal)] px-4 py-2.5 text-sm font-semibold text-[var(--bg-surface)] transition-colors hover:bg-[var(--accent-seal-hover)] sm:px-5"
+              >
+                Plan My Trip
+              </NuxtLink>
+              <NuxtLink
+                to="/guides/china-travel-apps-checklist/#preflight-checklist"
+                class="inline-flex items-center border border-[var(--ink-primary)] bg-[var(--ink-primary)] px-4 py-2.5 text-sm font-semibold text-[var(--bg-surface)] transition-colors hover:border-[var(--accent-pine)] hover:bg-[var(--accent-pine)] sm:px-5"
+              >
+                Before I Fly
+              </NuxtLink>
+              <NuxtLink
+                to="/first-day/"
+                class="inline-flex items-center border border-[var(--border-strong)] bg-[var(--bg-surface)] px-4 py-2.5 text-sm font-semibold text-[var(--ink-primary)] transition-colors hover:border-[var(--accent-seal)] hover:text-[var(--accent-seal)] sm:px-5"
+              >
+                I’m in China
+              </NuxtLink>
+            </div>
           </div>
 
-          <!-- 6 High-Frequency Tools Grid (Immediately Visible on First/Second Mobile Viewport) -->
-          <div class="grid grid-cols-2 gap-2.5 pt-2 sm:grid-cols-3">
+          <dl class="grid grid-cols-3 gap-4 border-t border-[var(--border-hairline)] pt-4">
+            <div>
+              <dt class="font-mono text-[10px] tracking-[0.12em] text-[var(--accent-pine)] uppercase">
+                57 Transit Nations
+              </dt>
+              <dd class="mt-0.5 text-xs text-[var(--ink-secondary)]">
+                NIA 240h &amp; 30-day rules
+              </dd>
+            </div>
+            <div>
+              <dt class="font-mono text-[10px] tracking-[0.12em] text-[var(--accent-pine)] uppercase">
+                14 Days Prior
+              </dt>
+              <dd class="mt-0.5 text-xs text-[var(--ink-secondary)]">
+                12306 HSR release timing
+              </dd>
+            </div>
+            <div>
+              <dt class="font-mono text-[10px] tracking-[0.12em] text-[var(--accent-pine)] uppercase">
+                65 Field Pages
+              </dt>
+              <dd class="mt-0.5 text-xs text-[var(--ink-secondary)]">
+                Official sources linked
+              </dd>
+            </div>
+          </dl>
+        </div>
+
+        <!-- Row 1 Right (Desktop) / Below Tools (Mobile): Flagship Editorial Photograph -->
+        <div class="order-3 lg:order-2 lg:col-span-5">
+          <EditorialPhotoFigure
+            :to="classicItinerary.path"
+            :priority="true"
+            :media="{
+              src: corridorPlate.src,
+              width: corridorPlate.width,
+              height: corridorPlate.height,
+              alt: corridorPlate.alt,
+              caption: corridorPlate.caption,
+              badge: `${corridorPlate.plateNumber} · 2,100 KM`,
+              credit: corridorPlate.credit,
+              license: corridorPlate.license,
+              sourceUrl: corridorPlate.sourceUrl,
+            }"
+          />
+        </div>
+
+        <!-- Row 2 Left (Desktop) / Right Below CTAs (Mobile): 6 High-Frequency Tools Panel -->
+        <div class="order-2 flex flex-col border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-4 lg:order-3 lg:col-span-7">
+          <div class="flex items-baseline justify-between gap-2 border-b border-[var(--border-hairline)] pb-2.5">
+            <p class="editorial-eyebrow text-[var(--accent-pine)]">
+              ESSENTIAL FIRST-TRIP TOOLS
+            </p>
+            <NuxtLink to="/exhibits/" class="font-mono text-[10px] tracking-[0.1em] text-[var(--accent-seal)] uppercase hover:underline">
+              All Tools →
+            </NuxtLink>
+          </div>
+          <div class="mt-3 grid flex-1 grid-cols-2 gap-2.5 sm:grid-cols-3">
             <NuxtLink
               v-for="tool in sixCoreTools"
               :key="tool.id"
               :to="tool.to"
-              class="exhibition-card group flex items-start gap-3 p-3.5 transition-colors hover:border-[var(--accent-seal)]"
+              class="group flex items-start gap-3 border border-[var(--border-hairline)] bg-[var(--bg-canvas)] p-3.5 transition-colors hover:border-[var(--accent-seal)] hover:bg-[var(--bg-surface)]"
             >
               <span class="mt-0.5 shrink-0 text-[var(--accent-pine)] transition-colors group-hover:text-[var(--accent-seal)]" aria-hidden="true">
                 <!-- Passport / Visa -->
@@ -282,59 +341,41 @@ const needHelpSolvers = [
           </div>
         </div>
 
-        <!-- 5-Col Flagship Photograph + Quick Itinerary Links -->
-        <div class="space-y-4 lg:col-span-5">
-          <EditorialPhotoFigure
-            :to="classicItinerary.path"
-            :priority="true"
-            :media="{
-              src: corridorPlate.src,
-              width: corridorPlate.width,
-              height: corridorPlate.height,
-              alt: corridorPlate.alt,
-              caption: corridorPlate.caption,
-              badge: `${corridorPlate.plateNumber} · 2,100 KM`,
-              credit: corridorPlate.credit,
-              license: corridorPlate.license,
-              sourceUrl: corridorPlate.sourceUrl,
-            }"
-          />
-
-          <div class="border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-4">
-            <div class="flex items-baseline justify-between gap-2 border-b border-[var(--border-hairline)] pb-2">
-              <p class="editorial-eyebrow text-[var(--accent-pine)]">
-                COMPARE 7-, 10- &amp; 14-DAY TRAIN ROUTES
-              </p>
-              <NuxtLink to="/itineraries/" class="font-mono text-[10px] tracking-[0.1em] text-[var(--accent-seal)] uppercase hover:underline">
-                All Routes →
-              </NuxtLink>
-            </div>
-            <div class="overflow-x-auto">
-              <table class="w-full border-collapse text-left text-xs">
-                <thead>
-                  <tr class="border-b border-[var(--border-hairline)] font-mono text-[10px] tracking-[0.08em] text-[var(--ink-secondary)] uppercase">
-                    <th scope="col" class="py-2 pr-3 font-medium">Itinerary</th>
-                    <th scope="col" class="py-2 pr-3 font-medium">Cities</th>
-                    <th scope="col" class="py-2 text-right font-medium">Mid-Range</th>
-                  </tr>
-                </thead>
-                <tbody class="divide-y divide-[var(--border-hairline)]">
-                  <tr v-for="routeItem in allItineraries" :key="routeItem.slug">
-                    <th scope="row" class="py-2.5 pr-3 font-semibold text-[var(--ink-primary)]">
-                      <NuxtLink :to="routeItem.path" class="transition-colors hover:text-[var(--accent-seal)]">
-                        {{ routeItem.shortTitle }}
-                      </NuxtLink>
-                    </th>
-                    <td class="py-2.5 pr-3 text-[11px] text-[var(--ink-secondary)]">
-                      {{ routeItem.region }}
-                    </td>
-                    <td class="py-2.5 text-right font-mono text-[11px] whitespace-nowrap text-[var(--accent-pine)]">
-                      {{ routeItem.quickFacts[3]?.value }}
-                    </td>
-                  </tr>
-                </tbody>
-              </table>
-            </div>
+        <!-- Row 2 Right: Compact 7-, 10- & 14-Day Route Comparison Table -->
+        <div class="order-4 flex flex-col border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-4 lg:order-4 lg:col-span-5">
+          <div class="flex items-baseline justify-between gap-2 border-b border-[var(--border-hairline)] pb-2.5">
+            <p class="editorial-eyebrow text-[var(--accent-pine)]">
+              COMPARE 7-, 10- &amp; 14-DAY TRAIN ROUTES
+            </p>
+            <NuxtLink to="/itineraries/" class="font-mono text-[10px] tracking-[0.1em] text-[var(--accent-seal)] uppercase hover:underline">
+              All Routes →
+            </NuxtLink>
+          </div>
+          <div class="mt-1 flex-1 overflow-x-auto">
+            <table class="h-full w-full border-collapse text-left text-xs">
+              <thead>
+                <tr class="border-b border-[var(--border-hairline)] font-mono text-[10px] tracking-[0.08em] text-[var(--ink-secondary)] uppercase">
+                  <th scope="col" class="py-2 pr-3 font-medium">Itinerary</th>
+                  <th scope="col" class="py-2 pr-3 font-medium">Cities</th>
+                  <th scope="col" class="py-2 text-right font-medium">Mid-Range</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-[var(--border-hairline)]">
+                <tr v-for="routeItem in allItineraries" :key="routeItem.slug">
+                  <th scope="row" class="py-2.5 pr-3 font-semibold text-[var(--ink-primary)]">
+                    <NuxtLink :to="routeItem.path" class="transition-colors hover:text-[var(--accent-seal)]">
+                      {{ routeItem.shortTitle }}
+                    </NuxtLink>
+                  </th>
+                  <td class="py-2.5 pr-3 text-[11px] text-[var(--ink-secondary)]">
+                    {{ routeItem.region }}
+                  </td>
+                  <td class="py-2.5 text-right font-mono text-[11px] whitespace-nowrap text-[var(--accent-pine)]">
+                    {{ routeItem.quickFacts[3]?.value }}
+                  </td>
+                </tr>
+              </tbody>
+            </table>
           </div>
         </div>
       </div>
