@@ -8,7 +8,8 @@ const dispatchLinks = [
   { label: '240-Hour Visa-Free Transit Calculator', to: '/tools/240-hour-visa-free-checker/' },
   { label: 'China Travel Budget & Rail Estimator', to: '/exhibits/china-trip-budget-estimator/' },
   { label: 'Food, Vegan, Allergy & QR Menu Guide', to: '/guides/china-food-dietary-qr-ordering/' },
-  { label: 'Forbidden City & Siheyuan Exhibits', to: '/exhibits/' },
+  { label: 'Chinese Culture, Landmarks & Kung Fu Guides', to: '/culture/' },
+  { label: 'Interactive Tools & Visual Diagrams', to: '/exhibits/' },
 ] as const
 
 const complianceLinks = [

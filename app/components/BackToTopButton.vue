@@ -71,7 +71,7 @@ watch(
     title="Back to top"
     :aria-hidden="isVisible ? 'false' : 'true'"
     :tabindex="isVisible ? 0 : -1"
-    class="fixed right-4 bottom-[max(1.25rem,env(safe-area-inset-bottom))] z-30 flex min-h-[44px] min-w-[44px] cursor-pointer flex-col items-center justify-center gap-1 overflow-hidden rounded-none border border-[var(--border-strong)] bg-[var(--bg-surface)] px-2.5 py-2 text-[var(--ink-primary)] transition-[opacity,border-color,color] duration-200 hover:border-[var(--accent-seal)] hover:text-[var(--accent-seal)] print:hidden sm:right-6 sm:bottom-6"
+    class="fixed right-4 bottom-[calc(4.25rem+env(safe-area-inset-bottom))] z-30 flex min-h-[44px] min-w-[44px] cursor-pointer flex-col items-center justify-center gap-1 overflow-hidden rounded-none border border-[var(--border-strong)] bg-[var(--bg-surface)] px-2.5 py-2 text-[var(--ink-primary)] transition-[opacity,border-color,color] duration-200 hover:border-[var(--accent-seal)] hover:text-[var(--accent-seal)] print:hidden lg:right-6 lg:bottom-6"
     :class="isVisible ? 'pointer-events-auto opacity-100' : 'pointer-events-none opacity-0'"
     @click="scrollToTop"
   >

@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { computed, nextTick, onBeforeUnmount, onMounted, ref, shallowRef, watch } from 'vue'
+import { trackEditorialEvent } from '~/utils/analytics'
 import type { EditorialSearchEntry } from '~/utils/content/search-index'
 
 type SearchFn = (query: string, limit?: number) => EditorialSearchEntry[]
@@ -35,19 +36,33 @@ const results = computed<EditorialSearchEntry[]>(() => {
 })
 
 const quickTopics = [
+  { label: 'Alipay Help', q: 'Alipay not working' },
   { label: '240h Visa', q: 'visa' },
-  { label: 'Alipay / Pay', q: 'alipay' },
-  { label: 'Great Wall', q: 'great wall' },
-  { label: 'Panda Base', q: 'panda' },
-  { label: 'Food & QR', q: 'food' },
-  { label: 'Budget', q: 'budget' },
+  { label: 'Late Arrival', q: 'arriving at 2am' },
+  { label: 'Train Tickets', q: '12306 train' },
+  { label: 'No +86 Number', q: 'no chinese number' },
+  { label: 'Trip Budget', q: 'budget' },
 ]
+
+const noResultFallbackLinks = [
+  { label: 'Payments & Alipay Help →', path: '/guides/alipay-wechat-pay-setup/' },
+  { label: 'Arrival & Emergency Help →', path: '/first-day/' },
+  { label: 'Visa & Entry Calculator →', path: '/tools/240-hour-visa-free-checker/' },
+]
+
+let searchTrackTimer: ReturnType<typeof setTimeout> | null = null
 
 function closeModal() {
   isOpen.value = false
 }
 
 async function selectResult(path: string) {
+  if (query.value.trim().length > 0) {
+    trackEditorialEvent('search_submit', {
+      result_count: results.value.length,
+      selected_path: path,
+    })
+  }
   closeModal()
   query.value = ''
   await router.push(path)
@@ -62,8 +77,22 @@ watch(isOpen, async (open) => {
   }
 })
 
-watch(query, () => {
+watch(query, (val) => {
   highlightedIndex.value = 0
+  if (searchTrackTimer) {
+    clearTimeout(searchTrackTimer)
+  }
+  const trimmed = val.trim()
+  if (trimmed.length >= 3 && searchFn.value) {
+    searchTrackTimer = setTimeout(() => {
+      const hitCount = results.value.length
+      if (hitCount === 0) {
+        trackEditorialEvent('search_no_result', {
+          token_count: trimmed.split(/\s+/).length,
+        })
+      }
+    }, 800)
+  }
 })
 
 function onGlobalKeydown(event: KeyboardEvent) {
@@ -120,13 +149,13 @@ onBeforeUnmount(() => {
     <div class="w-full max-w-2xl border border-[var(--ink-primary)] bg-[var(--bg-canvas)]">
       <!-- Top Search Input Bar -->
       <div class="flex items-center gap-3 border-b border-[var(--border-hairline)] bg-[var(--bg-surface)] px-5 py-4">
-        <span class="editorial-eyebrow shrink-0 text-[var(--accent-seal)]">INDEX</span>
+        <span class="editorial-eyebrow shrink-0 text-[var(--accent-seal)]">SEARCH</span>
         <input
           ref="inputRef"
           v-model="query"
           type="search"
-          placeholder="Search cities, rail, visa, Great Wall, Alipay, vegan..."
-          aria-label="Search ChinaWaybook articles, cities, and exhibits"
+          placeholder="Try “Alipay not working”, “arriving at 2am”, “lost passport”, “train”..."
+          aria-label="Search ChinaWaybook guides, cities, and tools"
           class="w-full bg-transparent text-base text-[var(--ink-primary)] placeholder:text-[var(--ink-secondary)] focus:outline-none"
         >
         <button
@@ -162,13 +191,26 @@ onBeforeUnmount(() => {
           </p>
         </div>
 
-        <div v-else-if="results.length === 0" class="px-5 py-10 text-center">
-          <p class="font-serif text-lg text-[var(--ink-primary)]">
-            No dispatches matched “{{ query }}”
-          </p>
-          <p class="mt-1 text-xs text-[var(--ink-secondary)]">
-            Try searching a city (Beijing, Chengdu, Suzhou), logistics topic (rail, eSIM, Alipay, food), or tool (visa, budget).
-          </p>
+        <div v-else-if="results.length === 0" class="space-y-4 px-5 py-10 text-center">
+          <div>
+            <p class="font-serif text-lg text-[var(--ink-primary)]">
+              No results found for “{{ query }}”
+            </p>
+            <p class="mt-1 text-xs text-[var(--ink-secondary)]">
+              Try a city (Beijing, Shanghai, Chengdu), a problem (“card declined”, “lost passport”, “2am airport”), or pick a help hub below.
+            </p>
+          </div>
+          <div class="flex flex-wrap justify-center gap-2">
+            <button
+              v-for="fallback in noResultFallbackLinks"
+              :key="fallback.path"
+              type="button"
+              class="cursor-pointer border border-[var(--border-strong)] bg-[var(--bg-surface)] px-3 py-1.5 font-mono text-[11px] tracking-[0.08em] text-[var(--accent-pine)] uppercase transition-colors hover:border-[var(--accent-seal)] hover:text-[var(--accent-seal)]"
+              @click="selectResult(fallback.path)"
+            >
+              {{ fallback.label }}
+            </button>
+          </div>
         </div>
 
         <button

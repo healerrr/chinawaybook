@@ -2,12 +2,14 @@
 import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import type { ArticleSidebarMeta, ArticleTocItem } from '~/components/EditorialArticleShell.vue'
 import { resolveCityHotelAffiliate } from '~/data/affiliates'
+import { trackEditorialEvent } from '~/utils/analytics'
 import {
   CHINA_EMERGENCY_NUMBERS,
   FIRST_60_MINUTES_STEPS,
   FIRST_DAY_AIRPORT_HUBS,
   FIRST_DAY_FAQS,
   type ArrivalAirportId,
+  type ArrivalTimeMode,
 } from '~/utils/content/first-day-arrival'
 import { getExhibitTripStackItem } from '~/utils/content/exhibit-stack'
 import { getEditorialPhoto } from '~/utils/content/photos'
@@ -64,11 +66,25 @@ function extractAirportId(raw: string | undefined | null): ArrivalAirportId | nu
 const selectedAirportId = ref<ArrivalAirportId>(
   extractAirportId(typeof route.query.airport === 'string' ? route.query.airport : route.hash) || 'pek',
 )
+const arrivalTimeMode = ref<ArrivalTimeMode>(
+  route.query.time === 'late' || route.hash === '#late-night' ? 'late-night' : 'daytime',
+)
+const selectedCardIndex = ref<number>(0)
 const activeModalCard = ref<BilingualCardItem | null>(null)
 const tripStackItem = getExhibitTripStackItem(path)
 
 const activeAirport = computed(
   () => FIRST_DAY_AIRPORT_HUBS.find(h => h.id === selectedAirportId.value) || FIRST_DAY_AIRPORT_HUBS[0]!,
+)
+
+const activeTransferOptions = computed(() =>
+  arrivalTimeMode.value === 'late-night'
+    ? activeAirport.value.lateNightOptions
+    : activeAirport.value.daytimeOptions,
+)
+
+const activeDriverCard = computed(
+  () => activeAirport.value.driverCards[selectedCardIndex.value] || activeAirport.value.driverCards[0]!,
 )
 
 const activeAirportHotelAffiliate = computed(() =>
@@ -82,11 +98,15 @@ function syncFromLocation() {
   const matched = fromQuery || fromRouteHash || fromWindowHash
   if (matched) {
     selectedAirportId.value = matched
+    selectedCardIndex.value = 0
+  }
+  if (route.query.time === 'late' || route.hash === '#late-night') {
+    arrivalTimeMode.value = 'late-night'
   }
 }
 
 watch(
-  () => [route.hash, route.query.airport],
+  () => [route.hash, route.query.airport, route.query.time],
   () => {
     syncFromLocation()
   },
@@ -108,9 +128,22 @@ onBeforeUnmount(() => {
 
 function selectAirport(id: ArrivalAirportId) {
   selectedAirportId.value = id
+  selectedCardIndex.value = 0
+  trackEditorialEvent('airport_select', {
+    airport_id: id,
+    arrival_mode: arrivalTimeMode.value,
+  })
   if (typeof window !== 'undefined') {
     window.history.replaceState(null, '', `#${id}`)
   }
+}
+
+function setArrivalTimeMode(mode: ArrivalTimeMode) {
+  arrivalTimeMode.value = mode
+  trackEditorialEvent('airport_select', {
+    airport_id: selectedAirportId.value,
+    arrival_mode: mode,
+  })
 }
 
 const tocItems: ArticleTocItem[] = [
@@ -227,29 +260,65 @@ const relatedLinks = [
           Fastest Airport-to-City Transit &amp; Arrival Desk Instructions
         </h2>
 
-        <div class="mt-4 flex flex-wrap gap-2" role="tablist" aria-label="Select arrival airport">
-          <button
-            v-for="hub in FIRST_DAY_AIRPORT_HUBS"
-            :key="hub.id"
-            :id="hub.id"
-            type="button"
-            role="tab"
-            :aria-selected="selectedAirportId === hub.id"
-            class="cursor-pointer border px-3.5 py-2 text-left transition-colors"
-            :class="
-              selectedAirportId === hub.id
-                ? 'border-[var(--accent-seal)] bg-[var(--accent-seal)] text-[var(--bg-surface)]'
-                : 'border-[var(--border-hairline)] bg-[var(--bg-surface)] text-[var(--ink-primary)] hover:border-[var(--ink-primary)]'
-            "
-            @click="selectAirport(hub.id)"
+        <div class="mt-4 flex flex-wrap items-center justify-between gap-3">
+          <div class="flex flex-wrap gap-2" role="tablist" aria-label="Select arrival airport">
+            <button
+              v-for="hub in FIRST_DAY_AIRPORT_HUBS"
+              :key="hub.id"
+              :id="hub.id"
+              type="button"
+              role="tab"
+              :aria-selected="selectedAirportId === hub.id"
+              class="cursor-pointer border px-3.5 py-2 text-left transition-colors"
+              :class="
+                selectedAirportId === hub.id
+                  ? 'border-[var(--accent-seal)] bg-[var(--accent-seal)] text-[var(--bg-surface)]'
+                  : 'border-[var(--border-hairline)] bg-[var(--bg-surface)] text-[var(--ink-primary)] hover:border-[var(--ink-primary)]'
+              "
+              @click="selectAirport(hub.id)"
+            >
+              <span class="block font-mono text-[10px] tracking-[0.12em] uppercase" :class="selectedAirportId === hub.id ? 'text-[var(--bg-surface)]/85' : 'text-[var(--accent-pine)]'">
+                {{ hub.codes }}
+              </span>
+              <span class="block text-xs font-semibold">
+                {{ hub.city }}
+              </span>
+            </button>
+          </div>
+
+          <div
+            id="late-night"
+            class="inline-flex border border-[var(--border-strong)] bg-[var(--bg-surface)]"
+            role="group"
+            aria-label="Select arrival time window"
           >
-            <span class="block font-mono text-[10px] tracking-[0.12em] uppercase" :class="selectedAirportId === hub.id ? 'text-[var(--bg-surface)]/85' : 'text-[var(--accent-pine)]'">
-              {{ hub.codes }}
-            </span>
-            <span class="block text-xs font-semibold">
-              {{ hub.city }}
-            </span>
-          </button>
+            <button
+              type="button"
+              class="cursor-pointer px-3 py-2 font-mono text-[11px] tracking-[0.08em] uppercase transition-colors"
+              :class="
+                arrivalTimeMode === 'daytime'
+                  ? 'bg-[var(--ink-primary)] text-[var(--bg-surface)]'
+                  : 'text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]'
+              "
+              :aria-pressed="arrivalTimeMode === 'daytime'"
+              @click="setArrivalTimeMode('daytime')"
+            >
+              Daytime (06:00–22:00)
+            </button>
+            <button
+              type="button"
+              class="cursor-pointer border-l border-[var(--border-strong)] px-3 py-2 font-mono text-[11px] tracking-[0.08em] uppercase transition-colors"
+              :class="
+                arrivalTimeMode === 'late-night'
+                  ? 'bg-[var(--accent-seal)] text-[var(--bg-surface)]'
+                  : 'text-[var(--ink-secondary)] hover:text-[var(--accent-seal)]'
+              "
+              :aria-pressed="arrivalTimeMode === 'late-night'"
+              @click="setArrivalTimeMode('late-night')"
+            >
+              After Midnight (22:30–05:30)
+            </button>
+          </div>
         </div>
       </div>
 
@@ -258,42 +327,52 @@ const relatedLinks = [
         <div class="space-y-5 lg:col-span-7">
           <div class="space-y-1">
             <p class="editorial-eyebrow text-[var(--accent-seal)]">
-              {{ activeAirport.codes }} · {{ activeAirport.region }}
+              {{ activeAirport.codes }} · {{ activeAirport.region }} · {{ arrivalTimeMode === 'late-night' ? 'LATE-NIGHT PLAN' : 'DAYTIME PLAN' }}
             </p>
             <h3 class="font-serif text-2xl font-normal text-[var(--ink-primary)] sm:text-3xl">
               {{ activeAirport.name }}
             </h3>
           </div>
 
+          <!-- Interactive Daytime vs. After-Midnight Availability Table -->
+          <div class="overflow-x-auto border border-[var(--border-hairline)] bg-[var(--bg-canvas)]">
+            <table class="w-full border-collapse text-left text-xs">
+              <thead>
+                <tr class="border-b border-[var(--border-hairline)] bg-[var(--bg-muted)] font-mono text-[10px] tracking-[0.12em] text-[var(--ink-secondary)] uppercase">
+                  <th scope="col" class="px-3 py-2.5 font-medium">Transport</th>
+                  <th scope="col" class="px-2.5 py-2.5 font-medium">Status</th>
+                  <th scope="col" class="px-2.5 py-2.5 font-medium">Est. Fare</th>
+                  <th scope="col" class="px-2.5 py-2.5 font-medium">Time</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-[var(--border-hairline)]">
+                <tr v-for="opt in activeTransferOptions" :key="`${activeAirport.id}-${arrivalTimeMode}-${opt.mode}`" class="bg-[var(--bg-surface)] align-top">
+                  <th scope="row" class="px-3 py-3 font-semibold text-[var(--ink-primary)]">
+                    <span class="block">{{ opt.mode }}</span>
+                    <span class="mt-0.5 block font-normal text-[11px] leading-relaxed text-[var(--ink-secondary)]">{{ opt.note }}</span>
+                  </th>
+                  <td class="px-2.5 py-3 whitespace-nowrap">
+                    <span
+                      class="inline-block border px-1.5 py-0.5 font-mono text-[10px] tracking-[0.06em] uppercase"
+                      :class="
+                        opt.status === 'Closed'
+                          ? 'border-[var(--accent-seal)]/50 bg-[var(--accent-seal-soft)] text-[var(--accent-seal)]'
+                          : opt.status === 'Night Service'
+                            ? 'border-[var(--accent-pine)]/60 bg-[var(--accent-pine-soft)] text-[var(--accent-pine)]'
+                            : 'border-[var(--border-hairline)] bg-[var(--bg-canvas)] text-[var(--ink-primary)]'
+                      "
+                    >
+                      {{ opt.status }}
+                    </span>
+                  </td>
+                  <td class="px-2.5 py-3 font-mono text-[11px] text-[var(--ink-primary)]">{{ opt.fare }}</td>
+                  <td class="px-2.5 py-3 font-mono text-[11px] text-[var(--ink-secondary)]">{{ opt.duration }}</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
           <dl class="divide-y divide-[var(--border-hairline)] border-y border-[var(--border-hairline)] text-sm">
-            <div class="grid gap-1 py-3 sm:grid-cols-12 sm:gap-4">
-              <dt class="editorial-eyebrow text-[var(--accent-pine)] sm:col-span-4">
-                FASTEST RAIL / METRO
-              </dt>
-              <dd class="text-[var(--ink-primary)] sm:col-span-8">
-                <p class="font-medium">{{ activeAirport.fastestRailOption }}</p>
-                <p class="mt-1 font-mono text-xs text-[var(--accent-pine)]">{{ activeAirport.railFareAndTime }}</p>
-              </dd>
-            </div>
-
-            <div class="grid gap-1 py-3 sm:grid-cols-12 sm:gap-4">
-              <dt class="editorial-eyebrow text-[var(--ink-secondary)] sm:col-span-4">
-                OFFICIAL TAXI / DIDI
-              </dt>
-              <dd class="font-mono text-xs text-[var(--ink-primary)] sm:col-span-8">
-                {{ activeAirport.taxiRangeAndTime }}
-              </dd>
-            </div>
-
-            <div class="grid gap-1 py-3 sm:grid-cols-12 sm:gap-4">
-              <dt class="editorial-eyebrow text-[var(--accent-seal)] sm:col-span-4">
-                LATE-NIGHT CUTOFF
-              </dt>
-              <dd class="text-xs leading-relaxed text-[var(--ink-secondary)] sm:col-span-8">
-                {{ activeAirport.lateNightNote }}
-              </dd>
-            </div>
-
             <div class="grid gap-1 py-3 sm:grid-cols-12 sm:gap-4">
               <dt class="editorial-eyebrow text-[var(--accent-pine)] sm:col-span-4">
                 IMMIGRATION &amp; 240H
@@ -323,43 +402,61 @@ const relatedLinks = [
           </div>
         </div>
 
-        <!-- Instant Show-to-Driver Card for Selected Airport -->
+        <!-- Single-Destination Show-to-Driver Cards for Selected Airport -->
         <div class="flex flex-col justify-between gap-4 border border-[var(--border-hairline)] bg-[var(--bg-canvas)] p-5 lg:col-span-5">
           <div class="space-y-3">
             <div class="flex items-center justify-between gap-2">
               <span class="editorial-eyebrow border border-[var(--border-hairline)] bg-[var(--bg-surface)] px-2 py-0.5 text-[var(--accent-seal)]">
-                {{ activeAirport.card.badge }}
+                ONE DESTINATION PER CARD
               </span>
               <span class="font-mono text-[10px] tracking-[0.12em] text-[var(--ink-secondary)] uppercase">
                 SHOW TO DRIVER
               </span>
             </div>
 
+            <!-- Destination Card Selector Pills -->
+            <div class="flex flex-wrap gap-1.5" role="group" aria-label="Choose single destination card">
+              <button
+                v-for="(cardItem, idx) in activeAirport.driverCards"
+                :key="cardItem.id"
+                type="button"
+                class="cursor-pointer border px-2.5 py-1 font-mono text-[10px] tracking-[0.06em] uppercase transition-colors"
+                :class="
+                  selectedCardIndex === idx
+                    ? 'border-[var(--ink-primary)] bg-[var(--ink-primary)] text-[var(--bg-surface)]'
+                    : 'border-[var(--border-hairline)] bg-[var(--bg-surface)] text-[var(--ink-secondary)] hover:border-[var(--ink-primary)] hover:text-[var(--ink-primary)]'
+                "
+                @click="selectedCardIndex = idx"
+              >
+                {{ cardItem.badge }}
+              </button>
+            </div>
+
             <p class="font-serif text-lg font-normal text-[var(--ink-primary)]">
-              {{ activeAirport.card.englishTitle }}
+              {{ activeDriverCard.englishTitle }}
             </p>
 
             <div class="space-y-1.5 border-y border-[var(--border-hairline)] bg-[var(--bg-surface)] px-4 py-3.5">
               <p class="font-sans text-xl font-semibold text-[var(--ink-primary)]">
-                {{ activeAirport.card.chineseMain }}
+                {{ activeDriverCard.chineseMain }}
               </p>
               <p class="font-mono text-[11px] text-[var(--accent-pine)]">
-                {{ activeAirport.card.pinyin }}
+                {{ activeDriverCard.pinyin }}
               </p>
               <p class="border-t border-[var(--border-hairline)] pt-2 text-xs leading-relaxed text-[var(--ink-primary)]">
-                {{ activeAirport.card.chinesePhrase }}
+                {{ activeDriverCard.chinesePhrase }}
               </p>
             </div>
 
-            <p v-if="activeAirport.card.caution" class="text-xs leading-relaxed text-[var(--accent-seal)]">
-              <strong class="font-semibold">Note:</strong> {{ activeAirport.card.caution }}
+            <p v-if="activeDriverCard.caution" class="text-xs leading-relaxed text-[var(--accent-seal)]">
+              <strong class="font-semibold">Note:</strong> {{ activeDriverCard.caution }}
             </p>
           </div>
 
           <button
             type="button"
             class="w-full cursor-pointer border border-[var(--ink-primary)] bg-[var(--ink-primary)] px-4 py-2.5 font-mono text-xs tracking-[0.1em] text-[var(--bg-surface)] uppercase transition-colors hover:border-[var(--accent-seal)] hover:bg-[var(--accent-seal)]"
-            @click="activeModalCard = activeAirport.card"
+            @click="activeModalCard = activeDriverCard"
           >
             Show Full-Screen Chinese Card →
           </button>
@@ -367,7 +464,19 @@ const relatedLinks = [
       </div>
 
       <div class="flex flex-wrap items-center justify-between gap-2 border-t border-[var(--border-hairline)] bg-[var(--bg-canvas)] px-5 py-2.5 font-mono text-[11px] text-[var(--ink-secondary)] sm:px-7">
-        <span>SOURCE: MUNICIPAL AIRPORT EXPRESS OPERATORS, METRO NETWORKS &amp; NIA PORT NOTICES · VERIFIED DEC 2026</span>
+        <span>
+          OFFICIAL SOURCE:
+          <a
+            :href="activeAirport.officialSourceUrl"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="editorial-link text-[var(--accent-pine)]"
+            @click="trackEditorialEvent('official_source_click', { authority: activeAirport.id, page_slug: 'first-day' })"
+          >
+            {{ activeAirport.officialSourceLabel }} ↗
+          </a>
+          · VERIFIED DEC 2026
+        </span>
         <NuxtLink to="/contact/" class="editorial-link text-[var(--ink-primary)]">
           Report a fare or cutoff change →
         </NuxtLink>

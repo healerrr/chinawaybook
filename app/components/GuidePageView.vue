@@ -1,9 +1,37 @@
 <script setup lang="ts">
 import { computed } from 'vue'
 import type { ArticleSidebarMeta, ArticleTocItem } from '~/components/EditorialArticleShell.vue'
+import { trackEditorialEvent } from '~/utils/analytics'
 import { toGuideTripStackItem, type GuidePageContent } from '~/utils/content/guides'
 import { getEditorialPhotoForGuide } from '~/utils/content/photos'
 import { getBilingualCardsForSlug } from '~/utils/content/taxi-cards'
+
+const OFFICIAL_GUIDE_SOURCES: Record<string, { label: string; url: string }> = {
+  'china-high-speed-rail': {
+    label: 'China Railway 12306 (English Portal)',
+    url: 'https://www.12306.cn/en/',
+  },
+  'china-esim-comparison': {
+    label: 'Apple Official eSIM Compatibility Guide',
+    url: 'https://support.apple.com/en-sg/123879',
+  },
+  'alipay-wechat-pay-setup': {
+    label: 'State Council / PBOC International Payment Policy',
+    url: 'https://english.www.gov.cn/news/202404/11/content_WS6617c858c6d0868f4e8e5f4d.html',
+  },
+  'best-time-to-visit-china': {
+    label: 'State Council Official Public Holiday Notices',
+    url: 'https://english.www.gov.cn/',
+  },
+  'china-travel-apps-checklist': {
+    label: 'Civil Aviation Administration of China (CAAC)',
+    url: 'https://www.caac.gov.cn/en/SY/',
+  },
+  'china-food-dietary-qr-ordering': {
+    label: 'FARE Dining Out & Allergy Guidance',
+    url: 'https://www.foodallergy.org/resources/dining-out',
+  },
+}
 
 const props = defineProps<{
   guide: GuidePageContent
@@ -14,9 +42,12 @@ const bilingualCards = computed(() => getBilingualCardsForSlug(props.guide.slug)
 const heroPhoto = computed(() => getEditorialPhotoForGuide(props.guide.slug))
 
 const isPreFlightChecklist = computed(() => props.guide.slug === 'china-travel-apps-checklist')
+const isHighSpeedRailGuide = computed(() => props.guide.slug === 'china-high-speed-rail')
+const officialSource = computed(() => OFFICIAL_GUIDE_SOURCES[props.guide.slug] || null)
 
 const tocItems = computed<ArticleTocItem[]>(() => [
   ...(isPreFlightChecklist.value ? [{ id: 'preflight-checklist', label: '10-Step Interactive Checklist' }] : []),
+  ...(isHighSpeedRailGuide.value ? [{ id: 'rail-release-calculator', label: '12306 Ticket Release Calculator' }] : []),
   { id: props.guide.primaryTable.id, label: props.guide.primaryTable.heading },
   { id: props.guide.secondaryTable.id, label: props.guide.secondaryTable.heading },
   { id: 'step-by-step', label: props.guide.walkthroughHeading },
@@ -121,11 +152,22 @@ const sidebarMeta = computed<ArticleSidebarMeta[]>(() => [
 
         <div class="flex flex-wrap items-center justify-between gap-2 border-t border-[var(--border-hairline)] pt-2.5 font-mono text-[11px] tracking-[0.06em] text-[var(--ink-secondary)]">
           <span>
-            <strong class="font-medium text-[var(--accent-pine)] uppercase">Rules &amp; Rates Source:</strong>
-            {{ guide.disclaimer.authorityLabel }} · Last Verified {{ guide.disclaimer.lastReviewed }}
+            <strong class="font-medium text-[var(--accent-pine)] uppercase">Official Source:</strong>
+            <a
+              v-if="officialSource"
+              :href="officialSource.url"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="editorial-link text-[var(--accent-pine)]"
+              @click="trackEditorialEvent('official_source_click', { authority: guide.slug, page_slug: guide.slug })"
+            >
+              {{ officialSource.label }} ↗
+            </a>
+            <template v-else>{{ guide.disclaimer.authorityLabel }}</template>
+            · Last Checked {{ guide.disclaimer.lastReviewed }}
           </span>
           <NuxtLink to="/contact/" class="editorial-link text-[var(--ink-primary)]">
-            Report a rule or fee change →
+            Report outdated information →
           </NuxtLink>
         </div>
       </div>
@@ -133,6 +175,9 @@ const sidebarMeta = computed<ArticleSidebarMeta[]>(() => [
 
     <!-- Interactive 10-Step Before You Fly Checklist (Only on Travel Apps & Packing Guide) -->
     <PreFlightChecklistWidget v-if="isPreFlightChecklist" />
+
+    <!-- Interactive 12306 Rail Ticket Release Calculator (Only on High-Speed Rail Guide) -->
+    <RailReleaseCalculator v-if="isHighSpeedRailGuide" />
 
     <!-- 720px Main Reading Column + 300px Sticky TOC & Ad-Ready Sidebar -->
     <EditorialArticleShell :toc="tocItems" :meta-items="sidebarMeta">
@@ -378,6 +423,22 @@ const sidebarMeta = computed<ArticleSidebarMeta[]>(() => [
           <p class="text-sm leading-relaxed text-[var(--ink-secondary)]">
             {{ guide.disclaimer.body }}
           </p>
+
+          <div class="flex flex-wrap items-center gap-4 border-t border-[var(--border-hairline)] pt-3 font-mono text-[11px] tracking-[0.06em]">
+            <a
+              v-if="officialSource"
+              :href="officialSource.url"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="editorial-link text-[var(--accent-pine)] uppercase"
+              @click="trackEditorialEvent('official_source_click', { authority: guide.slug, page_slug: guide.slug })"
+            >
+              View Official Source ({{ officialSource.label }}) ↗
+            </a>
+            <NuxtLink to="/contact/" class="editorial-link text-[var(--ink-secondary)] uppercase hover:text-[var(--ink-primary)]">
+              Report Outdated Information →
+            </NuxtLink>
+          </div>
         </div>
       </section>
 

@@ -11,6 +11,7 @@ import {
   clampBudgetTravelers,
   countBudgetEssayWords,
 } from '~/utils/exhibits/china-trip-budget'
+import { calculate12306ReleaseDate } from '~/utils/rail-release'
 
 describe('China Trip Budget & Rail Fare Estimator engine', () => {
   it('defines 3 travel tiers, 3 rail classes, and 6 weighted rail hubs', () => {
@@ -110,5 +111,52 @@ describe('China Trip Budget & Rail Fare Estimator engine', () => {
     for (const banned of ['tapestry', 'delve', 'breathtaking', 'hidden gem', 'unforgettable journey', 'vibrant blend']) {
       expect(fullText.includes(banned)).toBe(false)
     }
+  })
+
+  it('keeps 7-day, 10-day, and 14-day mid-range twin-share presets aligned inside each itinerary mid-range budget band', () => {
+    const seven = calculateChinaTripBudget({
+      tier: 'mid-range',
+      days: 7,
+      travelers: 2,
+      cities: ['beijing', 'xian', 'shanghai'],
+      railClass: 'second',
+    })
+    const ten = calculateChinaTripBudget({
+      tier: 'mid-range',
+      days: 10,
+      travelers: 2,
+      cities: ['beijing', 'xian', 'zhangjiajie', 'guilin'],
+      railClass: 'second',
+    })
+    const fourteen = calculateChinaTripBudget({
+      tier: 'mid-range',
+      days: 14,
+      travelers: 2,
+      cities: ['beijing', 'xian', 'chengdu', 'guilin', 'shanghai'],
+      railClass: 'second',
+    })
+
+    // 7-day itinerary band: $990 – $1,525 pp
+    expect(seven.perPersonUsd).toBeGreaterThanOrEqual(990)
+    expect(seven.perPersonUsd).toBeLessThanOrEqual(1525)
+    // 10-day itinerary band: $1,415 – $2,120 pp
+    expect(ten.perPersonUsd).toBeGreaterThanOrEqual(1415)
+    expect(ten.perPersonUsd).toBeLessThanOrEqual(2120)
+    // 14-day itinerary band: $1,795 – $2,710 pp
+    expect(fourteen.perPersonUsd).toBeGreaterThanOrEqual(1795)
+    expect(fourteen.perPersonUsd).toBeLessThanOrEqual(2710)
+  })
+
+  it('calculates 12306 train ticket release dates 14 days prior to travel (15-day inclusive window)', () => {
+    const res = calculate12306ReleaseDate('2027-04-15', 'beijing-west')
+    expect(res).not.toBeNull()
+    expect(res?.saleDateIso).toBe('2027-04-01')
+    expect(res?.daysBeforeTravel).toBe(14)
+    expect(res?.inclusiveWindowDays).toBe(15)
+    expect(res?.station.stationZh).toBe('北京西站')
+
+    const monthBoundary = calculate12306ReleaseDate('2027-05-01', 'shanghai-hongqiao')
+    expect(monthBoundary?.saleDateIso).toBe('2027-04-17')
+    expect(calculate12306ReleaseDate('2027-02-30')).toBeNull()
   })
 })

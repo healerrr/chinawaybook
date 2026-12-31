@@ -67,19 +67,21 @@ usePageSeo({
         02 · AUTHORSHIP &amp; RESEARCH METHODOLOGY
       </p>
       <h2 class="font-serif text-2xl font-normal text-[var(--ink-primary)]">
-        How ChinaWaybook Is Researched &amp; Maintained
+        Built &amp; Maintained Locally in China
       </h2>
       <p class="leading-relaxed text-[var(--ink-primary)]">
-        ChinaWaybook is published by an independent editorial research desk focused on China inbound travel logistics.
-        We do not publish under fictional correspondent personas or invent fabricated eyewitness itineraries. Instead,
-        every operational rule, port roster, admission fee, and fare benchmark is compiled directly from primary
-        official Chinese institutional releases and public operator documentation, then stamped with its source and
-        last verification date next to the relevant rule or table.
+        ChinaWaybook was created by a China-based web developer to make independent travel in China clear and practical
+        for international visitors. Because the project is maintained directly from China, we read primary Chinese-language
+        policy notices from the National Immigration Administration (NIA), China Railway 12306, State Council releases,
+        and municipal airport authorities first-hand and turn them into plain English checklists, calculators, and
+        single-destination bilingual Chinese cards.
       </p>
       <p class="leading-relaxed text-[var(--ink-secondary)]">
-        Where rules depend on individual carrier enforcement (such as airline Timatic checks) or live restaurant
-        kitchens (such as severe food allergies and celiac cross-contact), our tools explicitly flag what is verified
-        from published policy versus what travelers must still confirm directly before boarding or eating.
+        We never publish under fictional correspondent personas or invent fake eyewitness itineraries. Every rule,
+        port list, fare range, and cutoff links to its primary official source where available and displays its last
+        check date. Where outcomes depend on airline Timatic enforcement or individual restaurant kitchens (such as
+        severe food allergies and celiac cross-contact), our tools explicitly flag what travelers must still confirm
+        directly before boarding or eating.
       </p>
     </section>
 
@@ -124,28 +126,28 @@ usePageSeo({
                 National Immigration Administration (<a href="https://en.nia.gov.cn/n147418/n147463/c183412/content.html" target="_blank" rel="noopener noreferrer" class="editorial-link text-[var(--accent-pine)]">240h Policy</a> &amp;
                 <a href="https://en.nia.gov.cn/n147418/n147463/c243408/content.html" target="_blank" rel="noopener noreferrer" class="editorial-link text-[var(--accent-pine)]">30-Day Q&amp;A</a>) and Chinese embassy notices
               </td>
-              <td class="text-[var(--ink-secondary)]">Reviewed monthly &amp; on policy updates</td>
+              <td class="text-[var(--ink-secondary)]">Checked weekly &amp; on policy updates</td>
             </tr>
             <tr>
-              <td class="font-semibold text-[var(--ink-primary)]">High-Speed Rail &amp; Ticketing</td>
+              <td class="font-semibold text-[var(--ink-primary)]">High-Speed Rail &amp; Airports</td>
               <td class="text-[var(--ink-secondary)]">
-                China State Railway Group (12306) published timetables, station pairs, and foreign-passport e-ticket rules
+                <a href="https://www.12306.cn/en/" target="_blank" rel="noopener noreferrer" class="editorial-link text-[var(--accent-pine)]">China Railway 12306</a> advance-sale rules, station pairs, and official airport transport pages (<a href="https://www.shanghaiairport.com/pudong/dmjt/index.html" target="_blank" rel="noopener noreferrer" class="editorial-link text-[var(--accent-pine)]">Shanghai Airport</a>, BCIA)
               </td>
-              <td class="text-[var(--ink-secondary)]">Reviewed quarterly</td>
+              <td class="text-[var(--ink-secondary)]">Checked monthly &amp; on timetable updates</td>
             </tr>
             <tr>
-              <td class="font-semibold text-[var(--ink-primary)]">Landmarks &amp; Neighborhood Stays</td>
+              <td class="font-semibold text-[var(--ink-primary)]">Payments, eSIM &amp; Safety</td>
               <td class="text-[var(--ink-secondary)]">
-                Official palace, museum, and national-park ticketing portals, gate closures, and metro transit maps
+                <a href="https://english.www.gov.cn/news/202404/11/content_WS6617c858c6d0868f4e8e5f4d.html" target="_blank" rel="noopener noreferrer" class="editorial-link text-[var(--accent-pine)]">State Council / PBOC notices</a>, <a href="https://support.apple.com/en-sg/123879" target="_blank" rel="noopener noreferrer" class="editorial-link text-[var(--accent-pine)]">Apple eSIM docs</a>, CAAC cabin rules, and FARE / NIDDK dietary guidance
               </td>
-              <td class="text-[var(--ink-secondary)]">Reviewed semi-annually</td>
+              <td class="text-[var(--ink-secondary)]">Checked monthly (eSIM plans biweekly)</td>
             </tr>
             <tr>
-              <td class="font-semibold text-[var(--ink-primary)]">Payments, Connectivity &amp; Safety</td>
+              <td class="font-semibold text-[var(--ink-primary)]">Attractions &amp; Neighborhood Stays</td>
               <td class="text-[var(--ink-secondary)]">
-                Alipay / WeChat Pay published foreign-card fee thresholds, CAAC cabin rules, and FARE / NIDDK dietary guidance
+                Official palace, museum, and national-park ticketing portals, <a href="https://english.www.gov.cn/news/202407/26/content_WS66a2d827c6d0868f4e8e975c.html" target="_blank" rel="noopener noreferrer" class="editorial-link text-[var(--accent-pine)]">foreign-guest hotel rules</a>, and metro maps
               </td>
-              <td class="text-[var(--ink-secondary)]">Reviewed quarterly</td>
+              <td class="text-[var(--ink-secondary)]">Checked monthly before peaks &amp; quarterly for rates</td>
             </tr>
           </tbody>
         </table>

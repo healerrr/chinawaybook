@@ -146,21 +146,21 @@ function toggleCity(cityId: BudgetCityId) {
 }
 
 function applyPreset(preset: '7d' | '10d' | '14d') {
+  selectedTier.value = 'mid-range'
+  travelers.value = 2
+  selectedRailClass.value = 'second'
   if (preset === '7d') {
     days.value = 7
     selectedCities.value = ['beijing', 'xian', 'shanghai']
-    selectedRailClass.value = 'first'
     return
   }
   if (preset === '10d') {
     days.value = 10
     selectedCities.value = ['beijing', 'xian', 'zhangjiajie', 'guilin']
-    selectedRailClass.value = 'second'
     return
   }
   days.value = 14
   selectedCities.value = ['beijing', 'xian', 'chengdu', 'guilin', 'shanghai']
-  selectedRailClass.value = 'first'
 }
 
 function formatCny(amount: number): string {
@@ -181,7 +181,7 @@ function formatUsd(amount: number): string {
     <div class="flex flex-wrap items-center justify-between gap-4 border-b border-[var(--border-hairline)] bg-[var(--bg-muted)] px-5 py-4 sm:px-7">
       <div class="space-y-1">
         <p class="editorial-eyebrow text-[var(--accent-seal)]">
-          INTERACTIVE EXHIBIT 05 · CHINA BUDGET &amp; RAIL LEDGER
+          INTERACTIVE TOOL · CHINA TRIP BUDGET CALCULATOR
         </p>
         <h2 id="budget-exhibit-heading" class="font-serif text-xl font-normal text-[var(--ink-primary)] sm:text-2xl">
           Daily Trip Cost &amp; High-Speed Rail Class Estimator
@@ -597,6 +597,28 @@ function formatUsd(amount: number): string {
         <p class="font-mono text-xs text-[var(--accent-pine)]">
           PER PERSON: {{ formatUsd(activeCategory.perPersonUsd) }} ({{ formatCny(activeCategory.perPersonCny) }})
         </p>
+      </div>
+
+      <!-- Explicit Scope Transparency: Included vs Not Included -->
+      <div class="grid gap-3 border-t border-[var(--border-hairline)] pt-4 text-xs sm:grid-cols-2">
+        <div class="border border-[var(--border-hairline)] bg-[var(--bg-canvas)] p-3.5">
+          <p class="editorial-eyebrow text-[var(--accent-pine)]">
+            INCLUDED IN THIS ESTIMATE
+          </p>
+          <p class="mt-1.5 leading-relaxed text-[var(--ink-secondary)]">
+            Hotels ({{ estimate.nights }} nights), intercity high-speed rail ({{ estimate.intercityLegs }} legs), daily
+            meals, local metro/DiDi/airport rail, and major site admissions (synced to our 7-, 10-, and 14-day itineraries).
+          </p>
+        </div>
+        <div class="border border-[var(--border-hairline)] bg-[var(--bg-canvas)] p-3.5">
+          <p class="editorial-eyebrow text-[var(--accent-seal)]">
+            BUDGET SEPARATELY (NOT INCLUDED)
+          </p>
+          <p class="mt-1.5 leading-relaxed text-[var(--ink-secondary)]">
+            International flights, optional domestic flights (e.g., Xi’an→Zhangjiajie or Guilin→Shanghai), travel eSIM
+            ($20–$55), visa fees (if required), travel insurance, and shopping.
+          </p>
+        </div>
       </div>
 
       <div class="flex flex-wrap items-center justify-between gap-3 border-t border-[var(--border-hairline)] bg-[var(--bg-canvas)] px-4 py-3.5">

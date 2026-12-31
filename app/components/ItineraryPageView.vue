@@ -282,7 +282,7 @@ const sidebarMeta = computed<ArticleSidebarMeta[]>(() => [
             High-Speed Rail Corridor Legs &amp; Station Pairs
           </h2>
           <p class="text-base leading-relaxed text-[var(--ink-secondary)]">
-            Exact Chinese station names matter—verify every station pair below before booking tickets 15 days ahead. See our
+            Exact Chinese station names matter—verify every station pair below before booking when tickets go on sale 14 days before travel (12306’s 15-day inclusive advance window). See our
             <NuxtLink to="/guides/china-high-speed-rail/" class="editorial-link font-semibold text-[var(--accent-pine)]">
               China High-Speed Rail Guide
             </NuxtLink>
@@ -418,7 +418,29 @@ const sidebarMeta = computed<ArticleSidebarMeta[]>(() => [
             {{ itinerary.disclaimer.body }}
           </p>
           <div class="flex flex-wrap items-center justify-between gap-3 pt-1 text-xs">
-            <p class="font-semibold text-[var(--ink-primary)]">{{ itinerary.disclaimer.officialReference }}</p>
+            <div class="flex flex-wrap items-center gap-3 font-mono text-[11px]">
+              <a
+                href="https://en.nia.gov.cn/n147418/n147463/c183412/content.html"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="editorial-link text-[var(--accent-pine)] uppercase"
+              >
+                NIA 240h Policy ↗
+              </a>
+              <span aria-hidden="true" class="text-[var(--border-strong)]">·</span>
+              <a
+                href="https://www.12306.cn/en/"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="editorial-link text-[var(--accent-pine)] uppercase"
+              >
+                China Railway 12306 ↗
+              </a>
+              <span aria-hidden="true" class="text-[var(--border-strong)]">·</span>
+              <NuxtLink to="/contact/" class="editorial-link text-[var(--ink-secondary)] uppercase hover:text-[var(--ink-primary)]">
+                Report Outdated Info →
+              </NuxtLink>
+            </div>
             <NuxtLink
               v-if="is240hCompatible"
               to="/tools/240-hour-visa-free-checker/"

@@ -6,6 +6,11 @@ export type EditorialEventName =
   | 'bilingual_card_opened'
   | 'phrase_card_png_exported'
   | 'preflight_checklist_toggled'
+  | 'search_submit'
+  | 'search_no_result'
+  | 'airport_select'
+  | 'official_source_click'
+  | 'rail_release_calculated'
 
 export type EditorialEventParams = Record<string, string | number | boolean>
 

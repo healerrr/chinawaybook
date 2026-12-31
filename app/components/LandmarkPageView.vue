@@ -350,9 +350,14 @@ const sidebarMeta = computed<ArticleSidebarMeta[]>(() => [
           <p class="text-sm leading-relaxed text-[var(--ink-secondary)]">
             {{ landmark.disclaimer.body }}
           </p>
-          <p class="text-xs font-semibold text-[var(--ink-primary)]">
-            {{ landmark.disclaimer.officialReference }}
-          </p>
+          <div class="flex flex-wrap items-center justify-between gap-2 border-t border-[var(--border-hairline)] pt-2.5 text-xs">
+            <p class="font-semibold text-[var(--ink-primary)]">
+              {{ landmark.disclaimer.officialReference }}
+            </p>
+            <NuxtLink to="/contact/" class="editorial-link font-mono text-[11px] tracking-[0.06em] text-[var(--accent-pine)] uppercase">
+              Report Outdated Hours or Fees →
+            </NuxtLink>
+          </div>
         </div>
       </aside>
 

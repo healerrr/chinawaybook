@@ -12,13 +12,13 @@
     "title": "China High-Speed Rail Guide: Passport Booking, Seats & Fares",
     "description": "English guide to China high-speed rail: compare Second, First, and Business seats, major route fares, 15-day foreign passport booking, and e-gate boarding.",
     "heroTitle": "China High-Speed Rail Guide for Foreign Travelers",
-    "heroSummary": "China's high-speed rail (HSR) network—exceeding 50,000 kilometers as of late 2025—turns 1,100 km hops like Beijing to Xi'an into comfortable 4.5-hour daytime rides with no liquid restrictions on drinking water and paperless passport boarding. Learn how seat classes, station pairs, 15-day release windows, and passport e-gates work.",
+    "heroSummary": "China's high-speed rail (HSR) network—exceeding 50,000 kilometers as of late 2025—turns 1,100 km hops like Beijing to Xi'an into comfortable 4.5-hour daytime rides with no liquid restrictions on drinking water and paperless passport boarding. Learn how seat classes, station pairs, 14-day-ahead ticket sales (12306's 15-day inclusive window), and passport e-gates work.",
     "tripStackSummary": "Complete China bullet train guide: Second/First/Business seat classes, major route durations and fares, 15-day foreign passport booking, and e-gate boarding.",
     "metrics": [
       {
         "label": "Ticket Release Window",
-        "value": "15 Days Ahead",
-        "note": "Official 12306 inventory opens 15 calendar days before departure; Trip.com supports early pre-booking queues."
+        "value": "14 Days Prior (15d Incl.)",
+        "note": "Train tickets generally go on sale 14 days before your travel date (12306's 15-day inclusive window); release times vary by departure station."
       },
       {
         "label": "Boarding Credential",
@@ -1063,7 +1063,7 @@
         "title": "Set Calendar Alerts for 15-Day Rail & 7-Day Museum Windows",
         "timingTag": "Pre-Departure",
         "description": "During peak April–May and September–October shoulder seasons, prime morning G-series trains and Forbidden City slots sell out quickly even on non-holiday weekdays.",
-        "checkpoint": "Add China Standard Time (UTC+8) alerts 15 days out for China Railway tickets and 7 days out (20:00 UTC+8) for Palace Museum slots."
+        "checkpoint": "Add China Standard Time (UTC+8) alerts 14 days before travel for China Railway tickets (check 12306 for your station's exact hour) and 7 days out (20:00 UTC+8) for Palace Museum slots."
       }
     ],
     "fieldTipsEyebrow": "Micro-Climate Notes",

@@ -15,7 +15,7 @@ import type { TripStackItem } from '~/utils/trip-stack'
 
 export { EXHIBIT_TRIP_STACK_ITEMS, getExhibitTripStackItem }
 
-export type SearchEntryKind = 'Itinerary' | 'Exhibit' | 'Landmark' | 'City Stay' | 'Field Guide' | 'Tool'
+export type SearchEntryKind = 'Itinerary' | 'Interactive Tool' | 'Attraction' | 'Where to Stay' | 'Field Guide' | 'Tool'
 
 export interface EditorialSearchEntry {
   path: string
@@ -150,8 +150,12 @@ const STATIC_EXHIBITS_AND_TOOLS: readonly EditorialSearchEntry[] = [
     title: 'I’ve Just Landed in China — Airport Arrival & First 24 Hours Guide',
     kind: 'Field Guide',
     region: 'PEK · PVG · CAN · TFU · XIY · WKL',
-    summary: 'Landing-day transit from Beijing, Shanghai, Guangzhou, Chengdu, Xi’an, and Hong Kong rail ports—plus airport Wi-Fi, Alipay Metro QR, and 12367 emergency numbers.',
-    keywords: ['landed', 'arrival', 'airport', 'first day', 'pek', 'pkx', 'pvg', 'sha', 'can', 'tfu', 'xiy', 'west kowloon', 'maglev', 'late night', 'midnight', 'wifi', 'emergency', '110', '12367'],
+    summary: 'Landing-day transit from Beijing, Shanghai, Guangzhou, Chengdu, Xi’an, and Hong Kong rail ports—plus airport Wi-Fi, Alipay Metro QR, late-night transfers, and 110 / 120 / 12367 emergency help.',
+    keywords: [
+      'landed', 'arrival', 'airport', 'first day', 'pek', 'pkx', 'pvg', 'sha', 'can', 'tfu', 'xiy', 'west kowloon',
+      'maglev', 'late night', 'midnight', '2am', '3am', 'after midnight', 'wifi', 'no chinese number', 'no phone number',
+      'emergency', 'police', 'doctor', 'hospital', 'ambulance', 'lost passport', '110', '120', '12367',
+    ],
     priorityBoost: 5,
   },
   {
@@ -175,7 +179,7 @@ const STATIC_EXHIBITS_AND_TOOLS: readonly EditorialSearchEntry[] = [
   {
     path: '/exhibits/china-trip-budget-estimator/',
     title: 'China Travel Budget & High-Speed Rail Fare Estimator',
-    kind: 'Exhibit',
+    kind: 'Interactive Tool',
     region: 'CNY / USD · 6 Cities',
     summary: 'Model daily China costs across 3 tiers and 2nd/1st/Business rail classes with zero-tipping and 200 RMB Alipay math.',
     keywords: ['budget', 'cost', 'price', 'money', 'cny', 'usd', 'tipping', 'alipay', '200 rmb', 'train fare', 'solo'],
@@ -184,7 +188,7 @@ const STATIC_EXHIBITS_AND_TOOLS: readonly EditorialSearchEntry[] = [
   {
     path: '/exhibits/forbidden-city-axis/',
     title: 'Forbidden City Central Axis — Interactive Architectural Diagram',
-    kind: 'Exhibit',
+    kind: 'Interactive Tool',
     region: 'Beijing · 1,450 m Axis',
     summary: 'Scrub south to north from Meridian Gate across marble terraces to Jingshan Hilltop with crowd bottlenecks.',
     keywords: ['forbidden city', 'beijing', 'palace', 'meridian gate', 'jingshan', 'axis', 'architecture'],
@@ -192,7 +196,7 @@ const STATIC_EXHIBITS_AND_TOOLS: readonly EditorialSearchEntry[] = [
   {
     path: '/exhibits/china-rail-corridor/',
     title: 'China 2,120 km High-Speed Rail Corridor Elevation Profile',
-    kind: 'Exhibit',
+    kind: 'Interactive Tool',
     region: 'Beijing → Hong Kong',
     summary: 'Scrub elevation and 350 km/h speed across the Qinling Mountains comparing all-rail vs hybrid flights.',
     keywords: ['rail', 'train', 'bullet train', 'fuxing', 'elevation', 'corridor', '12306', 'flight'],
@@ -200,7 +204,7 @@ const STATIC_EXHIBITS_AND_TOOLS: readonly EditorialSearchEntry[] = [
   {
     path: '/exhibits/terracotta-vaults/',
     title: 'Terracotta Army Vaults Cutaway & 08:30 Anti-Crowd Loop',
-    kind: 'Exhibit',
+    kind: 'Interactive Tool',
     region: 'Xi’an · Pits 1–3 & Lishan',
     summary: 'Inspect Qin battle units across Pits 1, 2, 3, and Bronze Chariots Museum with the optimal walking sequence.',
     keywords: ['terracotta', 'xian', 'warriors', 'pit 1', 'qin', 'lishan', 'bronze chariots'],
@@ -208,7 +212,7 @@ const STATIC_EXHIBITS_AND_TOOLS: readonly EditorialSearchEntry[] = [
   {
     path: '/exhibits/china-climate-calendar/',
     title: 'China 12-Month Climate & Golden Week Crowd Planner',
-    kind: 'Exhibit',
+    kind: 'Interactive Tool',
     region: '12 Months · 5 Cities',
     summary: 'Compare monthly temperatures, monsoon rain, visibility, and Golden Week / Labor Day crowd spikes.',
     keywords: ['weather', 'climate', 'best time', 'month', 'rain', 'golden week', 'october', 'may', 'seasons'],
@@ -216,7 +220,7 @@ const STATIC_EXHIBITS_AND_TOOLS: readonly EditorialSearchEntry[] = [
   {
     path: '/exhibits/chinese-courtyard-anatomy/',
     title: 'Chinese Siheyuan Courtyard & Nail-Free Dou-Gong Timber Exhibit',
-    kind: 'Exhibit',
+    kind: 'Interactive Tool',
     region: 'Beijing · Architecture',
     summary: 'Toggle between Beijing Siheyuan solar courtyard layout and nail-free seismic Dou-Gong bracket cross-section.',
     keywords: ['siheyuan', 'courtyard', 'hutong', 'dougong', 'timber', 'architecture', 'beijing', 'earthquake'],
@@ -255,17 +259,17 @@ export function getEditorialSearchIndex(): EditorialSearchEntry[] {
   const landmarks: EditorialSearchEntry[] = getAllLandmarks().map(item => ({
     path: item.path,
     title: item.name,
-    kind: 'Landmark',
+    kind: 'Attraction',
     region: item.region,
     summary: item.seo.description,
-    keywords: ['landmark', 'tickets', 'gate', 'hours', item.slug, item.shortTitle.toLowerCase(), item.region.toLowerCase()],
+    keywords: ['landmark', 'attraction', 'tickets', 'gate', 'hours', item.slug, item.shortTitle.toLowerCase(), item.region.toLowerCase()],
     priorityBoost: 2,
   }))
 
   const stays: EditorialSearchEntry[] = getAllStays().map(item => ({
     path: item.path,
     title: item.breadcrumbLabel,
-    kind: 'City Stay',
+    kind: 'Where to Stay',
     region: item.region,
     summary: item.description,
     keywords: [
@@ -287,7 +291,7 @@ export function getEditorialSearchIndex(): EditorialSearchEntry[] {
   const cityGuideEntries: EditorialSearchEntry[] = dailyCities.map(city => ({
     path: getCityGuidePath(city.id),
     title: `${city.name} (${city.chineseName}) Travel Guide — ${city.province}`,
-    kind: 'City Stay',
+    kind: 'Where to Stay',
     region: `${city.region} · ${city.hsrTime}`,
     summary: city.summary,
     keywords: [
@@ -306,8 +310,8 @@ export function getEditorialSearchIndex(): EditorialSearchEntry[] {
   }))
   const underratedCitiesEntry: EditorialSearchEntry = {
     path: UNDERRATED_CITIES_PATH,
-    title: '20 Underrated Chinese Cities by High-Speed Rail — Daily City Dispatch',
-    kind: 'City Stay',
+    title: '20 Underrated Chinese Cities by High-Speed Rail — City of the Day',
+    kind: 'Where to Stay',
     region: '20 Regional Stops · 5 Zones',
     summary:
       'Daily rotating showcase and complete 20-city atlas beyond Beijing and Shanghai—with bullet-train times, 240h transit badges, and Chinese station cards.',
@@ -342,7 +346,7 @@ export function getEditorialSearchIndex(): EditorialSearchEntry[] {
   const martialArtsEntry: EditorialSearchEntry = {
     path: MARTIAL_ARTS_PATH,
     title: 'Shaolin, Wudang & China’s Martial Arts Mountains — Kung Fu & Rail Guide',
-    kind: 'Landmark',
+    kind: 'Attraction',
     region: 'Henan · Hubei · Sichuan · Guangdong',
     summary:
       'Independent field guide to Shaolin Temple, Wudang Mountain, Mount Emei, and Foshan Wing Chun—with Ming architecture, 240h visa rules, show times, and Chinese driver cards.',
@@ -392,35 +396,147 @@ export function getEditorialSearchIndex(): EditorialSearchEntry[] {
   ]
 }
 
+const SEARCH_STOP_WORDS = new Set([
+  'a', 'an', 'the', 'is', 'are', 'was', 'were', 'am', 'be', 'been',
+  'do', 'does', 'did', 'can', 'could', 'will', 'would', 'should',
+  'i', 'me', 'my', 'we', 'our', 'you', 'your', 'it', 'its',
+  'to', 'in', 'on', 'at', 'of', 'for', 'with', 'from', 'by', 'as', 'about', 'into',
+  'how', 'what', 'why', 'when', 'where', 'which', 'who', 'if',
+  'not', 'no', 'dont', 'cant', 'cannot', 'wont', 'get', 'use', 'using',
+  'have', 'has', 'had', 'need', 'want', 'make', 'go', 'work', 'working', 'works',
+  'help', 'problem', 'problems', 'issue', 'issues', 'china', 'chinese', 'tourist', 'foreigner',
+])
+
+interface IntentBoostRule {
+  patterns: readonly string[]
+  targetPaths: readonly string[]
+  boost: number
+}
+
+const INTENT_BOOST_RULES: readonly IntentBoostRule[] = [
+  {
+    patterns: [
+      'alipay not working', 'wechat not working', 'card declined', 'card was declined',
+      'payment failed', 'cant pay', 'cannot pay', 'card not linking', 'add card',
+      'link card', 'declined', 'get cash', 'withdraw cash', 'atm', 'apple pay', '200 rmb', '3% fee',
+    ],
+    targetPaths: ['/guides/alipay-wechat-pay-setup/', '/first-day/'],
+    boost: 26,
+  },
+  {
+    patterns: [
+      'no chinese number', 'no phone number', 'without a chinese number', 'without chinese number',
+      'lost passport', 'lose passport', 'lose my passport', 'passport lost',
+      'need a doctor', 'doctor', 'hospital', 'sick', 'ambulance', 'police', 'emergency',
+      'arriving at 2am', 'arriving at 3am', 'arriving at 1am', '2am', '3am', '1am',
+      'after midnight', 'late night', 'midnight', 'just landed',
+    ],
+    targetPaths: ['/first-day/', '/tools/chinese-phrase-cards/', '/guides/alipay-wechat-pay-setup/'],
+    boost: 26,
+  },
+  {
+    patterns: [
+      'internet not working', 'no internet', 'no signal', 'data not working', 'esim not working',
+      'whatsapp', 'instagram', 'gmail', 'google maps', 'vpn', 'esim', 'e-sim', 'sim card',
+    ],
+    targetPaths: ['/guides/china-esim-comparison/', '/guides/china-travel-apps-checklist/', '/first-day/'],
+    boost: 24,
+  },
+  {
+    patterns: [
+      'miss train', 'missed train', 'ticket release', 'on sale', 'buy train', 'train ticket', '12306', 'bullet train',
+    ],
+    targetPaths: ['/guides/china-high-speed-rail/', '/exhibits/china-rail-corridor/'],
+    boost: 24,
+  },
+  {
+    patterns: [
+      'without a visa', 'visa free', 'hong kong third', 'leave the airport', 'layover', '240 hour', '240h', '30 day',
+    ],
+    targetPaths: ['/tools/240-hour-visa-free-checker/'],
+    boost: 24,
+  },
+  {
+    patterns: [
+      'peanut', 'nut allergy', 'celiac', 'gluten', 'hotel address', 'taxi card', 'show driver', 'phrase card',
+    ],
+    targetPaths: ['/tools/chinese-phrase-cards/', '/guides/china-food-dietary-qr-ordering/'],
+    boost: 24,
+  },
+]
+
+function normalizeSearchPhrase(raw: string): string {
+  return raw
+    .trim()
+    .toLowerCase()
+    .replace(/[’']/g, '')
+    .replace(/[^a-z0-9\u4e00-\u9fff+\s-]/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim()
+}
+
 export function searchEditorialIndex(query: string, limit = 10): EditorialSearchEntry[] {
   const index = getEditorialSearchIndex()
-  const cleaned = query.trim().toLowerCase()
+  const cleaned = normalizeSearchPhrase(query)
   if (!cleaned) {
     return index.slice(0, limit)
   }
 
-  const tokens = cleaned.split(/\s+/).filter(Boolean)
+  const rawTokens = cleaned.split(/\s+/).filter(Boolean)
+  const meaningfulTokens = rawTokens.filter(token => !SEARCH_STOP_WORDS.has(token))
+  const activeTokens = meaningfulTokens.length > 0 ? meaningfulTokens : rawTokens
+
+  // Compute natural-language intent boosts per path
+  const pathIntentBoost = new Map<string, number>()
+  for (const rule of INTENT_BOOST_RULES) {
+    if (rule.patterns.some(p => cleaned.includes(p))) {
+      rule.targetPaths.forEach((targetPath, idx) => {
+        const tierBoost = Math.max(10, rule.boost - idx * 6)
+        const prev = pathIntentBoost.get(targetPath) || 0
+        if (tierBoost > prev) {
+          pathIntentBoost.set(targetPath, tierBoost)
+        }
+      })
+    }
+  }
+
   const scored: Array<{ entry: EditorialSearchEntry; score: number }> = []
 
   for (const entry of index) {
-    const titleLower = entry.title.toLowerCase()
-    const regionLower = entry.region.toLowerCase()
-    const summaryLower = entry.summary.toLowerCase()
-    const keywordList = entry.keywords.map(k => k.toLowerCase())
+    const titleLower = normalizeSearchPhrase(entry.title)
+    const regionLower = normalizeSearchPhrase(entry.region)
+    const summaryLower = normalizeSearchPhrase(entry.summary)
+    const keywordList = entry.keywords.map(k => normalizeSearchPhrase(k))
     const keywordJoined = keywordList.join(' ')
-    const haystack = `${titleLower} ${regionLower} ${summaryLower} ${keywordJoined} ${entry.kind.toLowerCase()}`
+    const haystack = `${titleLower} ${regionLower} ${summaryLower} ${keywordJoined} ${normalizeSearchPhrase(entry.kind)}`
 
-    if (!tokens.every(token => haystack.includes(token))) {
+    const intentBoost = pathIntentBoost.get(entry.path) || 0
+    let matchedTokenCount = 0
+    let tokenScore = 0
+
+    for (const token of activeTokens) {
+      if (!haystack.includes(token)) {
+        continue
+      }
+      matchedTokenCount += 1
+      if (titleLower.includes(token)) tokenScore += 7
+      if (keywordList.includes(token)) tokenScore += 8
+      else if (keywordJoined.includes(token)) tokenScore += 4
+      if (regionLower.includes(token)) tokenScore += 3
+      if (summaryLower.includes(token)) tokenScore += 1
+    }
+
+    const allTokensMatched = matchedTokenCount === activeTokens.length
+    const enoughPartialTokens =
+      activeTokens.length >= 2 && matchedTokenCount >= Math.ceil(activeTokens.length * 0.6)
+
+    if (!allTokensMatched && !enoughPartialTokens && intentBoost === 0) {
       continue
     }
 
-    let score = entry.priorityBoost || 1
-    for (const token of tokens) {
-      if (titleLower.includes(token)) score += 7
-      if (keywordList.includes(token)) score += 8
-      else if (keywordJoined.includes(token)) score += 4
-      if (regionLower.includes(token)) score += 3
-      if (summaryLower.includes(token)) score += 1
+    let score = (entry.priorityBoost || 1) + tokenScore + intentBoost
+    if (allTokensMatched) {
+      score += 10
     }
     if (titleLower.startsWith(cleaned)) {
       score += 5

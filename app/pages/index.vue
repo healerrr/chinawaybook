@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { getAllGuides } from '~/utils/content/guides'
-import { getItineraryBySlug } from '~/utils/content/itineraries'
+import { getAllItineraries, getItineraryBySlug } from '~/utils/content/itineraries'
 import { getAllLandmarks } from '~/utils/content/landmarks'
 import { getEditorialPlate } from '~/utils/content/plates'
 import { getAllStays } from '~/utils/content/stays'
@@ -18,13 +18,13 @@ const siteName = config.public.siteName
 
 const title = 'China Travel Guide: Itineraries, Trains & Visa Rules | ChinaWaybook'
 const description =
-  'ChinaWaybook is an English digital magazine and field guide to China travel: high-speed rail corridors, 240h visa tools, interactive diagrams, and city stays.'
+  'The practical travel companion for your first trip to China: check visa-free rules, set up Alipay and eSIMs, plan train routes, and save offline cards.'
 
 const faqItems: FaqSchemaItem[] = [
   {
     question: 'Can first-time international visitors see Beijing, Xi’an, Zhangjiajie, and Guilin in 10 days?',
     answer:
-      'Yes. Linking these four stops north-to-south by high-speed rail and one short connector leg fits cleanly inside a 10-day itinerary—and aligns with China’s 240-hour visa-free transit window when you enter from one country and depart onward to a third country or region such as Hong Kong.',
+      'Yes. Linking these four stops north-to-south by high-speed rail (HSR) and one short connector leg fits a 10-day itinerary—and travelers with an eligible passport, approved entry/exit ports, and a confirmed ticket onward to a third country or region (such as Hong Kong) can use it under China’s 240-hour visa-free transit window.',
   },
   {
     question: 'What if I have two full weeks and want to add Chengdu pandas, Shanghai, and Suzhou?',
@@ -34,17 +34,17 @@ const faqItems: FaqSchemaItem[] = [
   {
     question: 'How does ChinaWaybook verify visa-free transit, rail schedules, and museum access rules?',
     answer:
-      'Every field guide is audited by our editorial desk against primary institutional releases—including China’s National Immigration Administration (NIA), China Railway 12306 schedules, and official palace and park reservation portals—and stamped with its last verification date.',
+      'Every guide is cross-checked directly against primary Chinese institutional releases—including China’s National Immigration Administration (NIA), China Railway 12306 rules, and official airport and museum portals—with clickable official source links and verification dates.',
   },
   {
     question: 'What are the top three things to set up before flying to China?',
     answer:
-      'First, verify your visa or 240-hour transit eligibility and book an onward third-country/region ticket if using transit. Second, install a China eSIM with international routing so maps, menu translation, and messaging work on landing. Third, bind two foreign Visa/Mastercards inside Alipay and WeChat Pay.',
+      'First, check your visa or 240-hour transit eligibility and book an onward third-country/region ticket if using transit. Second, install a China eSIM with international routing so maps, menu translation, and messaging work after landing. Third, link two cards issued outside China inside Alipay and WeChat Pay.',
   },
   {
     question: 'How does Saved Trip work across ChinaWaybook?',
     answer:
-      'Select + Save to Trip on any itinerary, landmark dossier, budget estimate, stay guide, or field manual to pin it into your Saved Trip drawer. Open Saved Trip anytime to copy a shareable link for travel companions, export a Markdown checklist, or print an offline travel sheet.',
+      'Select + Save to Trip on any itinerary, attraction guide, budget estimate, hotel area guide, or field manual to pin it into your Saved Trip drawer. Open Saved Trip anytime to copy a shareable link for travel companions or export a Markdown checklist.',
   },
 ]
 
@@ -76,7 +76,7 @@ usePageSeo({
 
 const corridorPlate = getEditorialPlate('china-macro')
 const classicItinerary = getItineraryBySlug('10-day-classic-china')
-const grandItinerary = getItineraryBySlug('14-day-grand-china')
+const allItineraries = getAllItineraries()
 
 const landmarksBySlug = Object.fromEntries(
   getAllLandmarks().map(landmark => [
@@ -88,91 +88,63 @@ const landmarksBySlug = Object.fromEntries(
   ]),
 )
 
-// Strict FIG. 02 -> FIG. 08 sequential pairing
-const leadForbiddenCity = landmarksBySlug['forbidden-city']! // FIG. 02
+const leadForbiddenCity = landmarksBySlug['forbidden-city']!
 const companionLandmarks = [
-  landmarksBySlug['terracotta-army']!, // FIG. 03
-  landmarksBySlug['zhangjiajie']!, // FIG. 04
-  landmarksBySlug['li-river']!, // FIG. 05
-  landmarksBySlug['chengdu-panda-base']!, // FIG. 06
-  landmarksBySlug['suzhou-classical-gardens']!, // FIG. 07
-  landmarksBySlug['great-wall-mutianyu']!, // FIG. 08
+  landmarksBySlug['terracotta-army']!,
+  landmarksBySlug['zhangjiajie']!,
+  landmarksBySlug['li-river']!,
+  landmarksBySlug['chengdu-panda-base']!,
+  landmarksBySlug['suzhou-classical-gardens']!,
+  landmarksBySlug['great-wall-mutianyu']!,
 ]
 
 const stays = getAllStays()
 const guides = getAllGuides()
 
-const stackedDispatches = [
+const sixCoreTools = [
   {
-    index: '01',
-    kicker: 'PRE-FLIGHT TRACKER · 10 INTERACTIVE STEPS',
-    title: 'Before You Fly: Alipay, eSIM, 3C Power Banks & Offline Prep',
-    summary: 'Check off visa verification, dual foreign cards in Alipay, international-routed eSIMs, and CAAC battery rules with saved progress.',
-    to: '/guides/china-travel-apps-checklist/#preflight-checklist',
-    cta: 'Open Checklist →',
-  },
-  {
-    index: '02',
-    kicker: 'ENTRY COMPLIANCE · 57 TRANSIT · 50 UNILATERAL',
-    title: '240-Hour Transit & 30-Day Visa-Free Calculator',
-    summary: 'Check if you qualify for 30-day visa-free entry or 240-hour third-country transit across 65 ports, with optional exit checks.',
-    to: '/tools/240-hour-visa-free-checker/',
-    cta: 'Check Entry Rules →',
-  },
-  {
-    index: '03',
-    kicker: 'OFFLINE UTILITY · 1080×1440 PNG EXPORT',
-    title: 'Custom Chinese Hotel, Taxi & Severe Allergy Cards',
-    summary: 'Enter your hotel’s Chinese address or pick peanut allergy and celiac cards, then save images for offline use.',
-    to: '/tools/chinese-phrase-cards/',
-    cta: 'Make Offline Cards →',
-  },
-  {
-    index: '04',
-    kicker: 'DAILY DISPATCH · 20 REGIONAL RAIL CITIES',
-    title: '20 Underrated Chinese Cities by High-Speed Rail',
-    summary: 'Explore Jingdezhen kilns, Quanzhou alleys, Datong grottoes, Dali lakes, and Chongqing—with HSR times and 240h checks.',
-    to: '/cities/underrated-china-cities/',
-    cta: 'Explore 20-City Atlas →',
-  },
-] as const
-
-const quickToolDock = [
-  {
-    num: '01',
-    kicker: 'ENTRY & VISA',
-    title: '240h Transit & 30-Day Checker',
-    note: '57 transit + 50 unilateral countries',
+    id: 'visa',
+    title: 'Visa Checker',
+    note: '240h transit & 30-day rules',
     to: '/tools/240-hour-visa-free-checker/',
   },
   {
-    num: '02',
-    kicker: 'COST & RAIL',
-    title: 'Trip Budget & Rail Calculator',
-    note: 'CNY/USD tiers + live city stays',
+    id: 'payments',
+    title: 'Payments',
+    note: 'Alipay, WeChat & foreign cards',
+    to: '/guides/alipay-wechat-pay-setup/',
+  },
+  {
+    id: 'esim',
+    title: 'Internet & eSIM',
+    note: 'Airalo, Holafly & maps',
+    to: '/guides/china-esim-comparison/',
+  },
+  {
+    id: 'trains',
+    title: 'Train Tickets',
+    note: '12306 release date & seats',
+    to: '/guides/china-high-speed-rail/',
+  },
+  {
+    id: 'budget',
+    title: 'Trip Budget',
+    note: 'CNY/USD & rail estimator',
     to: '/exhibits/china-trip-budget-estimator/',
   },
   {
-    num: '03',
-    kicker: 'OFFLINE PNG',
-    title: 'Chinese Phrase & Hotel Cards',
-    note: 'Save images for offline use',
+    id: 'cards',
+    title: 'Taxi Cards',
+    note: 'Save offline Chinese cards',
     to: '/tools/chinese-phrase-cards/',
-  },
-  {
-    num: '04',
-    kicker: 'PAYMENTS & DATA',
-    title: 'Alipay, WeChat & eSIM Setup',
-    note: 'Foreign cards + 200 RMB rule',
-    to: '/guides/alipay-wechat-pay-setup/',
   },
 ] as const
 
 const airportQuickLinks = [
   { codes: 'PEK / PKX', city: 'Beijing', note: 'Express ¥25–35', to: '/first-day/#pek' },
-  { codes: 'PVG / SHA', city: 'Shanghai', note: 'Maglev / Line 2', to: '/first-day/#pvg' },
+  { codes: 'PVG / SHA', city: 'Shanghai', note: 'Line 2 / Night Bus', to: '/first-day/#pvg' },
   { codes: 'CAN', city: 'Guangzhou', note: 'Metro Line 3', to: '/first-day/#can' },
-  { codes: 'TFU', city: 'Chengdu', note: 'Line 18 Express', to: '/first-day/#tfu' },
+  { codes: 'TFU', city: 'Chengdu', note: 'Line 18 / 24h Bus', to: '/first-day/#tfu' },
   { codes: 'XIY', city: 'Xi’an', note: 'Line 14 → HSR', to: '/first-day/#xiy' },
   { codes: 'WKL', city: 'HK Rail Port', note: 'Co-Located CIQ', to: '/first-day/#wkl' },
 ] as const
@@ -181,158 +153,138 @@ const needHelpSolvers = [
   {
     tag: 'CONNECTIVITY',
     question: 'No Chinese Phone Number?',
-    answer: 'Use airport passport Wi-Fi kiosks + pre-installed international eSIM.',
+    answer: 'Airport passport Wi-Fi kiosks + international travel eSIM.',
     to: '/first-day/#first-60-minutes',
   },
   {
     tag: 'PAYMENTS',
     question: 'Can’t Add Your International Card?',
-    answer: 'Verify your passport at home, link two cards issued outside China, and note the ¥200 fee threshold.',
+    answer: 'Verify passport at home, link two cards, note the ¥200 tier.',
     to: '/guides/alipay-wechat-pay-setup/',
   },
   {
     tag: 'LATE ARRIVAL',
     question: 'Landing After Midnight?',
-    answer: 'Metro cutoffs, official metered taxi queues & DiDi via Alipay.',
-    to: '/first-day/#airport-picker',
+    answer: 'Night airport buses, metro cutoffs & official taxi ranks.',
+    to: '/first-day/?time=late#airport-picker',
   },
   {
-    tag: 'BULLET TRAINS',
-    question: 'How to Board High-Speed Rail?',
-    answer: '15-day release clocks and foreign-passport manual/e-ticket lanes.',
-    to: '/guides/china-high-speed-rail/',
+    tag: 'TRAIN TICKETS',
+    question: 'When Do Train Tickets Go on Sale?',
+    answer: '14 days before travel (12306 calculator) + passport gates.',
+    to: '/guides/china-high-speed-rail/#rail-release-calculator',
   },
   {
     tag: 'DINING SAFETY',
     question: 'Severe Allergies or Celiac?',
-    answer: 'Save offline peanut/nut cross-contact and strict gluten-free cards.',
+    answer: 'Save offline peanut/nut cross-contact & gluten-free cards.',
     to: '/tools/chinese-phrase-cards/',
   },
   {
     tag: 'HOTLINES',
     question: 'Emergency & NIA 12367 Help',
-    answer: 'Police 110, Ambulance 120, and 24/7 English NIA hotline 12367.',
+    answer: 'Police 110, Ambulance 120, and 24/7 English NIA line 12367.',
     to: '/first-day/#emergency-numbers',
   },
 ] as const
-
-const exhibitIndex = [
-  { num: '01', title: 'Forbidden City 1,450 m Central Axis', to: '/exhibits/forbidden-city-axis/' },
-  { num: '02', title: '2,120 km High-Speed Rail Elevation Profile', to: '/exhibits/china-rail-corridor/' },
-  { num: '03', title: 'Terracotta Army Vaults & 08:30 Loop', to: '/exhibits/terracotta-vaults/' },
-  { num: '04', title: '12-Month Climate & Golden Week Matrix', to: '/exhibits/china-climate-calendar/' },
-  { num: '05', title: 'China Trip Budget & Rail Fare Estimator', to: '/exhibits/china-trip-budget-estimator/' },
-  { num: '06', title: 'Siheyuan Courtyard & Dou-Gong Timber Anatomy', to: '/exhibits/chinese-courtyard-anatomy/' },
-] as const
-
-const corridorSummaryRows = [
-  {
-    stop: 'Beijing · Forbidden City & Great Wall',
-    nights: '3 Nights',
-    terrain: 'Imperial Axis & Ming Ridge',
-    railLeg: 'Start (PEK / PKX Arrival)',
-    landmarkTo: '/landmarks/forbidden-city/',
-    stayTo: '/stays/beijing-where-to-stay/',
-    stayLabel: 'Beijing Stays',
-  },
-  {
-    stop: 'Xi’an · Terracotta Army',
-    nights: '2 Nights',
-    terrain: 'Subterranean Qin Vaults',
-    railLeg: '4h 25m HSR from Beijing West',
-    landmarkTo: '/landmarks/terracotta-army/',
-    stayTo: '/stays/xian-where-to-stay/',
-    stayLabel: 'Xi’an Stays',
-  },
-  {
-    stop: 'Chengdu · Giant Panda Base',
-    nights: '3 Nights',
-    terrain: 'Sichuan Bamboo Basin & Teahouses',
-    railLeg: '3h 25m HSR from Xi’an North',
-    landmarkTo: '/landmarks/chengdu-panda-base/',
-    stayTo: '/stays/chengdu-where-to-stay/',
-    stayLabel: 'Chengdu Stays',
-  },
-  {
-    stop: 'Zhangjiajie · Wulingyuan',
-    nights: '2 Nights',
-    terrain: '3,000+ Quartz-Sandstone Pillars',
-    railLeg: 'Flight from Xi’an or Rail Connector',
-    landmarkTo: '/landmarks/zhangjiajie/',
-    stayTo: '/stays/zhangjiajie-where-to-stay/',
-    stayLabel: 'Zhangjiajie Stays',
-  },
-  {
-    stop: 'Guilin & Yangshuo · Li River',
-    nights: '2–3 Nights',
-    terrain: '83 km Limestone Karst Waterway',
-    railLeg: '6h HSR from Chengdu / Zhangjiajie',
-    landmarkTo: '/landmarks/li-river/',
-    stayTo: '/stays/guilin-yangshuo-where-to-stay/',
-    stayLabel: 'Guilin Stays',
-  },
-  {
-    stop: 'Shanghai & Suzhou Gardens',
-    nights: '3 Nights',
-    terrain: 'Yangtze Delta & Jiangnan Canals',
-    railLeg: '25 min G-Train Shanghai ↔ Suzhou',
-    landmarkTo: '/landmarks/suzhou-classical-gardens/',
-    stayTo: '/stays/shanghai-where-to-stay/',
-    stayLabel: 'Shanghai Stays',
-  },
-]
 </script>
 
 <template>
   <div>
-    <!-- Band 1: Above-the-Fold Editorial Headline + Primary CTAs + Lead Plate (7/5 Split) -->
-    <section aria-labelledby="lead-dispatch-heading" class="pb-16 lg:pb-24">
-      <div class="grid gap-10 lg:grid-cols-12 lg:items-start">
-        <!-- 7-Col Lead Story (Headline & CTAs Immediately Visible Above the Fold) -->
-        <article class="space-y-6 lg:col-span-7">
-          <div class="space-y-4">
-            <p class="editorial-eyebrow text-[var(--accent-seal)]">
-              INDEPENDENT CHINA FIELD GUIDE · ISSUE 01 · VERIFIED DEC 2026
-            </p>
+    <!-- Band 1: Action-First Hero + 6 High-Frequency Tools + Lead Plate -->
+    <section aria-labelledby="lead-dispatch-heading" class="pb-12 lg:pb-16">
+      <div class="grid gap-8 lg:grid-cols-12 lg:items-start">
+        <div class="space-y-5 lg:col-span-7">
+          <p class="editorial-eyebrow text-[var(--accent-seal)]">
+            THE PRACTICAL TRAVEL COMPANION · VERIFIED DEC 2026
+          </p>
 
-            <h1 id="lead-dispatch-heading" class="font-serif text-4xl font-normal tracking-[-0.025em] text-[var(--ink-primary)] sm:text-5xl">
-              Plan Your First Trip to China
-            </h1>
+          <h1 id="lead-dispatch-heading" class="font-serif text-3xl font-normal tracking-[-0.025em] text-[var(--ink-primary)] sm:text-5xl">
+            Plan Your First Trip to China
+          </h1>
 
-            <p class="font-serif text-xl italic text-[var(--ink-primary)]">
-              Reading China by Rail, Courtyard &amp; Terrain.
-            </p>
+          <p class="editorial-prose text-[var(--ink-secondary)]">
+            Check visa-free entry rules, set up Alipay and mobile data, compare rail itineraries, estimate your travel
+            budget, and save Chinese phrase cards for offline use. Already in China? Find your airport transfer and get
+            practical help right away.
+          </p>
 
-            <p class="editorial-prose text-[var(--ink-secondary)]">
-              Plan your first trip to China with confidence. Check visa-free entry rules, compare itineraries, estimate
-              your travel budget, set up mobile payments and data, and save Chinese phrase cards for use offline.
-              Already in China? Find your airport transfer and get practical help for your first day.
-            </p>
-
-            <div class="flex flex-wrap items-center gap-3 pt-1">
-              <NuxtLink
-                to="/guides/china-travel-apps-checklist/#preflight-checklist"
-                class="inline-flex items-center border border-[var(--accent-seal)] bg-[var(--accent-seal)] px-5 py-2.5 text-sm font-semibold text-[var(--bg-surface)] transition-colors hover:bg-[var(--accent-seal-hover)]"
-              >
-                Before You Fly
-              </NuxtLink>
-              <NuxtLink
-                to="/first-day/"
-                class="inline-flex items-center border border-[var(--ink-primary)] bg-[var(--ink-primary)] px-5 py-2.5 text-sm font-semibold text-[var(--bg-surface)] transition-colors hover:border-[var(--accent-pine)] hover:bg-[var(--accent-pine)]"
-              >
-                I’ve Just Landed
-              </NuxtLink>
-              <NuxtLink
-                to="/itineraries/"
-                class="inline-flex items-center border border-[var(--border-strong)] bg-[var(--bg-surface)] px-4 py-2.5 text-sm font-semibold text-[var(--ink-primary)] transition-colors hover:border-[var(--accent-seal)] hover:text-[var(--accent-seal)]"
-              >
-                Explore Itineraries
-              </NuxtLink>
-            </div>
+          <div class="flex flex-wrap items-center gap-2.5 pt-1">
+            <NuxtLink
+              to="/itineraries/"
+              class="inline-flex items-center border border-[var(--accent-seal)] bg-[var(--accent-seal)] px-4 py-2.5 text-sm font-semibold text-[var(--bg-surface)] transition-colors hover:bg-[var(--accent-seal-hover)] sm:px-5"
+            >
+              Plan My Trip
+            </NuxtLink>
+            <NuxtLink
+              to="/guides/china-travel-apps-checklist/#preflight-checklist"
+              class="inline-flex items-center border border-[var(--ink-primary)] bg-[var(--ink-primary)] px-4 py-2.5 text-sm font-semibold text-[var(--bg-surface)] transition-colors hover:border-[var(--accent-pine)] hover:bg-[var(--accent-pine)] sm:px-5"
+            >
+              Before I Fly
+            </NuxtLink>
+            <NuxtLink
+              to="/first-day/"
+              class="inline-flex items-center border border-[var(--border-strong)] bg-[var(--bg-surface)] px-4 py-2.5 text-sm font-semibold text-[var(--ink-primary)] transition-colors hover:border-[var(--accent-seal)] hover:text-[var(--accent-seal)] sm:px-5"
+            >
+              I’m in China
+            </NuxtLink>
           </div>
 
+          <!-- 6 High-Frequency Tools Grid (Immediately Visible on First/Second Mobile Viewport) -->
+          <div class="grid grid-cols-2 gap-2.5 pt-2 sm:grid-cols-3">
+            <NuxtLink
+              v-for="tool in sixCoreTools"
+              :key="tool.id"
+              :to="tool.to"
+              class="exhibition-card group flex items-start gap-3 p-3.5 transition-colors hover:border-[var(--accent-seal)]"
+            >
+              <span class="mt-0.5 shrink-0 text-[var(--accent-pine)] transition-colors group-hover:text-[var(--accent-seal)]" aria-hidden="true">
+                <!-- Passport / Visa -->
+                <svg v-if="tool.id === 'visa'" viewBox="0 0 20 20" fill="none" class="h-4 w-4">
+                  <rect x="4" y="2.75" width="12" height="14.5" stroke="currentColor" stroke-width="1.25" />
+                  <circle cx="10" cy="8.75" r="2.5" stroke="currentColor" stroke-width="1.25" />
+                  <path d="M7 14H13" stroke="currentColor" stroke-width="1.25" />
+                </svg>
+                <!-- Card / Payments -->
+                <svg v-else-if="tool.id === 'payments'" viewBox="0 0 20 20" fill="none" class="h-4 w-4">
+                  <rect x="2.75" y="4.75" width="14.5" height="10.5" stroke="currentColor" stroke-width="1.25" />
+                  <path d="M2.75 8.5H17.25M5.5 12H8.5" stroke="currentColor" stroke-width="1.25" />
+                </svg>
+                <!-- Signal / eSIM -->
+                <svg v-else-if="tool.id === 'esim'" viewBox="0 0 20 20" fill="none" class="h-4 w-4">
+                  <path d="M4 15.5V12.5M8 15.5V9.5M12 15.5V6.5M16 15.5V3.75" stroke="currentColor" stroke-width="1.3" stroke-linecap="square" />
+                </svg>
+                <!-- Rail / Train -->
+                <svg v-else-if="tool.id === 'trains'" viewBox="0 0 20 20" fill="none" class="h-4 w-4">
+                  <rect x="4.5" y="3" width="11" height="11.5" stroke="currentColor" stroke-width="1.25" />
+                  <path d="M4.5 9.5H15.5M6.5 14.5L4.5 17M13.5 14.5L15.5 17" stroke="currentColor" stroke-width="1.25" />
+                </svg>
+                <!-- Budget / Ledger -->
+                <svg v-else-if="tool.id === 'budget'" viewBox="0 0 20 20" fill="none" class="h-4 w-4">
+                  <circle cx="10" cy="10" r="6.75" stroke="currentColor" stroke-width="1.25" />
+                  <path d="M10 6.25V13.75M7.75 8.5C7.75 7.7 8.75 7.25 10 7.25C11.25 7.25 12 7.7 12 8.45C12 9.4 10.9 9.75 10 10C9.1 10.25 8 10.6 8 11.55C8 12.3 8.8 12.75 10 12.75C11.25 12.75 12.25 12.3 12.25 11.5" stroke="currentColor" stroke-width="1.15" />
+                </svg>
+                <!-- Taxi / Offline Card -->
+                <svg v-else viewBox="0 0 20 20" fill="none" class="h-4 w-4">
+                  <rect x="2.75" y="4" width="14.5" height="12" stroke="currentColor" stroke-width="1.25" />
+                  <path d="M5.75 8H14.25M5.75 11.75H11" stroke="currentColor" stroke-width="1.25" />
+                </svg>
+              </span>
+              <div class="min-w-0">
+                <p class="font-serif text-base leading-tight font-normal text-[var(--ink-primary)] group-hover:text-[var(--accent-seal)]">
+                  {{ tool.title }}
+                </p>
+                <p class="mt-0.5 text-[11px] leading-snug text-[var(--ink-secondary)]">
+                  {{ tool.note }}
+                </p>
+              </div>
+            </NuxtLink>
+          </div>
+        </div>
+
+        <!-- 5-Col Flagship Photograph + Quick Itinerary Links -->
+        <div class="space-y-4 lg:col-span-5">
           <EditorialPhotoFigure
-            class="pt-2"
             :to="classicItinerary.path"
             :priority="true"
             :media="{
@@ -347,69 +299,50 @@ const corridorSummaryRows = [
               sourceUrl: corridorPlate.sourceUrl,
             }"
           />
-        </article>
 
-        <!-- 5-Col Stacked Planning Tools & Dispatches -->
-        <aside
-          aria-label="Featured planning tools and dispatches"
-          class="divide-y divide-[var(--border-hairline)] border-t border-[var(--border-hairline)] lg:col-span-5 lg:border-t-0 lg:border-l lg:pl-10"
-        >
-          <article
-            v-for="(item, idx) in stackedDispatches"
-            :key="item.to"
-            class="space-y-2"
-            :class="idx === 0 ? 'pt-6 pb-5 lg:pt-0' : 'py-5'"
-          >
-            <p class="editorial-eyebrow text-[var(--accent-pine)]">
-              {{ item.index }} · {{ item.kicker }}
-            </p>
-            <h2 class="font-serif text-xl font-normal leading-snug text-[var(--ink-primary)] sm:text-2xl">
-              <NuxtLink :to="item.to" class="transition-colors hover:text-[var(--accent-seal)]">
-                {{ item.title }}
-              </NuxtLink>
-            </h2>
-            <p class="text-sm leading-relaxed text-[var(--ink-secondary)]">
-              {{ item.summary }}
-            </p>
-            <div class="pt-0.5">
-              <NuxtLink :to="item.to" class="editorial-link text-xs font-semibold text-[var(--accent-seal)]">
-                {{ item.cta }}
-              </NuxtLink>
-            </div>
-          </article>
-        </aside>
-      </div>
-
-      <!-- High-Frequency 4-Tile Travel Tool Dock (Directly Below Hero) -->
-      <div class="mt-10 border border-[var(--border-hairline)] bg-[var(--bg-surface)]">
-        <div class="grid divide-y divide-[var(--border-hairline)] sm:grid-cols-2 sm:divide-y-0 lg:grid-cols-4 lg:divide-x">
-          <NuxtLink
-            v-for="tool in quickToolDock"
-            :key="tool.num"
-            :to="tool.to"
-            class="group flex flex-col justify-between gap-2.5 border-b border-[var(--border-hairline)] p-5 transition-colors hover:bg-[var(--bg-muted)]/60 sm:odd:border-r lg:border-b-0 lg:odd:border-r-0"
-          >
-            <div class="space-y-1.5">
-              <p class="editorial-eyebrow flex items-center justify-between text-[var(--accent-pine)]">
-                <span>{{ tool.num }} · {{ tool.kicker }}</span>
-                <span class="text-[var(--accent-seal)] transition-transform duration-200 group-hover:translate-x-0.5" aria-hidden="true">→</span>
+          <div class="border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-4">
+            <div class="flex items-baseline justify-between gap-2 border-b border-[var(--border-hairline)] pb-2">
+              <p class="editorial-eyebrow text-[var(--accent-pine)]">
+                COMPARE 7-, 10- &amp; 14-DAY TRAIN ROUTES
               </p>
-              <h2 class="font-serif text-lg font-normal text-[var(--ink-primary)] transition-colors group-hover:text-[var(--accent-seal)]">
-                {{ tool.title }}
-              </h2>
+              <NuxtLink to="/itineraries/" class="font-mono text-[10px] tracking-[0.1em] text-[var(--accent-seal)] uppercase hover:underline">
+                All Routes →
+              </NuxtLink>
             </div>
-            <p class="text-xs text-[var(--ink-secondary)]">
-              {{ tool.note }}
-            </p>
-          </NuxtLink>
+            <div class="overflow-x-auto">
+              <table class="w-full border-collapse text-left text-xs">
+                <thead>
+                  <tr class="border-b border-[var(--border-hairline)] font-mono text-[10px] tracking-[0.08em] text-[var(--ink-secondary)] uppercase">
+                    <th scope="col" class="py-2 pr-3 font-medium">Itinerary</th>
+                    <th scope="col" class="py-2 pr-3 font-medium">Cities</th>
+                    <th scope="col" class="py-2 text-right font-medium">Mid-Range</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-[var(--border-hairline)]">
+                  <tr v-for="routeItem in allItineraries" :key="routeItem.slug">
+                    <th scope="row" class="py-2.5 pr-3 font-semibold text-[var(--ink-primary)]">
+                      <NuxtLink :to="routeItem.path" class="transition-colors hover:text-[var(--accent-seal)]">
+                        {{ routeItem.shortTitle }}
+                      </NuxtLink>
+                    </th>
+                    <td class="py-2.5 pr-3 text-[11px] text-[var(--ink-secondary)]">
+                      {{ routeItem.region }}
+                    </td>
+                    <td class="py-2.5 text-right font-mono text-[11px] whitespace-nowrap text-[var(--accent-pine)]">
+                      {{ routeItem.quickFacts[3]?.value }}
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
         </div>
       </div>
     </section>
 
-    <!-- Band 1.5: Just Landed Airport Strip + Need Help? Quick-Fix Desk -->
-    <section aria-labelledby="need-help-heading" class="space-y-10 border-t border-[var(--border-hairline)] py-16 lg:py-20">
-      <!-- Where Are You Landing? 6-Airport Quick Strip -->
-      <div class="space-y-4">
+    <!-- Band 2: Airport Arrival Strip + 6 Common First-Trip Problems -->
+    <section aria-labelledby="need-help-heading" class="space-y-8 border-t border-[var(--border-hairline)] py-12 lg:py-16">
+      <div class="space-y-3.5">
         <div class="flex flex-wrap items-baseline justify-between gap-3">
           <div class="space-y-1">
             <p class="editorial-eyebrow text-[var(--accent-seal)]">
@@ -419,35 +352,34 @@ const corridorSummaryRows = [
               Choose Your Arrival Airport or Railway Station
             </h2>
           </div>
-          <NuxtLink to="/first-day/" class="editorial-link text-sm font-semibold text-[var(--accent-pine)]">
+          <NuxtLink to="/first-day/" class="editorial-link text-xs font-semibold text-[var(--accent-pine)] sm:text-sm">
             Open Full Arrival Hub →
           </NuxtLink>
         </div>
 
-        <div class="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6">
+        <div class="grid grid-cols-2 gap-2.5 sm:grid-cols-3 lg:grid-cols-6">
           <NuxtLink
             v-for="hub in airportQuickLinks"
             :key="hub.codes"
             :to="hub.to"
-            class="exhibition-card group flex flex-col justify-between gap-2 p-4 transition-colors hover:border-[var(--accent-seal)]"
+            class="exhibition-card group flex flex-col justify-between gap-1.5 p-3.5 transition-colors hover:border-[var(--accent-seal)]"
           >
             <div>
-              <p class="font-mono text-[11px] font-medium tracking-[0.1em] text-[var(--accent-seal)] uppercase">
+              <p class="font-mono text-[10px] font-medium tracking-[0.1em] text-[var(--accent-seal)] uppercase">
                 {{ hub.codes }}
               </p>
-              <p class="mt-1 font-serif text-lg font-normal text-[var(--ink-primary)] group-hover:text-[var(--accent-seal)]">
+              <p class="mt-0.5 font-serif text-base font-normal text-[var(--ink-primary)] group-hover:text-[var(--accent-seal)]">
                 {{ hub.city }}
               </p>
             </div>
-            <p class="font-mono text-[10px] tracking-[0.06em] text-[var(--ink-secondary)]">
+            <p class="font-mono text-[10px] tracking-[0.04em] text-[var(--ink-secondary)]">
               {{ hub.note }} →
             </p>
           </NuxtLink>
         </div>
       </div>
 
-      <!-- Need Help? 6 Practical Anxiety Solvers -->
-      <div class="space-y-4 border-t border-[var(--border-hairline)] pt-10">
+      <div class="space-y-4 border-t border-[var(--border-hairline)] pt-8">
         <div class="space-y-1">
           <p class="editorial-eyebrow text-[var(--accent-pine)]">
             NEED HELP? · COMMON QUESTIONS
@@ -457,164 +389,104 @@ const corridorSummaryRows = [
           </h2>
         </div>
 
-        <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        <div class="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
           <NuxtLink
             v-for="item in needHelpSolvers"
             :key="item.question"
             :to="item.to"
-            class="exhibition-card group flex flex-col justify-between gap-2.5 p-5 transition-colors hover:border-[var(--accent-pine)]"
+            class="exhibition-card group flex flex-col justify-between gap-2 p-4 transition-colors hover:border-[var(--accent-pine)]"
           >
-            <div class="space-y-1.5">
+            <div class="space-y-1">
               <p class="editorial-eyebrow text-[var(--accent-pine)]">
                 {{ item.tag }}
               </p>
-              <h3 class="font-serif text-xl font-normal text-[var(--ink-primary)] group-hover:text-[var(--accent-seal)]">
+              <h3 class="font-serif text-lg font-normal text-[var(--ink-primary)] group-hover:text-[var(--accent-seal)]">
                 {{ item.question }}
               </h3>
               <p class="text-xs leading-relaxed text-[var(--ink-secondary)]">
                 {{ item.answer }}
               </p>
             </div>
-            <span class="font-mono text-[11px] tracking-[0.08em] text-[var(--accent-seal)] uppercase">
-              Solve Now →
+            <span class="font-mono text-[10px] tracking-[0.08em] text-[var(--accent-seal)] uppercase">
+              View Guide →
             </span>
           </NuxtLink>
         </div>
       </div>
     </section>
 
-    <!-- Band 2: Daily China City Dispatch (Immediately Below Hero) -->
+    <!-- Band 3: City of the Day (20 Regional Rail Cities) -->
     <section
       aria-labelledby="daily-dispatch-band-heading"
-      class="border-t border-[var(--border-hairline)] py-16 lg:py-24"
+      class="border-t border-[var(--border-hairline)] py-12 lg:py-16"
     >
-      <div class="mb-8 grid gap-4 lg:grid-cols-12 lg:items-end">
-        <div class="space-y-2 lg:col-span-8">
+      <div class="mb-6 flex flex-wrap items-end justify-between gap-4">
+        <div class="space-y-1.5">
           <p class="editorial-eyebrow text-[var(--accent-seal)]">
-            DAILY DISPATCH · 20 REGIONAL CITIES BY RAIL
+            CITY OF THE DAY · 20 REGIONAL STOPS BY RAIL
           </p>
-          <h2 id="daily-dispatch-band-heading" class="font-serif text-3xl font-normal text-[var(--ink-primary)] sm:text-4xl">
+          <h2 id="daily-dispatch-band-heading" class="font-serif text-2xl font-normal text-[var(--ink-primary)] sm:text-3xl">
             Beyond the Big Six: Today’s China City Pick
           </h2>
         </div>
-        <div class="space-y-2 lg:col-span-4 lg:text-right">
-          <p class="text-sm leading-relaxed text-[var(--ink-secondary)]">
-            A new lesser-known destination every day with exact bullet-train times, 240-hour transit checks, and offline Chinese station cards.
-          </p>
-          <NuxtLink
-            to="/cities/underrated-china-cities/"
-            class="editorial-link inline-block font-mono text-xs tracking-[0.12em] text-[var(--accent-seal)] uppercase"
-          >
-            Open Complete 20-City Atlas →
-          </NuxtLink>
-        </div>
+        <NuxtLink
+          to="/cities/underrated-china-cities/"
+          class="editorial-link font-mono text-xs tracking-[0.12em] text-[var(--accent-seal)] uppercase"
+        >
+          Browse All 20 Regional Cities →
+        </NuxtLink>
       </div>
 
       <DailyCityDispatch />
     </section>
 
-    <!-- Band 2B: Interactive China 7-Hub Corridor Atlas -->
+    <!-- Band 4: Interactive Train Route Map -->
     <section
       aria-labelledby="atlas-band-heading"
-      class="border-t border-[var(--border-hairline)] py-16 lg:py-24"
+      class="border-t border-[var(--border-hairline)] py-12 lg:py-16"
     >
-      <div class="mb-8 grid gap-4 lg:grid-cols-12 lg:items-end">
-        <div class="space-y-2 lg:col-span-8">
+      <div class="mb-6 flex flex-wrap items-end justify-between gap-4">
+        <div class="space-y-1.5">
           <p class="editorial-eyebrow text-[var(--accent-pine)]">
-            CHAPTER 01 · GEOGRAPHIC ORIENTATION
+            INTERACTIVE TRAIN ROUTE MAP
           </p>
-          <h2 id="atlas-band-heading" class="font-serif text-3xl font-normal text-[var(--ink-primary)] sm:text-4xl">
+          <h2 id="atlas-band-heading" class="font-serif text-2xl font-normal text-[var(--ink-primary)] sm:text-3xl">
             Orienting China’s Major Hubs Before Booking Flights
           </h2>
         </div>
-        <p class="text-sm leading-relaxed text-[var(--ink-secondary)] lg:col-span-4">
-          Filter by trip length and select any hub below to inspect direct bullet-train times, 240-hour transit
-          eligibility, and city stay guides.
-        </p>
+        <NuxtLink
+          to="/exhibits/"
+          class="editorial-link font-mono text-xs tracking-[0.12em] text-[var(--accent-pine)] uppercase"
+        >
+          All Interactive Tools →
+        </NuxtLink>
       </div>
 
       <ChinaCorridorOverviewMap />
     </section>
 
-    <!-- Band 3: All 6 Interactive Visual Exhibits Spotlight -->
-    <section
-      aria-labelledby="exhibit-spotlight-heading"
-      class="border-t border-[var(--border-hairline)] py-16 lg:py-24"
-    >
-      <div class="grid gap-10 border border-[var(--border-hairline)] bg-[var(--bg-muted)] p-6 sm:p-10 lg:grid-cols-12 lg:items-start lg:p-12">
-        <div class="space-y-5 lg:col-span-5">
-          <p class="editorial-eyebrow text-[var(--accent-seal)]">
-            INTERACTIVE EXHIBITS · 06 VISUAL PLANNING TOOLS
-          </p>
-          <h2 id="exhibit-spotlight-heading" class="font-serif text-3xl font-normal text-[var(--ink-primary)] sm:text-4xl">
-            Architectural Diagrams, Rail Profiles &amp; Budget Ledgers
-          </h2>
-          <p class="text-sm leading-relaxed text-[var(--ink-secondary)]">
-            Explore palace elevations, bullet-train mountain passes, seasonal weather windows, and daily CNY/USD cost
-            breakdowns—designed for fast loading on mobile travel connections.
-          </p>
-          <div class="pt-1">
-            <NuxtLink
-              to="/exhibits/"
-              class="inline-flex items-center border border-[var(--ink-primary)] bg-[var(--ink-primary)] px-4 py-2 text-sm font-semibold text-[var(--bg-surface)] transition-colors hover:border-[var(--accent-seal)] hover:bg-[var(--accent-seal)]"
-            >
-              Browse All 6 Exhibits + Visa Tool →
-            </NuxtLink>
-          </div>
-        </div>
-
-        <ol class="grid gap-3 sm:grid-cols-2 lg:col-span-7">
-          <li
-            v-for="ex in exhibitIndex"
-            :key="ex.to"
-            class="exhibition-card p-4 transition-colors hover:border-[var(--accent-seal)]"
-          >
-            <NuxtLink :to="ex.to" class="group flex h-full flex-col justify-between gap-3">
-              <div class="space-y-1.5">
-                <p class="editorial-eyebrow text-[var(--accent-pine)]">
-                  EXHIBIT {{ ex.num }}
-                </p>
-                <p class="font-serif text-lg font-normal leading-snug text-[var(--ink-primary)] transition-colors group-hover:text-[var(--accent-seal)]">
-                  {{ ex.title }}
-                </p>
-              </div>
-              <span class="font-mono text-[11px] tracking-[0.12em] text-[var(--accent-seal)] uppercase">
-                Open →
-              </span>
-            </NuxtLink>
-          </li>
-        </ol>
-      </div>
-    </section>
-
-    <!-- Band 4: Seven Landmark Dossiers in Strict Sequential Order (FIG. 02 → FIG. 08, Zero Dead Space) -->
+    <!-- Band 5: Seven Essential Attractions (Compact 2-Col Mobile / 3-Col Desktop Grid) -->
     <section
       aria-labelledby="landmarks-essay-heading"
-      class="border-t border-[var(--border-hairline)] py-16 lg:py-24"
+      class="border-t border-[var(--border-hairline)] py-12 lg:py-16"
     >
-      <div class="space-y-12">
-        <div class="grid gap-6 border-b border-[var(--border-hairline)] pb-8 lg:grid-cols-12 lg:items-end">
-          <div class="space-y-2 lg:col-span-8">
+      <div class="space-y-8">
+        <div class="flex flex-wrap items-end justify-between gap-4 border-b border-[var(--border-hairline)] pb-6">
+          <div class="space-y-1.5">
             <p class="editorial-eyebrow text-[var(--accent-pine)]">
-              CHAPTER 02 · PLACES, ARCHITECTURE &amp; LANDSCAPE
+              ATTRACTION GUIDES · TICKETS, GATES &amp; TIMING
             </p>
-            <h2 id="landmarks-essay-heading" class="font-serif text-3xl font-normal text-[var(--ink-primary)] sm:text-4xl">
-              Seven Landmark Dossiers Across China
+            <h2 id="landmarks-essay-heading" class="font-serif text-2xl font-normal text-[var(--ink-primary)] sm:text-3xl">
+              Seven Essential Sights Across China
             </h2>
-            <p class="max-w-2xl text-sm leading-relaxed text-[var(--ink-secondary)]">
-              Every dossier pairs morning crowd-timing windows, gate orientation schematics, and one-tap full-screen
-              Chinese driver cards.
-            </p>
           </div>
-          <div class="lg:col-span-4 lg:text-right">
-            <NuxtLink to="/culture/" class="editorial-link font-mono text-xs tracking-[0.12em] text-[var(--accent-seal)] uppercase">
-              Open Complete Culture Archive →
-            </NuxtLink>
-          </div>
+          <NuxtLink to="/culture/" class="editorial-link font-mono text-xs tracking-[0.12em] text-[var(--accent-seal)] uppercase">
+            Culture &amp; Kung Fu Guides →
+          </NuxtLink>
         </div>
 
-        <!-- Flagship Lead Spread (7-Col Photo + 5-Col Editorial Brief): FIG. 02 Forbidden City -->
-        <article class="grid gap-8 lg:grid-cols-12 lg:items-start">
+        <!-- Lead Spread: Forbidden City -->
+        <article class="grid gap-6 lg:grid-cols-12 lg:items-start">
           <EditorialPhotoFigure
             class="lg:col-span-7"
             :to="leadForbiddenCity.path"
@@ -631,12 +503,12 @@ const corridorSummaryRows = [
             }"
           />
 
-          <div class="space-y-5 lg:col-span-5 lg:border-l lg:border-[var(--border-hairline)] lg:pl-8">
-            <div class="space-y-2.5">
+          <div class="space-y-4 lg:col-span-5 lg:border-l lg:border-[var(--border-hairline)] lg:pl-7">
+            <div class="space-y-2">
               <p class="editorial-eyebrow text-[var(--accent-seal)]">
-                LEAD DOSSIER · {{ leadForbiddenCity.region }}
+                FEATURED ATTRACTION · {{ leadForbiddenCity.region }}
               </p>
-              <h3 class="font-serif text-3xl font-normal text-[var(--ink-primary)]">
+              <h3 class="font-serif text-2xl font-normal text-[var(--ink-primary)] sm:text-3xl">
                 <NuxtLink :to="leadForbiddenCity.path" class="transition-colors hover:text-[var(--accent-seal)]">
                   {{ leadForbiddenCity.name }}
                 </NuxtLink>
@@ -646,27 +518,9 @@ const corridorSummaryRows = [
               </p>
             </div>
 
-            <dl class="grid grid-cols-2 gap-4 border-y border-[var(--border-hairline)] py-4">
-              <div
-                v-for="fact in leadForbiddenCity.quickFacts.slice(0, 2)"
-                :key="fact.label"
-                class="space-y-1"
-              >
-                <dt class="editorial-eyebrow text-[var(--accent-pine)]">
-                  {{ fact.label }}
-                </dt>
-                <dd class="font-serif text-base font-normal text-[var(--ink-primary)]">
-                  {{ fact.value }}
-                </dd>
-                <dd class="text-xs leading-relaxed text-[var(--ink-secondary)]">
-                  {{ fact.note }}
-                </dd>
-              </div>
-            </dl>
-
-            <div class="flex flex-wrap items-center gap-5 text-xs font-semibold">
+            <div class="flex flex-wrap items-center gap-4 pt-1 text-xs font-semibold">
               <NuxtLink :to="leadForbiddenCity.path" class="editorial-link text-[var(--accent-seal)]">
-                Read Forbidden City Dossier →
+                Read Attraction Guide →
               </NuxtLink>
               <NuxtLink to="/exhibits/forbidden-city-axis/" class="editorial-link text-[var(--accent-pine)]">
                 Interactive Axis Plan →
@@ -675,185 +529,97 @@ const corridorSummaryRows = [
           </div>
         </article>
 
-        <!-- Uniform 3×2 Landmark Grid (FIG. 03 → FIG. 08): Equal Framing & Aligned Baselines -->
-        <div class="grid gap-x-8 gap-y-12 border-t border-[var(--border-hairline)] pt-12 sm:grid-cols-2 lg:grid-cols-3">
+        <!-- Compact 2-Col Mobile / 3-Col Desktop Grid for Remaining 6 Sights -->
+        <div class="grid grid-cols-2 gap-x-4 gap-y-6 border-t border-[var(--border-hairline)] pt-8 sm:gap-x-6 lg:grid-cols-3">
           <article
             v-for="item in companionLandmarks"
             :key="item.slug"
-            class="flex flex-col justify-between gap-4"
+            class="flex flex-col justify-between gap-2.5"
           >
-            <div class="space-y-3.5">
-              <figure class="space-y-2">
-                <NuxtLink :to="item.path" class="editorial-plate-frame block aspect-[16/10]">
-                  <img
-                    :src="item.plate.src"
-                    :alt="item.plate.alt"
-                    :width="item.plate.width"
-                    :height="item.plate.height"
-                    loading="lazy"
-                    decoding="async"
-                    class="editorial-plate-img h-full w-full object-cover"
-                  >
-                </NuxtLink>
-                <figcaption class="editorial-figure-caption space-y-1">
-                  <div class="flex items-baseline justify-between gap-2">
-                    <span class="editorial-eyebrow text-[var(--accent-pine)]">{{ item.region }}</span>
-                    <span class="editorial-eyebrow shrink-0 text-[var(--ink-secondary)]">{{ item.plate.plateNumber }}</span>
-                  </div>
-                  <p
-                    v-if="item.plate.credit"
-                    class="font-mono text-[10px] tracking-[0.08em] text-[var(--ink-secondary)] uppercase"
-                  >
-                    <span>Photo: {{ item.plate.credit }}</span>
-                    <template v-if="item.plate.license">
-                      <span aria-hidden="true"> · </span>
-                      <a
-                        v-if="item.plate.sourceUrl"
-                        :href="item.plate.sourceUrl"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        class="underline decoration-[var(--border-hairline)] underline-offset-2 transition-colors hover:text-[var(--ink-primary)]"
-                      >
-                        {{ item.plate.license }}
-                      </a>
-                      <span v-else>{{ item.plate.license }}</span>
-                    </template>
-                  </p>
-                </figcaption>
-              </figure>
-
-              <div class="space-y-1.5">
-                <h3 class="font-serif text-xl font-normal text-[var(--ink-primary)]">
-                  <NuxtLink :to="item.path" class="transition-colors hover:text-[var(--accent-seal)]">
-                    {{ item.shortTitle }}
-                  </NuxtLink>
-                </h3>
-                <p class="text-sm leading-relaxed text-[var(--ink-secondary)]">
-                  {{ item.seo.description }}
-                </p>
-              </div>
-            </div>
-
-            <div class="pt-1">
-              <NuxtLink :to="item.path" class="editorial-link inline-block text-xs font-semibold text-[var(--accent-seal)]">
-                Open Dossier →
+            <div class="space-y-2">
+              <NuxtLink :to="item.path" class="editorial-plate-frame block aspect-[16/10]">
+                <img
+                  :src="item.plate.src"
+                  :alt="item.plate.alt"
+                  :width="item.plate.width"
+                  :height="item.plate.height"
+                  loading="lazy"
+                  decoding="async"
+                  class="editorial-plate-img h-full w-full object-cover"
+                >
               </NuxtLink>
+              <p class="font-mono text-[10px] tracking-[0.1em] text-[var(--accent-pine)] uppercase">
+                {{ item.region }}
+              </p>
+              <h3 class="font-serif text-base leading-snug font-normal text-[var(--ink-primary)] sm:text-xl">
+                <NuxtLink :to="item.path" class="transition-colors hover:text-[var(--accent-seal)]">
+                  {{ item.shortTitle }}
+                </NuxtLink>
+              </h3>
+              <p class="hidden text-xs leading-relaxed text-[var(--ink-secondary)] sm:block">
+                {{ item.seo.description }}
+              </p>
             </div>
+            <NuxtLink :to="item.path" class="editorial-link inline-block text-xs font-semibold text-[var(--accent-seal)]">
+              Read Guide →
+            </NuxtLink>
           </article>
         </div>
       </div>
     </section>
 
-    <!-- Band 5: Six-City Corridor Matrix -->
-    <section
-      aria-labelledby="corridor-table-heading"
-      class="border-t border-[var(--border-hairline)] py-16 lg:py-24"
-    >
-      <div class="space-y-6">
-        <div class="grid gap-6 lg:grid-cols-12 lg:items-end">
-          <div class="space-y-2 lg:col-span-8">
-            <p class="editorial-eyebrow text-[var(--accent-pine)]">
-              CHAPTER 03 · SIX-HUB REFERENCE TABLE
-            </p>
-            <h2 id="corridor-table-heading" class="font-serif text-3xl font-normal text-[var(--ink-primary)] sm:text-4xl">
-              China’s Six Core Rail Hubs at a Glance
-            </h2>
-          </div>
-          <div class="lg:col-span-4 lg:text-right">
-            <NuxtLink to="/cities/" class="editorial-link font-mono text-xs tracking-[0.12em] text-[var(--accent-pine)] uppercase">
-              Explore All 6 City Basecamps →
-            </NuxtLink>
-          </div>
-        </div>
-
-        <p class="editorial-eyebrow text-[var(--ink-secondary)] md:hidden">
-          Swipe table horizontally →
-        </p>
-
-        <div class="exhibition-card overflow-x-auto">
-          <table class="w-full min-w-[680px] border-collapse text-left text-sm">
-            <thead>
-              <tr class="border-b border-[var(--border-hairline)] bg-[var(--bg-muted)] font-mono text-[11px] tracking-[0.12em] text-[var(--ink-secondary)] uppercase">
-                <th scope="col" class="px-4 py-3.5 font-medium">Hub &amp; Landmark</th>
-                <th scope="col" class="px-4 py-3.5 font-medium">Ideal Nights</th>
-                <th scope="col" class="px-4 py-3.5 font-medium">Landscape Character</th>
-                <th scope="col" class="px-4 py-3.5 font-medium">Corridor Connection</th>
-                <th scope="col" class="px-4 py-3.5 font-medium">Companion Guide</th>
-              </tr>
-            </thead>
-            <tbody class="divide-y divide-[var(--border-hairline)]">
-              <tr v-for="row in corridorSummaryRows" :key="row.stop" class="bg-[var(--bg-surface)]">
-                <th scope="row" class="bg-[var(--bg-surface)] px-4 py-3.5 font-semibold text-[var(--ink-primary)]">
-                  <NuxtLink :to="row.landmarkTo" class="editorial-link text-[var(--ink-primary)]">
-                    {{ row.stop }}
-                  </NuxtLink>
-                </th>
-                <td class="px-4 py-3.5 font-semibold text-[var(--accent-pine)]">{{ row.nights }}</td>
-                <td class="px-4 py-3.5 text-[var(--ink-secondary)]">{{ row.terrain }}</td>
-                <td class="px-4 py-3.5 text-[var(--ink-primary)]">{{ row.railLeg }}</td>
-                <td class="px-4 py-3.5">
-                  <NuxtLink :to="row.stayTo" class="editorial-link text-xs font-semibold text-[var(--accent-seal)]">
-                    {{ row.stayLabel }} →
-                  </NuxtLink>
-                </td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-      </div>
-    </section>
-
-    <!-- Band 6: Asymmetric 5-Col City Basecamps + 7-Col Numbered Field Guides Ledger -->
+    <!-- Band 6: Compact Where to Stay + Practical Field Guides Split -->
     <section
       aria-labelledby="logistics-hub-heading"
-      class="border-t border-[var(--border-hairline)] py-16 lg:py-24"
+      class="border-t border-[var(--border-hairline)] py-12 lg:py-16"
     >
-      <div class="grid gap-12 lg:grid-cols-12 lg:items-start">
-        <!-- 5-Col City Basecamps -->
-        <div class="space-y-6 lg:col-span-5">
-          <div class="space-y-2">
-            <p class="editorial-eyebrow text-[var(--accent-pine)]">
-              CHAPTER 04 · 06 CITY BASECAMPS
-            </p>
-            <h2 id="logistics-hub-heading" class="font-serif text-3xl font-normal text-[var(--ink-primary)]">
-              Neighborhood Stays &amp; Field Logistics
-            </h2>
+      <div class="grid gap-10 lg:grid-cols-12 lg:items-start">
+        <!-- Left 5 Cols: Where to Stay in 6 Core Cities -->
+        <div class="space-y-4 lg:col-span-5">
+          <div class="flex items-baseline justify-between gap-2">
+            <div class="space-y-1">
+              <p class="editorial-eyebrow text-[var(--accent-pine)]">
+                WHERE TO STAY · 6 CORE CITIES
+              </p>
+              <h2 id="logistics-hub-heading" class="font-serif text-2xl font-normal text-[var(--ink-primary)]">
+                Neighborhood Hotel Guides
+              </h2>
+            </div>
+            <NuxtLink to="/cities/" class="editorial-link font-mono text-[10px] tracking-[0.1em] text-[var(--accent-seal)] uppercase">
+              All Cities →
+            </NuxtLink>
           </div>
 
-          <div class="divide-y divide-[var(--border-hairline)] border border-[var(--border-hairline)] bg-[var(--bg-surface)]">
-            <article
-              v-for="stay in stays"
-              :key="stay.slug"
-              class="space-y-2 p-5"
-            >
-              <p class="editorial-eyebrow text-[var(--accent-pine)]">
-                NEIGHBORHOOD GUIDE · {{ stay.city }}
-              </p>
-              <h3 class="font-serif text-xl font-normal text-[var(--ink-primary)]">
-                <NuxtLink :to="stay.path" class="transition-colors hover:text-[var(--accent-seal)]">
-                  {{ stay.breadcrumbLabel }}
-                </NuxtLink>
-              </h3>
-              <p class="text-xs leading-relaxed text-[var(--ink-secondary)]">
-                {{ stay.description }}
-              </p>
-              <div class="pt-0.5">
-                <NuxtLink :to="stay.path" class="editorial-link text-xs font-semibold text-[var(--accent-seal)]">
-                  Compare Districts →
-                </NuxtLink>
-              </div>
-            </article>
-          </div>
+          <ul class="divide-y divide-[var(--border-hairline)] border border-[var(--border-hairline)] bg-[var(--bg-surface)]">
+            <li v-for="stay in stays" :key="stay.slug">
+              <NuxtLink :to="stay.path" class="group flex items-baseline justify-between gap-3 px-4 py-3.5 transition-colors hover:bg-[var(--bg-muted)]/60">
+                <div class="space-y-0.5">
+                  <p class="font-serif text-lg font-normal text-[var(--ink-primary)] group-hover:text-[var(--accent-seal)]">
+                    {{ stay.breadcrumbLabel }}
+                  </p>
+                  <p class="font-mono text-[10px] tracking-[0.06em] text-[var(--ink-secondary)] uppercase">
+                    {{ stay.neighborhoods.map(n => n.name.split(' (')[0]).slice(0, 3).join(' · ') }}
+                  </p>
+                </div>
+                <span class="shrink-0 font-mono text-xs text-[var(--accent-seal)]" aria-hidden="true">→</span>
+              </NuxtLink>
+            </li>
+          </ul>
         </div>
 
-        <!-- 7-Col Numbered Field Guides Ledger + Connectivity Card -->
-        <div class="space-y-10 lg:col-span-7 lg:border-l lg:border-[var(--border-hairline)] lg:pl-10">
+        <!-- Right 7 Cols: 6 Practical Field Guides + eSIM Partner -->
+        <div class="space-y-6 lg:col-span-7 lg:border-l lg:border-[var(--border-hairline)] lg:pl-10">
           <div class="flex flex-wrap items-baseline justify-between gap-2">
-            <p class="editorial-eyebrow text-[var(--accent-pine)]">
-              06 OPERATIONAL FIELD GUIDES
-            </p>
-            <NuxtLink to="/guides/" class="editorial-link font-mono text-[11px] tracking-[0.12em] text-[var(--ink-secondary)] uppercase">
-              All Field Guides →
+            <div class="space-y-1">
+              <p class="editorial-eyebrow text-[var(--accent-pine)]">
+                PRACTICAL FIELD GUIDES
+              </p>
+              <h2 class="font-serif text-2xl font-normal text-[var(--ink-primary)]">
+                Rail, Payments, eSIM, Food &amp; Timing
+              </h2>
+            </div>
+            <NuxtLink to="/guides/" class="editorial-link font-mono text-[10px] tracking-[0.1em] text-[var(--ink-secondary)] uppercase">
+              All 6 Guides →
             </NuxtLink>
           </div>
 
@@ -861,43 +627,39 @@ const corridorSummaryRows = [
             <li
               v-for="(guide, idx) in guides"
               :key="guide.slug"
-              class="grid gap-4 py-6 sm:grid-cols-12"
+              class="py-3.5"
             >
-              <span class="editorial-eyebrow text-[var(--accent-seal)] sm:col-span-2">
-                {{ String(idx + 1).padStart(2, '0') }} · {{ guide.articleSection }}
-              </span>
-              <div class="space-y-2 sm:col-span-10">
-                <h3 class="font-serif text-2xl font-normal text-[var(--ink-primary)]">
-                  <NuxtLink :to="guide.path" class="transition-colors hover:text-[var(--accent-seal)]">
+              <NuxtLink :to="guide.path" class="group flex items-baseline justify-between gap-4">
+                <div class="space-y-0.5">
+                  <p class="font-serif text-lg font-normal text-[var(--ink-primary)] group-hover:text-[var(--accent-seal)]">
+                    <span class="mr-2 font-mono text-xs text-[var(--accent-seal)]">{{ String(idx + 1).padStart(2, '0') }}</span>
                     {{ guide.breadcrumbLabel }}
-                  </NuxtLink>
-                </h3>
-                <p class="text-sm leading-relaxed text-[var(--ink-secondary)]">
-                  {{ guide.description }}
-                </p>
-                <NuxtLink :to="guide.path" class="editorial-link inline-block text-xs font-semibold text-[var(--accent-seal)]">
-                  Read Field Guide →
-                </NuxtLink>
-              </div>
+                  </p>
+                  <p class="hidden text-xs text-[var(--ink-secondary)] sm:block">
+                    {{ guide.description }}
+                  </p>
+                </div>
+                <span class="shrink-0 font-mono text-xs text-[var(--accent-pine)]" aria-hidden="true">→</span>
+              </NuxtLink>
             </li>
           </ol>
 
-          <AffiliateCard placement-id="home-esim-airalo" page-slug="home" />
+          <AffiliateCard placement-id="home-esim-airalo" page-slug="home" compact />
         </div>
       </div>
     </section>
 
-    <!-- Band 7: 4-Col Sticky Heading + 8-Col Crawlable Native <details> FAQ -->
+    <!-- Band 7: Compact Native <details> FAQ -->
     <section
       aria-labelledby="home-faq-heading"
-      class="border-t border-[var(--border-hairline)] pt-16 lg:pt-24"
+      class="border-t border-[var(--border-hairline)] pt-12 lg:pt-16"
     >
-      <div class="grid gap-12 lg:grid-cols-12 lg:items-start">
+      <div class="grid gap-8 lg:grid-cols-12 lg:items-start">
         <div class="space-y-2 lg:sticky lg:top-8 lg:col-span-4">
           <p class="editorial-eyebrow text-[var(--accent-pine)]">
-            CHAPTER 05 · PLANNING FAQ
+            PLANNING FAQ
           </p>
-          <h2 id="home-faq-heading" class="font-serif text-3xl font-normal text-[var(--ink-primary)]">
+          <h2 id="home-faq-heading" class="font-serif text-2xl font-normal text-[var(--ink-primary)] sm:text-3xl">
             Frequently Asked Questions
           </h2>
           <p class="text-sm leading-relaxed text-[var(--ink-secondary)]">
@@ -909,7 +671,7 @@ const corridorSummaryRows = [
           <details
             v-for="(item, index) in faqItems"
             :key="item.question"
-            class="group bg-[var(--bg-surface)] px-5 py-5"
+            class="group bg-[var(--bg-surface)] px-5 py-4"
             :open="index === 0"
           >
             <summary class="flex cursor-pointer list-none items-center justify-between gap-4 font-serif text-lg font-normal text-[var(--ink-primary)]">

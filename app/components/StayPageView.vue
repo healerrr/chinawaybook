@@ -237,13 +237,22 @@ const sidebarMeta = computed<ArticleSidebarMeta[]>(() => [
               </div>
             </div>
 
-            <div class="border border-[var(--border-hairline)] bg-[var(--bg-canvas)] p-3.5 text-xs leading-relaxed">
-              <p class="font-semibold text-[var(--accent-pine)]">
-                {{ transitAnchorHeading }}: <span class="font-normal text-[var(--ink-primary)]">{{ district.metroLines }}</span>
-              </p>
-              <p class="mt-1 font-semibold text-[var(--accent-seal)]">
-                Watch-Out: <span class="font-normal text-[var(--ink-secondary)]">{{ district.watchOut }}</span>
-              </p>
+            <div class="space-y-3 border border-[var(--border-hairline)] bg-[var(--bg-canvas)] p-3.5 text-xs leading-relaxed">
+              <div>
+                <p class="font-semibold text-[var(--accent-pine)]">
+                  {{ transitAnchorHeading }}: <span class="font-normal text-[var(--ink-primary)]">{{ district.metroLines }}</span>
+                </p>
+                <p class="mt-1 font-semibold text-[var(--accent-seal)]">
+                  Watch-Out: <span class="font-normal text-[var(--ink-secondary)]">{{ district.watchOut }}</span>
+                </p>
+              </div>
+              <AffiliateCard
+                :placement-id="stay.affiliatePlacementId"
+                :page-slug="`${stay.slug}-${district.id}`"
+                inline
+                :query-override="{ keyword: `${stay.city} ${district.name.split(' (')[0]}` }"
+                :cta-label-override="`Find Hotels Near ${district.name.split(' (')[0]}`"
+              />
             </div>
           </section>
         </div>

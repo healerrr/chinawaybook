@@ -39,6 +39,17 @@ describe('Phase 6 international traveler UX modules', () => {
     const budgetHits = searchEditorialIndex('budget')
     expect(budgetHits[0]?.path).toBe('/exhibits/china-trip-budget-estimator/')
 
+    // Natural-language troubleshooting queries must route cleanly to the exact help hub
+    expect(searchEditorialIndex('Alipay not working')[0]?.path).toBe('/guides/alipay-wechat-pay-setup/')
+    expect(searchEditorialIndex('My card was declined')[0]?.path).toBe('/guides/alipay-wechat-pay-setup/')
+    expect(searchEditorialIndex("Can't pay")[0]?.path).toBe('/guides/alipay-wechat-pay-setup/')
+    expect(searchEditorialIndex('How to get cash')[0]?.path).toBe('/guides/alipay-wechat-pay-setup/')
+    expect(searchEditorialIndex('No Chinese number')[0]?.path).toBe('/first-day/')
+    expect(searchEditorialIndex('Lost passport')[0]?.path).toBe('/first-day/')
+    expect(searchEditorialIndex('Arriving at 2am')[0]?.path).toBe('/first-day/')
+    expect(searchEditorialIndex('Need a doctor')[0]?.path).toBe('/first-day/')
+    expect(searchEditorialIndex('Internet not working')[0]?.path).toBe('/guides/china-esim-comparison/')
+
     expect(searchEditorialIndex('nonexistent-xyz-token-123')).toEqual([])
   })
 

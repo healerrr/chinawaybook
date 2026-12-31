@@ -26,9 +26,19 @@ describe('Phase 12 one-stop China travel assistant modules', () => {
     expect(FIRST_DAY_AIRPORT_HUBS.map(h => h.id)).toEqual(['pek', 'pvg', 'can', 'tfu', 'xiy', 'wkl'])
     for (const hub of FIRST_DAY_AIRPORT_HUBS) {
       expect(hub.card.chineseMain.length).toBeGreaterThan(2)
+      expect(hub.driverCards.length).toBeGreaterThanOrEqual(2)
+      expect(hub.daytimeOptions.length).toBeGreaterThanOrEqual(1)
+      expect(hub.lateNightOptions.length).toBeGreaterThanOrEqual(1)
+      expect(hub.officialSourceUrl.startsWith('https://')).toBe(true)
       expect(hub.stayGuidePath.startsWith('/')).toBe(true)
       expect(hub.stayGuidePath.endsWith('/')).toBe(true)
     }
+    // Shanghai Pudong must split hotel and Hongqiao Station into separate single-destination cards
+    const pvg = FIRST_DAY_AIRPORT_HUBS.find(h => h.id === 'pvg')!
+    expect(pvg.driverCards).toHaveLength(4)
+    expect(pvg.driverCards[0]?.chineseMain).not.toContain('虹桥火车站')
+    expect(pvg.driverCards[1]?.chineseMain).toContain('虹桥火车站')
+    expect(pvg.lateNightOptions.some(o => o.mode.includes('守航夜宵线'))).toBe(true)
     expect(FIRST_60_MINUTES_STEPS).toHaveLength(4)
     expect(CHINA_EMERGENCY_NUMBERS.some(n => n.number === '12367')).toBe(true)
     expect(FIRST_DAY_FAQS.length).toBeGreaterThanOrEqual(5)

@@ -11,6 +11,7 @@ const props = withDefaults(
     placementId: AffiliatePlacementId
     pageSlug: string
     compact?: boolean
+    inline?: boolean
     pathOverride?: string
     queryOverride?: Record<string, string>
     titleOverride?: string
@@ -20,6 +21,7 @@ const props = withDefaults(
   }>(),
   {
     compact: false,
+    inline: false,
     pathOverride: undefined,
     queryOverride: undefined,
     titleOverride: undefined,
@@ -48,7 +50,28 @@ function handleClick(): void {
 </script>
 
 <template>
+  <!-- Compact Single-Row Contextual Partner Strip (e.g. per-neighborhood hotel lookup) -->
+  <div
+    v-if="inline"
+    class="flex flex-wrap items-center justify-between gap-2.5 border-t border-[var(--border-hairline)] pt-3"
+  >
+    <a
+      :href="resolved.url"
+      target="_blank"
+      rel="sponsored noopener noreferrer"
+      class="inline-flex items-center border border-[var(--accent-seal)] bg-[var(--accent-seal)] px-3.5 py-2 font-mono text-[11px] font-medium tracking-[0.08em] text-[var(--bg-surface)] uppercase transition-colors hover:bg-[var(--accent-seal-hover)]"
+      @click="handleClick"
+    >
+      {{ resolved.ctaLabel }}
+      <span class="ml-1.5" aria-hidden="true">→</span>
+    </a>
+    <span class="font-mono text-[10px] tracking-[0.08em] text-[var(--ink-secondary)] uppercase">
+      {{ resolved.partnerInfo.name }} · Sponsored
+    </span>
+  </div>
+
   <aside
+    v-else
     class="exhibition-card flex flex-col justify-between gap-4 border-l-2 border-l-[var(--accent-seal)]"
     :class="compact ? 'p-5' : 'p-6'"
     aria-label="Recommended travel partner"
