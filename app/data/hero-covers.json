@@ -5,19 +5,19 @@
   },
   "covers": [
     {
-      "id": "yangshuo-sunrise",
+      "id": "yangshuo-corridor",
       "plateNumber": "FIG. 01",
       "location": "YANGSHUO · GUANGXI",
       "ctaLabel": "Explore 10-Day Route",
       "to": "/itineraries/10-day-classic-china/",
-      "src": "/photos/hero/yangshuo-sunrise.webp",
-      "width": 1280,
-      "height": 720,
-      "alt": "Golden sunrise breaking through morning mist over the winding Li River and limestone karst peaks from Xianggong Hill in Yangshuo, Guangxi",
-      "caption": "FIG. 01 — Dawn light over Xianggong Hill and the Li River bend—southern finale of China’s classic north-to-south rail route.",
-      "credit": "Rod Waddington",
-      "license": "CC BY-SA 2.0",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Xianggong_Sunrise_(50731813618).jpg"
+      "src": "/posters/china-macro.webp",
+      "width": 1120,
+      "height": 630,
+      "alt": "Aerial documentary photograph of a winding turquoise river circling a riverside town surrounded by dramatic green limestone karst mountains in Yangshuo, Guangxi",
+      "caption": "FIG. 01 — Aerial view over Yangshuo’s turquoise river valley and karst peaks—southern finale of China’s classic north-to-south rail route.",
+      "credit": "Chensiyuan",
+      "license": "CC BY-SA 4.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:1_aerial_yangshuo_panorama_2017.jpg"
     },
     {
       "id": "forbidden-city-moat",

@@ -94,7 +94,7 @@ describe('Documentary photography & open-license attribution invariants', () => 
     expect(covers[4]?.to).toBe('/stays/shanghai-where-to-stay/')
 
     for (const cover of covers) {
-      expect(cover.src.startsWith('/photos/hero/')).toBe(true)
+      expect(cover.src).toMatch(/^\/(posters|photos\/hero)\//)
       expect(cover.to.startsWith('/') && cover.to.endsWith('/')).toBe(true)
       expect(cover.caption).toContain('FIG.')
       expect(cover.credit.trim().length).toBeGreaterThan(1)
